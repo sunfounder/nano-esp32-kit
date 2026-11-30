@@ -15,7 +15,6 @@ sketch with the same name as the folder, which is what the Arduino IDE expects.
 * `06_edge_ai/` — Data & Edge AI
 * `07_llm/` — LLM & Vision AI
 * `08_telegram/` — Telegram AI & Voice
-* `09_agents/` — AI Agents & OpenClaw
 
 Chapters that have no code yet only contain a `.gitkeep` file so that the
 folder structure stays in the repository.
