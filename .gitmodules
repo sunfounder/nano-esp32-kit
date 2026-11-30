@@ -1,0 +1,8 @@
+[submodule "docs/source/_code"]
+	path = docs/source/_code
+	url = https://github.com/sunfounder/nano-esp32-kit.git
+	branch = main
+[submodule "docs/source/_shared"]
+	path = docs/source/_shared
+	url = https://github.com/sunfounder/sf-shared.git
+	branch = main
