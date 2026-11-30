@@ -1,0 +1,11 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+*.bak
+*.bak2
+*.bak3
+
+# Arduino build output
+build/
+*.bin

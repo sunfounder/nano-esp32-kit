@@ -1,0 +1,79 @@
+/*
+  Fonts
+  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+
+  The default text is one 5x7 pixel font, and setTextSize only makes it bigger. To get a real
+  typeface you hand the library a FONT OBJECT. A handful ship with Adafruit GFX.
+
+  Mixed fonts need measured layout: a built-in font draws BELOW its cursor, a GFX font draws
+  ABOVE its baseline. getTextBounds reports the box and its offset y1 in whichever font is
+  active, so every line can be placed by measurement instead of by guessed y values.
+
+  The panel setup lives in panel.h. Upload tip: switch the expansion board OFF, upload,
+  switch it ON, then press RESET.
+
+  Libraries : Adafruit GFX, Adafruit ST7735 and ST7789
+*/
+#include "panel.h"
+#include <Fonts/FreeSans9pt7b.h>
+#include <Fonts/FreeSans12pt7b.h>
+#include <Fonts/FreeMono9pt7b.h>
+#include <Fonts/FreeSerif9pt7b.h>
+
+struct Line {
+  const char    *text;
+  const GFXfont *font;      // nullptr = the built-in 5x7 font
+  uint8_t        scale;     // only used by the built-in font
+};
+
+const Line LINES[] = {
+  { "Pack my box",  nullptr,          2 },
+  { "Pack my box",  &FreeSans9pt7b,   1 },
+  { "Pack my box",  &FreeSans12pt7b,  1 },
+  { "Pack my box",  &FreeMono9pt7b,   1 },
+  { "Pack my box",  &FreeSerif9pt7b,  1 },
+};
+const uint8_t LINE_COUNT = sizeof(LINES) / sizeof(LINES[0]);
+
+void setup() {
+  Serial.begin(115200);
+  delay(3000);
+  Serial.println("Fonts");
+
+  panelBegin();
+
+  tft.setFont();
+  tft.fillRect(0, 0, tft.width(), 30, ST77XX_BLUE);
+  tft.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
+  tft.setTextSize(2);
+  tft.setCursor(8, 8);
+  tft.print("Fonts");
+
+  int y = 36;                       // top of the next line
+  for (uint8_t i = 0; i < LINE_COUNT; i++) {
+    tft.setFont(LINES[i].font);
+    tft.setTextSize(LINES[i].font == nullptr ? LINES[i].scale : 1);
+    tft.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+
+    int16_t x1, y1;
+    uint16_t w, h;
+    tft.getTextBounds(LINES[i].text, 0, 0, &x1, &y1, &w, &h);
+
+    int top = y + 8;
+    tft.setCursor(8, top - y1);     // y1 is 0 for the built-in font, negative for a GFX font
+    tft.print(LINES[i].text);
+    y = top + h;
+
+    Serial.printf("%-14s box %ux%u, y1=%d, top=%d\n", LINES[i].text, w, h, y1, top);
+  }
+
+  tft.setFont();
+  tft.setTextSize(1);
+  tft.setTextColor(ST77XX_GREEN, ST77XX_BLACK);
+  tft.setCursor(8, tft.height() - 10);
+  tft.print("a GFXfont ignores setTextSize; its height is measured, not guessed");
+
+  Serial.println("for your own typeface, convert the TTF with Adafruit fontconvert");
+}
+
+void loop() { }
