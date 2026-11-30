@@ -123,7 +123,7 @@ including what is modelled and what is decoration only.
 
 ## What the example code assumes
 
-See `../nanoesp32code/README.md`. In short:
+See `../docs/source/_code/README.md`. In short:
 
 * digital outputs on `D2`-`D8`, analog inputs on `A0`-`A3`
 * everything powered from the `3V3` rail; `5V` is available on J4 if a louder
@@ -193,12 +193,12 @@ ones to run.
 ## Display, SD card and camera - verified 2026-10-21
 
 All three peripherals were brought up on the real board. The authoritative example
-is ``nanoesp32code/NanoESP32-扩展板-测试例程``, written by SunFounder; the table
+is the vendor example set that ships with the expansion board (kept outside this repository); the table
 below is what it confirms.
 
 **Display on this prototype board: the controller is ILI9341.** The board the lessons
 actually run on is the newer revision, with an **ST7789** and different pins - see
-"CORRECTIONS" below, and ``nanoesp32code/03_tft/common/panel.h`` for the configuration
+"CORRECTIONS" below, and ``../docs/source/_code/03_tft/common/panel.h`` for the configuration
 that is proven.
 
 | Signal | Board pin | GPIO |
@@ -297,7 +297,7 @@ and the swapped colours that this repository fought with for days.
 > camera and the SD card use **hardware GPIO numbers**. Never mix the two: A1 is
 > Arduino pin 18, while GPIO18 is the camera's D5.
 
-The authoritative source is ``nanoesp32code/05_camera/Nano_ESP32_扩展板_例程源码``.
+The authoritative source is the vendor example set SunFounder ships with the expansion board (kept outside this repository).
 
 ## The power switch (this cost half a day)
 

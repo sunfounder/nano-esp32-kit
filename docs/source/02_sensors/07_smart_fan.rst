@@ -60,7 +60,7 @@ shared ground, with the fan between ``F0`` and ``B0``.
 -------
 
 
-Open the sketch of this lesson, ``nanoesp32code/02_sensors/07_smart_fan/07_smart_fan.ino``, and
+Open the sketch of this lesson, ``02_sensors/07_smart_fan/07_smart_fan.ino``, and
 upload it.
 **The temperature comes from chapter 1.** The same divider, the same beta equation;
 only the sensor pin changed:

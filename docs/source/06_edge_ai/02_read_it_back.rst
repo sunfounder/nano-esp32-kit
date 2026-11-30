@@ -38,7 +38,7 @@ You should see a table with one row per recording, and a ``swing`` column that i
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/06_edge_ai/02_read_it_back/02_read_it_back.ino``,
+Open the sketch of this lesson, ``06_edge_ai/02_read_it_back/02_read_it_back.ino``,
 and upload it.
 
 **One thing to notice.** A whole take becomes four numbers, and two of them carry almost all of

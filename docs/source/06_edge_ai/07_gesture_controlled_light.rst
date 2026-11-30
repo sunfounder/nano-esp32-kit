@@ -39,7 +39,7 @@ stop waving.
 -------
 
 Open the sketch of this lesson,
-``nanoesp32code/06_edge_ai/07_gesture_controlled_light/07_gesture_controlled_light.ino``, and
+``06_edge_ai/07_gesture_controlled_light/07_gesture_controlled_light.ino``, and
 upload it.
 
 **One thing to notice.** One right answer means nothing. The vote is a small counter that

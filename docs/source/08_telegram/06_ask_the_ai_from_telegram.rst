@@ -41,7 +41,7 @@ will know what that memory costs.
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/08_telegram/06_ask_the_ai_from_telegram/06_ask_the_ai_from_telegram.ino`` and fill
+Open ``08_telegram/06_ask_the_ai_from_telegram/06_ask_the_ai_from_telegram.ino`` and fill
 in the settings at the top:
 
 * ``WIFI_SSID`` - the name of your 2.4 GHz network

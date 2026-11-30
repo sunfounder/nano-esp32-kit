@@ -51,7 +51,7 @@ can stay on ``A0`` — publishing and subscribing are independent of the circuit
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/04_iot/10_mqtt_smart_device/10_mqtt_smart_device.ino``,
+Open the sketch of this lesson, ``04_iot/10_mqtt_smart_device/10_mqtt_smart_device.ino``,
 and upload it.
 
 **Subscribing registers a function.** The client is told which topic to watch and which

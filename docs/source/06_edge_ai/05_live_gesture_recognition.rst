@@ -39,7 +39,7 @@ answer is confident.
 -------
 
 Open the sketch of this lesson,
-``nanoesp32code/06_edge_ai/05_live_gesture_recognition/05_live_gesture_recognition.ino``, and
+``06_edge_ai/05_live_gesture_recognition/05_live_gesture_recognition.ino``, and
 upload it.
 
 **One thing to notice.** The window is a ring: one write per sample, and it never grows. After

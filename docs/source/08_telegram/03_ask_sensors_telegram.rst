@@ -42,7 +42,7 @@ page.
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/08_telegram/03_ask_sensors_telegram/03_ask_sensors_telegram.ino`` and fill in
+Open ``08_telegram/03_ask_sensors_telegram/03_ask_sensors_telegram.ino`` and fill in
 the four settings at the top:
 
 * ``WIFI_SSID`` - the name of your 2.4 GHz network
@@ -71,7 +71,7 @@ change.
 2. Code
 -------
 
-Open ``nanoesp32code/08_telegram/03_ask_sensors_telegram/03_ask_sensors_telegram.ino`` and upload it.
+Open ``08_telegram/03_ask_sensors_telegram/03_ask_sensors_telegram.ino`` and upload it.
 
 **Program flow**
 

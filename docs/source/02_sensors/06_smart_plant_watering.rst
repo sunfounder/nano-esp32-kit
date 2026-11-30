@@ -76,7 +76,7 @@ The soil sensor goes to ``A0`` with ``3V3`` and ``GND``. The motor driver takes
 -------
 
 
-Open the sketch of this lesson, ``nanoesp32code/02_sensors/06_smart_plant_watering/06_smart_plant_watering.ino``, and
+Open the sketch of this lesson, ``02_sensors/06_smart_plant_watering/06_smart_plant_watering.ino``, and
 upload it.
 **Two small functions carry the whole lesson.** One writes both inputs low, which
 is the safe state; the other drives forward:

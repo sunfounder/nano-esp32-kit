@@ -51,7 +51,7 @@ bus, and every device on that bus has its own address.
 -------
 
 
-Open the sketch of this lesson, ``nanoesp32code/02_sensors/08_motion_orientation_monitor/08_motion_orientation_monitor.ino``, and
+Open the sketch of this lesson, ``02_sensors/08_motion_orientation_monitor/08_motion_orientation_monitor.ino``, and
 upload it.
 **Two sensors, two different questions.** The accelerometer measures acceleration,
 which on a still board is simply gravity — one axis reads close to +1 g or -1 g,

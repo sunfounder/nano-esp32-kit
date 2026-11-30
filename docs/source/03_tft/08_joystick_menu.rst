@@ -40,7 +40,7 @@ You should get a title bar and three rows, with the first one highlighted in yel
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/03_tft/08_joystick_menu/08_joystick_menu.ino``,
+Open the sketch of this lesson, ``03_tft/08_joystick_menu/08_joystick_menu.ino``,
 and upload it.
 
 **One thing to notice.** A menu is an array plus one number. ``ITEMS`` holds the labels,

@@ -52,7 +52,7 @@ You should see ``card mounted at 400 kHz`` and a line telling you which label is
 -------
 
 Open the sketch of this lesson,
-``nanoesp32code/06_edge_ai/01_collect_data_on_the_card/01_collect_data_on_the_card.ino``, and
+``06_edge_ai/01_collect_data_on_the_card/01_collect_data_on_the_card.ino``, and
 upload it.
 
 **One thing to notice.** The name of the file **is** the label. There is no second place to

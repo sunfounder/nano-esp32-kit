@@ -47,7 +47,7 @@ credentials as the previous lesson.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/04_iot/03_internet_clock/03_internet_clock.ino``, and
+Open the sketch of this lesson, ``04_iot/03_internet_clock/03_internet_clock.ino``, and
 upload it.
 
 **Asking once is enough.** ``configTime()`` tells the time library which server to

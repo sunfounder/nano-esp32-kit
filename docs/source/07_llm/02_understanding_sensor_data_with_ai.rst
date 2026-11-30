@@ -56,7 +56,7 @@ which raises the voltage on ``A0``, which raises the reading.
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/07_llm/02_understanding_sensor_data_with_ai/02_understanding_sensor_data_with_ai.ino`` and check the settings:
+Open ``07_llm/02_understanding_sensor_data_with_ai/02_understanding_sensor_data_with_ai.ino`` and check the settings:
 
 * ``WIFI_SSID``, ``WIFI_PASS`` - your network
 * ``AI_KEY``, ``AI_MODEL``, ``AI_PATH`` - the same three lines as lesson 01

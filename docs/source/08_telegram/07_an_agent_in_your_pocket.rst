@@ -41,7 +41,7 @@ from anywhere, and that will only listen to you.
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/08_telegram/07_an_agent_in_your_pocket/07_an_agent_in_your_pocket.ino`` and fill
+Open ``08_telegram/07_an_agent_in_your_pocket/07_an_agent_in_your_pocket.ino`` and fill
 in the settings at the top:
 
 * ``WIFI_SSID`` - the name of your 2.4 GHz network

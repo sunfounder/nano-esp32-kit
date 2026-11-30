@@ -38,7 +38,7 @@ You should get a titled grid, and a green line that creeps in from the right.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/03_tft/07_realtime_chart/07_realtime_chart.ino``,
+Open the sketch of this lesson, ``03_tft/07_realtime_chart/07_realtime_chart.ino``,
 and upload it.
 
 **One thing to notice.** History is just an array. One reading per column, oldest first, and

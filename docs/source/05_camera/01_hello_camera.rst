@@ -38,7 +38,7 @@ mounted``, and ``saved`` with a file size.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/05_camera/01_hello_camera/01_hello_camera.ino``,
+Open the sketch of this lesson, ``05_camera/01_hello_camera/01_hello_camera.ino``,
 and upload it.
 
 **One thing to notice.** All the hardware detail lives in ``camera_setup.h``. The sketch itself

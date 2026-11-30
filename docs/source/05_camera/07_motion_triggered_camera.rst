@@ -41,7 +41,7 @@ appears on the card.
 -------
 
 Open the sketch of this lesson,
-``nanoesp32code/05_camera/07_motion_triggered_camera/07_motion_triggered_camera.ino``, and
+``05_camera/07_motion_triggered_camera/07_motion_triggered_camera.ino``, and
 upload it.
 
 **One thing to notice.** Motion is an **edge**, not a level. A PIR stays high for seconds, so

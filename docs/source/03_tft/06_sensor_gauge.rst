@@ -55,7 +55,7 @@ You should get a blue title bar, a big percentage, a bar and a line with the tem
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/03_tft/06_sensor_gauge/06_sensor_gauge.ino``,
+Open the sketch of this lesson, ``03_tft/06_sensor_gauge/06_sensor_gauge.ino``,
 and upload it.
 
 **One thing to notice.** A raw reading needs two functions, not one. ``map`` stretches the

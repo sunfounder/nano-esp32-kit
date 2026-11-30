@@ -37,7 +37,7 @@ Read the address from the Serial Monitor - something like ``192.168.1.42`` - and
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/05_camera/06_wifi_camera/06_wifi_camera.ino``,
+Open the sketch of this lesson, ``05_camera/06_wifi_camera/06_wifi_camera.ino``,
 and upload it.
 
 **One thing to notice.** A page is served, then the picture is requested separately. The page is

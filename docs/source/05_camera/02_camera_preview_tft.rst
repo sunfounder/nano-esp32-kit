@@ -44,7 +44,7 @@ Serial Monitor.
 -------
 
 Open the sketch of this lesson,
-``nanoesp32code/05_camera/02_camera_preview_tft/02_camera_preview_tft.ino``, and upload it.
+``05_camera/02_camera_preview_tft/02_camera_preview_tft.ino``, and upload it.
 
 **One thing to notice.** The whole loop is three calls: take a frame, show it, give it back.
 The frame must be returned, or the camera runs out of buffers and the picture freezes:

@@ -37,7 +37,7 @@ ladder and a red dot sliding along the bottom.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/03_tft/02_draw_shapes_colors/02_draw_shapes_colors.ino``,
+Open the sketch of this lesson, ``03_tft/02_draw_shapes_colors/02_draw_shapes_colors.ino``,
 and upload it.
 
 **One thing to notice.** A shape call paints once and takes a corner, a size and a colour.

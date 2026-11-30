@@ -40,7 +40,7 @@ You should see a short snake, a red apple, and a score in the corner.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/03_tft/10_snake_game/10_snake_game.ino``,
+Open the sketch of this lesson, ``03_tft/10_snake_game/10_snake_game.ino``,
 and upload it.
 
 **One thing to notice.** A cell is 20 pixels, so the panel is 16 by 12 cells, and the snake is a

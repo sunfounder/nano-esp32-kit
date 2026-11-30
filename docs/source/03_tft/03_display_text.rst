@@ -36,7 +36,7 @@ edge, and white words on a red bar.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/03_tft/03_display_text/03_display_text.ino``,
+Open the sketch of this lesson, ``03_tft/03_display_text/03_display_text.ino``,
 and upload it.
 
 **One thing to notice.** Text size is a multiplier of one built-in font, not a font you load.

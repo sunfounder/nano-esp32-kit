@@ -54,7 +54,7 @@ to ``A0``. The LED goes to ``D2`` with its own 220 ohm resistor to ``GND``.
 -------
 
 
-Open the sketch of this lesson, ``nanoesp32code/02_sensors/02_automatic_night_light/02_automatic_night_light.ino``, and
+Open the sketch of this lesson, ``02_sensors/02_automatic_night_light/02_automatic_night_light.ino``, and
 upload it.
 **The sensor is the same idea as chapter 1.** Light changes a resistance, the
 divider turns that into a voltage, and the ADC turns the voltage into a number.

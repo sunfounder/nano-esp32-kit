@@ -44,7 +44,7 @@ and that is the most common reason this lesson fails on the first try.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/04_iot/02_connect_wifi/02_connect_wifi.ino``, and
+Open the sketch of this lesson, ``04_iot/02_connect_wifi/02_connect_wifi.ino``, and
 upload it.
 
 **The credentials are placeholders on purpose.** The sketch ships with

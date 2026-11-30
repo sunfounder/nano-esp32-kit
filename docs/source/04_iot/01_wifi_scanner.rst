@@ -43,7 +43,7 @@ No wiring. This is the first lesson of the chapter that uses only the board.
 2. Run the App
 --------------
 
-Open the sketch of this lesson, ``nanoesp32code/04_iot/01_wifi_scanner/01_wifi_scanner.ino``,
+Open the sketch of this lesson, ``04_iot/01_wifi_scanner/01_wifi_scanner.ino``,
 and upload it. Open the Serial Monitor at 115200 baud. After a few seconds the board
 prints a list like this:
 

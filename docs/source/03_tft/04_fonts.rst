@@ -36,7 +36,7 @@ You should see the same sentence five times, each in a visibly different typefac
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/03_tft/04_fonts/04_fonts.ino``, and upload it.
+Open the sketch of this lesson, ``03_tft/04_fonts/04_fonts.ino``, and upload it.
 
 **One thing to notice.** A font is an **object** you include from a header and hand to the
 library. After that, ``print`` uses it:

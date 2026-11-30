@@ -52,7 +52,7 @@ the wiring is the same as any LED lesson.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/04_iot/08_bluetooth_remote_control/08_bluetooth_remote_control.ino``,
+Open the sketch of this lesson, ``04_iot/08_bluetooth_remote_control/08_bluetooth_remote_control.ino``,
 and upload it.
 
 **A BLE peripheral advertises a service.** The board does not wait for a connection: it

@@ -64,7 +64,7 @@ switch — the cloud variable is read and written, like the last lesson's topic.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/04_iot/11_arduino_cloud_dashboard/11_arduino_cloud_dashboard.ino``,
+Open the sketch of this lesson, ``04_iot/11_arduino_cloud_dashboard/11_arduino_cloud_dashboard.ino``,
 and upload it.
 
 **A cloud variable is a declared pair.** The sketch describes the value once — name, type,

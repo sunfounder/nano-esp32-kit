@@ -38,7 +38,7 @@ You should see ``press to start`` in the middle of the screen.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/03_tft/09_reaction_game/09_reaction_game.ino``,
+Open the sketch of this lesson, ``03_tft/09_reaction_game/09_reaction_game.ino``,
 and upload it.
 
 **One thing to notice.** Four states describe everything the game can be doing, and every

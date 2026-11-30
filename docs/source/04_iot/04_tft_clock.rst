@@ -44,7 +44,7 @@ second.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/04_iot/04_tft_clock/04_tft_clock.ino``, and
+Open the sketch of this lesson, ``04_iot/04_tft_clock/04_tft_clock.ino``, and
 upload it.
 
 **One thing to notice.** The clock is not redrawn on a timer. It is redrawn **on change**:

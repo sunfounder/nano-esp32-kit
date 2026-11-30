@@ -65,7 +65,7 @@ pins, so they are not free for anything else:
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/03_tft/01_hello_tft/01_hello_tft.ino``,
+Open the sketch of this lesson, ``03_tft/01_hello_tft/01_hello_tft.ino``,
 and upload it.
 
 **One thing to notice.** The whole panel setup is one call, and after it the panel has a

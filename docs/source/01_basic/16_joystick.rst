@@ -38,7 +38,7 @@ None: ``analogRead`` and ``digitalRead`` are part of the board package.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/01_basic/16_joystick/16_joystick.ino``,
+Open the sketch of this lesson, ``01_basic/16_joystick/16_joystick.ino``,
 and upload it.
 
 **Two potentiometers at right angles.** Moving the stick slides a wiper along one of two

@@ -38,7 +38,7 @@ Then take the card out and open ``model.csv`` in any text editor.
 -------
 
 Open the sketch of this lesson,
-``nanoesp32code/06_edge_ai/04_the_model_is_just_numbers/04_the_model_is_just_numbers.ino``,
+``06_edge_ai/04_the_model_is_just_numbers/04_the_model_is_just_numbers.ino``,
 and upload it.
 
 **One thing to notice.** A model is a table with a header, and the header carries everything a

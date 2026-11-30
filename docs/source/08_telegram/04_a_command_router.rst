@@ -43,7 +43,7 @@ reads messages.
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/08_telegram/04_a_command_router/04_a_command_router.ino`` and fill in the four
+Open ``08_telegram/04_a_command_router/04_a_command_router.ino`` and fill in the four
 settings at the top:
 
 * ``WIFI_SSID`` - the name of your 2.4 GHz network
@@ -74,7 +74,7 @@ the device they name, and ``/devices`` shows the new states.
 2. Code
 -------
 
-Open ``nanoesp32code/08_telegram/04_a_command_router/04_a_command_router.ino`` and upload it.
+Open ``08_telegram/04_a_command_router/04_a_command_router.ino`` and upload it.
 
 **Program flow**
 

@@ -65,7 +65,7 @@ portable assistant, an information panel, or a monitoring terminal.
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/07_llm/05_display_ai_responses_on_the_tft/05_display_ai_responses_on_the_tft.ino``
+Open ``07_llm/05_display_ai_responses_on_the_tft/05_display_ai_responses_on_the_tft.ino``
 and check the settings:
 
 * ``WIFI_SSID``, ``WIFI_PASS`` - your network

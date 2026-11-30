@@ -39,7 +39,7 @@ label.
 -------
 
 Open the sketch of this lesson,
-``nanoesp32code/06_edge_ai/03_recognise_by_distance/03_recognise_by_distance.ino``, and upload
+``06_edge_ai/03_recognise_by_distance/03_recognise_by_distance.ino``, and upload
 it.
 
 **One thing to notice.** Training means averaging. Each label gets one point in

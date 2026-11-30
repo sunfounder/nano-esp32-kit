@@ -40,7 +40,7 @@ two labels.
 -------
 
 Open the sketch of this lesson,
-``nanoesp32code/06_edge_ai/06_scores_instead_of_distance/06_scores_instead_of_distance.ino``,
+``06_edge_ai/06_scores_instead_of_distance/06_scores_instead_of_distance.ino``,
 and upload it.
 
 **One thing to notice.** A layer is a weighted sum plus a bias. Nothing more happens inside a

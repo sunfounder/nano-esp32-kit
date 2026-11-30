@@ -38,7 +38,7 @@ When you finish this lesson you will be able to decide **who** may control a dev
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/08_telegram/02_who_is_allowed_to_talk/02_who_is_allowed_to_talk.ino`` and fill
+Open ``08_telegram/02_who_is_allowed_to_talk/02_who_is_allowed_to_talk.ino`` and fill
 in the four settings at the top:
 
 * ``WIFI_SSID`` - the name of your 2.4 GHz network
@@ -85,7 +85,7 @@ Telegram at all.
 2. Code
 -------
 
-Open ``nanoesp32code/08_telegram/02_who_is_allowed_to_talk/02_who_is_allowed_to_talk.ino`` and
+Open ``08_telegram/02_who_is_allowed_to_talk/02_who_is_allowed_to_talk.ino`` and
 upload it.
 
 **Program flow**

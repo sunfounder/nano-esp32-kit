@@ -73,7 +73,7 @@ city name that the service recognises.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/04_iot/05_internet_weather_station/05_internet_weather_station.ino``,
+Open the sketch of this lesson, ``04_iot/05_internet_weather_station/05_internet_weather_station.ino``,
 and upload it.
 
 **Four values to edit before you upload**

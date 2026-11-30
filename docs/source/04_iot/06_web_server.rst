@@ -53,7 +53,7 @@ of this lesson happens over the network.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/04_iot/06_web_server/06_web_server.ino``, and
+Open the sketch of this lesson, ``04_iot/06_web_server/06_web_server.ino``, and
 upload it.
 
 **The board now listens.** In the previous lessons it was a client that opened outgoing

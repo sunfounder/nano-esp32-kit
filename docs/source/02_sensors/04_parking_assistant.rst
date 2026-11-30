@@ -58,7 +58,7 @@ resistor.
 -------
 
 
-Open the sketch of this lesson, ``nanoesp32code/02_sensors/04_parking_assistant/04_parking_assistant.ino``, and
+Open the sketch of this lesson, ``02_sensors/04_parking_assistant/04_parking_assistant.ino``, and
 upload it.
 The sketch is about one hundred lines, and it has three parts worth reading
 separately.

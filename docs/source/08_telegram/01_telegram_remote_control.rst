@@ -67,7 +67,7 @@ send ``/revoke``: a new token is issued and the old one stops working immediatel
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/08_telegram/01_telegram_remote_control/01_telegram_remote_control.ino`` and fill
+Open ``08_telegram/01_telegram_remote_control/01_telegram_remote_control.ino`` and fill
 in three of the four settings at the top:
 
 * ``WIFI_SSID`` - the name of your 2.4 GHz network
@@ -102,7 +102,7 @@ command is answered in the chat:
 2. Code
 -------
 
-Open ``nanoesp32code/08_telegram/01_telegram_remote_control/01_telegram_remote_control.ino`` and
+Open ``08_telegram/01_telegram_remote_control/01_telegram_remote_control.ino`` and
 upload it.
 
 **Program flow**

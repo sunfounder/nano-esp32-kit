@@ -54,7 +54,7 @@ when the soil is too dry.
 -------
 
 
-Open the sketch of this lesson, ``nanoesp32code/02_sensors/05_soil_moisture_monitor/05_soil_moisture_monitor.ino``, and
+Open the sketch of this lesson, ``02_sensors/05_soil_moisture_monitor/05_soil_moisture_monitor.ino``, and
 upload it.
 **A raw number is not a moisture level.** The ADC returns a value between 0 and
 4095, and what it means depends on your soil. Two constants turn it into something

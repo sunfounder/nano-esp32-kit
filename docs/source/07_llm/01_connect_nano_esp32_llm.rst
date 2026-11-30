@@ -88,7 +88,7 @@ unchanged - only the three ``AI_`` settings differ.
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/07_llm/01_connect_nano_esp32_llm/01_connect_nano_esp32_llm.ino`` and fill in the
+Open ``07_llm/01_connect_nano_esp32_llm/01_connect_nano_esp32_llm.ino`` and fill in the
 settings at the top:
 
 * ``WIFI_SSID`` - the name of your 2.4 GHz network

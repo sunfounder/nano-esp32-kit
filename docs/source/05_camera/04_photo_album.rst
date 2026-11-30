@@ -37,7 +37,7 @@ You should see a blue header like ``1 of 4`` and one of your photos below it.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/05_camera/04_photo_album/04_photo_album.ino``,
+Open the sketch of this lesson, ``05_camera/04_photo_album/04_photo_album.ino``,
 and upload it.
 
 **One thing to notice.** The card is read **once**, at start-up, into a small table of names.

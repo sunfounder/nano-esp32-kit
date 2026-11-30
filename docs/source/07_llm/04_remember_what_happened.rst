@@ -44,7 +44,7 @@ attached, ``A0`` is held by the display - use ``A4`` and change ``LIGHT_PIN``.
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/07_llm/04_remember_what_happened/04_remember_what_happened.ino`` and check the
+Open ``07_llm/04_remember_what_happened/04_remember_what_happened.ino`` and check the
 settings:
 
 * ``WIFI_SSID``, ``WIFI_PASS`` - your network

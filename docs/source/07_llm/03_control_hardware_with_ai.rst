@@ -46,7 +46,7 @@ change ``LIGHT_PIN``.
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/07_llm/03_control_hardware_with_ai/03_control_hardware_with_ai.ino`` and check the
+Open ``07_llm/03_control_hardware_with_ai/03_control_hardware_with_ai.ino`` and check the
 settings:
 
 * ``WIFI_SSID``, ``WIFI_PASS`` - your network

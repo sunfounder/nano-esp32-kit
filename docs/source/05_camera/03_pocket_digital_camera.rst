@@ -39,7 +39,7 @@ You should see ``press BOOT to shoot`` at the top and a live picture below it.
 -------
 
 Open the sketch of this lesson,
-``nanoesp32code/05_camera/03_pocket_digital_camera/03_pocket_digital_camera.ino``, and upload
+``05_camera/03_pocket_digital_camera/03_pocket_digital_camera.ino``, and upload
 it.
 
 **One thing to notice.** One frame, two destinations. The frame is shown first, then the

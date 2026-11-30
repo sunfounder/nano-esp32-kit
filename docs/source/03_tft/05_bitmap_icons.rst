@@ -35,7 +35,7 @@ You should get a small red heart, a white Wi-Fi symbol and a yellow sun.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/03_tft/05_bitmap_icons/05_bitmap_icons.ino``,
+Open the sketch of this lesson, ``03_tft/05_bitmap_icons/05_bitmap_icons.ino``,
 and upload it.
 
 **A bit is a pixel.** The picture below is the first icon in the sketch, written out. Every

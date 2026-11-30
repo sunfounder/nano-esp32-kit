@@ -45,7 +45,7 @@ for projects such as home monitoring, wildlife observation and IoT applications.
 
 **Configuring the sketch**
 
-Open ``nanoesp32code/08_telegram/05_camera_photos_telegram/05_camera_photos_telegram.ino`` and fill
+Open ``08_telegram/05_camera_photos_telegram/05_camera_photos_telegram.ino`` and fill
 in the four settings at the top:
 
 * ``WIFI_SSID`` - the name of your 2.4 GHz network

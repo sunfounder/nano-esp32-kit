@@ -79,7 +79,7 @@ bare device does not.
 -------
 
 
-Open the sketch of this lesson, ``nanoesp32code/02_sensors/01_temp_humidity_monitor/01_temp_humidity_monitor.ino``, and
+Open the sketch of this lesson, ``02_sensors/01_temp_humidity_monitor/01_temp_humidity_monitor.ino``, and
 upload it.
 **Two readings, one packet.** ``readHumidity()`` and ``readTemperature()`` look like
 two calls, but the library performs one exchange on the wire and unpacks both fields.

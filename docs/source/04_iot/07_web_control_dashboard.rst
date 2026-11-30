@@ -58,7 +58,7 @@ lesson. The new part is the page, not the circuit.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/04_iot/07_web_control_dashboard/07_web_control_dashboard.ino``,
+Open the sketch of this lesson, ``04_iot/07_web_control_dashboard/07_web_control_dashboard.ino``,
 and upload it.
 
 

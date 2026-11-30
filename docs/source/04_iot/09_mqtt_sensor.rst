@@ -53,7 +53,7 @@ The junction of that divider is the voltage that gets published.
 2. Code
 -------
 
-Open the sketch of this lesson, ``nanoesp32code/04_iot/09_mqtt_sensor/09_mqtt_sensor.ino``, and
+Open the sketch of this lesson, ``04_iot/09_mqtt_sensor/09_mqtt_sensor.ino``, and
 upload it.
 
 **Three words, one picture.** A **broker** is a post office. A **topic** is the address

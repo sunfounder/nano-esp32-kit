@@ -38,7 +38,7 @@ You should see a countdown in the header and a new file number every few seconds
 -------
 
 Open the sketch of this lesson,
-``nanoesp32code/05_camera/05_time_lapse_camera/05_time_lapse_camera.ino``, and upload it.
+``05_camera/05_time_lapse_camera/05_time_lapse_camera.ino``, and upload it.
 
 **One thing to notice.** The interval is a comparison, not a wait. ``delay`` would stop the
 preview; ``millis`` lets the screen keep running while the clock decides:

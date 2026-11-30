@@ -55,7 +55,7 @@ The PIR module takes ``VCC`` on ``5V``, ``GND`` on ``GND`` and its output on
 -------
 
 
-Open the sketch of this lesson, ``nanoesp32code/02_sensors/03_motion_alarm/03_motion_alarm.ino``, and
+Open the sketch of this lesson, ``02_sensors/03_motion_alarm/03_motion_alarm.ino``, and
 upload it.
 **The sensor is digital, and that changes the code.** Unlike the photoresistor, a
 PIR has already made the decision for you: its output is ``HIGH`` while it sees
