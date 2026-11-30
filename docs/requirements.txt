@@ -1,0 +1,5 @@
+sphinx==7.3.7
+sphinx-rtd-theme==3.0.2
+sphinx_copybutton
+sphinx_design
+sphinxcontrib-mermaid
