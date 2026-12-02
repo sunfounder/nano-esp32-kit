@@ -8,7 +8,7 @@
     - 220 ohm resistor x3
     - Breadboard and jumper wires
 
-  Wiring (use the 3V3 and GND pins of the expansion board header)
+  Wiring (the three cathodes share one GND pin of the expansion board header)
     D2 -> 220 ohm -> red LED    anode  (cathode -> GND)
     D3 -> 220 ohm -> yellow LED anode  (cathode -> GND)
     D4 -> 220 ohm -> green LED  anode  (cathode -> GND)
