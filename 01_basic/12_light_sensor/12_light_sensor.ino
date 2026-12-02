@@ -4,17 +4,19 @@
 
   Components
     - Arduino Nano ESP32 + expansion board
-    - Photoresistor (5516) x1
-    - 10 kohm resistor x1
+    - Phototransistor x1 (short leg = collector, long leg = emitter)
+    - 5.1 kohm resistor x1
     - Breadboard and jumper wires
 
   Wiring (use the 3V3 and GND pins of the expansion board header)
-    3V3 -> one leg of the photoresistor
-    other leg of the photoresistor -> A0 -> 10 kohm resistor -> GND
+    3V3 -> short leg of the phototransistor (its collector)
+    long leg of the phototransistor (its emitter) -> A0
+    A0 -> 5.1 kohm resistor -> GND
 
-  The photoresistor and the 10 kohm resistor form a voltage divider, so the
-  voltage on A0 changes with the light level. Cover the photoresistor with your
-  hand and watch the number go down.
+  A phototransistor is a transistor whose base current is made by light. It is
+  wired as an emitter follower: the collector sits at 3.3 V, the emitter feeds
+  the 5.1 kohm resistor, and the voltage on A0 rises as the light gets brighter.
+  Cover the sensor with your hand and watch the number fall.
 
   Board  : Arduino Nano ESP32
   Serial : 115200 baud
@@ -32,7 +34,7 @@ void setup() {
   analogReadResolution(12);
 
   Serial.println("Light Sensor");
-  Serial.println("Cover the photoresistor and watch the readings change.");
+  Serial.println("Cover the sensor and watch the readings change.");
 }
 
 void loop() {
