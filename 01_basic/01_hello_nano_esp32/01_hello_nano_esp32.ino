@@ -43,28 +43,35 @@ void setup() {
 }
 
 void loop() {
+  // Every step sets all four LEDs, then prints, then waits. So the line in the Serial
+  // Monitor and the light on the board start together and last exactly half a second,
+  // and each step can be read on its own without knowing what ran before it.
+
+  digitalWrite(yellowLed, LOW);          // yellow LED: LOW = off
+  digitalWrite(LED_RED,   LOW);          // RGB LED:    LOW = on
+  digitalWrite(LED_GREEN, HIGH);
+  digitalWrite(LED_BLUE,  HIGH);
   Serial.println("Red");
-  digitalWrite(yellowLed, LOW);          // the yellow LED is for the last step only
-  digitalWrite(LED_RED, LOW);            // LOW = on
-  digitalWrite(LED_GREEN, HIGH);
-  digitalWrite(LED_BLUE, HIGH);
   delay(500);
 
-  Serial.println("Green");
   digitalWrite(yellowLed, LOW);
-  digitalWrite(LED_RED, HIGH);
+  digitalWrite(LED_RED,   HIGH);
   digitalWrite(LED_GREEN, LOW);
+  digitalWrite(LED_BLUE,  HIGH);
+  Serial.println("Green");
   delay(500);
 
-  Serial.println("Blue");
-  digitalWrite(LED_GREEN, HIGH);
-  digitalWrite(LED_BLUE, LOW);
-  delay(500);
-
-  Serial.println("Yellow LED only");
-  digitalWrite(LED_BLUE, HIGH);
-  digitalWrite(yellowLed, HIGH);
-  delay(500);
   digitalWrite(yellowLed, LOW);
+  digitalWrite(LED_RED,   HIGH);
+  digitalWrite(LED_GREEN, HIGH);
+  digitalWrite(LED_BLUE,  LOW);
+  Serial.println("Blue");
+  delay(500);
+
+  digitalWrite(yellowLed, HIGH);         // yellow LED: HIGH = on, and the RGB LED goes dark
+  digitalWrite(LED_RED,   HIGH);
+  digitalWrite(LED_GREEN, HIGH);
+  digitalWrite(LED_BLUE,  HIGH);
+  Serial.println("Yellow LED only");
   delay(500);
 }
