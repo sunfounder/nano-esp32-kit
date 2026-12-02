@@ -32,11 +32,15 @@
 */
 
 const uint8_t BUZZER_PIN = D8;
-const uint8_t BUTTON_PINS[3] = { D5, D6, D7 };
+
+// One entry per key. A fourth key means one more entry in each array below
+// and nothing else - the loops count this constant.
+const uint8_t NOTE_COUNT = 3;
+const uint8_t BUTTON_PINS[NOTE_COUNT] = { D5, D6, D7 };
 
 // C5, E5, G5 - a C major chord
-const uint16_t NOTE_FREQ[3] = { 523, 659, 784 };
-const char *NOTE_NAME[3] = { "C5", "E5", "G5" };
+const uint16_t NOTE_FREQ[NOTE_COUNT] = { 523, 659, 784 };
+const char *NOTE_NAME[NOTE_COUNT] = { "C5", "E5", "G5" };
 
 int8_t currentNote = -1;                  // -1 means "silent"
 
@@ -45,7 +49,7 @@ void setup() {
   delay(1500);
 
   pinMode(BUZZER_PIN, OUTPUT);
-  for (uint8_t i = 0; i < 3; i++) {
+  for (uint8_t i = 0; i < NOTE_COUNT; i++) {
     // one pull-up per button, inside the chip - no resistors on the board
     pinMode(BUTTON_PINS[i], INPUT_PULLUP);
   }
@@ -57,7 +61,7 @@ void setup() {
 void loop() {
   // Which button is held down? (-1 when none is pressed)
   int8_t pressed = -1;
-  for (uint8_t i = 0; i < 3; i++) {
+  for (uint8_t i = 0; i < NOTE_COUNT; i++) {
     if (digitalRead(BUTTON_PINS[i]) == LOW) {
       pressed = (int8_t)i;
       break;                              // play the lowest-numbered button
