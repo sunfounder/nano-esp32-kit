@@ -39,6 +39,11 @@ void setup() {
   // INPUT_PULLUP is the whole pull-up circuit now: no resistor on the board.
   pinMode(TILT_PIN, INPUT_PULLUP);
 
+  // Read the pin once. If the board happens to lie tilted when it starts, that is
+  // the resting state, not the first tilt of the evening - without this line the
+  // LED would switch on by itself after every reset.
+  lastReading = digitalRead(TILT_PIN);
+
   digitalWrite(LED_PIN, ledState);
   Serial.println("Toggle Switch - tilt the switch to toggle the LED");
 }
