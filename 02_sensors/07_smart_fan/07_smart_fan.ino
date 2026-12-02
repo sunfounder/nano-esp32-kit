@@ -19,6 +19,10 @@
     - the driver inputs are set low BEFORE they become outputs, so the fan cannot
       start by itself at power-up
     - a fan only needs one direction, so BI stays low all the time
+    - switching a PWM output OFF means writing a duty of zero: once analogWrite()
+      has taken the pin, digitalWrite() no longer reaches it
+    - the border between two steps needs a dead band, or the fan flips between
+      them every second when the temperature sits right on it
 
   Serial : 115200 baud
 */
@@ -29,12 +33,22 @@ const uint8_t MOTOR_BI = D10;     // backward input, unused here
 
 const float OFF_TEMP  = 30.0;     // below this the fan is quiet
 const float FULL_TEMP = 35.0;     // from here it runs at full speed
+const float HYST      = 1.0;      // dead band at both borders, in degrees
+
+const uint8_t HALF_DUTY = 128;    // 0..255
+const uint8_t FULL_DUTY = 255;
+
+int8_t step = 0;                  // 0 = off, 1 = half, 2 = full
 
 unsigned long lastCheck = 0;
 const unsigned long CHECK_PERIOD = 1000;
 
 void fanOff() {
-  digitalWrite(MOTOR_FI, LOW);
+  // analogWrite() put MOTOR_FI on a PWM channel, and from then on the pin is
+  // driven by that channel. digitalWrite() would only change the GPIO latch the
+  // pin no longer listens to, so the fan would keep running. A duty of zero is
+  // what switches it off.
+  analogWrite(MOTOR_FI, 0);
   digitalWrite(MOTOR_BI, LOW);
 }
 
@@ -70,6 +84,11 @@ void setup() {
   pinMode(MOTOR_FI, OUTPUT);
   pinMode(MOTOR_BI, OUTPUT);
   fanOff();
+
+  // 1 kHz is inside the range you can hear, and a small fan turns it into a
+  // whine. Above 20 kHz the switching is inaudible. This setting is global for
+  // analogWrite(), so it is done once here.
+  analogWriteFrequency(20000);
 }
 
 void loop() {
@@ -79,23 +98,26 @@ void loop() {
   float celsius = readTemperature();
   if (isnan(celsius) || celsius < -20 || celsius > 100) {
     Serial.println("the thermistor looks disconnected - check 3V3, A1, GND");
+    step = 0;
     fanOff();
     return;
   }
 
-  // three steps: off, half speed, full speed
-  uint8_t duty;
-  const char *word;
-  if (celsius < OFF_TEMP) {
-    duty = 0;
-    word = "off";
-  } else if (celsius < FULL_TEMP) {
-    duty = 128;
-    word = "half";
-  } else {
-    duty = 255;
-    word = "full";
+  // Three steps, with a dead band at each border: a step is entered at its
+  // threshold and left one degree lower, so a temperature that hovers on the
+  // border cannot make the fan flip back and forth.
+  if (step == 0 && celsius >= OFF_TEMP) {
+    step = 1;
+  } else if (step == 1 && celsius < OFF_TEMP - HYST) {
+    step = 0;
+  } else if (step == 1 && celsius >= FULL_TEMP) {
+    step = 2;
+  } else if (step == 2 && celsius < FULL_TEMP - HYST) {
+    step = 1;
   }
+
+  uint8_t duty = (step == 0) ? 0 : (step == 1) ? HALF_DUTY : FULL_DUTY;
+  const char *word = (step == 0) ? "off" : (step == 1) ? "half" : "full";
 
   if (duty == 0) {
     fanOff();
