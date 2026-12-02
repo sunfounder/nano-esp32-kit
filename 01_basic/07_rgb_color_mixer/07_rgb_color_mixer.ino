@@ -41,8 +41,8 @@ void setColor(uint8_t red, uint8_t green, uint8_t blue) {
 }
 
 void showColor(const char *name, uint8_t red, uint8_t green, uint8_t blue) {
-  Serial.println(name);
   setColor(red, green, blue);
+  Serial.println(name);                   // after the switch, so the line matches the light
   delay(900);
 }
 
