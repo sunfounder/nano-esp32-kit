@@ -11,7 +11,9 @@
     thermistor   -> A1 (divider with the 10 kohm resistor towards 3V3)
     TA6586 FI    -> D9        TA6586 BI -> D10
     TA6586 VCC   -> 5V        TA6586 GND -> GND
-    fan          -> TA6586 F0 and B0
+    fan red wire -> TA6586 B0, fan black wire -> TA6586 F0
+                    (with this polarity the air blows away from the board;
+                     swap the two wires to blow the other way)
 
   What this lesson teaches
     - the temperature decides how fast the fan runs: three clear steps instead of
@@ -31,11 +33,11 @@ const uint8_t THERMISTOR_PIN = A1;
 const uint8_t MOTOR_FI = D9;      // forward input of the TA6586
 const uint8_t MOTOR_BI = D10;     // backward input, unused here
 
-const float OFF_TEMP  = 30.0;     // below this the fan is quiet
+const float OFF_TEMP  = 25.0;     // below this the fan is quiet
 const float FULL_TEMP = 35.0;     // from here it runs at full speed
 const float HYST      = 1.0;      // dead band at both borders, in degrees
 
-const uint8_t HALF_DUTY = 128;    // 0..255
+const uint8_t HALF_DUTY = 200;    // 0..255; below about 200 this fan only buzzes
 const uint8_t FULL_DUTY = 255;
 
 int8_t step = 0;                  // 0 = off, 1 = half, 2 = full
