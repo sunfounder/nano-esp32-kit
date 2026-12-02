@@ -15,7 +15,7 @@
     potentiometer middle leg (wiper) -> A0
     D2 -> 220 ohm -> LED anode (cathode -> GND)
 
-  This lesson looks inside the PWM signal that lesson 10 used.
+  This lesson looks inside the PWM signal that the potentiometer dimmer project used.
   analogWrite(pin, 0..255) sets the duty cycle: the percentage of each period
   in which the pin is HIGH. At the default PWM frequency of about 1 kHz the
   LED is switched on and off 1000 times per second, which your eye sees as a
