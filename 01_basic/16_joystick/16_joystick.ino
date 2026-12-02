@@ -8,7 +8,9 @@
 
   Wiring
     VCC -> 3V3     GND -> GND
-    VRx -> A0      VRy -> A1      SW -> D5
+    VRx -> A4      VRy -> A5      SW -> D5
+    (A0 and A1 belong to the display from chapter 3 on; A4 and A5 are ADC2,
+     which is why nothing in this chapter uses Wi-Fi)
 
   What this lesson teaches
     - a joystick is two potentiometers and one button in the same package
@@ -40,11 +42,16 @@ void loop() {
   bool pressed = digitalRead(PIN_SW) == LOW;
 
   // One word for the whole stick: the axis that moved furthest wins.
+  int dx = x - CENTRE;
+  int dy = y - CENTRE;
   const char *direction = "centre";
-  if (x < CENTRE - DEAD_ZONE)      direction = "left";
-  else if (x > CENTRE + DEAD_ZONE) direction = "right";
-  else if (y < CENTRE - DEAD_ZONE) direction = "up";
-  else if (y > CENTRE + DEAD_ZONE) direction = "down";
+  if (abs(dx) >= abs(dy)) {
+    if (dx < -DEAD_ZONE)      direction = "left";
+    else if (dx > DEAD_ZONE)  direction = "right";
+  } else {
+    if (dy < -DEAD_ZONE)      direction = "up";
+    else if (dy > DEAD_ZONE)  direction = "down";
+  }
 
   Serial.printf("x %4d  y %4d  %-7s %s\n", x, y, direction,
                 pressed ? "PRESSED" : "");

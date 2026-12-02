@@ -22,7 +22,7 @@
   brightness rather than a flicker.
 
   Two details worth remembering:
-    - Only 5 PWM signals can be generated at the same time on this board.
+    - This board can generate eight independent PWM channels at the same time.
     - analogWrite() takes 0 - 255 here, whatever the ADC resolution is, so the
       12-bit reading has to be mapped down (and can be averaged to remove noise).
 
