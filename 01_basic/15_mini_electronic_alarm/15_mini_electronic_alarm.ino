@@ -8,17 +8,18 @@
     - Passive buzzer x1
     - S8050 (NPN) transistor x1
     - 1 kohm resistor x1
-    - 10 kohm resistor x1 (pull-up for the tilt switch)
     - Breadboard and jumper wires
 
-  Wiring (use the 3V3 and GND pins of the expansion board header)
+  Wiring (3V3 and one GND pin of the expansion board header)
     D5 -> one leg of the tilt switch, other leg -> GND
-    D5 -> 10 kohm resistor -> 3V3 (pull-up, same node as the switch leg)
     3V3 -> buzzer "+" pin
     buzzer "-" pin -> collector of the S8050 (flat side facing you, legs down:
                       the right-hand leg)
     emitter of the S8050 (the left-hand leg) -> GND
     D8 -> 1 kohm -> base of the S8050 (the middle leg)
+
+  The tilt switch needs no resistor: INPUT_PULLUP switches on the pull-up inside
+  the chip.
 
   This is the first "device" of the course: it combines a sensor (the tilt
   switch) with an output (the buzzer) and its own state. Tilt the switch and
@@ -44,7 +45,7 @@ void setup() {
   delay(1500);
 
   pinMode(BUZZER_PIN, OUTPUT);
-  // the internal pull-up stays enabled, the 10 kohm resistor adds a second one
+  // the pull-up is inside the chip, so the switch has no resistor
   pinMode(TILT_PIN, INPUT_PULLUP);
 
   noTone(BUZZER_PIN);

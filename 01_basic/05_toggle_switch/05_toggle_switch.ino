@@ -7,17 +7,15 @@
     - LED (red) x1
     - Tilt switch (SW-520D) x1
     - 220 ohm resistor x1
-    - 10 kohm resistor x1 (pull-up for the tilt switch)
     - Breadboard and jumper wires
 
-  Wiring (use the 3V3 and GND pins of the expansion board header)
+  Wiring (one GND pin of the expansion board header)
     D2 -> 220 ohm -> LED anode (cathode -> GND)
     D5 -> one leg of the tilt switch, other leg -> GND
-    D5 -> 10 kohm resistor -> 3V3 (pull-up, same node as the switch leg)
 
-  A tilt switch is read like a button: D5 is held at 3.3 V by the external
-  10 kohm pull-up (and by the internal pull-up the sketch switches on), so it is
-  LOW while the switch is tilted and HIGH when it is upright.
+  A tilt switch is read like a button: the pull-up resistor lives inside the
+  chip here, so no 10 kohm resistor is needed. INPUT_PULLUP switches it on, and
+  D5 is then LOW while the switch is tilted and HIGH when it is upright.
 
   New idea in this lesson: the switch does not set the LED directly, it
   *toggles* it. We look for the moment the switch goes from upright to tilted
@@ -38,7 +36,7 @@ void setup() {
   delay(1500);
 
   pinMode(LED_PIN, OUTPUT);
-  // the internal pull-up stays enabled, the 10 kohm resistor adds a second one
+  // INPUT_PULLUP is the whole pull-up circuit now: no resistor on the board.
   pinMode(TILT_PIN, INPUT_PULLUP);
 
   digitalWrite(LED_PIN, ledState);

@@ -8,17 +8,18 @@
     - S8050 (NPN) transistor x1
     - 1 kohm resistor x1
     - Push button x3
-    - 10 kohm resistor x3 (pull-up for every button)
     - Breadboard and jumper wires
 
-  Wiring (use the 3V3 and GND pins of the expansion board header)
+  Wiring (3V3 and one GND pin of the expansion board header, plus GND for the buttons)
     3V3 -> buzzer "+" pin
     buzzer "-" pin -> collector of the S8050 (flat side facing you, legs down:
                       the right-hand leg)
     emitter of the S8050 (the left-hand leg) -> GND
     D8 -> 1 kohm -> base of the S8050 (the middle leg)
     D5, D6, D7 -> one leg of each push button, other leg -> GND
-    D5, D6, D7 -> 10 kohm resistor each -> 3V3 (pull-ups, same node as the buttons)
+
+  The three buttons need no resistors: INPUT_PULLUP switches on a pull-up inside
+  the chip for each pin.
 
   A "passive" buzzer has no oscillator of its own: it plays the frequency that
   you feed it, so we use tone(pin, frequency) to play real notes.
@@ -45,7 +46,7 @@ void setup() {
 
   pinMode(BUZZER_PIN, OUTPUT);
   for (uint8_t i = 0; i < 3; i++) {
-    // the internal pull-ups stay enabled, the 10 kohm resistors add a second one each
+    // one pull-up per button, inside the chip - no resistors on the board
     pinMode(BUTTON_PINS[i], INPUT_PULLUP);
   }
 

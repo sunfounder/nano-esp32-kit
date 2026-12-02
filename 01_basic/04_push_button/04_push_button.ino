@@ -10,15 +10,19 @@
     - 10 kohm resistor x1 (pull-up for the button)
     - Breadboard and jumper wires
 
-  Wiring (use the 3V3 and GND pins of the expansion board header)
+  Wiring (3V3 and one GND pin of the expansion board header)
     D2 -> 220 ohm -> LED anode (cathode -> GND)
     D5 -> one leg of the push button, other leg -> GND
-    D5 -> 10 kohm resistor -> 3V3 (pull-up, same node as the button leg)
+    D5 -> 10 kohm resistor -> 3V3 (the pull-up, same node as the button leg)
 
-  D5 is held at 3.3 V by the external 10 kohm pull-up; the sketch also switches
-  on the internal pull-up of the pin, so the input is pulled up twice and reads
+  The 10 kohm resistor holds D5 at 3.3 V while the button is released, so the pin
+  reads
     HIGH when the button is released
     LOW  when the button is pressed
+
+  pinMode(pin, INPUT) only reads the pin; the resistor does the pulling up. The
+  chip can also pull a pin up by itself, which is pinMode(pin, INPUT_PULLUP) and
+  needs no resistor - the later projects use that instead.
 
   Board  : Arduino Nano ESP32
   Serial : 115200 baud
@@ -34,8 +38,9 @@ void setup() {
   delay(1500);
 
   pinMode(LED_PIN, OUTPUT);
-  // the internal pull-up stays enabled, the 10 kohm resistor adds a second one
-  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  // The 10 kohm resistor is the pull-up. INPUT reads the pin without switching
+  // on the one inside the chip, so this project shows what the resistor does.
+  pinMode(BUTTON_PIN, INPUT);
 
   Serial.println("Push Button - press the button to light the LED");
 }
