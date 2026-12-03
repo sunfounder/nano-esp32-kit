@@ -92,7 +92,9 @@ goes to ``D8`` through the transistor, exactly as in the alarm project of chapte
     1. **delay** — the **left** trimmer, fully **anticlockwise**.
     2. **distance** — the **right** trimmer, fully **anticlockwise**.
     3. **jumper** — on the right-hand edge, the ``H`` pair: the two nearer the pins, away from you.
-    4. a tube of paper over the sensor, so it only sees the spot in front of you.
+    4. **a paper tube** — an empty toilet roll is the right size — **slipped around the dome and
+       pointing forwards**. It has to be open at both ends: the sensor still looks straight ahead,
+       but it no longer sees the sides.
 
     Without the tube the module still covers metres and fires at doorways and radiators. What the three
     settings do is on the same component page, and it is worth reading once the alarm works.
