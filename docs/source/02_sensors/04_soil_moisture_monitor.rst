@@ -40,7 +40,7 @@ In this lesson, you will build:
         - \-
     *   - :ref:`cpn_led`
         - \-
-    *   - Capacitive soil moisture sensor v1.2
+    *   - :ref:`cpn_soil_moisture`
         - \-
 
 The module is the long board with the name printed on it: a blade with the sensing area, a small

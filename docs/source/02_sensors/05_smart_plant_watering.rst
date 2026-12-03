@@ -34,7 +34,7 @@ In this lesson, you will build:
         - \-
     *   - :ref:`cpn_wires`
         - \-
-    *   - Soil Moisture Sensor
+    *   - :ref:`cpn_soil_moisture`
         - \-
     *   - Mini Water Pump
         - \-

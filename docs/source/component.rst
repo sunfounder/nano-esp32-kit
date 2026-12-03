@@ -174,6 +174,7 @@ Parts in the kit
     :maxdepth: 1
 
     ../_shared/component/cpn_ws2812_module
+    ../_shared/component/cpn_soil_moisture
     ../_shared/component/cpn_thermistor
     ../_shared/component/cpn_dht11_module
     ../_shared/component/cpn_pir_module
