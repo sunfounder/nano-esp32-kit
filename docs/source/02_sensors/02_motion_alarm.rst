@@ -7,8 +7,8 @@
 02 Motion Alarm
 ===============
 
-*You will make a buzzer sound once when someone moves, then stay quiet for a moment instead of
-retriggering ten times.*
+*You will build an alarm that beeps when someone walks past: the buzzer sounds for two seconds and
+then waits, however long the person keeps moving.*
 
 In this lesson, you will build:
 
@@ -85,10 +85,13 @@ goes to ``D8`` through the transistor, exactly as in the alarm project of chapte
 
 .. note::
 
-    **Check the supply of your module.** A small module with a bare sensor dome runs from ``3V3``.
-    The larger **HC-SR501** type, with two potentiometers for sensitivity and delay, needs ``5V`` —
-    it will not work reliably below that. Its output is still 3.3 V because of the regulator on the
-    module, so the ESP32 is safe either way. The sketch does not care which one you have.
+    **Set the module before you test.** Its two knobs decide how the alarm behaves, and both are
+    easier to understand once you have turned them: the **distance** knob sets the range (a small
+    area in front of you at the low end), and the **delay** knob sets how long the output stays high
+    after it sees someone — five seconds at the shortest setting, and that delay is what really
+    decides how soon the next trigger can arrive. There is also a small **H/L** jumper: leave it in
+    **H** here, so a person who keeps moving keeps the output high instead of sending a new one.
+    :ref:`The component page <cpn_pir>` describes all three.
 
 2. Code
 -------
@@ -168,8 +171,8 @@ could end it early and the cool-down could never start. The two alternating tone
 
 .. code-block:: text
 
-   Motion Alarm - warming up the PIR module, keep still
-   ready
+   Motion Alarm - the module needs about a minute, keep still
+   ready - it may still fire a few times while settling
    motion detected - alarm
    alarm over - cooling down
 
@@ -199,14 +202,22 @@ not a fault.
         - a short chirp instead of an alarm; the cool-down is unchanged
     *   - ``TONE_STEP`` ``180`` → ``20``
         - the two tones blend into one buzzy pitch
+    *   - the **delay** knob on the module, turned clockwise
+        - fewer alarms per minute: the module holds its output high longer after each trigger,
+          so the next rising edge arrives later — not the sketch, the module is the limit
     *   - keep still and wait through the warm-up with the room empty
         - no line appears: the sensor is watching for *changes* in heat, not for heat
     *   - ``PIR_PIN`` ``D5`` → ``D7``, in the sketch only
         - nothing ever triggers, because that pin is not connected to anything
 
-**Try it yourself.** No upload needed. Cover the module with a thin sheet of paper and wave: it still
-triggers, because infrared passes through paper. Cover it with glass or a hand-held card and it stops —
-different materials, different behaviour, and that is why a PIR behind a window is useless.
+**Try it yourself.** No upload needed, and this is the trick that makes the lesson testable: roll a
+tube of paper — a toilet roll works — and hold it over the sensor so it only looks at a narrow patch
+of the room. Wave your hand inside that patch and nothing outside it, and the alarm becomes
+predictable. Then turn the **distance** knob down while you do it: the module's field narrows and the
+false triggers from a doorway, a radiator or a passing person stop.
+
+Paper also shows what the sensor sees: a thin sheet in front of it does not stop the alarm, because
+infrared passes through paper. Glass does stop it, which is why a PIR behind a window is useless.
 
 **Challenge.** Add a second stage: if two alarms happen within a minute, make the third one four times
 as long. That is an alarm that escalates, and it needs nothing more than a counter and one comparison.
@@ -216,13 +227,13 @@ as long. That is an alarm that escalates, and it needs nothing more than a count
 
 **The alarm fires constantly with nobody in the room**
 
-* **Cause:** The module is still settling, or it sees a moving heat source — sunlight through a window, a radiator, an air vent.
-* **Solution:** Let it settle for a minute after power-up, keep it away from windows and vents, and turn the sensitivity potentiometer down if your module has one.
+* **Cause:** The module is still settling — during its first minute it can output a few pulses of its own — or it sees a moving heat source: sunlight through a window, a radiator, an air vent.
+* **Solution:** Let it settle for a minute after power-up, keep it away from windows and vents, and turn the **distance** knob down until it only covers the area you care about. A paper tube over the sensor does the same job mechanically and more sharply.
 
 **The alarm never fires**
 
-* **Cause:** The supply does not suit the module (an HC-SR501 on ``3V3``), or ``OUT`` is on a different pin than ``D5``.
-* **Solution:** Check the module type first, then the pin. Print ``digitalRead(PIR_PIN)`` and wave your hand: if the number never changes, the problem is wiring or supply, not code.
+* **Cause:** ``OUT`` is on a different pin than ``D5``, or the module's **delay** knob is turned so far that its output is still high from the last trigger.
+* **Solution:** Check the pin first, then turn the delay knob to its shortest setting. Print ``digitalRead(PIR_PIN)`` and wave your hand: if the number never changes, the problem is the wiring, not the code.
 
 **The alarm restarts while the person is still moving**
 
