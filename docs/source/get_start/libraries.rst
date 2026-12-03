@@ -41,6 +41,9 @@ what each one is, and why the course uses it.
     *   - **Adafruit NeoPixel**
         - the light bar
         - the byte stream an addressable LED strip expects
+    *   - **ESP32Servo**
+        - the servo dial
+        - degrees in, a 50 Hz pulse train out
 
 Each of these pulls its own dependencies in, so the Library Manager installs them together - the
 DHT library brings *Adafruit Unified Sensor*, and the extension library brings *Adafruit GFX*,

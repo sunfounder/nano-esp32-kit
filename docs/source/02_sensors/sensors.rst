@@ -26,3 +26,4 @@ By the end of this chapter, you will be able to:
    07_smart_fan
    08_motion_orientation_monitor
    09_light_bar
+   10_servo_dial
