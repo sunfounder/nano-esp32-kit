@@ -7,8 +7,9 @@
 02 Automatic Night Light
 ========================
 
-*You will make an LED switch itself on when the room gets dark, and stop it from flickering at
-dusk.*
+*You will make an LED come on by itself as the room gets dark, and stop it from switching on and
+off again and again while the light sits right at the threshold - which is exactly what happens
+at dusk.*
 
 In this lesson, you will build:
 
