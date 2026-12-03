@@ -208,8 +208,8 @@ against the thermistor project of chapter 1 in the same room. They agree within 
 the DHT11 is the less precise of the two — it trades accuracy for the humidity it reports.
 
 **Challenge.** Water a plant only when the humidity is low **and** the temperature is high. Two
-conditions is the smallest interesting rule, and the hysteresis from the night light project is what
-keeps it from switching on and off at the border.
+conditions is the smallest interesting rule, and the hysteresis from the light sensor challenge is
+what keeps it from switching on and off at the border.
 
 4. Troubleshooting
 ------------------
@@ -243,5 +243,5 @@ keeps it from switching on and off at the border.
 * ``millis()`` at the top of the loop keeps a slow sensor from stopping everything else
 * Two numbers describe comfort better than either one alone
 
-Next you turn a sensor reading into a decision: a lamp that switches itself on when the room gets dark,
-and stays quiet while the light hovers at the border.
+Next you take a sensor that hands you a decision already - a PIR that says yes or no - and build the
+timing around it: one trigger, one alarm, and a cool-down before the next one.

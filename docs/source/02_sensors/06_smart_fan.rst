@@ -2,7 +2,7 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
-07 Smart Fan
+06 Smart Fan
 ============
 
 *You will make a fan run at three speeds, chosen by the temperature, in one
@@ -65,7 +65,7 @@ direction.
 -------
 
 
-Open the sketch of this lesson, ``02_sensors/07_smart_fan/07_smart_fan.ino``, and
+Open the sketch of this lesson, ``02_sensors/06_smart_fan/06_smart_fan.ino``, and
 upload it.
 **The temperature comes from chapter 1.** The same divider, the same beta equation;
 only the sensor pin changed:
@@ -121,7 +121,7 @@ lesson: the latch is written low before the pins become outputs.
 The sketch of this lesson is listed below in full. Read it top to bottom once, then
 come back to the experiment.
 
-.. literalinclude:: ../_code/02_sensors/07_smart_fan/07_smart_fan.ino
+.. literalinclude:: ../_code/02_sensors/06_smart_fan/06_smart_fan.ino
    :language: cpp
    :linenos:
 

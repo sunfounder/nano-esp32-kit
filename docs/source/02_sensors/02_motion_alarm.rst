@@ -4,7 +4,7 @@
 
 .. _motion_alarm:
 
-03 Motion Alarm
+02 Motion Alarm
 ===============
 
 *You will make a buzzer sound once when someone moves, then stay quiet for a moment instead of
@@ -93,7 +93,7 @@ goes to ``D8`` through the transistor, exactly as in the alarm project of chapte
 2. Code
 -------
 
-#. Open ``03_motion_alarm.ino`` (**File > Open**, folder ``02_sensors/03_motion_alarm``).
+#. Open ``02_motion_alarm.ino`` (**File > Open**, folder ``02_sensors/03_motion_alarm``).
 #. Check the board and the port, then click **Upload**.
 #. Open the **Serial Monitor** at **115200 baud** and keep still for the first minute.
 
@@ -160,7 +160,7 @@ could end it early and the cool-down could never start. The two alternating tone
      tone(BUZZER_PIN, highTone ? TONE_HIGH : TONE_LOW);
    }
 
-.. literalinclude:: ../_code/02_sensors/03_motion_alarm/03_motion_alarm.ino
+.. literalinclude:: ../_code/02_sensors/02_motion_alarm/02_motion_alarm.ino
    :language: cpp
    :linenos:
 

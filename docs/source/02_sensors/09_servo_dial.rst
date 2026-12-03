@@ -4,7 +4,7 @@
 
 .. _servo_dial:
 
-10 Servo Dial
+09 Servo Dial
 =============
 
 *You will turn the temperature into a needle position — a dial you can read from across the room.*
@@ -102,7 +102,7 @@ servo has three wires and they carry **two** supplies: the signal from the board
 2. Code
 -------
 
-#. Open ``10_servo_dial.ino`` (**File > Open**, folder ``02_sensors/10_servo_dial``).
+#. Open ``09_servo_dial.ino`` (**File > Open**, folder ``02_sensors/10_servo_dial``).
 #. Fit the horn on the servo **before** the first upload, so the sweep has something to point with.
 #. Check the board and the port, then click **Upload**.
 #. Open the **Serial Monitor** at **115200 baud** and warm the thermistor with your fingers.
@@ -172,7 +172,7 @@ an input: act when something changed, not on every pass.
 wires turn that spike into a voltage dip that the ESP32 sees. A 100 nF capacitor across the servo's
 ``5V`` and ``GND``, as close to the servo as possible, absorbs it.
 
-.. literalinclude:: ../_code/02_sensors/10_servo_dial/10_servo_dial.ino
+.. literalinclude:: ../_code/02_sensors/09_servo_dial/09_servo_dial.ino
    :language: cpp
    :linenos:
 

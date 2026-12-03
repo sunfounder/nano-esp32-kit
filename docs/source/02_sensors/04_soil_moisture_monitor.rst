@@ -2,7 +2,7 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
-05 Soil Moisture Monitor
+04 Soil Moisture Monitor
 ========================
 
 *You will read a soil probe, turn it into a percentage, and print whether the plant
@@ -54,7 +54,7 @@ when the soil is too dry.
 -------
 
 
-Open the sketch of this lesson, ``02_sensors/05_soil_moisture_monitor/05_soil_moisture_monitor.ino``, and
+Open the sketch of this lesson, ``02_sensors/04_soil_moisture_monitor/04_soil_moisture_monitor.ino``, and
 upload it.
 **A raw number is not a moisture level.** The ADC returns a value between 0 and
 4095, and what it means depends on your soil. Two constants turn it into something
@@ -74,7 +74,7 @@ value as well, makes the calibration step visible while you do it:
 The sketch of this lesson is listed below in full. Read it top to bottom once, then
 come back to the experiment.
 
-.. literalinclude:: ../_code/02_sensors/05_soil_moisture_monitor/05_soil_moisture_monitor.ino
+.. literalinclude:: ../_code/02_sensors/04_soil_moisture_monitor/04_soil_moisture_monitor.ino
    :language: cpp
    :linenos:
 

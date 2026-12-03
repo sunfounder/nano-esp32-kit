@@ -2,7 +2,7 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
-06 Smart Plant Watering
+05 Smart Plant Watering
 =======================
 
 *You will build a watering system that pumps for three seconds when the soil is dry,
@@ -76,7 +76,7 @@ The soil sensor goes to ``A0`` with ``3V3`` and ``GND``. The motor driver takes
 -------
 
 
-Open the sketch of this lesson, ``02_sensors/06_smart_plant_watering/06_smart_plant_watering.ino``, and
+Open the sketch of this lesson, ``02_sensors/05_smart_plant_watering/05_smart_plant_watering.ino``, and
 upload it.
 **Two small functions carry the whole lesson.** One writes both inputs low, which
 is the safe state; the other drives forward:
@@ -96,7 +96,7 @@ loop.
 The sketch of this lesson is listed below in full. Read it top to bottom once, then
 come back to the experiment.
 
-.. literalinclude:: ../_code/02_sensors/06_smart_plant_watering/06_smart_plant_watering.ino
+.. literalinclude:: ../_code/02_sensors/05_smart_plant_watering/05_smart_plant_watering.ino
    :language: cpp
    :linenos:
 

@@ -4,10 +4,10 @@
 
 .. _light_bar:
 
-09 Light Bar
+08 Light Bar
 ============
 
-*You will turn the light reading of the night light into a bar of eight LEDs — one data wire, eight
+*You will turn the light reading of the light sensor into a bar of eight LEDs — one data wire, eight
 colours at once.*
 
 Everything so far drove **one** output. This strip holds eight LEDs with a tiny controller inside
@@ -47,8 +47,8 @@ In this lesson, you will build:
         - \-
 
 The **WS2812 strip with eight pixels** comes with three wires already soldered: ``5V``, ``DIN`` and
-``GND``. The light sensor is the same phototransistor and 5.1 kohm resistor as in the night light
-project.
+``GND``. The light sensor is the same phototransistor and 5.1 kohm resistor as in the light sensor
+project of chapter 1.
 
 **Software Requirements**
 
@@ -96,7 +96,7 @@ every library the course uses.
 2. Code
 -------
 
-#. Open ``09_light_bar.ino`` (**File > Open**, folder ``02_sensors/09_light_bar``).
+#. Open ``08_light_bar.ino`` (**File > Open**, folder ``02_sensors/09_light_bar``).
 #. Check the board and the port, then click **Upload**.
 #. Open the **Serial Monitor** at **115200 baud**, then cover the sensor with your hand.
 
@@ -133,7 +133,7 @@ every library the course uses.
 Nothing lights up until ``show()`` runs. That is a feature: you can build the whole picture first and
 send it once, so the strip never shows a half-drawn bar.
 
-**A reading becomes a count.** ``map()`` from the night light project returns a brightness; here it
+**A reading becomes a count.** ``map()`` from the potentiometer dimmer returns a brightness; here it
 returns *how many pixels* are lit, which is the same idea used on something that counts:
 
 .. code-block:: cpp
@@ -158,7 +158,7 @@ bar is always green and the top always red, whatever the length:
 sets the current the strip draws and it also changes how the colours look: at very low values the dim
 colours round to nothing and the ramp collapses to a few visible steps.
 
-.. literalinclude:: ../_code/02_sensors/09_light_bar/09_light_bar.ino
+.. literalinclude:: ../_code/02_sensors/08_light_bar/08_light_bar.ino
    :language: cpp
    :linenos:
 

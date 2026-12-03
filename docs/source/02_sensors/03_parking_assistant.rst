@@ -2,7 +2,7 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
-04 Parking Assistant
+03 Parking Assistant
 ====================
 
 *You will measure distance with an ultrasonic sensor and make the beeping speed up
@@ -58,7 +58,7 @@ resistor.
 -------
 
 
-Open the sketch of this lesson, ``02_sensors/04_parking_assistant/04_parking_assistant.ino``, and
+Open the sketch of this lesson, ``02_sensors/03_parking_assistant/03_parking_assistant.ino``, and
 upload it.
 The sketch is about one hundred lines, and it has three parts worth reading
 separately.
@@ -80,7 +80,7 @@ An interval of ``0`` means silent, and that is handled first:
 The sketch of this lesson is listed below in full. Read it top to bottom once, then
 come back to the experiment.
 
-.. literalinclude:: ../_code/02_sensors/04_parking_assistant/04_parking_assistant.ino
+.. literalinclude:: ../_code/02_sensors/03_parking_assistant/03_parking_assistant.ino
    :language: cpp
    :linenos:
 

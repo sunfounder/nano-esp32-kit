@@ -2,7 +2,7 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
-08 Motion & Orientation Monitor
+07 Motion & Orientation Monitor
 ===============================
 
 *You will print the board's acceleration, rotation and a plain word for how it is
@@ -51,7 +51,7 @@ bus, and every device on that bus has its own address.
 -------
 
 
-Open the sketch of this lesson, ``02_sensors/08_motion_orientation_monitor/08_motion_orientation_monitor.ino``, and
+Open the sketch of this lesson, ``02_sensors/07_motion_orientation_monitor/07_motion_orientation_monitor.ino``, and
 upload it.
 **Two sensors, two different questions.** The accelerometer measures acceleration,
 which on a still board is simply gravity — one axis reads close to +1 g or -1 g,
@@ -74,7 +74,7 @@ that is not answering should say so once, not print nonsense forever.
 The sketch of this lesson is listed below in full. Read it top to bottom once, then
 come back to the experiment.
 
-.. literalinclude:: ../_code/02_sensors/08_motion_orientation_monitor/08_motion_orientation_monitor.ino
+.. literalinclude:: ../_code/02_sensors/07_motion_orientation_monitor/07_motion_orientation_monitor.ino
    :language: cpp
    :linenos:
 

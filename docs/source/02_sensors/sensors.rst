@@ -10,7 +10,7 @@ In this chapter, you'll turn sensor readings into smart devices. Starting with d
 By the end of this chapter, you will be able to:
 
 * Read temperature, humidity, light, motion, distance, and soil moisture
-* Use threshold logic to automate responses — night lights, alarms, watering, and fans
+* Use threshold logic to automate responses — alarms, parking, watering, fans, a light bar and a dial
 * Read orientation and motion data from the IMU
 * Combine sensing, decision, and action into a complete smart device
 
@@ -18,12 +18,11 @@ By the end of this chapter, you will be able to:
    :maxdepth: 1
 
    01_temp_humidity_monitor
-   02_automatic_night_light
-   03_motion_alarm
-   04_parking_assistant
-   05_soil_moisture_monitor
-   06_smart_plant_watering
-   07_smart_fan
-   08_motion_orientation_monitor
-   09_light_bar
-   10_servo_dial
+   02_motion_alarm
+   03_parking_assistant
+   04_soil_moisture_monitor
+   05_smart_plant_watering
+   06_smart_fan
+   07_motion_orientation_monitor
+   08_light_bar
+   09_servo_dial
