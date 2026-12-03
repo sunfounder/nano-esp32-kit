@@ -87,8 +87,7 @@ goes to ``D8`` through the transistor, exactly as in the alarm project of chapte
 
     **Set the module before you test.** Turn the board over so you are looking at its back and the
     **two trimmers are on the edge nearest you** — that way you can turn them without reaching across
-    the board, and the three pins run away from you. Left and right are the same as in the drawing on
-    :ref:`the PIR module page <cpn_pir>`; only its top and bottom are exchanged.
+    the board, and the three pins run away from you.
 
     1. **delay** — the **left** trimmer, fully **anticlockwise**.
     2. **distance** — the **right** trimmer, fully **anticlockwise**.
