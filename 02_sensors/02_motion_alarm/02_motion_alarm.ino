@@ -18,9 +18,6 @@
                 emitter of the S8050 (left-hand leg, the one with the arrow) -> GND
                 D8 -> 1 kohm resistor -> base of the S8050 (middle leg)
 
-  If your module is the larger HC-SR501 type with two potentiometers, it needs 5 V
-  instead of 3V3. Its output is still 3.3 V, so the ESP32 is safe either way.
-
   Why the transistor: a passive buzzer draws more current than a GPIO pin should
   supply, and the tone() signal is a square wave the transistor can switch much
   more comfortably than the pin itself.
@@ -31,8 +28,12 @@
   loop waits: the alarm length and the tone rhythm are both millis() comparisons,
   which is why the sensor keeps being read while the alarm sounds.
 
-  The module needs up to a minute to settle after power-up and detects changes of
-  infrared, which is why warm air, sunlight and a window can set it off.
+  The module needs about a minute to settle after power-up and may fire a few times
+  while it does; it detects changes of infrared, which is why warm air, sunlight and
+  a window can set it off. Its two knobs and the H/L jumper are described on the PIR
+  component page: the distance knob sets the range, the delay knob how long OUT stays
+  high (5 s at the shortest setting), and that module delay is what really decides how
+  soon the next trigger can arrive.
 
   Board  : Arduino Nano ESP32
   Serial : 115200 baud
@@ -61,9 +62,9 @@ void setup() {
   pinMode(BUZZER_PIN, OUTPUT);
   noTone(BUZZER_PIN);
 
-  Serial.println("Motion Alarm - warming up the PIR module, keep still");
+  Serial.println("Motion Alarm - the module needs about a minute, keep still");
   delay(3000);
-  Serial.println("ready");
+  Serial.println("ready - it may still fire a few times while settling");
 }
 
 void loop() {
