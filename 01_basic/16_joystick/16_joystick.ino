@@ -14,7 +14,7 @@
 
   What this lesson teaches
     - a joystick is two potentiometers and one button in the same package
-    - the centre is not exactly 2048, so a dead zone is what makes it usable
+    - neither axis rests exactly at 2048, so each gets its own centre and a dead zone
     - one reading tells you direction; the button tells you "yes"
 
   Serial : 115200 baud
@@ -24,8 +24,12 @@ const uint8_t PIN_X  = A4;   // A0/A1 carry the panel
 const uint8_t PIN_Y  = A5;
 const uint8_t PIN_SW = D5;
 
-const int CENTRE = 2048;
-const int DEAD_ZONE = 400;      // how far from the centre still counts as "rest"
+// Each potentiometer has its own offset, so each axis gets its own centre.
+// Let the stick rest and read the two numbers in the Serial Monitor, then
+// type the values you see in here.
+const int CENTRE_X = 2048;
+const int CENTRE_Y = 2048;
+const int DEAD_ZONE = 400;      // how far from its own centre still counts as "rest"
 
 void setup() {
   Serial.begin(115200);
@@ -42,8 +46,8 @@ void loop() {
   bool pressed = digitalRead(PIN_SW) == LOW;
 
   // One word for the whole stick: the axis that moved furthest wins.
-  int dx = x - CENTRE;
-  int dy = y - CENTRE;
+  int dx = x - CENTRE_X;
+  int dy = y - CENTRE_Y;
   const char *direction = "centre";
   if (abs(dx) >= abs(dy)) {
     if (dx < -DEAD_ZONE)      direction = "left";
