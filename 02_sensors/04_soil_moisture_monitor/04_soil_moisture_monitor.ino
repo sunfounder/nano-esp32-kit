@@ -4,21 +4,24 @@
 
   Components
     - Arduino Nano ESP32 + expansion board
-    - Soil moisture sensor x1
+    - Capacitive soil moisture sensor v1.2 x1
     - LED (red) x1
     - 220 ohm resistor x1
     - Breadboard and jumper wires
 
   Wiring (use the 3V3 and GND pins of the expansion board header)
-    Soil sensor: VCC -> 3V3, GND -> GND, AO (analog out) -> A3
+    Soil sensor: red -> 3V3, black -> GND, yellow (AOUT) -> A3
     D2 -> 220 ohm resistor -> LED anode (cathode -> GND)
 
-  The probe measures how well the soil conducts: the wetter the soil, the lower
-  the resistance between its two prongs, and the lower the voltage on AO.
-  DRY_RAW and WET_RAW are the raw readings of your own probe - hold it in dry air
-  and then in a glass of water, read the "raw =" numbers on the Serial Monitor
-  and put them into the two constants. DRY_RAW must be the larger one; if your
-  module behaves the other way round, simply swap the two values.
+  The board is a capacitive probe: two copper areas inside the blade form a
+  capacitor with the soil as dielectric, and a 555 timer turns its capacitance
+  into a voltage. Water raises that capacitance, so WET SOIL GIVES THE LARGER
+  NUMBER - the opposite of the two-prong resistive probes you may have seen.
+  There are no exposed electrodes, so nothing corrodes while it is powered.
+
+  DRY_RAW and WET_RAW are the raw readings of your own probe: hold the blade in
+  dry air, then in a glass of water, read the "raw =" numbers on the Serial
+  Monitor and put them into the two constants.
 
   Board  : Arduino Nano ESP32
   Serial : 115200 baud
@@ -28,8 +31,8 @@ const uint8_t SOIL_PIN = A3;
 const uint8_t LED_PIN  = D2;
 
 // raw readings of the probe, to be filled in from a quick calibration
-const int DRY_RAW = 3200;      // probe in dry air
-const int WET_RAW = 1200;      // probe in a glass of water
+const int DRY_RAW = 2200;      // blade in dry air
+const int WET_RAW = 3200;      // blade in a glass of water
 
 const int DRY_ALARM  = 40;     // percent, below this the LED warns
 const int HYSTERESIS = 5;      // percent of dead band above DRY_ALARM
