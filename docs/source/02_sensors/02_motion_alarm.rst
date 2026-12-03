@@ -85,42 +85,21 @@ goes to ``D8`` through the transistor, exactly as in the alarm project of chapte
 
 .. note::
 
-    **Which knob is which.** Turn the module over and hold it exactly as the
-    :ref:`component page <cpn_pir>` draws it — you are looking at the back of the board, the sensor
-    dome points away from you, and the three pins ``VCC`` ``OUT`` ``GND`` run along the edge nearest
-    your hand. The two trimmers are now at the far edge, and the order is fixed:
+    **Set the module before you test.** Hold it as :ref:`the PIR module page <cpn_pir>` draws it: back
+    of the board towards you, ``VCC`` ``OUT`` ``GND`` along the near edge.
 
-    * the **left** trimmer is **delay adjustment** — how long the output stays high after a trigger,
-      about five seconds at one end and minutes at the other;
-    * the **right** trimmer is **distance adjustment** — how far the module looks, a few metres even
-      at its shortest setting.
+    1. **delay** — left trimmer, fully **anticlockwise**.
+    2. **distance** — right trimmer, fully **anticlockwise**.
+    3. **jumper** — the ``H`` pair, nearer the pins.
+    4. a tube of paper over the sensor, so it only sees the spot in front of you.
 
-    On the same view the jumper block sits on the **right-hand edge**: the position marked ``L`` is
-    the pair nearer the trimmers, ``H`` the pair nearer the ``VCC``/``OUT``/``GND`` edge. Leave the
-    jumper on **H**.
-
-    If you are still unsure, one turn settles it: move one trimmer fully anticlockwise and wave a hand
-    at a fixed distance. If your hand now has to be much closer, that was the distance knob; if one
-    wave keeps the alarm busy for much longer, it was the delay knob.
-
-    Both knobs matter, and the delay is the one that surprises people: at its longest setting the
-    module keeps its output high for minutes, so ``COOLDOWN`` in the sketch is not what decides when
-    the next trigger arrives — the module is.
-
-    **Then narrow the field with a paper tube.** Roll a tube of paper — a toilet roll is the right
-    size — and hold it over the sensor before you test anything. The module now sees one narrow patch
-    of the room instead of several metres in every direction, so you can wave inside that patch and
-    stay outside it. Without the tube, a doorway, a radiator or somebody walking past behind you sets
-    the alarm off, and it is impossible to tell whether the code or the room is at fault.
-
-    **Leave the jumper in H.** In ``H`` the output stays high while somebody keeps moving, so one
-    movement produces one alarm; in ``L`` it drops by itself after the delay and the next wave starts
-    a second alarm.
+    Without the tube the module still covers metres and fires at doorways and radiators. What the three
+    settings do is on :ref:`the PIR module page <cpn_pir>` — worth reading once the alarm works.
 
 2. Code
 -------
 
-#. Open ``02_motion_alarm.ino`` (**File > Open**, folder ``02_sensors/03_motion_alarm``).
+#. Open ``02_motion_alarm.ino`` (**File > Open**, folder ``02_sensors/02_motion_alarm``).
 #. Check the board and the port, then click **Upload**.
 #. Open the **Serial Monitor** at **115200 baud** and keep still for the first minute.
 

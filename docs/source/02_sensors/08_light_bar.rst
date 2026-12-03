@@ -96,7 +96,7 @@ every library the course uses.
 2. Code
 -------
 
-#. Open ``08_light_bar.ino`` (**File > Open**, folder ``02_sensors/09_light_bar``).
+#. Open ``08_light_bar.ino`` (**File > Open**, folder ``02_sensors/08_light_bar``).
 #. Check the board and the port, then click **Upload**.
 #. Open the **Serial Monitor** at **115200 baud**, then cover the sensor with your hand.
 

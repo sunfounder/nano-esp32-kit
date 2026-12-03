@@ -102,7 +102,7 @@ servo has three wires and they carry **two** supplies: the signal from the board
 2. Code
 -------
 
-#. Open ``09_servo_dial.ino`` (**File > Open**, folder ``02_sensors/10_servo_dial``).
+#. Open ``09_servo_dial.ino`` (**File > Open**, folder ``02_sensors/09_servo_dial``).
 #. Fit the horn on the servo **before** the first upload, so the sweep has something to point with.
 #. Check the board and the port, then click **Upload**.
 #. Open the **Serial Monitor** at **115200 baud** and warm the thermistor with your fingers.
