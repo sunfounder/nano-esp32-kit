@@ -85,13 +85,30 @@ goes to ``D8`` through the transistor, exactly as in the alarm project of chapte
 
 .. note::
 
-    **Set the module before you test.** Its two knobs decide how the alarm behaves, and both are
-    easier to understand once you have turned them: the **distance** knob sets the range (a small
-    area in front of you at the low end), and the **delay** knob sets how long the output stays high
-    after it sees someone — five seconds at the shortest setting, and that delay is what really
-    decides how soon the next trigger can arrive. There is also a small **H/L** jumper: leave it in
-    **H** here, so a person who keeps moving keeps the output high instead of sending a new one.
-    :ref:`The component page <cpn_pir>` describes all three.
+    **Work out which knob is which before you trust the alarm.** The two trimmers look identical, so
+    do not guess from their position: turn one of them **fully anticlockwise**, hold your hand at a
+    fixed distance, and watch which of the two things changes in the Serial Monitor.
+
+    * If your hand is suddenly only detected when it is much closer, that was the **distance** knob.
+      It sets how far the module looks, and even at its shortest setting the range is metres — which
+      is why the paper tube below matters more than the knob during a test.
+    * If one wave now keeps the alarm busy for much longer, that was the **delay** knob. It holds the
+      output high for about five seconds at the shortest setting and for minutes at the longest, and
+      that delay — not ``COOLDOWN`` — is what really decides when the next trigger can arrive.
+
+    Some modules print ``Sx`` and ``Tx``, or ``SENS`` and ``DELAY``, beside the trimmers. If yours
+    does, believe the silkscreen and skip the experiment. The :ref:`component page <cpn_pir>` lists
+    the ranges of both knobs and of the **H/L** jumper.
+
+    **Then narrow the field with a paper tube.** Roll a tube of paper — a toilet roll is the right
+    size — and hold it over the sensor before you test anything. The module now sees one narrow patch
+    of the room instead of several metres in every direction, so you can wave inside that patch and
+    stay outside it. Without the tube, a doorway, a radiator or somebody walking past behind you sets
+    the alarm off, and it is impossible to tell whether the code or the room is at fault.
+
+    **Leave the jumper in H.** In ``H`` the output stays high while somebody keeps moving, so one
+    movement produces one alarm; in ``L`` it drops by itself after the delay and the next wave starts
+    a second alarm.
 
 2. Code
 -------
@@ -210,14 +227,13 @@ not a fault.
     *   - ``PIR_PIN`` ``D5`` → ``D7``, in the sketch only
         - nothing ever triggers, because that pin is not connected to anything
 
-**Try it yourself.** No upload needed, and this is the trick that makes the lesson testable: roll a
-tube of paper — a toilet roll works — and hold it over the sensor so it only looks at a narrow patch
-of the room. Wave your hand inside that patch and nothing outside it, and the alarm becomes
-predictable. Then turn the **distance** knob down while you do it: the module's field narrows and the
-false triggers from a doorway, a radiator or a passing person stop.
+**Try it yourself.** No upload needed. With the paper tube in place, take it away for one test and
+count how long it takes before the alarm fires by itself: that is what the module sees without the
+tube, and it is the reason the tube is part of the setup rather than a trick.
 
-Paper also shows what the sensor sees: a thin sheet in front of it does not stop the alarm, because
-infrared passes through paper. Glass does stop it, which is why a PIR behind a window is useless.
+Then test what the sensor can and cannot see: a thin sheet of paper in front of the tube does **not**
+stop the alarm, because infrared passes through paper, while a piece of glass does. That is why a PIR
+behind a window is useless, and why the tube has to be open at both ends.
 
 **Challenge.** Add a second stage: if two alarms happen within a minute, make the third one four times
 as long. That is an alarm that escalates, and it needs nothing more than a counter and one comparison.
