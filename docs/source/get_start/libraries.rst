@@ -6,12 +6,42 @@ Libraries
 =========
 
 The board package already contains almost everything: Wi-Fi, Bluetooth, the camera driver, SDMMC,
-FAT and the time functions all come with it. One library goes on top — the board support for the
-expansion board — and that is the only one to install before the display and the camera come into
-play.
+FAT and the time functions all come with it. What it does not contain is support for the modules
+and sensors of this kit, so a few libraries go on top.
 
 Install nothing "just in case". Every lesson that needs a library says so in its own Setup section,
-and that sentence is the only place that decides a library is needed.
+and that sentence is the only place that decides a library is needed. This page is the reference:
+what each one is, and why the course uses it.
+
+.. list-table::
+    :widths: 34 30 36
+    :header-rows: 1
+
+    *   - Library
+        - Needed for
+        - What it adds
+    *   - **SunFounder Nano ESP32 Extension**
+        - display, camera, microSD
+        - the pin map and the ``begin()`` calls of the expansion board modules
+    *   - **DHT sensor library** (Adafruit)
+        - the temperature and humidity monitor
+        - the one-wire packet of the DHT11, and a heat-index calculation
+    *   - **SunFounder_IMU**
+        - the motion and orientation lesson
+        - the six-axis module, its barometer and its magnetometer
+    *   - **ArduinoJson**
+        - the weather station
+        - named fields instead of a long string of text
+    *   - **ArduinoBLE**
+        - the Bluetooth remote
+        - a BLE peripheral the phone can see
+    *   - **PubSubClient**
+        - the MQTT lesson
+        - a small client for a broker that runs elsewhere
+
+Each of these pulls its own dependencies in, so the Library Manager installs them together - the
+DHT library brings *Adafruit Unified Sensor*, and the extension library brings *Adafruit GFX*,
+*Adafruit ST7735 and ST7789* and *esp_new_jpeg*.
 
 The extension library
 ---------------------

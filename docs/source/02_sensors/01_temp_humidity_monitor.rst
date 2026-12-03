@@ -2,18 +2,19 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
+.. _temp_humidity_monitor:
+
 01 Temperature & Humidity Monitor
 =================================
 
-*You will read temperature and humidity from one DHT11 sensor and print both, plus
-a "feels like" value, on the Serial Monitor.*
+*You will read temperature and humidity from one DHT11 and print both, with a comfort
+word and a "feels like" value, on the Serial Monitor.*
 
 In this lesson, you will build:
 
-* compare a digital sensor with the thermistor of chapter 1: a protocol instead of
-  a curve
-* read two values in one go, and turn a pair of numbers into a comfort statement
-* respect a sensor that needs a slow rhythm, without freezing the sketch
+* read two measurements from a single sensor, over one data wire
+* turn that pair of numbers into a sentence a person understands
+* keep a sensor with a slow rhythm from freezing the rest of the sketch
 
 1. Setup
 --------
@@ -27,9 +28,7 @@ In this lesson, you will build:
     *   - COMPONENT
         - PURCHASE LINK
 
-    *   - Arduino Nano ESP32
-        - \-
-    *   - Nano ESP32 Expansion Board
+    *   - Arduino Nano ESP32 + Nano ESP32 Expansion Board
         - \-
     *   - :ref:`cpn_breadboard`
         - \-
@@ -40,19 +39,21 @@ In this lesson, you will build:
     *   - :ref:`cpn_resistor`
         - \-
 
+The sensor is the **bare four-pin DHT11**, not a breakout module, so the pull-up resistor is part of
+the circuit.
+
 **Software Requirements**
 
-Install **DHT sensor library** (Adafruit) from *Tools → Manage Libraries*. It pulls
-in *Adafruit Unified Sensor* automatically.
+Install **DHT sensor library** (Adafruit) from **Tools > Manage Libraries**; it pulls in
+*Adafruit Unified Sensor* by itself. :doc:`/get_start/libraries` lists every library the course uses
+and what each one is for.
 
 **Wiring**
 
-This kit uses the bare four-pin DHT11, not a breakout module, so the pull-up is your
-job. Hold the sensor with the grille facing you and the pins pointing down: pin 1 is
-on the left.
+Hold the sensor with the grille facing you and the pins pointing down. Pin 1 is then on the left:
 
 .. list-table::
-    :widths: 20 30 50
+    :widths: 14 22 64
     :header-rows: 1
 
     *   - Pin
@@ -63,109 +64,184 @@ on the left.
         - ``3V3``
     *   - 2
         - DATA
-        - ``D2``, with a 10 kohm resistor from DATA to ``3V3``
+        - ``D2``, and a 10 kohm resistor from that same point to ``3V3``
     *   - 3
         - NC
-        - leave it unconnected
+        - nothing — leave it alone
     *   - 4
         - GND
-        - ``GND``
+        - a ``GND`` socket
 
-Without that resistor the sensor answers nothing at all — the most common reason
-this lesson prints *no reading*. A breakout module would contain it already; the
-bare device does not.
+.. note::
+
+    **The pull-up is the whole difference between working and not.** DATA is an open-drain line: the
+    sensor can only pull it low, and something has to pull it high again. With the resistor missing,
+    the sensor answers nothing at all and the sketch prints its ``no reading`` line forever. A breakout
+    module hides that resistor inside; this bare device does not.
 
 2. Code
 -------
 
+#. Open ``01_temp_humidity_monitor.ino`` (**File > Open**, folder
+   ``02_sensors/01_temp_humidity_monitor``).
+#. Check the board and the port, then click **Upload**.
+#. Open the **Serial Monitor** at **115200 baud**.
 
-Open the sketch of this lesson, ``02_sensors/01_temp_humidity_monitor/01_temp_humidity_monitor.ino``, and
-upload it.
-**Two readings, one packet.** ``readHumidity()`` and ``readTemperature()`` look like
-two calls, but the library performs one exchange on the wire and unpacks both fields.
-That is what a digital sensor buys you compared with the divider of chapter 1:
+.. note::
 
-**Check before you print.** A failed transfer returns NaN, and printing NaN forever
-is worse than printing nothing:
+    If the Nano sits on the expansion board, switch the expansion board **off** before the upload
+    and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
+    5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
-**A slow rhythm is part of the sensor.** The DHT11 cannot be polled faster than
-about one reading per second, so the sketch reads every two seconds and does nothing
-in between. Using ``millis()`` here matters: the rest of the loop stays responsive:
+**Program flow**
 
-**Two numbers make a sentence.** ``computeHeatIndex()`` combines them into a
-"feels like" value, which is what a person actually notices:
+.. code-block:: text
 
-The sketch of this lesson is listed below in full. Read it top to bottom once, then
-come back to the experiment.
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, start the sensor,
+                           print the two prompt lines
+   loop      ->  less than 2 s since the last reading?  return at once
+             ->  otherwise read humidity and temperature (one transfer)
+             ->  either value NaN?  print the no-reading line and return
+             ->  compute the heat index, print one line with a comfort word
+             ->  loop again immediately - the wait happens at the top, not in a delay
+
+**One wire, one packet.** ``readHumidity()`` and ``readTemperature()`` look like two separate trips to
+the sensor, but a DHT11 answers with a single packet that contains both fields. The library refuses a
+second transfer inside its own minimum interval and hands back the reading it already has, so the
+three calls in this sketch cost one exchange:
+
+.. code-block:: cpp
+
+   float humidity = dht.readHumidity();
+   float celsius = dht.readTemperature();      // the default is Celsius
+   float fahrenheit = dht.readTemperature(true);
+
+That is the real difference from the thermistor of chapter 1: a divider and an ADC reading became a
+**protocol**. The sensor does its own conversion and sends a checksum; the library checks it.
+
+**Check before you print.** A failed transfer returns NaN, and a sketch that prints ``nan`` forever
+looks broken without saying why. One ``if`` turns the failure into a message that names the wires:
+
+.. code-block:: cpp
+
+   if (isnan(humidity) || isnan(celsius)) {
+     Serial.println("no reading - check DATA on D2, VCC on 3V3, GND, and the pull-up");
+     return;
+   }
+
+**A slow sensor, a loop that still runs.** A DHT11 needs about a second between transfers, so the
+sketch must not ask more often. It compares ``millis()`` with the time of the last reading and returns
+early until two seconds have passed — the same pattern that replaced ``delay()`` in chapter 1:
+
+.. code-block:: cpp
+
+   if (millis() - lastRead < READ_INTERVAL) return;
+   lastRead = millis();
+
+A ``delay(2000)`` here would work too, and it would also stop everything else. The comparison costs
+nothing and leaves the loop free.
+
+**Two numbers become a sentence.** Temperature alone does not describe comfort and neither does
+humidity: 25 °C feels different at 30 % and at 90 %. The heat index combines them, and a second
+function turns both into words:
+
+.. code-block:: cpp
+
+   float heatIndex = dht.computeHeatIndex(fahrenheit, humidity);   // in Fahrenheit
+   float heatIndexC = dht.convertFtoC(heatIndex);
+
+   comfortWord(celsius, humidity);     // prints "comfortable, pleasant" and friends
+
+``computeHeatIndex()`` takes Fahrenheit by default, which is why the sketch reads the temperature in
+Fahrenheit as well and converts the result back. Passing Celsius without telling the function would
+give a plausible but wrong number — a classic silent bug.
 
 .. literalinclude:: ../_code/02_sensors/01_temp_humidity_monitor/01_temp_humidity_monitor.ino
    :language: cpp
    :linenos:
 
+**Expected result**
+
+.. code-block:: text
+
+   Temperature & Humidity Monitor
+   waiting for the first reading ...
+   23.0 C  73.4 F  45 %RH  feels like 24.1 C  comfortable, pleasant
+   23.1 C  73.6 F  46 %RH  feels like 24.3 C  comfortable, pleasant
+   24.8 C  76.6 F  72 %RH  feels like 26.5 C  humid, pleasant
+   no reading - check DATA on D2, VCC on 3V3, GND, and the pull-up
+
+The two prompt lines come from ``setup()``, and the first reading appears about two seconds later. One
+line every two seconds after that. The numbers are illustrative: a DHT11 reports whole degrees and
+whole percent, so expect small jumps rather than a smooth curve, and expect ±2 °C of accuracy — its
+datasheet says so, and the comparison with the thermistor of chapter 1 shows it.
+
 3. Experiment
 -------------
 
-**Make it yours.** One value at a time, then upload again.
+**Vary one thing at a time.** Change one value, upload again, and watch the monitor.
 
 .. list-table::
-    :widths: 45 55
+    :widths: 44 56
     :header-rows: 1
 
     *   - Change this
         - What you will see
-    *   - ``DHT_TYPE = DHT11`` → ``DHT22``
-        - a different sensor gives more decimals, and reading it takes longer
-    *   - breathe on the sensor while watching the Serial Monitor
-        - humidity climbs in a few seconds; temperature barely moves
-    *   - move ``DHT_PIN`` from ``D2`` to ``D4`` in code only
-        - readings become ``nan``: the pin in the code must match the wire
-    *   - cover the sensor with your hand
-        - humidity rises fast - your hand is a humidity source
-
-
-.. list-table::
-    :widths: 40 60
-    :header-rows: 1
-
-    *   - Try this
-        - What to watch for
-    *   - breathe gently on the sensor
-        - humidity climbs quickly, temperature slowly
-    *   - put it next to a window in the sun
-        - both numbers rise, and the heat index rises faster than the temperature
+    *   - breathe gently on the grille
+        - humidity climbs within a few seconds while the temperature barely moves: the sensor
+          reacts to water, not to your breath's warmth
     *   - cover the grille with a finger
-        - the readings stall or fail — that is a sensor with no airflow
-    *   - compare the temperature with chapter 1's thermistor
-        - they agree within a degree or two, which is the accuracy of a DHT11
+        - the readings stall or fail with the ``no reading`` line — a sensor with no airflow
+    *   - ``DHT_PIN`` ``D2`` → ``D4``, in the sketch only
+        - the ``no reading`` line appears: the pin in the code has to be the pin in the circuit
+    *   - ``READ_INTERVAL`` ``2000`` → ``200``
+        - the numbers stop changing or turn into ``nan``: the sensor cannot answer that fast, and the
+          library hands back what it already has
+    *   - ``DHT_TYPE`` ``DHT11`` → ``DHT22``
+        - nonsense values — the type has to match the part in the socket, and only a DHT22 reports
+          decimals
+    *   - the comfort band in ``comfortWord()``, ``30.0`` and ``65.0`` → ``40.0`` and ``60.0``
+        - the same room becomes "dry" or "humid" more easily: the thresholds are a choice, not a fact
 
-**Challenge.** Water a plant only when the humidity is low *and* the temperature is
-high. Two conditions is the smallest interesting rule, and it is the same shape as
-the automation table in the last chapter.
+**Try it yourself.** No upload needed. Leave the sketch running for a minute and watch the temperature
+against the thermistor project of chapter 1 in the same room. They agree within a degree or two, and
+the DHT11 is the less precise of the two — it trades accuracy for the humidity it reports.
+
+**Challenge.** Water a plant only when the humidity is low **and** the temperature is high. Two
+conditions is the smallest interesting rule, and the hysteresis from the night light project is what
+keeps it from switching on and off at the border.
 
 4. Troubleshooting
 ------------------
 
-**The Serial Monitor prints** ``no reading``.
- * *Cause:* the 10 kohm pull-up is missing, or the four pins are in the wrong order.
- * *Solution:* resistor from DATA to ``3V3``, pin 1 to ``3V3``, pin 2 to ``D2``, pin
-   4 to ``GND``, pin 3 left alone.
+**The Serial Monitor prints no reading - check DATA on D2, VCC on 3V3, GND, and the pull-up**
 
-**Readings work, but only every few seconds.**
- * *Cause:* that is the sensor. A DHT11 needs about a second between two transfers.
- * *Solution:* nothing to fix — the sketch already waits two seconds on purpose.
+* **Cause:** The 10 kohm pull-up is missing, or the four legs are in the wrong order — the sensor's pin 1 is not where you think it is.
+* **Solution:** Resistor from DATA to ``3V3``, pin 1 to ``3V3``, pin 2 to ``D2``, pin 4 to ``GND``, pin 3 left unconnected. Then check that the sketch's ``DHT_PIN`` names the pin you used.
 
-**The values are plausible but always a little high.**
- * *Cause:* the sensor warms itself while powered, and it is close to the board.
- * *Solution:* keep it away from the ESP32 and from direct sunlight; a few tenths of
-   a degree are normal.
+**Readings only arrive every few seconds**
+
+* **Cause:** That is the sensor, not a fault. A DHT11 needs about a second between two transfers and reports at most once per second.
+* **Solution:** Nothing to fix. The sketch waits two seconds on purpose.
+
+**The values are plausible but always a little high**
+
+* **Cause:** The sensor warms itself while powered, and it sits close to the board's regulator.
+* **Solution:** Move it away from the ESP32 and out of direct sunlight. A few tenths of a degree are normal for a self-heated sensor.
+
+**The temperature agrees, but the humidity looks wrong**
+
+* **Cause:** Condensation on the grille, or a sensor that has just come in from a cold room.
+* **Solution:** Let it sit in the room for ten minutes before you trust the humidity. Water on the grille blocks the airflow the sensor needs.
 
 5. Summary
 ----------
 
-* A digital sensor carries a packet, a checksum and its own conversion.
-* Checking for NaN turns a silent failure into a clear message.
-* Two numbers together say more than one: temperature alone does not describe
-  comfort, and humidity alone does not either.
+* A digital sensor carries a packet, a checksum and its own conversion — the protocol replaced the divider and the curve
+* One transfer can hold several measurements, and the library will not transfer again inside its minimum interval
+* Checking for NaN turns a silent failure into a message that names the wiring
+* ``millis()`` at the top of the loop keeps a slow sensor from stopping everything else
+* Two numbers describe comfort better than either one alone
 
-Next you will use the same kind of threshold decision, but on a sensor that has no
-protocol at all — a photoresistor that simply changes its resistance.
+Next you turn a sensor reading into a decision: a lamp that switches itself on when the room gets dark,
+and stays quiet while the light hovers at the border.
