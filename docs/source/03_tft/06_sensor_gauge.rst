@@ -108,7 +108,7 @@ the value but whether it is above or below usual. One ``drawLine`` and one store
  * *Cause:* the 10 kΩ resistor is missing, so the sensor does not form a divider.
  * *Solution:* one leg to 3V3, the other to ``A4``, and 10 kΩ from ``A4`` to GND.
 
-**``DHT11 not answering`` every time.**
+**DHT11 not answering every time.**
  * *Cause:* the data pin is not ``D4``, or the sensor is powered from 5 V.
  * *Solution:* check the wiring; the DHT11 works at 3.3 V here.
 

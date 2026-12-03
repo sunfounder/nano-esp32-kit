@@ -99,7 +99,7 @@ result: more features are not automatically better.
 4. Troubleshooting
 ------------------
 
-**``only 3 recordings``.**
+**only 3 recordings.**
  * *Cause:* the sketch needs at least four takes to say anything useful.
  * *Solution:* record more, at least a few per label.
 
@@ -108,7 +108,7 @@ result: more features are not automatically better.
    recorded at different distances.
  * *Solution:* re-record the gestures consistently; same distance, same speed.
 
-**Everything is classified as ``cover``.**
+**Everything is classified as cover.**
  * *Cause:* one label's centre sits in the middle and swallows the others.
  * *Solution:* look at the centres printed above the results - if two are close, the data is
    the problem, not the maths.

@@ -96,11 +96,11 @@ it may separate the gestures better than ``swing`` does.
 4. Troubleshooting
 ------------------
 
-**``0 recordings``.**
+**0 recordings.**
  * *Cause:* the files are in a folder on the card, or they are not ``.csv``.
  * *Solution:* keep them in the root of the card, as the recorder writes them.
 
-**The table shows the same number for every ``still`` row.**
+**The table shows the same number for every still row.**
  * *Cause:* that is normal - still recordings are genuinely alike. The interesting column is
    ``swing``.
 

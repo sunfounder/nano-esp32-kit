@@ -190,12 +190,12 @@ URL to the forecast endpoint and see what extra fields appear.
 4. Troubleshooting
 ------------------
 
-**``request failed, HTTP 401``.**
+**request failed, HTTP 401.**
  * *Cause:* the key is wrong, or it is new and not active yet.
  * *Solution:* copy it again from the API keys page, and wait up to two hours. A
    subscribed but brand-new key answers nothing before that.
 
-**``request failed, HTTP 404``.**
+**request failed, HTTP 404.**
  * *Cause:* the city name is not recognised.
  * *Solution:* use the spelling the website shows, or pass a country code as well:
    ``q=Shanghai,CN``.

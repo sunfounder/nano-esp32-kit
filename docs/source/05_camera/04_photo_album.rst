@@ -90,16 +90,16 @@ changes.
 4. Troubleshooting
 ------------------
 
-**``no card`` on the panel.**
+**no card on the panel.**
  * *Cause:* the expansion board is switched off, or the card is not FAT32.
  * *Solution:* switch it on. The mount retries at two clocks before giving up, so a real
    failure means the card itself.
 
-**``0 photos`` but the card does have photos.**
+**0 photos but the card does have photos.**
  * *Cause:* they are in a subfolder, or they are not ``.jpg``.
  * *Solution:* this album reads the root of the card only.
 
-**``cannot read this file`` on one photo.**
+**cannot read this file on one photo.**
  * *Cause:* the file is truncated, or it is not really a picture.
  * *Solution:* delete it from the card and continue; the rest of the album still works.
 

@@ -112,7 +112,7 @@ implementations are debugged.
  * *Solution:* that is the lesson: the model is a function, and a function does not need a
    loop.
 
-**``model.csv`` cannot be read.**
+**model.csv cannot be read.**
  * *Cause:* written by a different sketch with a different header.
  * *Solution:* run the model lesson again to rewrite it.
 

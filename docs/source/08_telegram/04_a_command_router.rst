@@ -145,7 +145,7 @@ written separately, it simply reads what is already there:
 
 .. note::
 
-   **``applyState`` is called twice for a reason.** Once after a command, and once for every row
+   **applyState is called twice for a reason.** Once after a command, and once for every row
    during start-up. A device therefore comes up in the state the table records, rather than in
    whatever the pin happened to be doing before the board was reset.
 
@@ -186,7 +186,7 @@ need a grammar.
  * *Cause:* a trailing space, or a capital letter; names are compared exactly.
  * *Solution:* the reply lists the names - copy one from there.
 
-**The LED on ``D2`` never lights, while the on-board one does.**
+**The LED on D2 never lights, while the on-board one does.**
  * *Cause:* the pin named in the row and the pin you wired are different, or the LED is reversed.
  * *Solution:* check the table against the wiring. An LED the wrong way round is simply dark.
 

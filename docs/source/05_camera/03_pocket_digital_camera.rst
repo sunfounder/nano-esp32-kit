@@ -89,7 +89,7 @@ then save. One more state and the same ``millis`` arithmetic as the reaction gam
 4. Troubleshooting
 ------------------
 
-**``could not create`` appears instead of ``saved``.**
+**could not create appears instead of saved.**
  * *Cause:* the card is not mounted, or it is full.
  * *Solution:* the top bar says which; check ``card mounted`` in the Serial Monitor.
 

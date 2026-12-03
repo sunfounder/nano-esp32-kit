@@ -99,11 +99,11 @@ numbers. Drawing is solved; this one is about turning 0 to 59 into the right wor
 4. Troubleshooting
 ------------------
 
-**``no Wi-Fi`` on the panel.**
+**no Wi-Fi on the panel.**
  * *Cause:* the placeholder name and password are still in the sketch, or the network is 5 GHz.
  * *Solution:* edit the two constants, and use a 2.4 GHz network.
 
-**Wi-Fi connects but the clock says ``no time yet``.**
+**Wi-Fi connects but the clock says no time yet.**
  * *Cause:* the time server has not answered yet; it can take a few seconds.
  * *Solution:* wait - the sketch retries every second. If it never arrives, the network may
    block the time protocol.

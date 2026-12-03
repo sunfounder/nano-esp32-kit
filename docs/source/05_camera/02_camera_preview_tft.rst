@@ -97,8 +97,11 @@ on the rest of the screen. It is the same ``drawRGBBitmap`` with different numbe
    before the screen clears.
 
 **The picture is diagonal stripes or noise.**
- * *Cause:* the colour order does not match the panel.
- * *Solution:* in ``panel.h``, change ``0xE8`` to ``0x60`` and rebuild.
+ * *Cause:* the panel's colour order does not match, or the frame is being drawn while the camera
+   is still writing it.
+ * *Solution:* if the noise is steady stripes, report it with a photo — that is a panel setting and
+   not something the sketch should change. If the noise moves, a frame is being released too early;
+   draw it before ``esp_camera_fb_return``.
 
 **The preview runs at one or two frames per second.**
  * *Cause:* a frame is not being returned, so the driver waits for a free buffer.

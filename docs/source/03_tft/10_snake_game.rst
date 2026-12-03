@@ -24,7 +24,7 @@ In this lesson, you will build:
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
 * the 2.5 inch TFT panel that plugs into it
-* joystick module ST0001
+* joystick module
 
 **Three steps to see it**
 

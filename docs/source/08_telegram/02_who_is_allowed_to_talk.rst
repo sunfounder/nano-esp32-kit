@@ -183,11 +183,11 @@ the old token and watch it recover.
    ``https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates`` in a browser, and look for
    ``"chat":{"id":123456789``.
 
-**It prints ``CHAT ID : ...`` but never answers.**
+**It prints CHAT ID : ... but never answers.**
  * *Cause:* ``CHAT_ID`` is still the placeholder, so the board obeys nobody.
  * *Solution:* copy that number into ``CHAT_ID`` and upload again.
 
-**``REFUSED - not the owner`` for your own messages.**
+**REFUSED - not the owner for your own messages.**
  * *Cause:* the id does not match - a stray space, or the **bot's** id (the digits before the colon
    in the token) instead of your chat's.
  * *Solution:* read the ``CHAT ID`` line the board just printed, and copy that number exactly.

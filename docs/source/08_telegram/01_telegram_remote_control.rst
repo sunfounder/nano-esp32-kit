@@ -199,11 +199,11 @@ and is retried.
  * *Solution:* press RESET and send ``/start`` from the phone that should own the board; confirm the
    token belongs to the bot being messaged.
 
-**``fill in BOT_TOKEN first``.**
+**fill in BOT_TOKEN first.**
  * *Cause:* the token line still reads ``your-bot-token``.
  * *Solution:* copy the whole token, including the digits and the colon before them.
 
-**``no Wi-Fi`` after the dots.**
+**no Wi-Fi after the dots.**
  * *Cause:* a 5 GHz network, a typo, or a captive portal on a school network.
  * *Solution:* this board is 2.4 GHz only. A phone hotspot is a valid fallback.
 

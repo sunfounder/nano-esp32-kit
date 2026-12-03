@@ -105,7 +105,7 @@ to know about a model someone hands you.
  * *Cause:* ``model.csv`` is not being created - usually the card is read-only or full.
  * *Solution:* check the ``cannot write model.csv`` message, and free some space.
 
-**``model.csv is unreadable``.**
+**model.csv is unreadable.**
  * *Cause:* the file was edited into something the parser cannot read.
  * *Solution:* delete it and let the sketch train again; the recordings are untouched.
 

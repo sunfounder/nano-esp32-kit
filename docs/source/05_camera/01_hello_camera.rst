@@ -95,17 +95,17 @@ long the save took with ``millis``. Two numbers that tell you whether the card i
 4. Troubleshooting
 ------------------
 
-**``camera begin failed``.**
+**camera begin failed.**
  * *Cause:* the expansion board is switched off, or the camera ribbon is not seated.
  * *Solution:* switch the board on and press RESET; the camera needs its power rail.
 
-**``no card``.**
+**no card.**
  * *Cause:* the card is missing, not FAT32, or the board is switched off.
  * *Solution:* format as FAT32 and reinsert; the mount retries before giving up.
 
 **Nothing at all on the Serial Monitor.**
- * *Cause:* the monitor is at the wrong speed, or USB CDC is not on.
- * *Solution:* set 115200, and check **Tools → USB CDC On Boot → Enabled**.
+ * *Cause:* the monitor is at the wrong speed, or another port of the board is selected.
+ * *Solution:* set 115200, and pick the board's port again in **Tools → Port**.
 
 5. Summary
 ----------

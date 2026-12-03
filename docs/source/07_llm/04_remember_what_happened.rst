@@ -195,20 +195,20 @@ the originals. That is what production assistants do, and it is a surprisingly s
 4. Troubleshooting
 ------------------
 
-**``problem: … (HTTP 401)``**
+**problem: … (HTTP 401)**
  * *Cause:* the key does not belong to ``AI_PATH``.
  * *Solution:* key, model and path from the same provider.
 
-**``empty reply (HTTP 200, content-length -1)``**
+**empty reply (HTTP 200, content-length -1)**
  * *Cause:* a chunked body this core cannot read.
  * *Solution:* ``http.useHTTP10(true)``, which ``ai_client.h`` already sets.
 
-**``(oldest exchange dropped)`` appears on the very first goal**
+**(oldest exchange dropped) appears on the very first goal**
  * *Cause:* ``MAX_MESSAGES`` is too small for one exchange: the prompt, the question, the request, the
    result and the answer already exceed it.
  * *Solution:* at least six is workable; the default of 24 holds several goals.
 
-**``stopped: too many rounds``**
+**stopped: too many rounds**
  * *Cause:* the model kept asking for tools without answering.
  * *Solution:* restate the goal more plainly; the round limit is doing its job.
 

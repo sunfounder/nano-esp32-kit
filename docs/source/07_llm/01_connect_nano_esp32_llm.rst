@@ -310,20 +310,20 @@ the system prompt and the current question. Lesson 04 fixes that.
 4. Troubleshooting
 ------------------
 
-**``problem: … (HTTP 401)``**
+**problem: … (HTTP 401)**
  * *Cause:* the key is wrong, revoked, or belongs to a different provider.
  * *Solution:* copy the key again from the provider's console; ``AI_KEY``, ``AI_MODEL`` and
    ``AI_PATH`` must all come from the same provider.
 
-**``problem: … (HTTP 429)``**
+**problem: … (HTTP 429)**
  * *Cause:* the account has no credit, or the request rate is too high.
  * *Solution:* check the billing page; a new account usually needs a small top-up before the API works.
 
-**``empty reply (HTTP 200, content-length -1)``**
+**empty reply (HTTP 200, content-length -1)**
  * *Cause:* a chunked body that this core's ``getString()`` cannot read.
  * *Solution:* ``http.useHTTP10(true)``, which ``ai_client.h`` already sets.
 
-**``problem: request failed: connection refused``**
+**problem: request failed: connection refused**
  * *Cause:* the endpoint could not be reached at all - wrong host, or a network that blocks it.
  * *Solution:* check that the same network reaches the provider from a laptop before changing code.
 

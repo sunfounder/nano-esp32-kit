@@ -95,15 +95,15 @@ in FreeSans18, and a unit in FreeMono9. Three fonts, one screen, and the sizes h
 4. Troubleshooting
 ------------------
 
-**The text is invisible after ``setFont``.**
+**The text is invisible after setFont.**
  * *Cause:* the baseline moved - a GFX font draws **up** from the cursor, not down.
  * *Solution:* pass a ``y`` that is a font-height lower than you would for the built-in font.
 
-**``setTextSize(4)`` no longer does anything.**
+**setTextSize(4) no longer does anything.**
  * *Cause:* a GFX font ignores ``setTextSize``; pick a bigger ``pt`` size instead.
  * *Solution:* include ``Fonts/FreeSans18pt7b.h`` and use that.
 
-**The sketch does not compile: ``Fonts/...h: No such file``.**
+**The sketch does not compile: Fonts/...h: No such file.**
  * *Cause:* a font name that does not ship with the library.
  * *Solution:* open the ``Fonts`` folder inside the Adafruit GFX library and copy a real name.
 

@@ -191,19 +191,19 @@ it - so the card holds both what the camera saw and what the model made of it.
 4. Troubleshooting
 ------------------
 
-**``camera did not start``**
+**camera did not start**
  * *Cause:* the camera is not detected. The expansion board switch, or a loose ribbon cable.
  * *Solution:* switch the board off and on, reseat the ribbon, then RESET.
 
-**``could not save the picture``**
+**could not save the picture**
  * *Cause:* the card is missing, or not FAT32, so ``cardBegin()`` never mounted it.
  * *Solution:* format the card as FAT32 and reseat it - the camera works without it, the save does not.
 
-**``no frame``**
+**no frame**
  * *Cause:* the grab failed; the camera is initialised but busy or under-powered.
  * *Solution:* press BOOT again. Repeated failures point at the power supply.
 
-**``problem: … (HTTP 401)``**
+**problem: … (HTTP 401)**
  * *Cause:* the key does not belong to the endpoint in ``VISION_PATH`` (or ``AI_PATH``).
  * *Solution:* key, model and path from the same provider.
 

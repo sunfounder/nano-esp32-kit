@@ -65,8 +65,8 @@ change.
 .. note::
 
    ``A0`` is free here because this lesson uses no display. On a board with the TFT panel fitted,
-   ``A0`` and ``A1`` belong to the panel - see the analog table on the :doc:`Nano ESP32 page
-   </get_start/nano_esp32>`.
+   ``A0`` and ``A1`` belong to the panel - see the analog table in
+   :ref:`the board section <board_overview>` of the components.
 
 2. Code
 -------
@@ -175,12 +175,12 @@ percent, prefix the next message with ``ALERT``. The board then stops reporting 
  * *Cause:* the divider is missing or on the wrong leg, so the pin floats or sits at a rail.
  * *Solution:* one leg to ``3V3``, the other to ``A0`` and through 10 kΩ to ``GND``.
 
-**``status`` gets no answer.**
+**status gets no answer.**
  * *Cause:* the word is compared exactly; ``status`` and ``/status`` work, ``what is the light`` does
    not.
  * *Solution:* the bot answers unknown words with the command it does understand - read that reply.
 
-**No scheduled reports, although ``status`` works.**
+**No scheduled reports, although status works.**
  * *Cause:* five minutes have not passed since the board booted.
  * *Solution:* that is the interval. Lower ``REPORT_MS`` to watch it sooner.
 

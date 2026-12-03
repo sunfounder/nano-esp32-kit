@@ -43,7 +43,7 @@ You should see ``card mounted at 400 kHz`` and a line telling you which label is
 
 .. note::
 
-   **Why ``A0`` is free here.** This chapter uses no panel and no Wi-Fi, which is what makes
+   **Why A0 is free here.** This chapter uses no panel and no Wi-Fi, which is what makes
    ``A0`` available again. It is also the best choice: ``A0`` is GPIO 1 on the chip's first
    analog unit, so it would even keep working if a later version of this sketch joined a
    network.
@@ -113,7 +113,7 @@ work better the more consistent your recordings are.
 4. Troubleshooting
 ------------------
 
-**``card not mounted``.**
+**card not mounted.**
  * *Cause:* the expansion board is switched off, or the card is not FAT32.
  * *Solution:* switch it on and press RESET; the sketch prints the reason for each attempt.
 
@@ -121,7 +121,7 @@ work better the more consistent your recordings are.
  * *Cause:* BOOT was released immediately, so the take ended at once.
  * *Solution:* press and hold during the dots, then release after ``samples`` is printed.
 
-**``raw`` barely changes between still and wave.**
+**raw barely changes between still and wave.**
  * *Cause:* your hand was too far from the sensor, or the room is very bright.
  * *Solution:* move the hand within 10 cm of the sensor while waving.
 

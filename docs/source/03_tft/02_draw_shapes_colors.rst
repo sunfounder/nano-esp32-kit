@@ -94,8 +94,11 @@ by a number. No font, no text call - only ``fillRect`` and a lookup.
 ------------------
 
 **The shapes are there but the colours are wrong.**
- * *Cause:* the ``MADCTL`` value does not match this panel, so red and blue swap.
- * *Solution:* in ``panel.h``, change ``0xE8`` to ``0x60`` and rebuild.
+ * *Cause:* the panel's colour order does not match what the sketch asked for — a panel from a
+   different batch, not the one the kit ships.
+ * *Solution:* report it with a photo rather than editing the sketch. ``display.begin()``
+   inherits the panel settings from the board support, so a colour fix belongs there, once, and
+   not in every lesson.
 
 **The bottom of the picture is missing.**
  * *Cause:* a shape was placed beyond ``height()``, which is 240 in landscape, not 320.

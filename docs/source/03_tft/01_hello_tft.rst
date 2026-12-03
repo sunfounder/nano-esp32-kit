@@ -86,10 +86,11 @@ nothing but blink a small square.
 .. note::
 
    **Going deeper — only if you are curious.** ``panelBegin()`` also starts its own SPI
-   bus (``SPIClass tftSPI(FSPI)``, MISO unconnected) and writes one register by hand,
-   ``MADCTL = 0xE8``, which means "landscape, in RGB order". Change
-   it to ``0x60`` and red and blue swap. That single byte is the reason the vendor's
-   examples look right and a plain driver init sometimes does not.
+   bus (``SPIClass tftSPI(FSPI)``, MISO unconnected) and sets the handful of panel
+   registers that decide orientation and colour order. Those values are not something you
+   have to understand: they are fixed in the board support and they match the panel that
+   ships with the kit. A driver initialised with its own defaults can look mirrored or
+   swap red and blue, which is why the course does not leave the panel setup to the sketch.
 
 .. literalinclude:: ../_code/03_tft/01_hello_tft/01_hello_tft.ino
    :language: cpp
@@ -132,11 +133,14 @@ differently.
    sketch re-initialises it.
 
 **The picture is there, but red and blue are swapped.**
- * *Cause:* the BGR bit in ``MADCTL`` does not match this panel.
- * *Solution:* change ``0xE8`` to ``0x60`` inside ``panel.h``, then rebuild.
+ * *Cause:* the colour order does not match this panel — which happens with a screen from a
+   different batch, not with the one the kit ships.
+ * *Solution:* this is a panel-support setting, not a sketch setting. Report it with a photo;
+   do not start editing the colour order in the sketch, because every later lesson inherits
+   the same setting.
 
 **The picture is upside down or mirrored.**
- * *Cause:* rotation and the ``MADCTL`` bits disagree.
+ * *Cause:* the orientation passed to ``panelBegin()`` does not match how the panel is mounted.
  * *Solution:* try ``panelBegin(0)``, ``panelBegin(2)`` and ``panelBegin(3)``; the four
    corner labels say which one is right.
 

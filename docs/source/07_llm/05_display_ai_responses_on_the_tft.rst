@@ -186,9 +186,11 @@ that does not change is indistinguishable from a board that has crashed:
 
 .. note::
 
-   **The panel needs its initialisation in one order.** ``setRotation()`` must be called before the MADCTL
-   byte is written, and never after, because it rewrites that byte. ``panelBegin()`` does both in the order
-   the hardware requires, which is why the sketch calls one function instead of four.
+   **One call sets the panel up, in the order the hardware needs.** Orientation and colour order
+   belong together, and a driver that is asked for one after the other can end up with the second
+   call overwriting the first. ``panelBegin()`` does the whole sequence, which is why the sketch
+   calls one function instead of four — and why it must not call ``setRotation()`` itself
+   afterwards.
 
 .. literalinclude:: ../_code/07_llm/05_display_ai_responses_on_the_tft/05_display_ai_responses_on_the_tft.ino
    :language: cpp
@@ -238,11 +240,11 @@ device itself.
 4. Troubleshooting
 ------------------
 
-**``fill in AI_KEY at the top of this sketch``**
+**fill in AI_KEY at the top of this sketch**
  * *Cause:* the key line is still the placeholder, so the sketch stopped at start-up.
  * *Solution:* paste the key from lesson 01 and upload again.
 
-**The display stays dark, and no ``panel 320 x 240`` line appears**
+**The display stays dark, and no panel 320 x 240 line appears**
  * *Cause:* the display is not connected, or ``panelBegin()`` was never reached.
  * *Solution:* reseat the ribbon cable, then check that the sketch still calls ``panelBegin(1)``.
 
@@ -250,14 +252,17 @@ device itself.
  * *Cause:* ``LINE_CHARS`` is larger than the font allows for this width.
  * *Solution:* it is the usable width divided by ``CHAR_WIDTH``. Change one and recompute the other.
 
-**``...`` appears in the middle of a word**
+**... appears in the middle of a word**
  * *Cause:* the truncation marker is drawn at the end of the last line, whatever is already there.
  * *Solution:* that is the simple behaviour; clear the tail of the line before drawing it if you want the
    marker to sit in clean space.
 
 **Colours come out inverted, or red and blue swap**
- * *Cause:* the MADCTL byte was changed, or ``setRotation()`` was called after it.
- * *Solution:* leave ``panelBegin()`` alone; the byte is ``0xE8`` for this panel.
+ * *Cause:* the sketch called ``setRotation()`` after ``panelBegin()``, so the panel's colour order and
+   orientation were overwritten; or the panel is from a batch with a different colour order.
+ * *Solution:* remove the extra ``setRotation()`` call and leave the panel setup to ``panelBegin()``. If
+   the colours are still wrong with only ``panelBegin()``, it is a panel-support setting — report it with
+   a photo instead of editing the sketch.
 
 5. Summary
 ----------

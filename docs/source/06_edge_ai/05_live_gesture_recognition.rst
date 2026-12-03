@@ -95,7 +95,7 @@ the answer is visible without reading numbers. It is one ``for`` loop over the p
 4. Troubleshooting
 ------------------
 
-**``no model.csv``.**
+**no model.csv.**
  * *Cause:* the previous lesson never wrote it, or the card was reformatted.
  * *Solution:* run the model lesson once, then come back.
 
@@ -109,7 +109,7 @@ the answer is visible without reading numbers. It is one ``for`` loop over the p
  * *Cause:* the confidence is below 35 percent, or the labels do not separate well.
  * *Solution:* record more consistent takes, and check the centres from the classifier lesson.
 
-**``swing`` is near zero while your hand moves.**
+**swing is near zero while your hand moves.**
  * *Cause:* the hand is outside the sensor's range.
  * *Solution:* move within about 10 cm of the sensor.
 

@@ -195,24 +195,24 @@ complete in one step.
 4. Troubleshooting
 ------------------
 
-**``fill in AI_KEY at the top of this sketch``**
+**fill in AI_KEY at the top of this sketch**
  * *Cause:* the key line is still the placeholder, so the sketch stopped at start-up.
  * *Solution:* paste the key from lesson 01 and upload again.
 
-**``problem: … (HTTP 400)``, and the message mentions tools**
+**problem: … (HTTP 400), and the message mentions tools**
  * *Cause:* the model, or the endpoint, cannot call tools.
  * *Solution:* use a model documented as supporting function or tool calling.
 
-**``problem: … (HTTP 401)``**
+**problem: … (HTTP 401)**
  * *Cause:* the key does not belong to ``AI_PATH``.
  * *Solution:* key, model and path from the same provider.
 
-**``stopped: the model kept asking for tools``**
+**stopped: the model kept asking for tools**
  * *Cause:* ``MAX_ROUNDS`` was reached. The goal was too vague for the model to finish.
  * *Solution:* say what you want plainly - "turn the light on" is a goal, "do something about the
    light" is a puzzle.
 
-**Nothing switches, although the log shows ``wants: set_led``**
+**Nothing switches, although the log shows wants: set_led**
  * *Cause:* ``runTool()`` writes to a pin other than the one you are watching.
  * *Solution:* it writes ``LED_BUILTIN``, the yellow LED on the board itself.
 

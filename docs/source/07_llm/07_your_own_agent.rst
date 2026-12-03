@@ -201,19 +201,19 @@ could read it back - memory that survives a reset.
 4. Troubleshooting
 ------------------
 
-**``camera did not start``**
+**camera did not start**
  * *Cause:* the camera is not detected, so the sketch stops in ``setup()``.
  * *Solution:* the expansion board switch, then reseat the ribbon cable, then RESET.
 
-**``could not save the photo``**
+**could not save the photo**
  * *Cause:* the card is missing or not FAT32, so the tool cannot keep the picture.
  * *Solution:* format the card as FAT32 and reseat it.
 
-**``problem: … (HTTP 400)``, and the message mentions tools**
+**problem: … (HTTP 400), and the message mentions tools**
  * *Cause:* the model cannot call tools.
  * *Solution:* use one documented as supporting function or tool calling.
 
-**``stopped: too many steps``**
+**stopped: too many steps**
  * *Cause:* ``MAX_ROUNDS`` was reached; the model kept asking for tools.
  * *Solution:* a clearer policy in the system prompt. "Look after it" is a puzzle; the three rules above
    are a job.

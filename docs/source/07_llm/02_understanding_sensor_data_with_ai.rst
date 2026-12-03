@@ -218,11 +218,11 @@ one, instead of on a fixed interval. That is how a real monitoring device saves 
 4. Troubleshooting
 ------------------
 
-**``problem: … (HTTP 401)``**
+**problem: … (HTTP 401)**
  * *Cause:* the key does not belong to that endpoint.
  * *Solution:* key, model and path from the same provider.
 
-**``empty reply (HTTP 200, content-length -1)``**
+**empty reply (HTTP 200, content-length -1)**
  * *Cause:* a chunked body this core cannot read.
  * *Solution:* ``http.useHTTP10(true)``, which ``ai_client.h`` already sets.
 
