@@ -85,20 +85,27 @@ goes to ``D8`` through the transistor, exactly as in the alarm project of chapte
 
 .. note::
 
-    **Work out which knob is which before you trust the alarm.** The two trimmers look identical, so
-    do not guess from their position: turn one of them **fully anticlockwise**, hold your hand at a
-    fixed distance, and watch which of the two things changes in the Serial Monitor.
+    **Which knob is which.** Turn the module over and hold it exactly as the
+    :ref:`component page <cpn_pir>` draws it — you are looking at the back of the board, the sensor
+    dome points away from you, and the three pins ``VCC`` ``OUT`` ``GND`` run along the edge nearest
+    your hand. The two trimmers are now at the far edge, and the order is fixed:
 
-    * If your hand is suddenly only detected when it is much closer, that was the **distance** knob.
-      It sets how far the module looks, and even at its shortest setting the range is metres — which
-      is why the paper tube below matters more than the knob during a test.
-    * If one wave now keeps the alarm busy for much longer, that was the **delay** knob. It holds the
-      output high for about five seconds at the shortest setting and for minutes at the longest, and
-      that delay — not ``COOLDOWN`` — is what really decides when the next trigger can arrive.
+    * the **left** trimmer is **delay adjustment** — how long the output stays high after a trigger,
+      about five seconds at one end and minutes at the other;
+    * the **right** trimmer is **distance adjustment** — how far the module looks, a few metres even
+      at its shortest setting.
 
-    Some modules print ``Sx`` and ``Tx``, or ``SENS`` and ``DELAY``, beside the trimmers. If yours
-    does, believe the silkscreen and skip the experiment. The :ref:`component page <cpn_pir>` lists
-    the ranges of both knobs and of the **H/L** jumper.
+    On the same view the jumper block sits on the **right-hand edge**: the position marked ``L`` is
+    the pair nearer the trimmers, ``H`` the pair nearer the ``VCC``/``OUT``/``GND`` edge. Leave the
+    jumper on **H**.
+
+    If you are still unsure, one turn settles it: move one trimmer fully anticlockwise and wave a hand
+    at a fixed distance. If your hand now has to be much closer, that was the distance knob; if one
+    wave keeps the alarm busy for much longer, it was the delay knob.
+
+    Both knobs matter, and the delay is the one that surprises people: at its longest setting the
+    module keeps its output high for minutes, so ``COOLDOWN`` in the sketch is not what decides when
+    the next trigger arrives — the module is.
 
     **Then narrow the field with a paper tube.** Roll a tube of paper — a toilet roll is the right
     size — and hold it over the sensor before you test anything. The module now sees one narrow patch
