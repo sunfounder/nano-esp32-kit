@@ -1,5 +1,5 @@
 /*
-  Two Things at Once
+  Blink Without Waiting
   SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
 
   Components
@@ -55,7 +55,7 @@ void setup() {
   lastAccept = now;
   lastReport = now;
 
-  Serial.println("Two Things at Once");
+  Serial.println("Blink Without Waiting");
   Serial.println("Press the button to start or stop the heartbeat.");
 }
 
