@@ -93,6 +93,14 @@ goes to ``D8`` through the transistor, exactly as in the alarm project of chapte
     2. **distance** — the **right** trimmer, fully **anticlockwise**.
     3. **jumper** — on the right-hand edge, the ``H`` pair: the two nearer the pins, away from you.
 
+.. note::
+
+    **Narrow what it sees before you listen to it.** A PIR lying flat on the desk covers the whole room,
+    **including you** — it triggers every time you move in your chair, and the sketch takes the blame for
+    it. Slip a paper tube, an empty toilet roll, around the dome and point it away from where you sit:
+    the module then watches one narrow patch that you can reach with your hand and stay out of, and
+    every trigger is one you caused yourself. This is a debugging aid, not part of the circuit.
+
 2. Code
 -------
 
@@ -210,16 +218,10 @@ not a fault.
     *   - ``PIR_PIN`` ``D5`` → ``D7``, in the sketch only
         - nothing ever triggers, because that pin is not connected to anything
 
-**Try it yourself.** No upload needed, and start here if the alarm keeps firing at nothing. A PIR
-lying flat on the desk looks at the whole room, **including you**, so it triggers every time you move
-in your chair and the sketch gets blamed for it. Roll a tube of paper — an empty toilet roll is the right
-size — slip it around the dome and point it away from where you sit. The module now watches one narrow
-patch you can reach with your hand and stay out of, and every trigger is one you caused yourself. This
-is a debugging aid, not part of the circuit.
-
-Then check what the sensor can see through: a thin sheet of paper held in front of the tube does **not**
-stop the alarm, because infrared passes through paper, while a piece of glass does. That is why a PIR
-behind a window is useless, and why the tube has to be open at both ends.
+**Try it yourself.** No upload needed. Check what the sensor can see through: a thin sheet of paper
+held in front of the tube does **not** stop the alarm, because infrared passes through paper, while a
+piece of glass does. That is why a PIR behind a window is useless, and why the tube has to be open at
+both ends.
 
 Once the alarm behaves, :ref:`the PIR module page <cpn_pir>` explains what the three settings do and how
 ``H`` differs from ``L`` — worth reading then, not before.
