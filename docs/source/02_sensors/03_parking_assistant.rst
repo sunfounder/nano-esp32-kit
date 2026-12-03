@@ -68,7 +68,7 @@ No library is needed: the distance comes from a pulse, not from a driver.
         - Note
     *   - ``3V3``
         - module ``VCC``
-        - this module is specified from 3.3 V, so its ``ECHO`` stays inside the ESP32's range
+        - this module is specified from 3.3 V
     *   - a ``GND`` socket
         - module ``GND``
         - shared ground
@@ -96,14 +96,6 @@ No library is needed: the distance comes from a pulse, not from a driver.
     *   - LED cathode
         - a ``GND`` socket
         - the short leg
-
-.. note::
-
-    **A 5 V-only HC-SR04 needs more than a wire change.** The common blue module is specified at 5 V,
-    and its ``ECHO`` then drives 5 V into a pin that tolerates 3.3 V. If your module says 5 V only,
-    power it from ``5V`` and put a divider on ``ECHO`` — 1 kohm to ``GND`` and 2 kohm in series — so
-    the pin sees about 3.3 V. The module in this kit is specified from 3.3 V, which is why the sketch
-    and the table use ``3V3``.
 
 2. Code
 -------
