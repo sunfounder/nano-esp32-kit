@@ -8,7 +8,16 @@ FAQ
 Uploading
 ---------
 
-**The upload fails with ``LIBUSB_ERROR_PIPE`` or ``uploading error: exit status 74``.**
+**The board does not appear under Tools > Port.**
+
+Two usual reasons: the cable carries power but no data, or the port is held by another program. Use
+the USB-C cable from the kit, try another USB port on the computer, and close any second IDE window
+or serial monitor. If the board is still not found, **press its reset button twice in quick
+succession**: it restarts in bootloader mode, the LED pattern changes, and it appears in the list
+again. Plug the cable into the **Nano ESP32's own socket**, not into the expansion board's
+**USB SERIAL** socket - the IDE talks to the board, and only one of the two sockets is the board.
+
+**The upload fails with LIBUSB_ERROR_PIPE or uploading error: exit status 74.**
 
 Not a code problem, and not a broken board. The upload is a short burst of USB traffic,
 and while the expansion board is **on** the camera, the card slot, the panel and its
@@ -34,13 +43,20 @@ prove the new sketch is running. Press **RESET**, and if that changes nothing, p
 the board: unplug USB, switch the expansion board off and on, plug USB back in.
 
 **The Serial Monitor shows nothing at all.**
-Set **Tools → USB CDC On Boot → Enabled**. The Nano ESP32 sends its serial output over
-USB, and with that option off the port exists but stays silent.
+Check the speed in the monitor first: the sketches use **115200**, and the monitor usually
+starts at 9600. If that is right, pick the board's port again in **Tools → Port** — the
+board has more than one USB socket on the expansion board, and only one of them is the
+Nano ESP32 itself.
+
+**The upload says it finished, but the sketch does not seem to run.**
+Check **Tools → Board** first: it has to say *Arduino Nano ESP32*, not an ``esp32`` entry from
+the other package with a similar name. Then check **Tools → Port** - with the expansion board
+attached there are two sockets, and the IDE has to be pointed at the Nano ESP32 itself.
 
 Camera and card
 ---------------
 
-**The camera reports ``ESP_ERR_NOT_SUPPORTED``.**
+**The camera reports ESP_ERR_NOT_SUPPORTED.**
 The sketch asked the sensor for a pixel format it does not produce. The lesson code
 already tries the formats a camera on this board can offer, so seeing this on the last
 attempt means the camera is not answering as expected: re-seat the camera's flat cable,
@@ -67,9 +83,36 @@ The **Arduino ESP32 Boards** package (``arduino:esp32``, version 2.0.18) with th
 lessons use Arduino pin numbers.
 
 **Which libraries are needed?**
-``esp_new_jpeg`` (Espressif Systems) from the Library Manager - search for it by name - plus the Adafruit display
-libraries named in each lesson. ``esp32-camera``, SDMMC, FAT, ``WiFi``, ``time`` and the
-Bluetooth stack already come with the board package.
+One: **SunFounder Nano ESP32 Extension**, which brings the display libraries and ``esp_new_jpeg``
+with it — :doc:`/get_start/libraries` covers it. Anything else is only needed when a lesson's Setup
+section names it.
+
+**I am preparing a classroom. Which libraries does the whole course use?**
+Install the extension library first, then these; together they take a minute in the Library Manager.
+This is the set the course uses today — a lesson's own Setup section is always the authority.
+
+.. list-table::
+    :widths: 40 60
+    :header-rows: 1
+
+    *   - Library
+        - What it gives you
+    *   - **esp_new_jpeg** (Espressif Systems)
+        - Decoding and encoding JPEG images, for a camera that has no JPEG output of its own. It
+          arrives with the extension library.
+    *   - **Adafruit GFX Library** with **Adafruit ST7735 and ST7789 Library**
+        - Drawing primitives and the display driver: text, shapes, bitmaps, colours. **Adafruit BusIO**
+          comes as their dependency.
+    *   - **ArduinoJson**
+        - Reading and writing JSON, for any service that answers with structured text.
+    *   - **PubSubClient**
+        - An MQTT client: connect to a broker, publish a reading, subscribe to a topic.
+    *   - **UniversalTelegramBot**
+        - A Telegram bot client, with the message types and the polling that a bot needs.
+    *   - **DHT sensor library**
+        - The DHT11 and DHT22 temperature and humidity sensors.
+    *   - **ArduinoBLE**
+        - Bluetooth Low Energy, in the peripheral and in the central role.
 
 **Two boards have the same name in the Board menu.**
 That is the same hardware offered by two packages. Choose the one under **Arduino ESP32
