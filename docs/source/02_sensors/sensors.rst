@@ -25,3 +25,4 @@ By the end of this chapter, you will be able to:
    06_smart_plant_watering
    07_smart_fan
    08_motion_orientation_monitor
+   09_light_bar
