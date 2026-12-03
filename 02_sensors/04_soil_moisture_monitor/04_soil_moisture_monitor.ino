@@ -16,8 +16,8 @@
   The board is a capacitive probe: two copper areas inside the blade form a
   capacitor with the soil as dielectric, and a 555 timer turns its capacitance
   into a voltage. Water raises that capacitance, so WET SOIL GIVES THE LARGER
-  NUMBER - the opposite of the two-prong resistive probes you may have seen.
-  There are no exposed electrodes, so nothing corrodes while it is powered.
+  NUMBER. There are no exposed electrodes, so nothing corrodes while it is
+  powered.
 
   DRY_RAW and WET_RAW are the raw readings of your own probe: hold the blade in
   dry air, then in a glass of water, read the "raw =" numbers on the Serial
