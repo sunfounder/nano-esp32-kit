@@ -33,6 +33,8 @@ const uint8_t LED_PIN = D2;
 const int ADC_MAX = 4095;                 // 12-bit ADC
 const int PWM_MAX = 255;                  // 8-bit PWM
 
+const uint8_t SAMPLES = 8;                // readings averaged per update
+
 void setup() {
   Serial.begin(115200);
   delay(1500);
@@ -44,7 +46,15 @@ void setup() {
 }
 
 void loop() {
-  int adcValue = analogRead(POT_PIN);
+  // Average a few readings. One ADC sample jitters on its last digits, and
+  // that jitter would reach the LED as a faint flicker.
+  uint32_t sum = 0;
+  for (uint8_t i = 0; i < SAMPLES; i++) {
+    sum += analogRead(POT_PIN);
+    delay(2);
+  }
+  int adcValue = sum / SAMPLES;
+
   int duty = map(adcValue, 0, ADC_MAX, 0, PWM_MAX);
 
   analogWrite(LED_PIN, duty);
