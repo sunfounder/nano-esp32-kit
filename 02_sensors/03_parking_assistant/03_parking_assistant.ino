@@ -22,9 +22,10 @@ const uint8_t ECHO_PIN = D10;
 const uint8_t BUZZER_PIN = D8;
 const uint8_t LED_PIN = D6;
 
-// where the warning starts and where it becomes urgent, in centimetres
+// the four bands, in centimetres: clear, notice, warning, stop
 const float CLEAR_DISTANCE = 100.0;
-const float NEAR_DISTANCE = 20.0;
+const float MID_DISTANCE   = 50.0;
+const float NEAR_DISTANCE  = 20.0;
 
 unsigned long lastBeep = 0;
 bool beepOn = false;
@@ -55,7 +56,7 @@ void loop() {
   unsigned long interval;
   const char *word;
   if (cm > CLEAR_DISTANCE)      { interval = 0;   word = "clear"; }
-  else if (cm > 50)             { interval = 700; word = "notice"; }
+  else if (cm > MID_DISTANCE)   { interval = 700; word = "notice"; }
   else if (cm > NEAR_DISTANCE)  { interval = 200; word = "warning"; }
   else                          { interval = 80;  word = "STOP"; }
 
