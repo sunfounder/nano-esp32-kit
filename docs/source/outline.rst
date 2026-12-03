@@ -23,13 +23,13 @@ Chapter 1: Arduino & Electronics Basics (16 lessons)
 5. Toggle Switch — Electronics / Smart device
 6. Breathing LED — Electronics / Smart device
 7. RGB Color Mixer — Electronics / Smart device
-8. Make Some Noise — Electronics / Smart device
-9. Mini Piano — Electronics / Smart device
-10. Potentiometer Dimmer — Electronics / Smart device
-11. Light Sensor — Electronics / Smart device
-12. Thermistor — Electronics / Smart device
-13. Transistor Switch — Electronics / Smart device
-14. PWM Control — Electronics / Smart device
+8. Transistor Switch — Electronics / Smart device
+9. Make Some Noise — Electronics / Smart device
+10. Mini Piano — Electronics / Smart device
+11. Potentiometer Dimmer — Electronics / Smart device
+12. Light Sensor — Electronics / Smart device
+13. Thermistor — Electronics / Smart device
+14. Blink Without Waiting — Electronics / Smart device
 15. Mini Electronic Alarm — Electronics / Smart device
 16. Joystick — Electronics / Smart device
 

@@ -4,22 +4,21 @@
 
 .. _make_some_noise:
 
-08 Make Some Noise
+09 Make Some Noise
 ==================
 
-A pin can deliver about 20 mA, and that is enough for an LED but not for a buzzer or a motor. In this project a transistor does the heavy lifting: the pin only gives a small signal, and the transistor switches the larger current of the buzzer.
+The switch of the previous project is still on the breadboard, and it works. This time the load is
+something you can hear: a buzzer, which pulls more current than an LED and would sit right at the
+20 mA limit of a pin. The transistor carries it instead, exactly as before.
 
 In this lesson, you will learn to:
 
-* Use an NPN transistor as an electronic switch
-* Identify the emitter, the base and the collector of an S8050
-* Drive an **active** buzzer with ``digitalWrite()``
+* Tell an **active** buzzer from a passive one, and drive the active one with ``digitalWrite()``
+* Put the transistor switch of the previous project to work on a different load
 * Build simple beep patterns with your own function
 
 1. Setup
 --------
-
-**What You Need**
 
 **What You Need**
 
@@ -30,9 +29,7 @@ In this lesson, you will learn to:
     *   - COMPONENT
         - PURCHASE LINK
 
-    *   - Arduino Nano ESP32
-        - \-
-    *   - Nano ESP32 Expansion Board
+    *   - Arduino Nano ESP32 + Nano ESP32 Expansion Board
         - \-
     *   - :ref:`cpn_breadboard`
         - \-
@@ -45,13 +42,20 @@ In this lesson, you will learn to:
     *   - :ref:`cpn_transistor`
         - \-
 
+One 1 kohm resistor for the base. The buzzer is the **active** one.
+
 **Software Requirements**
 
-Same as in the first project of this chapter: **Arduino IDE 2.x**, the **Arduino ESP32 Boards** package, the board **Arduino Nano ESP32**, Serial Monitor at **115200 baud**.
+The one-time setup is described on :doc:`/get_start/first_run`: the Arduino IDE, the board
+package, the board **Arduino Nano ESP32** and the Serial Monitor at **115200 baud**. This project
+needs nothing beyond it, and no extra library.
 
 **Wiring**
 
-The buzzer hangs between ``3V3`` and the collector of the transistor; the base is driven by ``D8`` through a 1 kohm resistor. With the **flat side of the S8050 facing you and its legs pointing down**, the left leg is the emitter, the middle leg is the base and the right leg is the collector.
+The buzzer hangs between ``3V3`` and the collector of the transistor, and the base is driven by
+``D8`` through the 1 kohm resistor. With the **flat side of the S8050 facing you and its legs
+pointing down**, the left leg is the emitter, the middle leg is the base and the right leg is the
+collector.
 
 .. list-table::
     :widths: 30 30 40
@@ -73,86 +77,144 @@ The buzzer hangs between ``3V3`` and the collector of the transistor; the base i
         - 1 kohm resistor -> S8050 **base**
         - middle leg
 
-.. The wiring diagram of this project is not drawn yet. When the picture is ready,
-.. save it as /img/wiring/wiring_buzzer_transistor.png and replace this comment with:
-..
 .. image:: /img/wiring/wiring_buzzer_transistor.png
     :width: 100%
     :align: center
+    :alt: Breadboard with a transistor and a buzzer, wired to D8, 3V3 and GND
+
+The wiring is the same as in the previous project except for the load: the buzzer takes the place
+the LED had, between the supply and the collector.
 
 .. note::
 
-    The buzzers of this kit are rated for 5 V, so they sound a little quiet on the 3.3 V rail.
-    Because the transistor carries the current, you may connect the ``+`` leg of the buzzer to the
-    **5V** pin of the expansion board header instead (the board must be powered over USB for that).
-    The sound becomes noticeably louder.
+    **The kit has two buzzers, and they are almost the same size.** The case does not tell them
+    apart; three other things do:
+
+    * **The back.** The **passive** buzzer has an exposed circuit board on its back. The **active**
+      one is sealed closed.
+    * **The marking.** The active buzzer is polarised, so it carries a ``+`` next to one pin. The
+      passive one has no polarity and no ``+``.
+    * **The quick test.** Give an active buzzer 5 V and it tones by itself; a passive one only
+      clicks.
+
+    This project uses the **active** one. The passive one belongs to the mini piano.
+
+    **Why it sounds a little quiet.** These buzzers are rated for 5 V, and they run on 3.3 V here.
+    Because the transistor carries the current, you may move the ``+`` leg to the **5V** pin of the
+    expansion board header instead (the board must be powered over USB for that) and the sound
+    becomes noticeably louder.
 
 2. Code
 -------
 
-#. Open ``08_make_some_noise.ino`` (**File > Open**, folder ``01_basic/08_make_some_noise``).
+#. Open ``09_make_some_noise.ino`` (**File > Open**, folder ``01_basic/09_make_some_noise``).
 #. Check the board and the port, then click **Upload**.
 #. Open the **Serial Monitor** at **115200 baud** to see which pattern is playing.
 
-.. literalinclude:: ../_code/01_basic/08_make_some_noise/08_make_some_noise.ino
+.. note::
+
+    If the Nano sits on the expansion board, switch the expansion board **off** before the upload
+    and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
+    5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
+
+.. literalinclude:: ../_code/01_basic/09_make_some_noise/09_make_some_noise.ino
    :language: cpp
    :linenos:
 
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 1.5 s, D8 as output and low,
+                           print "Make Some Noise", one short chirp
+   loop      ->  print "One short beep"     beep(100 ms on, 700 ms off)
+             ->  print "Two short beeps"    beep(100, 100), beep(100, 700)
+             ->  print "One long beep"      beep(600, 700)
+             ->  print "S O S  (...)"       3 short, pause, 3 long, pause, 3 short
+             ->  wait 1.5 s, then start over
+
 **How It Works**
 
-* An **active** buzzer contains its own oscillator. It only has to be switched on and off, so ``digitalWrite()`` is enough — there is no need to generate a frequency.
-* A pin may deliver about 20 mA. A buzzer draws more than that and would overload the pin, so the transistor is placed between the buzzer and ``GND``. The pin only supplies the base current: ``(3.3 V - 0.7 V) / 1 kohm = 2.6 mA``.
-* The transistor multiplies that small current. An S8050 has a current gain of roughly 100, so 2.6 mA at the base lets more than 100 mA flow from the collector to the emitter — plenty for a buzzer, a relay coil or a small motor.
-* The transistor is used on the **low side**, between the load and ``GND``. The emitter therefore goes to ``GND``, the collector to the load, and the load's other leg to the supply. This is the most common way to switch a load with a microcontroller.
-* ``beep(onTime, offTime)`` wraps one beep into a function. The patterns in ``loop()`` then read like sheet music: three short beeps, one long beep, and the S-O-S signal in the last block.
+* An **active** buzzer contains its own oscillator. It only has to be switched on and off, so
+  ``digitalWrite()`` is enough — no frequency has to be generated. A **passive** buzzer contains only
+  the membrane, which is why the next project needs ``tone()`` for it.
+* The transistor works exactly as in the previous project: the pin supplies 2.6 mA of base current,
+  the transistor multiplies it by its gain, and the buzzer current flows from ``3V3`` through the
+  buzzer and the collector to ``GND``. Only the load changed — which is the point of last lesson's
+  circuit.
+* ``beep(onTime, offTime)`` wraps one beep into a function. The patterns in ``loop()`` then read like
+  sheet music: one short beep, two short beeps, one long beep, and the S-O-S signal in the last
+  block.
+* The name of a pattern is printed **before** it plays, because the line and the sound belong
+  together: while you read "One long beep", you hear the long one.
+
+**Expected result**
+
+.. code-block:: text
+
+   Make Some Noise
+   One short beep
+   Two short beeps
+   One long beep
+   S O S  (three short, three long, three short)
+   One short beep
+
+The first line comes from ``setup()``, together with a single chirp that has no line of its own.
+Then one name per pattern, each followed by its beeps, and after the S-O-S block the sketch waits a
+second and a half before it starts again — one full round takes about eleven seconds.
 
 3. Experiment
 -------------
 
-**Make it yours.** One value at a time, then upload again.
+**Vary one thing at a time.** Change one value, upload again, and listen.
 
 .. list-table::
-    :widths: 45 55
+    :widths: 44 56
     :header-rows: 1
 
     *   - Change this
         - What you will see
     *   - ``SHORT_BEEP`` ``100`` → ``30``
-        - a click rather than a beep; the number is the on time
+        - a click rather than a beep: this number is how long the buzzer is on
     *   - ``LONG_BEEP`` ``600`` → ``1500``
-        - a long siren note, and the pattern feels slower
-    *   - watch the Serial Monitor
-        - each beep prints which one it played, so you can follow the pattern
-    *   - swap ``SHORT_BEEP`` and ``LONG_BEEP``
+        - a long, siren-like note, and the whole pattern feels slower
+    *   - swap the two values of ``SHORT_BEEP`` and ``LONG_BEEP``
         - the rhythm changes shape without changing the total length
+    *   - the buzzer's ``+`` leg from ``3V3`` to ``5V``
+        - exactly the same pattern, clearly louder
+    *   - pull the resistor out of ``D8``
+        - silence with a click at the very start: the base is left floating, so the transistor
+          never switches on
+    *   - swap in the passive buzzer and upload the sketch unchanged
+        - a click for each beep, no tone at all: a passive buzzer needs a frequency, which the next
+          project gives it
 
+**Try it yourself.** No upload needed. Listen to the S-O-S block and count: three short, three long,
+three short. Then look at the code and find the three loops that do it — the pauses are the
+``150`` and the ``200`` in the ``delay()`` calls, and they are what make the signal readable, not the
+beeps themselves.
 
-.. list-table::
-    :widths: 45 55
-    :header-rows: 1
-
-    *   - Try this
-        - What happens
-    *   - Change ``SHORT_BEEP`` to ``20``
-        - A very short click instead of a beep
-    *   - Connect the buzzer's ``+`` leg to the ``5V`` pin
-        - The same pattern, but clearly louder
-    *   - Shorten the pauses in the S-O-S block
-        - The signal becomes urgent, like a real alarm
-    *   - Replace the active buzzer with the passive one and upload the sketch unchanged
-        - Almost nothing can be heard or only a click: a passive buzzer needs a frequency, which is the topic of the next project
-    *   - Remove the transistor and connect the buzzer directly to ``D8`` and ``GND``
-        - It may still work, but the pin is now outside its specification — do this only for a moment and never in a finished project
-
-**Challenge.** Compose a five-note melody with ``beep()`` and let it repeat once every ten seconds. Write the melody as a list of durations at the top of the sketch, so the tune can be changed without touching the code below it.
+**Challenge.** Compose a five-note melody with ``beep()`` and let it repeat once every ten seconds.
+Write the melody as a list of durations at the top of the sketch, so the tune can be changed without
+touching the code below it.
 
 4. Troubleshooting
 ------------------
 
-**No sound at all**
+**No sound at all, not even a click**
 
 * **Cause:** The transistor is inserted the wrong way round, so the emitter and collector are exchanged and the base has no effect.
 * **Solution:** Check the three legs against the table: flat side facing you, left leg (with the arrow) to ``GND``, middle leg through the resistor to ``D8``, right leg to the buzzer.
+
+**No sound, and the transistor is marked S8550**
+
+* **Cause:** A PNP transistor is in an NPN circuit. In this wiring it never switches on, so the buzzer gets no current at all.
+* **Solution:** Swap in an S8050. The two parts look the same; compare the printing on the flat face. The S8550 stays in the box for now.
+
+**A click for every beep, but no tone**
+
+* **Cause:** The passive buzzer is in the circuit. It has no oscillator of its own, so a steady voltage makes only the click of the membrane.
+* **Solution:** Use the active buzzer — the sealed one, with a ``+`` next to one pin. The passive one gets its frequency in the mini piano project.
 
 **The buzzer sounds continuously**
 
@@ -178,5 +240,6 @@ You have added an electronic switch to your toolbox. Any load that is too large 
 * Emitter to ``GND``, collector to the load, base through a resistor to the pin: the classic low-side switch
 * An active buzzer only needs to be switched on and off, no frequency has to be generated
 * Your own function ``beep(onTime, offTime)`` turns timing values into music
+* The kit has both buzzer types; which one is in the circuit decides whether the sketch needs a frequency
 
 The next project makes real music with the **passive** buzzer: it has no oscillator of its own, so the board has to create the frequency — and the kit has three buttons waiting to become piano keys.

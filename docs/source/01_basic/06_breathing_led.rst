@@ -7,19 +7,19 @@
 06 Breathing LED
 ================
 
-An LED has more than two states. By switching a pin on and off very quickly, the board can make an LED look half lit, almost dark or fully bright — the same trick that dims the screen of your phone. This project uses it to make an LED "breathe".
+An LED has more than two states. By switching a pin on and off very quickly, the board can make an
+LED look half lit, almost dark or fully bright — the same trick that dims the screen of your phone.
+This project uses it to make an LED "breathe".
 
 In this lesson, you will learn to:
 
 * Generate a PWM signal with ``analogWrite()``
-* Understand the difference between a digital and a PWM output
+* Tell the difference between a digital and a PWM output
 * Build a smooth fade with a ``for`` loop
-* Recognise why the eye sees a brightness instead of a flicker
+* Explain why the eye sees a brightness instead of a flicker
 
 1. Setup
 --------
-
-**What You Need**
 
 **What You Need**
 
@@ -30,9 +30,7 @@ In this lesson, you will learn to:
     *   - COMPONENT
         - PURCHASE LINK
 
-    *   - Arduino Nano ESP32
-        - \-
-    *   - Nano ESP32 Expansion Board
+    *   - Arduino Nano ESP32 + Nano ESP32 Expansion Board
         - \-
     *   - :ref:`cpn_breadboard`
         - \-
@@ -43,34 +41,41 @@ In this lesson, you will learn to:
     *   - :ref:`cpn_led`
         - \-
 
+One LED and one 220 ohm resistor. The circuit does not change in this project — only the way the pin
+is driven changes.
+
 **Software Requirements**
 
-Same as in the first project of this chapter: **Arduino IDE 2.x**, the **Arduino ESP32 Boards** package, the board **Arduino Nano ESP32**, Serial Monitor at **115200 baud**.
+The one-time setup is described on :doc:`/get_start/first_run`: the Arduino IDE, the board
+package, the board **Arduino Nano ESP32** and the Serial Monitor at **115200 baud**. This project
+needs nothing beyond it, and no extra library.
 
 **Wiring**
 
-The circuit is the same as in the blinking LED project: the LED hangs on ``D2`` with its 220 ohm resistor.
+The LED chain is the one from the blinking project: ``D2``, the resistor, the anode, the cathode and
+``GND``. Leave it exactly as it is.
 
 .. list-table::
-    :widths: 24 30 46
+    :widths: 26 26 48
     :header-rows: 1
 
-    *   - Nano ESP32
-        - Component
+    *   - From
+        - To
         - Note
     *   - ``D2``
-        - 220 ohm resistor -> LED anode
-        - long leg of the LED at the resistor
-    *   - LED cathode
-        - ``GND``
-        - short leg of the LED
+        - 220 ohm resistor
+        - either leg of the resistor
+    *   - the other leg of the resistor
+        - LED **anode** (the long leg)
+        - the resistor takes either side of the LED
+    *   - LED **cathode** (the short leg)
+        - a ``GND`` socket
+        - the chain has to come back to the board
 
-.. The wiring diagram of this project is not shared with the blinking LED project yet.
-.. When the two pictures exist, use /img/wiring/wiring_led.png here as well:
-..
 .. image:: /img/wiring/wiring_led.png
     :width: 100%
     :align: center
+    :alt: Breadboard with an LED and its 220 ohm resistor, the chain running from D2 through the resistor and the LED to GND
 
 2. Code
 -------
@@ -79,57 +84,92 @@ The circuit is the same as in the blinking LED project: the LED hangs on ``D2`` 
 #. Check the board and the port, then click **Upload**.
 #. Watch the LED: it fades up and down once every few seconds.
 
+.. note::
+
+    If the Nano sits on the expansion board, switch the expansion board **off** before the upload
+    and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
+    5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
+
 .. literalinclude:: ../_code/01_basic/06_breathing_led/06_breathing_led.ino
    :language: cpp
    :linenos:
 
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 1.5 s, D2 becomes an output,
+                           print the one line of this sketch
+   loop      ->  duty 0 -> 255   analogWrite(D2, duty)   one step every 8 ms
+             ->  duty 255 -> 0   analogWrite(D2, duty)   one step every 8 ms
+             ->  back to 0: one full breath takes about four seconds
+
 **How It Works**
 
-* ``digitalWrite()`` knows only two states. ``analogWrite(pin, value)`` knows 256: ``0`` means always off, ``255`` means always on, and everything in between is a **duty cycle**, the percentage of each period in which the pin is high.
-* The pin does not output a lower voltage. It still switches between 0 V and 3.3 V, but it does so about a thousand times per second. Half of the time on and half of the time off delivers half of the energy, and your eye averages that into "half as bright".
-* The ``for`` loop counts ``duty`` from 0 up to 255 and writes each value to the pin. ``STEP_DELAY`` is the pause between two steps: 8 ms times 256 steps is about two seconds for one fade, which is exactly the calm rhythm of a breath.
-* The second loop counts backwards, so the LED fades out again. Two loops and one variable are all it takes.
-* Only the **average** energy matters, not the shape of the signal. That is why the same code works for dimming a lamp, controlling the speed of a motor or setting the position of a servo.
+* ``digitalWrite()`` knows two states. ``analogWrite(pin, value)`` knows 256: ``0`` means always
+  off, ``255`` means always on, and everything in between is a **duty cycle** — the share of each
+  period in which the pin is high.
+* The pin does not output a lower voltage. It still switches between 0 V and 3.3 V, but it does so
+  about a thousand times per second (1 kHz). Half of the time on and half of the time off delivers
+  half of the energy, and your eye averages that into "half as bright".
+* The ``for`` loop counts ``duty`` from 0 up to 255 and writes each value to the pin. ``STEP_DELAY``
+  is the pause between two steps: 8 ms times 256 steps is about two seconds for one fade, so a full
+  breath — up and down — takes about four.
+* The second loop counts backwards, so the LED fades out again. Two loops and one variable are all
+  it takes.
+* Only the **average** energy matters, not the shape of the signal. That is why the same idea works
+  for dimming a lamp, controlling the speed of a motor or setting the position of a servo.
+* The PWM is generated by a peripheral inside the chip, not by ``loop()``, so the signal keeps
+  running while the sketch sleeps in a ``delay()``. That is why the fade looks even although the
+  loop only changes the value every 8 ms.
+* ``analogWrite()`` always uses an 8-bit value here — 0 to 255. Finer steps would need
+  ``analogWriteResolution()``, and 256 levels are already more than the eye can separate.
+
+**Expected result**
+
+.. code-block:: text
+
+   Breathing LED - the LED fades in and out
+
+That single line, and nothing else: this sketch has **no text output**, because what it produces is
+light. The Serial Monitor is open only to show that the sketch started.
+
+Watch the LED instead: it brightens for about two seconds, dims for about two, and repeats. The
+brightest point is the moment the first loop ends and the second begins.
 
 3. Experiment
 -------------
 
-**Make it yours.** One value at a time, then upload again.
+**Vary one thing at a time.** Change one value, upload again, and watch the LED.
 
 .. list-table::
-    :widths: 45 55
+    :widths: 44 56
     :header-rows: 1
 
     *   - Change this
         - What you will see
     *   - ``STEP_DELAY`` ``8`` → ``30``
-        - one breath takes much longer; the same 255 steps, spread out
+        - a slow, deep breath of about eight seconds up and eight down
     *   - ``STEP_DELAY`` ``8`` → ``1``
-        - the breathing becomes a fast flicker you cannot follow
+        - the fade becomes a fast flicker you cannot follow: the steps are still there,
+          there is just no time to see them
     *   - ``MAX_DUTY`` ``255`` → ``80``
-        - the LED never reaches full brightness: a dimmer breath
-    *   - watch the Serial Monitor
-        - it prints the duty value: that number is the brightness
+        - the fade stops at about a third of the brightness: a dimmer breath
+    *   - delete the second ``for`` loop
+        - the LED jumps from the brightest point straight to dark: no fade out
+    *   - replace ``analogWrite(LED_PIN, duty)`` with ``digitalWrite(LED_PIN, HIGH)``
+        - all the fading is gone, the LED is simply on all the time
+    *   - change the fade-out loop to count from ``255`` in steps of ``10``
+        - the fade out becomes a staircase you can count
 
+**Try it yourself.** Add ``Serial.println(duty);`` inside the first loop. The monitor now shows the
+number climbing from 0 to 255 — and the breath gets noticeably slower, because every printed line
+costs time that the fade loses. Try it with ``Serial.println()`` and then with ``Serial.print()``:
+one line per step is far too much for a rhythm this fast.
 
-.. list-table::
-    :widths: 45 55
-    :header-rows: 1
-
-    *   - Try this
-        - What happens
-    *   - Change ``STEP_DELAY`` to ``2``
-        - The breathing becomes much faster and starts to look nervous
-    *   - Change ``STEP_DELAY`` to ``40``
-        - A slow, deep breath of about ten seconds
-    *   - Change the loop to count only from ``0`` to ``100``
-        - The LED never reaches full brightness, because the duty cycle stops at about 40 %
-    *   - Add a second LED on ``D3`` and let it fade in while the first one fades out
-        - Two PWM channels that are the mirror image of each other
-    *   - Replace ``analogWrite()`` with ``digitalWrite(pin, HIGH)`` inside the loop
-        - The fading disappears; the LED is simply on all the time
-
-**Challenge.** Make the LED breathe like a real heartbeat: two fast, bright pulses followed by a long pause. Keep the fading code in a function of its own and call it twice per beat.
+**Challenge.** Make the LED breathe like a real heartbeat: two fast, bright pulses followed by a long
+pause. Keep the fading code in a function of its own and call it twice per beat — and slow the pulses
+down, because a heartbeat is shorter than a breath.
 
 4. Troubleshooting
 ------------------
@@ -141,7 +181,7 @@ The circuit is the same as in the blinking LED project: the LED hangs on ``D2`` 
 
 **The fade is not smooth but jumps in steps**
 
-* **Cause:** Every duty cycle value is visible as a small jump when the steps follow each other too slowly.
+* **Cause:** Every duty value is visible as a small jump when the steps follow each other too slowly.
 * **Solution:** Lower ``STEP_DELAY``. Around 4 to 10 ms per step the 256 steps blend into one movement.
 
 **The LED is dim all the time, even at the top of the fade**
@@ -154,6 +194,11 @@ The circuit is the same as in the blinking LED project: the LED hangs on ``D2`` 
 * **Cause:** The first values of the fade are simply not bright enough to be visible.
 * **Solution:** Start the loop at a value around 20 instead of 0, or leave the first steps out of the fade.
 
+**The Serial Monitor shows only one line and then nothing**
+
+* **Cause:** Nothing is wrong. This sketch prints once in ``setup()`` and never again; the monitor is not the output of this project, the LED is.
+* **Solution:** Nothing to fix. If you want to see something move in the monitor, print ``duty`` inside the loop as the experiment suggests — the printing itself will slow the fade.
+
 5. Summary
 ----------
 
@@ -162,6 +207,7 @@ You have turned a two-state pin into a dimmer. This one function, ``analogWrite(
 * ``analogWrite(pin, 0…255)`` controls the average energy on a pin, not its voltage
 * A ``for`` loop with a small delay turns a list of values into a smooth movement
 * The eye averages fast changes, which is why PWM looks like an analogue value
-* Only five PWM signals can be generated at the same time on this board — enough for this course, but worth remembering
+* The PWM keeps running in the background, so a ``delay()`` in the sketch does not interrupt it
+* This board has **eight** PWM channels — enough for this course, but a number to remember once a project needs more than a handful of dimmed outputs
 
 The next project puts three PWM channels side by side, one for each colour of an RGB LED, and mixes them into every colour you can think of.

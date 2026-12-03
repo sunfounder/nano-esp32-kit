@@ -27,12 +27,12 @@ By the end of this chapter, you will be able to:
    05_toggle_switch
    06_breathing_led
    07_rgb_color_mixer
-   08_make_some_noise
-   09_mini_piano
-   10_potentiometer_dimmer
-   11_light_sensor
-   12_thermistor
-   13_transistor_switch
-   14_pwm_control
+   08_transistor_switch
+   09_make_some_noise
+   10_mini_piano
+   11_potentiometer_dimmer
+   12_light_sensor
+   13_thermistor
+   14_blink_without_waiting
    15_mini_electronic_alarm
    16_joystick

@@ -44,8 +44,8 @@ The kit is built around the **Arduino Nano ESP32** and a dedicated **expansion b
 
 Do not mirror the component list, pin assignments, or board specs in this file — they change with the kit. The Get Started pages are the source of truth:
 
-- ``docs/source/get_start/nano_esp32.rst`` — the Nano ESP32 board
-- ``docs/source/get_start/expansion_board.rst`` — the expansion board
+- ``docs/source/component.rst`` — the Nano ESP32 board with its analog table, the expansion
+  board with what its modules occupy and how the boards go together, and every part in the kit
 
 The prototype expansion board itself is recorded in ``hardware/README.md``
 (photo, header row and screw terminal pin map). Note that the concept renders
@@ -54,14 +54,24 @@ ESP32-WROOM reference board and must not be used as a pin reference.
 
 Pin assignments live in each lesson's own Setup section.
 
-**The display settings are not negotiable — they are whatever ``panel.h`` says.**
-``docs/source/_code/03_tft/common/panel.h`` is the version that runs on the board, so it
-beats any note, screenshot or concept render - including the first table in
-``hardware/README.md``, which describes an older prototype board with an ILI9341 on
-different pins. Every display sketch includes ``panel.h``, and
-``tools\sync_panel_header.ps1`` - kept in the private development folder, not in this
-repository - copies the master into each lesson folder so a lesson folder always
-compiles on its own.
+**The board support library is the authority: ``SunFounder_NanoESP32_Extension``.**
+``https://github.com/sunfounder/arduino-nano-esp32-extension`` drives the panel, the camera and
+the card slot, and its header (``src/SunFounder_NanoESP32_Extension.h``) is the authoritative pin
+map, SPI clock, rotation table, colour order and inversion for the board that ships. It beats any
+note, screenshot, concept render or older pin table - including the first table in
+``hardware/README.md``, which describes an older prototype board with an ILI9341.
+
+``panel.h``, ``camera_setup.h`` and ``card_setup.h`` inside the lesson folders are
+**transitional mirrors** of that library. They exist so that a lesson folder still compiles on its
+own, and they are deleted as each chapter moves over to the library (chapter 3 first, chapter 5
+after it). When a mirror and the library disagree, the library is right and the mirror is what
+gets fixed.
+
+**A student-facing page never repeats the library's register values.** ``0xE8``, ``0xA0``,
+``10 MHz``, ``27 MHz``, ``invertDisplay()`` and the MADCTL discussion belong to the library header
+and to this file. A lesson says what the display *does* - "the panel setup decides orientation and
+colour order; do not call ``setRotation()`` afterwards" - never which byte it writes. A page that
+states a register value is a page that goes wrong with the next panel batch.
 
 The panel is a **2.4-inch module that plugs into the expansion board**, and the
 production screen is a custom board that plugs in the same way. So a lesson never
@@ -70,14 +80,11 @@ pins the module occupies**, each silkscreen name beside its Arduino number, so a
 can point at the board and find it.
 
 - **Controller: ST7789**, driven by **Adafruit_ST7789** (the Adafruit GFX + "Adafruit
-  ST7735 and ST7789" libraries), initialised as 240 x 320 with ``setRotation(1)`` for
-  landscape, 320 x 240. It is not an ILI9341 and not an ST7735.
-- **Pins occupied: ``D13`` = 13 (CS), ``A0`` = 17 (DC), ``A1`` = 18 (SCK), ``B0`` = 14
-  (MOSI).** ``RST`` has no pin at all: the board resets the panel through an RC network,
-  so the constructor gets ``-1``.
-- **``MADCTL`` is written by hand as ``0xE8``** (landscape, RGB order - the vendor tft_test default), after
-  ``invertDisplay(false)`` and at 10 MHz. ``0x60`` swaps red and blue. That single byte
-  is what looked like a broken panel for days, so do not "clean it up".
+  ST7735 and ST7789" libraries) and set up by the board support library, which holds the
+  orientation and the colour order of the shipped panel. It is not an ILI9341 and not an ST7735.
+- **Pins occupied, as the library header defines them: ``D13`` = 13 (CS), ``A0`` = 17 (DC),
+  ``A1`` = 18 (SCK), ``B0`` = 14 (MOSI).** ``RST`` has no pin at all: the board resets the panel
+  through an RC network, so the constructor gets ``-1``.
 - **The panel owns its own SPI instance** — ``SPIClass tftSPI(FSPI);``, MISO
   unconnected — which keeps the camera chapter's bus free.
 - ``A0`` and ``A1`` belong to the panel from the display chapter on, so no analog sensor
@@ -88,9 +95,17 @@ can point at the board and find it.
 ## Software Platform
 
 **Arduino IDE 2.x** with the Arduino-branded ``arduino:esp32`` board package 2.0.18, set up
-exactly as ``docs/source/get_start/software.rst`` describes. Two of those steps are
-settings rather than installs and the lessons assume both: *Tools > Pin Numbering > By
-Arduino pin* and *Tools > USB CDC On Boot > Enabled*.
+exactly as ``docs/source/get_start/first_run.rst`` describes. Two of those steps are
+settings rather than installs and the lessons assume both:
+
+- *Tools > Pin Numbering > By Arduino pin* stays on its default, so the pin names printed on
+  the board (``D2``, ``A0``) are what a sketch writes. ``BOARD_USES_HW_GPIO_NUMBERS`` must not
+  be defined.
+- *Tools > USB Mode* stays on *Normal mode (TinyUSB)*. This board has **no** *USB CDC On Boot*
+  menu: ``nano_nora.build.cdc_on_boot=1`` is set unconditionally in ``boards.txt``, so
+  ``Serial`` is the USB CDC port at boot in either USB mode. *Debug mode (Hardware CDC)* only
+  exchanges ``USBCDC`` (TinyUSB) for ``HWCDC`` (the chip's own USB-Serial-JTAG peripheral),
+  which is for hardware debugging, and it changes the port the board appears as.
 
 ## Course Structure
 
@@ -140,6 +155,22 @@ Introduction
 Inherited from the UNO Q AI Kit docs (unoq-ai-kit); see that repository's CLAUDE.md for the full rationale.
 
 - **Never** reference specific lesson numbers in text or READMEs — lesson order may change.
+- **The same applies to libraries.** A Get Started page says what a library *does*, never which
+  chapter or lesson uses it: "this lesson needs ``ArduinoJson``" belongs in that lesson's Setup
+  section, which is the only place allowed to decide that a library is needed. A table of "which
+  library for which chapter" is a table that goes wrong with the next reordering, and it also puts a
+  pile of names in front of a reader who has nothing to install yet.
+- **No internal part numbers in student-facing text.** ``ST0001`` is our SKU for the joystick and
+  ``O1107V10-B1`` is a board revision: neither is printed on the part, so a reader can neither look
+  it up nor order it, and the page reads like a catalogue. Write what the reader holds -
+  "joystick module", "the S8050", "the 103 thermistor". Generic designations that *are* printed on
+  the component stay, because a datasheet can be found by them: ``103``, ``S8050``, ``S8550``,
+  ``TA6586``, ``SW-520D``. SKUs and board revisions belong to the BOM and to ``hardware/README.md``.
+- **Never pass judgement on the kit's own parts.** Not "cheap", "low-cost", "poor quality".
+  When a part is imprecise, name the *reason* and the *size* - "each potentiometer has its own
+  mechanical tolerance, so an axis rests a few dozen counts from 2048" - and then give the reader
+  the correction to make. A tolerance is a fact the reader can act on; "cheap" is an opinion about
+  the product we sell, and it also tells the reader nothing about what to do.
 - **Never** use ASCII art (``├──``) for directory trees or flows — use RST nested lists and Mermaid (``.. mermaid::``) instead.
 - Wiring diagrams live in ``docs/source/img/wiring/``, referenced with absolute paths (``/img/wiring/wiring_*.png``). Lesson screenshots live in each module's own ``img/`` folder.
 - Modules that live on the expansion board (the TFT panel, the camera, the TF card slot) are never wired by the reader. Do not write "connect it", do not draw it: list **which pins the module occupies**, each silkscreen name beside its Arduino number, and say which pins are therefore no longer free.
@@ -337,10 +368,14 @@ that is what a Nano ESP32 owner already has. Version 2.0.18 does contain a ``gc2
 driver inside its prebuilt ``libesp32-camera.a``, so the new sensor works there too -
 the trap is the pixel format, not the driver.
 
-One library has to be added by hand: **``esp_new_jpeg``** (Espressif), installed
-from the Arduino Library Manager - it is published there under that name. It provides ``esp_jpeg_dec.h`` and
-``esp_jpeg_enc.h``, which the camera chapter uses to decode a preview and to encode a
-photo from the GC2145, which has no JPEG output of its own.
+The reader installs **one** library: **``SunFounder_NanoESP32_Extension``**, published in the
+Arduino Library Manager. Its ``depends`` field pulls **``esp_new_jpeg``** (Espressif),
+**Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library** with it, so all four arrive
+as a single install and a reader never fetches a dependency by hand. ``esp_new_jpeg`` provides
+``esp_jpeg_dec.h`` and ``esp_jpeg_enc.h``, which the camera path uses to decode a preview and to
+encode a photo from the GC2145, which has no JPEG output of its own. A reader who uses only the
+mirror headers still installs ``esp_new_jpeg`` directly, which is why
+``docs/source/get_start/first_run.rst`` names it as well.
 
 **Supporting both camera modules is the rule for every camera lesson.** The final
 vendor example (``Nano ESP32 扩展板 例程源码 RA18``, in the private ``reference\``

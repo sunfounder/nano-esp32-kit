@@ -4,10 +4,12 @@
 
 .. _mini_piano:
 
-09 Mini Piano
+10 Mini Piano
 =============
 
-Now the board sings. A **passive** buzzer has no oscillator of its own: it plays exactly the frequency you feed it, which means the board can play real notes. Three push buttons turn the kit into a small piano.
+Now the board sings. A **passive** buzzer has no oscillator of its own: it plays exactly the
+frequency you feed it, which means the board can play real notes. Three push buttons turn the kit
+into a small piano.
 
 In this lesson, you will learn to:
 
@@ -21,8 +23,6 @@ In this lesson, you will learn to:
 
 **What You Need**
 
-**What You Need**
-
 .. list-table::
     :widths: 30 20
     :header-rows: 1
@@ -30,9 +30,9 @@ In this lesson, you will learn to:
     *   - COMPONENT
         - PURCHASE LINK
 
-    *   - Arduino Nano ESP32
+    *   - Arduino Nano ESP32 + Nano ESP32 Expansion Board
         - \-
-    *   - Nano ESP32 Expansion Board
+    *   - :ref:`cpn_breadboard`
         - \-
     *   - :ref:`cpn_wires`
         - \-
@@ -45,13 +45,19 @@ In this lesson, you will learn to:
     *   - :ref:`cpn_button`
         - \-
 
+Three buttons, one 1 kohm resistor for the base of the transistor, and the **passive** buzzer.
+
 **Software Requirements**
 
-Same as in the first project of this chapter: **Arduino IDE 2.x**, the **Arduino ESP32 Boards** package, the board **Arduino Nano ESP32**, Serial Monitor at **115200 baud**.
+The one-time setup is described on :doc:`/get_start/first_run`: the Arduino IDE, the board
+package, the board **Arduino Nano ESP32** and the Serial Monitor at **115200 baud**. This project
+needs nothing beyond it, and no extra library.
 
 **Wiring**
 
-The passive buzzer is driven through the transistor exactly as in the previous project, and the three buttons are wired like the single button of the push button project: one leg to the pin, the other to ``GND``.
+The buzzer is driven through the transistor exactly as in the make-some-noise project; only the
+buzzer type is different. The three buttons are wired like the single button of the push button
+project: one leg to a pin, the other to ``GND``, and no resistors.
 
 .. list-table::
     :widths: 30 30 40
@@ -72,84 +78,126 @@ The passive buzzer is driven through the transistor exactly as in the previous p
     *   - ``D8``
         - 1 kohm resistor -> S8050 **base**
         - middle leg
-    *   - ``3V3``
-        - 10 kohm resistor x3, first leg of each
-        - one pull-up for every button pin
-    *   - 10 kohm resistor, second leg
-        - ``D5``, ``D6``, ``D7``
-        - same node as the button legs
     *   - ``D5``, ``D6``, ``D7``
         - one leg of each button
-        - a 10 kohm pull-up to ``3V3`` for every button, the internal pull-up is on as well
+        - one leg from each side of the button; no pull-up resistor
     *   - other leg of each button
         - ``GND``
         - all three buttons share the same GND
 
-.. The wiring diagram of this project is not drawn yet. When the picture is ready,
-.. save it as /img/wiring/wiring_piano.png and replace this comment with:
-..
 .. image:: /img/wiring/wiring_piano.png
     :width: 100%
     :align: center
+    :alt: Breadboard with three buttons, their resistors and a buzzer, wired to D5, D6, D7, D8 and GND
+
+.. note::
+
+    **Which buzzer.** This project needs the **passive** one — the buzzer with the exposed circuit
+    board on its back and no ``+`` marking. The sealed active buzzer of the make-some-noise project
+    cannot play a frequency; see the note in that project.
 
 2. Code
 -------
 
-#. Open ``09_mini_piano.ino`` (**File > Open**, folder ``01_basic/09_mini_piano``).
+#. Open ``10_mini_piano.ino`` (**File > Open**, folder ``01_basic/10_mini_piano``).
 #. Check the board and the port, then click **Upload**.
 #. Open the **Serial Monitor** at **115200 baud** and hold one button after the other.
 
-.. literalinclude:: ../_code/01_basic/09_mini_piano/09_mini_piano.ino
+.. note::
+
+    If the Nano sits on the expansion board, switch the expansion board **off** before the upload
+    and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
+    5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
+
+.. literalinclude:: ../_code/01_basic/10_mini_piano/10_mini_piano.ino
    :language: cpp
    :linenos:
 
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 1.5 s, D8 as output,
+                           D5, D6 and D7 as inputs with the internal pull-up,
+                           print the two prompt lines
+   loop      ->  scan D5, D6, D7       the first key that reads LOW wins, else "no key"
+             ->  different from the last key?
+                     none   ->  noTone(D8)                    prints "Silence"
+                     a key  ->  tone(D8, 523 / 659 / 784)     prints "Playing ..."
+             ->  wait 10 ms, scan again
+
 **How It Works**
 
-* The two buzzers of this kit look almost the same, but they behave differently. An **active** buzzer beeps as soon as it is powered; a **passive** buzzer is a small loudspeaker and needs an AC signal. ``tone(pin, frequency)`` creates that signal: it switches the pin on and off at the given frequency, and 523 times per second is the note C5.
-* ``tone()`` keeps running in the background, so the sketch does not have to switch the pin itself. ``noTone(pin)`` stops the sound.
-* The three buttons are read in a ``for`` loop. Instead of three separate variables, the sketch uses an array — ``BUTTON_PINS[3]`` — and a loop that walks through it. Adding a fourth key would mean adding one entry to each array and nothing else.
-* The note is only sent when the pressed button **changes**, exactly like the edge detection of the toggle switch project. Calling ``tone()`` on every pass of ``loop()`` would restart the note thousands of times per second and make it click.
-* ``currentNote`` is declared outside ``loop()`` because the sketch has to remember which note is playing right now. The value ``-1`` is used as "no button is pressed", a common trick for "nothing".
+* The two buzzers of this kit are almost the same size, so look at the **back**: the passive one has
+  an exposed circuit board, the active one is sealed. The passive one also has no ``+`` marking,
+  because it has no polarity. An **active** buzzer beeps as soon as it is powered; a **passive**
+  buzzer is a small loudspeaker and needs an AC signal. ``tone(pin, frequency)`` creates that signal:
+  it switches the pin on and off at the given frequency, and 523 times per second is the note C5.
+* ``tone()`` keeps running in the background, so the sketch does not have to switch the pin itself.
+  ``noTone(pin)`` stops the sound.
+* The three buttons are read in a ``for`` loop. Instead of three separate variables the sketch uses
+  arrays — ``BUTTON_PINS``, ``NOTE_FREQ``, ``NOTE_NAME`` — and a loop that walks through them with
+  the index ``i``. A fourth key would be one more entry in each of the three arrays, and nothing
+  else: the loops count ``NOTE_COUNT``, so no number is written out by hand.
+* The note is only sent when the pressed button **changes**, exactly like the edge detection of the
+  toggle switch project. Calling ``tone()`` on every pass of ``loop()`` would restart the note about
+  a hundred times per second — that is what the ``delay(10)`` allows — and restarting a tone is what
+  makes it click.
+* ``currentNote`` is declared outside ``loop()`` because the sketch has to remember which note is
+  playing right now. The value ``-1`` is used as "no button is pressed", a common trick for
+  "nothing".
+* When two buttons are held, the first one in the array wins, because the loop stops at the first
+  match it finds.
+
+**Expected result**
+
+.. code-block:: text
+
+   Mini Piano - hold a button to play a note
+   Button 1 = C5, Button 2 = E5, Button 3 = G5
+   Playing C5 (523 Hz)
+   Silence
+   Playing E5 (659 Hz)
+   Silence
+   Playing G5 (784 Hz)
+
+The first two lines come from ``setup()``. After that there is one line per change: the note starts,
+the monitor names it, and when you let go it says ``Silence``. Holding a key down prints nothing
+more — the note simply keeps playing, which is exactly the point of the sketch.
 
 3. Experiment
 -------------
 
-**Make it yours.** One value at a time, then upload again.
+**Vary one thing at a time.** Change one value, upload again, and listen.
 
 .. list-table::
-    :widths: 45 55
+    :widths: 44 56
     :header-rows: 1
 
     *   - Change this
         - What you will see
-    *   - press the buttons in order
-        - the notes play only when the pressed button changes - that is the whole sketch
-    *   - hold one button down
-        - one note, not a stutter: the level stays the same after the first frame
-    *   - press two buttons at once
-        - one wins, because the sketch picks the first match
-    *   - watch the Serial Monitor
-        - it names each note as it plays, so you can follow the tune
+    *   - ``NOTE_FREQ`` ``{ 523, 659, 784 }`` → ``{ 262, 330, 392 }``
+        - the same chord one octave lower: halving every frequency halves the notes
+    *   - ``NOTE_FREQ`` → ``{ 523, 587, 659 }``
+        - C5, D5 and E5 — press the keys in order and you have the start of a scale
+    *   - raise ``NOTE_COUNT`` to ``4``, and add ``D9`` to ``BUTTON_PINS``, ``1047`` to
+          ``NOTE_FREQ`` and ``"C6"`` to ``NOTE_NAME``
+        - a four-key piano, from four edits — the loops pick the new key up by themselves
+    *   - delete the ``if (pressed != currentNote)`` line
+        - the notes stutter and click while a key is held: the tone is restarted constantly
+    *   - swap two entries of ``BUTTON_PINS``
+        - the first two keys trade their notes, because the arrays no longer line up
+    *   - hold two keys at once
+        - one note only, and it is the one from the key that comes first in the array
 
+**Try it yourself.** No upload needed. Press the keys slowly and listen for the moment the tone
+stops: it ends when the monitor prints ``Silence``, not when your finger leaves the button — the
+sketch notices on its next scan, up to ten milliseconds later. Then hold a key and count: no new
+lines appear, no matter how long you hold it.
 
-.. list-table::
-    :widths: 45 55
-    :header-rows: 1
-
-    *   - Try this
-        - What happens
-    *   - Change ``NOTE_FREQ`` to ``{ 262, 330, 392 }``
-        - The same chord one octave lower
-    *   - Use ``{ 523, 587, 659 }``
-        - The first three notes of a scale, which sound like a melody when played in order
-    *   - Remove the ``if (pressed != currentNote)`` condition
-        - The notes start to stutter while a button is held
-    *   - Add a fourth button on ``D9`` with the frequency ``1047``
-        - A four-key piano, without changing any other line of the sketch
-    *   - Press two buttons at the same time
-        - Only the first one in the array is played, because the loop stops at the first pressed key
-
-**Challenge.** Add a "record" button: while it is held, every note that is played is stored together with how long it lasted. Then play the recorded melody back once when a second button is pressed.
+**Challenge.** Add a "record" button: while it is held, every note that is played is stored together
+with how long it lasted. Then play the recorded melody back once when a second button is pressed.
+You already know how to measure a duration and how to keep a value between passes of ``loop()``.
 
 4. Troubleshooting
 ------------------
@@ -157,7 +205,7 @@ The passive buzzer is driven through the transistor exactly as in the previous p
 **Only a click is heard instead of a note**
 
 * **Cause:** The **active** buzzer is still in the circuit. It has its own oscillator and cannot play a given frequency.
-* **Solution:** Swap in the passive buzzer from the kit. The two are marked in the component list; the passive one has no ``+`` marking.
+* **Solution:** Swap in the passive buzzer from the kit — the one with the exposed circuit board on its back and no ``+`` marking.
 
 **The note stutters while the button is held**
 
@@ -169,10 +217,20 @@ The passive buzzer is driven through the transistor exactly as in the previous p
 * **Cause:** The buttons are wired to the pins in a different order than the entries in ``BUTTON_PINS``.
 * **Solution:** Either move the wires or reorder ``BUTTON_PINS`` and the two note arrays — the three arrays always have to be in the same order.
 
+**The fourth key does nothing after I added it**
+
+* **Cause:** ``NOTE_COUNT`` is still ``3``, so the loops never look at the fourth entry.
+* **Solution:** Raise ``NOTE_COUNT`` to ``4``. It is the only number that says how many keys exist.
+
 **Two buttons pressed together give a strange note**
 
 * **Cause:** Both contacts close, so the sketch sees the first pressed key only — but a bouncing contact can briefly report the other key.
 * **Solution:** This is normal behaviour of a simple keyboard. The ``delay(10)`` at the end of ``loop()`` makes it rare enough to be unnoticed.
+
+**No sound at all, and nothing in the monitor either**
+
+* **Cause:** The transistor is in the wrong way round, so the buzzer gets no current — the same three legs as in the make-some-noise project.
+* **Solution:** Check the S8050: flat side facing you, left leg (with the arrow) to ``GND``, middle leg through the 1 kohm resistor to ``D8``, right leg to the buzzer.
 
 5. Summary
 ----------
@@ -181,7 +239,8 @@ Your kit can play music. A passive buzzer plus ``tone()`` is the basis for every
 
 * An active buzzer beeps by itself; a passive buzzer plays the frequency that ``tone()`` generates
 * Notes are nothing but frequencies — 523 Hz is C5, and doubling a frequency raises the note by one octave
-* Arrays plus a ``for`` loop keep three, four or eight keys manageable
+* Three parallel arrays plus a ``for`` loop keep three, four or eight keys manageable; the count lives in one constant
 * Starting a tone only when the pressed key changes avoids stuttering, the same edge detection you already used for the tilt switch
 
-The next project goes back to light, but with a knob: you will read a real analogue value from a potentiometer and use it to dim an LED.
+The next project goes back to light, but with a knob: you will read a real analogue value from a
+potentiometer and use it to dim an LED.

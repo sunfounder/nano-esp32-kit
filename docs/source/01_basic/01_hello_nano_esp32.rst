@@ -7,7 +7,14 @@
 01 Hello Nano ESP32
 ===================
 
-Just as printing *Hello, world!* is the first step in learning a programming language, making an LED light up is the first step in learning hardware. For this project you do not have to wire anything at all: the Nano ESP32 already carries two LEDs on the board, and they are enough to prove that your computer and your board are talking to each other.
+Just as printing *Hello, world!* is the first step in learning a programming language, making an LED
+light up is the first step in learning hardware. For this project you do not have to wire anything:
+the Nano ESP32 already carries two LEDs, and they are enough to show that a sketch you wrote is
+running on your board.
+
+Two LEDs are already on the board: a single **yellow LED**, and a small **RGB LED** — one package with
+three LEDs inside it, red, green and blue. This project uses all four of those lights, so you can watch
+the board work without connecting a single wire.
 
 In this lesson, you will learn to:
 
@@ -32,60 +39,118 @@ In this lesson, you will learn to:
         - \-
     *   - Nano ESP32 Expansion Board
         - \-
-    *   - :ref:`cpn_breadboard`
+    *   - USB-C data cable
         - \-
-    *   - :ref:`cpn_wires`
+    *   - A computer with the Arduino IDE installed
         - \-
 
-**Software Requirements**
+No wiring is needed for this project: the LEDs used here are already on the board.
 
-* **Arduino IDE 2.x** — download it from https://www.arduino.cc/en/software
-* The **Arduino ESP32 Boards** package, installed with **Tools > Board > Boards Manager**
-* Board selected: **Arduino Nano ESP32**
-* Serial Monitor speed: **115200 baud**
+.. figure:: img/board_overview.png
+    :width: 100%
+    :align: center
 
-**Wiring**
+    The board with the Nano ESP32 fitted, and the four controls this project uses.
 
-No wiring is needed for this project — the two LEDs used here are already on the board.
+**Before you start**
 
-.. The wiring diagram of this project is not drawn yet. When the picture is ready,
-.. save it as /img/wiring/wiring_hello_nano_esp32.png and replace this comment with:
-..
-.. .. image:: /img/wiring/wiring_hello_nano_esp32.png
-..     :width: 80%
-..     :align: center
+This project needs the one-time setup, and nothing else:
+
+#. :doc:`/get_start/first_run` — the Arduino IDE, the board package, the two Tools options and the
+   serial port.
+#. :doc:`/get_start/download_code` — the lesson code, and how to open a sketch from it.
 
 2. Code
 -------
 
-#. Plug the Nano ESP32 into your computer with a USB-C cable. The on-board LEDs light up as soon as the board is powered.
-#. Start the Arduino IDE and install the board package: open **Tools > Board > Boards Manager**, search for **Arduino ESP32 Boards** and install it.
-#. Select the board: **Tools > Board > Arduino ESP32 Boards > Arduino Nano ESP32**.
-#. Select the port of your board in **Tools > Port**.
-#. Open the sketch of this project: **File > Open**, then pick ``01_hello_nano_esp32.ino`` inside the ``01_basic/01_hello_nano_esp32`` folder of the code package.
-#. Click **Upload**. The IDE compiles the sketch, sends it to the board and resets the board.
-#. Open the **Serial Monitor** (the magnifier icon in the top right corner) and set it to **115200 baud**.
+A **sketch** is the program the board runs; every lesson of this course is one sketch.
+
+#. Open the sketch: **File > Open**, then
+   ``01_basic/01_hello_nano_esp32/01_hello_nano_esp32.ino`` in the code you downloaded.
+#. Click **Upload** — the arrow in the toolbar — and wait for **Done uploading**. If the Nano sits on
+   the expansion board, switch the expansion board off before the upload and on again afterwards,
+   then press **RESET**.
+#. Open the **Serial Monitor** (the magnifier icon, top right) and set the speed to **115200 baud**.
 
 .. literalinclude:: ../_code/01_basic/01_hello_nano_esp32/01_hello_nano_esp32.ino
    :language: cpp
    :linenos:
 
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 1.5 s, the three colours off,
+                           print the three intro lines
+   loop      ->  set all four LEDs, then "Red"                0.5 s
+             ->  set all four LEDs, then "Green"              0.5 s
+             ->  set all four LEDs, then "Blue"               0.5 s
+             ->  set all four LEDs, then "Yellow LED only"    0.5 s
+             ->  back to red
+
+.. figure:: img/leds_and_sequence.png
+    :width: 100%
+    :align: center
+
+    The two LEDs, the level that switches each one on, and the four steps of the loop.
+    The colours are what you watch on the board; the lines under them are what you read in
+    the Serial Monitor.
+
 **How It Works**
 
-* Every Arduino sketch has two functions. ``setup()`` runs **once** after the board starts or is reset, and ``loop()`` runs **again and again** until the board is switched off. Everything that has to happen only once — such as opening the Serial port or choosing the direction of a pin — belongs in ``setup()``.
-* ``Serial.begin(115200)`` opens the connection to the Serial Monitor. The number is the speed in bits per second; the Serial Monitor must be set to the same value, otherwise you see scrambled characters.
-* ``pinMode(pin, OUTPUT)`` tells the board that a pin will *drive* something. In this project the "something" is the yellow LED of the board.
-* ``digitalWrite(pin, HIGH)`` puts 3.3 V on a pin and ``digitalWrite(pin, LOW)`` puts 0 V on it. For the yellow LED, ``HIGH`` means on.
-* The RGB LED behaves the other way round: it is **active low**, so ``LOW`` switches a colour **on**. That is why the sketch starts by writing ``HIGH`` to all three colours — to make sure the LED is dark at the beginning.
+* Every Arduino sketch has two functions. ``setup()`` runs **once** after the board starts or is reset,
+  and ``loop()`` runs **again and again** until the board is switched off. Everything that has to happen
+  only once — such as opening the Serial port or choosing the direction of a pin — belongs in
+  ``setup()``.
+* ``delay(1500)`` at the top of ``setup()`` is there for the Serial Monitor: the USB connection needs a
+  moment before the first line can be sent. Without it the first line often disappears.
+* ``Serial.begin(115200)`` opens the connection to the Serial Monitor and declares a speed of 115200
+  bits per second. This board talks to the computer through its own USB port, so the number is mostly a
+  convention here — what matters is that the monitor is open and connected to this board.
+* ``pinMode(pin, OUTPUT)`` tells the board that a pin will *drive* something. The sketch sets this for
+  the yellow LED and for all three colour pins, so all four lights can be switched on and off.
+* ``digitalWrite(pin, HIGH)`` puts 3.3 V on a pin and ``digitalWrite(pin, LOW)`` puts 0 V on it. For the
+  yellow LED, ``HIGH`` means on.
+* The RGB LED behaves the other way round: it is **active low**, so ``LOW`` switches a colour **on**.
+  That is why the sketch starts by writing ``HIGH`` to all three colours — to make sure the LED is dark
+  at the beginning.
+* Every step writes **all four** LEDs before it prints, including the ones it leaves unchanged. A step
+  that changed only one LED would inherit whatever the step before it left behind, and then you could
+  not read a step on its own. Written out in full, each step is the same four lines: four
+  ``digitalWrite()`` calls, one ``Serial.println()``, one ``delay()``.
+* The print comes **after** the writes, so the line appears in the monitor at the moment the light
+  changes, and text and light stay together for the whole half second. Printing first would announce a
+  colour half a second before it appears.
+* The last step leaves the yellow LED on for its whole half second, and the loop then goes straight
+  back to red. There is no dark pause in between: one lit state follows the next.
 
-**One LED at a time.** Each step lights exactly one LED, and the Serial Monitor
-names it. The yellow LED gets its own turn at the end on purpose: it is ``LED_BUILTIN``,
-so that step is how you confirm which physical LED that name refers to.
+**One LED at a time, and one name to learn.** Each step of the loop lights exactly one light, and the
+Serial Monitor names it. The last step is the yellow LED on its own, and that step exists to explain a
+name: ``LED_BUILTIN``. The board package defines it for the one LED that every Arduino board has, so a
+sketch can blink "the board's LED" without knowing which pin it sits on. On this board that name is the
+yellow LED, which is why the last step is how you confirm which physical light the name refers to.
+
+**Expected result**
+
+.. code-block:: text
+
+   Hello Nano ESP32!
+   The on-board yellow LED is on pin D13
+   Watch the yellow LED and the RGB LED cycle through colours.
+   Red
+   Green
+   Blue
+   Yellow LED only
+   Red
+   ...
+
+The three lines above the first ``Red`` come from ``setup()`` and appear once. After that one line
+appears every half second, and the light on the board changes with it.
 
 3. Experiment
 -------------
 
-**Make it yours.** One value at a time, then upload again.
+**Make it yours.** Change one thing, then upload again.
 
 .. list-table::
     :widths: 45 55
@@ -93,64 +158,57 @@ so that step is how you confirm which physical LED that name refers to.
 
     *   - Change this
         - What you will see
-    *   - ``delay(500)`` in ``loop`` → ``100``
-        - the built-in LED blinks five times faster - the number is the only timing
-    *   - ``delay(500)`` → ``20``
-        - it blinks so fast it looks dim: your eye averages it
-    *   - ``delay(500)`` → ``2000``
-        - a slow heartbeat, and you can count the seconds
-    *   - change ``LED_BUILTIN`` → ``D2``
-        - the on-board LED stops and a pin in the header blinks instead
+    *   - every ``delay(500)`` in ``loop`` → ``100``
+        - the whole cycle runs five times faster
+    *   - every ``delay(500)`` → ``2000``
+        - one full cycle takes ten seconds, so you can count the steps
+    *   - ``LED_BUILTIN`` → ``D2``
+        - the yellow step disappears from the show: in this project nothing is wired to that pin yet
+    *   - add ``digitalWrite(LED_GREEN, LOW);`` after the ``LED_GREEN`` line of the red step
+        - red and green light up together, and the eye reads the result as yellow
+    *   - delete every ``delay(500)`` line
+        - the four names scroll past far too fast to follow and only a pale mix of colours is left: the
+          delays are what make the steps visible
 
-
-.. list-table::
-    :widths: 45 55
-    :header-rows: 1
-
-    *   - Try this
-        - What happens
-    *   - Change the ``delay(500)`` values to ``100``
-        - The colours cycle about five times faster
-    *   - Change the last ``delay(500)`` to ``2000``
-        - The yellow LED stays on for two seconds before the pattern starts again
-    *   - Add ``digitalWrite(LED_GREEN, LOW);`` next to ``digitalWrite(LED_RED, LOW);``
-        - Red and green light up together, which the eye sees as yellow
-    *   - Delete every ``delay()`` line
-        - The colour changes thousands of times per second, so you only see a pale mix
-
-**Challenge.** Write a pattern that shows your own favourite colour, then let the yellow LED blink three times at the end. Save your version before you change it back, so you can compare the two sketches.
+**Challenge.** Write a five-step pattern of your own — for example red, red and green together, green,
+blue, then all three colours at once. The Serial Monitor should name every step, as it does now. Save
+your version under a new file name before you change it back, so you can compare the two.
 
 4. Troubleshooting
 ------------------
 
-**The board does not show up under Tools > Port**
+**The board does not show up, or the upload fails**
 
-* **Cause:** The USB cable is a charge-only cable, or the board is in a state in which the USB port is busy.
-* **Solution:** Use the USB-C cable that came with the kit and try another USB port on your computer. If the board is still not found, **double-tap the reset button**: the board then starts in bootloader mode (the green LED pulses slowly) and appears in the port list again.
+* **Cause:** The one-time setup is incomplete, or the expansion board is switched on during the
+  upload.
+* **Solution:** Work through :doc:`/get_start/first_run` once — the port, the two Tools settings and the
+  expansion board switch are all covered there, together with the exact messages that come back.
 
 **Nothing appears in the Serial Monitor**
 
-* **Cause:** The Serial Monitor is set to a different speed than the sketch, or it was not open yet when the board was reset.
-* **Solution:** Set the Serial Monitor to **115200 baud** and press the reset button of the board. The messages of ``setup()`` are printed again from the beginning.
+* **Cause:** The wrong port is selected, or the monitor is set to another speed, or it was opened
+  while the board was still starting.
+* **Solution:** Check the port in **Tools > Port** and the speed in the monitor (115200), then press
+  the reset button. The three lines of ``setup()`` should appear, followed by the colour names of
+  ``loop()``.
 
-**The colours of the RGB LED look wrong — green and blue are swapped**
+**A single colour looks wrong — for example "green" shows as blue**
 
-* **Cause:** Boards of the first production batch were assembled with a different RGB LED that has the green and blue pins exchanged.
+* **Cause:** On some boards the green and blue channel of the RGB LED are exchanged.
 * **Solution:** Swap ``LED_GREEN`` and ``LED_BLUE`` in the sketch and upload it again.
-
-**The upload stops with an error about the port or about a "DFU device"**
-
-* **Cause:** Another program — the Serial Monitor of an earlier session, or a second IDE window — is using the port.
-* **Solution:** Close the Serial Monitor and other programs that use the port, then upload again. If the error stays, double-tap the reset button and start the upload while the green LED is pulsing.
 
 5. Summary
 ----------
 
-You have just programmed your first device! The board runs your sketch, and you can already watch it working in two ways: with your eyes on the LEDs, and with the Serial Monitor.
+You have just programmed your first device! The board runs your sketch, and you can already watch it
+working in two ways: with your eyes on the LEDs, and with the Serial Monitor.
 
 * A sketch is built from ``setup()``, which runs once, and ``loop()``, which repeats forever
 * ``pinMode()`` prepares a pin and ``digitalWrite()`` switches it on or off
-* The yellow LED is on ``D13`` and is active high; the RGB LED is active low
-* The Serial Monitor shows what the board is doing, which is how you will follow almost every project in this course
+* ``LED_BUILTIN`` is the name the board package gives the yellow LED of the board; the RGB LED is three
+  colours in one package, and it is **active low**
+* The Serial Monitor shows what the board is doing, which is how you will follow almost every project
+  in this course
 
-In the next project you will blink an LED that you wire yourself — the first step off the board and onto the breadboard.
+In the next project you will blink an LED that you wire yourself — the first step off the board and onto
+the breadboard.
