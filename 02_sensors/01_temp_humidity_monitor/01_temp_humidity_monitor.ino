@@ -38,8 +38,8 @@
       the sketch also computes the heat index.
 
   Compared with chapter 1's thermistor
-    thermistor          cheap, analog, needs the beta curve, needs calibration
-    DHT11 (this lesson) cheap, digital, +/- 2 C, also gives humidity, slow
+    thermistor          analog, needs the beta curve, needs calibration
+    DHT11 (this lesson) digital, +/- 2 C, also gives humidity, slow
 
   Serial : 115200 baud
   Board  : Arduino Nano ESP32
