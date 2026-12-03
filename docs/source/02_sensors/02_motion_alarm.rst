@@ -85,19 +85,18 @@ goes to ``D8`` through the transistor, exactly as in the alarm project of chapte
 
 .. note::
 
-    **Set the module before you test.** Hold it with the back towards you and the **two trimmers on
-    the near edge**, so you can turn them without reaching across the board; the three pins then run
-    away from you. In that view:
+    **Set the module before you test.** Turn the board over so you are looking at its back and the
+    **two trimmers are on the edge nearest you** — that way you can turn them without reaching across
+    the board, and the three pins run away from you. Left and right are the same as in the drawing on
+    :ref:`the PIR module page <cpn_pir>`; only its top and bottom are exchanged.
 
-    1. **delay** — the **right** trimmer, fully **anticlockwise**.
-    2. **distance** — the **left** trimmer, fully **anticlockwise**.
-    3. **jumper** — on the left-hand edge, the ``H`` pair, which is the one nearer the pins.
+    1. **delay** — the **left** trimmer, fully **anticlockwise**.
+    2. **distance** — the **right** trimmer, fully **anticlockwise**.
+    3. **jumper** — on the right-hand edge, the ``H`` pair: the two nearer the pins, away from you.
     4. a tube of paper over the sensor, so it only sees the spot in front of you.
 
-    Without the tube the module still covers metres and fires at doorways and radiators.
-    :ref:`The PIR module page <cpn_pir>` draws the same board turned the other way round, pins towards
-    you, so its left and right are mirrored — it also explains what the three settings do, and is worth
-    reading once the alarm works.
+    Without the tube the module still covers metres and fires at doorways and radiators. What the three
+    settings do is on the same component page, and it is worth reading once the alarm works.
 
 2. Code
 -------
