@@ -2,17 +2,19 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
+.. _automatic_night_light:
+
 02 Automatic Night Light
 ========================
 
-*You will make an LED switch itself on when the room gets dark, and stop it from
-flickering at dusk.*
+*You will make an LED switch itself on when the room gets dark, and stop it from flickering at
+dusk.*
 
 In this lesson, you will build:
 
-* read a photoresistor in a divider, the same way chapter 1 did with the thermistor
-* turn one number into an on/off decision, and make that decision stable
-* set two thresholds so the lamp switches on and off at different brightness
+* read the light sensor of chapter 1 and turn the number into an on/off decision
+* keep that decision stable with two thresholds instead of one
+* average a few ADC samples so a jittery reading cannot flip the lamp
 
 1. Setup
 --------
@@ -26,9 +28,7 @@ In this lesson, you will build:
     *   - COMPONENT
         - PURCHASE LINK
 
-    *   - Arduino Nano ESP32
-        - \-
-    *   - Nano ESP32 Expansion Board
+    *   - Arduino Nano ESP32 + Nano ESP32 Expansion Board
         - \-
     *   - :ref:`cpn_breadboard`
         - \-
@@ -38,108 +38,203 @@ In this lesson, you will build:
         - \-
     *   - :ref:`cpn_led`
         - \-
-    *   - :ref:`cpn_photoresistor`
+    *   - Phototransistor
         - \-
+
+The same **phototransistor** as in the light sensor project, with one **5.1 kohm** resistor. One LED
+and its 220 ohm resistor complete the circuit.
 
 **Software Requirements**
 
-No library is needed.
+No library is needed: the sketch uses ``analogRead()`` and ``digitalWrite()`` only.
 
 **Wiring**
 
-The photoresistor sits in a divider with a 10 kohm resistor and the junction goes
-to ``A0``. The LED goes to ``D2`` with its own 220 ohm resistor to ``GND``.
+The phototransistor is an **emitter follower**: short leg (collector) to ``3V3``, long leg (emitter) to
+``A0`` and on through the 5.1 kohm resistor to ``GND``. The LED goes to ``D2`` with its own 220 ohm
+resistor.
+
+.. list-table::
+    :widths: 30 26 44
+    :header-rows: 1
+
+    *   - From
+        - To
+        - Note
+    *   - ``3V3``
+        - phototransistor, **short** leg
+        - the collector
+    *   - phototransistor, **long** leg
+        - ``A0`` **and** the 5.1 kohm resistor
+        - the emitter; all three sit in the same row of holes
+    *   - other leg of the 5.1 kohm resistor
+        - a ``GND`` socket
+        - it turns the light-driven current into a voltage
+    *   - ``D2``
+        - 220 ohm resistor, then LED anode
+        - the LED chain of the earlier projects
+    *   - LED cathode
+        - a ``GND`` socket
+        - the short leg
+
+.. note::
+
+    **The part has a polarity.** Reversed, the phototransistor blocks and the reading sits at 0 in
+    every light — it is not damaged, it simply reports darkness forever. Short leg to ``3V3``.
 
 2. Code
 -------
 
+#. Open ``02_automatic_night_light.ino`` (**File > Open**, folder ``02_sensors/02_automatic_night_light``).
+#. Check the board and the port, then click **Upload**.
+#. Open the **Serial Monitor** at **115200 baud**, then cover the sensor with your hand.
 
-Open the sketch of this lesson, ``02_sensors/02_automatic_night_light/02_automatic_night_light.ino``, and
-upload it.
-**The sensor is the same idea as chapter 1.** Light changes a resistance, the
-divider turns that into a voltage, and the ADC turns the voltage into a number.
-Nothing new on the input side:
+.. note::
 
-**One threshold is enough, but two make it behave.** With a single threshold a lamp
-placed near a shadow flickers on and off as the light hovers around the value. Two
-thresholds, a little further apart, remove that:
+    If the Nano sits on the expansion board, switch the expansion board **off** before the upload
+    and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
+    5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
-The gap between the two is called *hysteresis*. It costs nothing and it is the
-difference between a demo and a device.
+**Program flow**
 
-**A little averaging helps the ADC.** Four samples, then the decision:
+.. code-block:: text
 
-The sketch of this lesson is listed below in full. Read it top to bottom once, then
-come back to the experiment.
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, D2 as output,
+                           print the two threshold lines
+   loop      ->  average four readings of A0        0 ... 4095, brighter is larger
+             ->  below DARK_LEVEL and the LED is off?      switch it on
+             ->  above DARK_LEVEL + HYSTERESIS and on?     switch it off
+             ->  print the reading and the LED state, wait 200 ms
+
+**The input side is unchanged.** The phototransistor converts light into a voltage and the ADC turns
+that voltage into a number, exactly as in the light sensor project. The direction is worth remembering
+when you tune the thresholds: **brighter is a larger number**, so darkness is the small end of the
+scale.
+
+**One threshold switches, two thresholds behave.** With a single value, a lamp near a shadow flickers:
+the reading crosses the threshold, the LED comes on, the light of the LED itself or a passing cloud
+pushes it back. Two thresholds, a little further apart, give the decision a **dead band** — the LED
+keeps its state until the reading has travelled a real distance:
+
+.. code-block:: cpp
+
+   if (!ledOn && light < DARK_LEVEL) {
+     ledOn = true;
+   } else if (ledOn && light > DARK_LEVEL + HYSTERESIS) {
+     ledOn = false;
+   }
+
+The gap between the two is called **hysteresis**. It costs nothing, it needs no extra part, and it is
+the difference between a demo and a device. The same idea appears in the smart fan project later in
+this chapter, and in the joystick's dead zone.
+
+**Four samples before the decision.** A single ADC reading jitters by a few counts, and a threshold
+sits exactly where that jitter matters. Averaging four readings costs about 8 ms and removes it:
+
+.. code-block:: cpp
+
+   int readLight() {
+     uint32_t sum = 0;
+     for (uint8_t i = 0; i < SAMPLES; i++) {
+       sum += analogRead(LIGHT_PIN);
+       delay(2);
+     }
+     return sum / SAMPLES;
+   }
+
+**The decision is a state, not a measurement.** ``ledOn`` is declared outside ``loop()`` because the
+sketch has to remember what the lamp is doing right now; the thresholds only say when to change it.
+That is the same pattern as the toggle switch and the electronic alarm.
 
 .. literalinclude:: ../_code/02_sensors/02_automatic_night_light/02_automatic_night_light.ino
    :language: cpp
    :linenos:
 
+**Expected result**
+
+.. code-block:: text
+
+   Automatic Night Light - cover the sensor to switch the LED on
+   threshold: LED on below 1500, off above 1700
+   light = 3120  LED off
+   light = 3095  LED off
+   light = 640  LED on
+   light = 655  LED on
+   light = 2880  LED off
+
+The two prompt lines come from ``setup()`` and print the thresholds the sketch is using. After that one
+line every 200 ms: the averaged reading, then the LED state. In a lit room the number is high and the
+LED is off; cover the sensor and it falls below 1500 and the LED comes on. The values are
+illustrative — the numbers that mean "dark" depend on your room, so measure them (see the experiment)
+and set ``DARK_LEVEL`` between the two.
+
 3. Experiment
 -------------
 
-**Make it yours.** One value at a time, then upload again.
+**Vary one thing at a time.** Change one value, upload again, and watch the monitor and the LED.
 
 .. list-table::
-    :widths: 45 55
+    :widths: 44 56
     :header-rows: 1
 
     *   - Change this
         - What you will see
-    *   - cup your hand over the light sensor
-        - the LED comes on: that is the whole idea in one move
+    *   - cup your hand over the sensor
+        - the number falls below 1500 and the LED comes on: the whole idea in one move
+    *   - shine a phone torch at it
+        - the number climbs well above 1700 and the LED goes off again
     *   - ``DARK_LEVEL`` ``1500`` → ``800``
-        - the LED needs a much darker room before it lights
+        - the room has to be much darker before the lamp lights
     *   - ``HYSTERESIS`` ``200`` → ``0``
-        - at the exact threshold the LED flickers: that number exists to stop it
-    *   - shine a phone torch at the sensor
-        - the LED goes off, then comes back when you move the torch away
+        - the LED chatters at the threshold — the dead band was doing real work
+    *   - ``HYSTERESIS`` ``200`` → ``1500``
+        - the LED comes on and then refuses to go off until the room is very bright
+    *   - ``SAMPLES`` ``4`` → ``1``
+        - the printed number jumps by tens of counts and the LED flickers near the threshold
+    *   - turn the phototransistor around
+        - the reading stays near 0 in every light: this part has a polarity
 
+**Try it yourself.** No upload needed. Read the number in three places — a bright windowsill, normal
+room light, and under a box — and write the three down. Then set ``DARK_LEVEL`` a little above the
+dark value and ``HYSTERESIS`` to about a tenth of the difference between dark and bright. That is a
+calibrated night light, and it is what a real product does in a dark corner of a factory.
 
-.. list-table::
-    :widths: 40 60
-    :header-rows: 1
-
-    *   - Try this
-        - What to watch for
-    *   - cover the sensor with your hand
-        - the number climbs, the lamp comes on
-    *   - shine a phone light at it
-        - the number drops, the lamp goes off — but only above ``LIGHT_OFF``
-    *   - hover your hand so the light sits between the two thresholds
-        - the lamp keeps its state: that is the whole point of hysteresis
-    *   - set both thresholds equal
-        - now it flickers, and you have reproduced the problem hysteresis solves
-
-**Challenge.** Add a second LED and make the lamp fade in over two seconds instead
-of switching: replace ``digitalWrite`` with a small loop of ``analogWrite`` values.
+**Challenge.** Make the lamp fade instead of switching: replace the ``digitalWrite()`` with
+``analogWrite()`` and ramp the value from 0 to 255 over about a second, starting from the moment the
+threshold is crossed. You already know both halves — PWM from chapter 1, and a state that remembers
+where the ramp is.
 
 4. Troubleshooting
 ------------------
 
-**The lamp never switches, although the numbers change.**
- * *Cause:* the thresholds are on the wrong side of the readings.
- * *Solution:* print the raw value in light and in shadow first; in this divider
-   bright light gives the smaller number.
+**The lamp never switches, although the numbers change**
 
-**The lamp switches on and off at almost the same brightness.**
- * *Cause:* the two thresholds are too close, or both were left equal.
- * *Solution:* keep them a few hundred counts apart — the difference between
-   ``DARK_ON`` and ``LIGHT_OFF`` above.
+* **Cause:** The thresholds are on the wrong side of the readings, or ``light`` never reaches them because the emitter leg is not connected.
+* **Solution:** Print the raw values in light and in shadow first. In this circuit brighter is a **larger** number, so ``DARK_LEVEL`` belongs near the small end.
 
-**The readings jump by hundreds between samples.**
- * *Cause:* a bare ADC sample with a long wire.
- * *Solution:* keep the averaging loop, keep the wires short, and stay away from the
-   motor and pump lessons while measuring light.
+**The lamp switches on and off at almost the same brightness**
+
+* **Cause:** ``HYSTERESIS`` is 0, or the two thresholds ended up equal.
+* **Solution:** Keep them a few hundred counts apart. ``DARK_LEVEL + HYSTERESIS`` is the value at which the lamp goes off again.
+
+**The reading sits near 0 in every light**
+
+* **Cause:** The phototransistor is in the wrong way round, so it blocks instead of conducting.
+* **Solution:** Short leg to ``3V3``, long leg to ``A0``. Nothing is damaged; turn it around and the numbers come back.
+
+**The readings jump by hundreds between samples**
+
+* **Cause:** The ADC is noisy: a long wire, or a breadboard row that only holds by friction.
+* **Solution:** Keep the averaging loop, keep the wires short, and stay away from the motor and pump lessons while you measure light.
 
 5. Summary
 ----------
 
-* A photoresistor needs a divider, just like the thermistor: the ADC never sees a
-  resistance directly.
-* One threshold makes a switch; two thresholds make a device that behaves.
-* Hysteresis is the cheapest robustness trick in this whole chapter.
+* The phototransistor turns light into a current, the resistor turns that current into a voltage, and the ADC turns the voltage into a number
+* Brighter is a larger number in this circuit, which decides which side the thresholds belong on
+* One threshold makes a switch; two thresholds with a dead band make a device that behaves
+* Hysteresis costs nothing and removes the flicker a single threshold always has
+* Averaging a few ADC samples is cheaper than adding parts
 
-Next you will apply the same threshold thinking to a sensor that reports *motion*
-rather than light — and to the problem of a trigger that repeats too often.
+Next you apply the same threshold thinking to a sensor that reports *motion* rather than light — and to
+the problem of a trigger that repeats too often.
