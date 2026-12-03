@@ -19,8 +19,8 @@ printing into the Serial Monitor.
   version notes that save a failed build.
 
 Nothing in the first chapter needs anything else. The board itself, the expansion board and every
-part in the kit are described on :doc:`/component` — read that page when a project asks about a pin
-or a socket, not before.
+part in the kit are described on :doc:`/component`; open that page when a project asks about a pin
+or a socket.
 
 .. toctree::
     :maxdepth: 1

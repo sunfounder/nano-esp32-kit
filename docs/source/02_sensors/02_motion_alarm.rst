@@ -224,7 +224,7 @@ piece of glass does. That is why a PIR behind a window is useless, and why the t
 both ends.
 
 Once the alarm behaves, :ref:`the PIR module page <cpn_pir>` explains what the three settings do and how
-``H`` differs from ``L`` — worth reading then, not before.
+``H`` differs from ``L``.
 
 **Challenge.** Add a second stage: if two alarms happen within a minute, make the third one four times
 as long. That is an alarm that escalates, and it needs nothing more than a counter and one comparison.
