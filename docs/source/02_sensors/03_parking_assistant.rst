@@ -10,10 +10,12 @@
 *You will measure distance with an ultrasonic sensor and make the beeping speed up as your hand gets
 closer.*
 
-Every sensor so far reported a property of the air or of the light. This one measures **distance**, and
-it does it the way a bat does: it shouts and times the echo. The interesting part is not the sensor —
-it is that one number drives four different behaviours, and the beeping keeps its rhythm while the
-sketch keeps measuring.
+Every sensor so far reported a property of the air or of the light. This one measures **distance**, the
+way a bat does: it shouts and times the echo.
+
+The reading is the easy half. What the lesson builds is the reaction to it: the distance selects one of
+four bands, each with its own word and its own beep rate, and the buzzer never stops the sketch from
+measuring the next one.
 
 In this lesson, you will build:
 
