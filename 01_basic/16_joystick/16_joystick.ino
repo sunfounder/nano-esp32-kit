@@ -4,7 +4,7 @@
 
   Components
     - Arduino Nano ESP32 on the expansion board
-    - joystick module ST0001 with its cap
+    - joystick module with its cap
 
   Wiring
     VCC -> 3V3     GND -> GND
