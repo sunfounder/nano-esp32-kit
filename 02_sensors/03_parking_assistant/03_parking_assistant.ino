@@ -2,8 +2,8 @@
   Parking Assistant
   SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
 
-  Components : HC-SR04 ultrasonic x1, active buzzer x1, red LED x1 + 220 ohm
-  Wiring     : HC-SR04 VCC -> 3V3   GND -> GND   TRIG -> D9   ECHO -> D10
+  Components : ultrasonic distance module x1, active buzzer x1, red LED x1 + 220 ohm
+  Wiring     : module VCC -> 3V3   GND -> GND   TRIG -> D9   ECHO -> D10
                buzzer + -> D8 (through an S8050 transistor if yours draws > 20 mA)
                LED anode -> D6 with 220 ohm, cathode -> GND
 
