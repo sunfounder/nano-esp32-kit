@@ -129,8 +129,10 @@ The gap between the two is called **hysteresis**. It costs nothing, it needs no 
 the difference between a demo and a device. The same idea appears in the smart fan project later in
 this chapter, and in the joystick's dead zone.
 
-**Four samples before the decision.** A single ADC reading jitters by a few counts, and a threshold
-sits exactly where that jitter matters. Averaging four readings costs about 8 ms and removes it:
+**The reading is averaged, as before.** A threshold sits exactly where the ADC jitter is worst, so the
+dimmer project's averaging comes back — four readings instead of eight, because the decision only needs
+the number to be steady, not to be fast. It is worth pulling into a function of its own, so that
+``loop()`` reads like the decision it is:
 
 .. code-block:: cpp
 
@@ -143,9 +145,9 @@ sits exactly where that jitter matters. Averaging four readings costs about 8 ms
      return sum / SAMPLES;
    }
 
-**The decision is a state, not a measurement.** ``ledOn`` is declared outside ``loop()`` because the
-sketch has to remember what the lamp is doing right now; the thresholds only say when to change it.
-That is the same pattern as the toggle switch and the electronic alarm.
+**Nothing else is new.** ``ledOn`` lives outside ``loop()`` for the same reason ``ledState`` did in the
+toggle switch and ``alarmOn`` did in the alarm: a device has to remember what it is doing. The
+thresholds only decide when that state changes.
 
 .. literalinclude:: ../_code/02_sensors/02_automatic_night_light/02_automatic_night_light.ino
    :language: cpp
