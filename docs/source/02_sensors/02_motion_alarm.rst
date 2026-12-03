@@ -93,7 +93,7 @@ goes to ``D8`` through the transistor, exactly as in the alarm project of chapte
     2. **distance** — the **right** trimmer, fully **anticlockwise**.
     3. **jumper** — on the right-hand edge, the ``H`` pair: the two nearer the pins, away from you.
 
-.. note::
+.. tip::
 
     **Narrow what it sees before you listen to it.** A PIR lying flat on the desk covers the whole room,
     **including you** — it triggers every time you move in your chair, and the sketch takes the blame for
