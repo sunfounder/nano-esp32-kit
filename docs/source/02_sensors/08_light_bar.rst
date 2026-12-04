@@ -85,13 +85,14 @@ every library the course uses.
 
 .. note::
 
-    **Three wires, not four.** The bar's pixels are chained: data goes into the first one, and each
-    pixel passes the rest of the message on after lighting itself. That is why one pin is enough for
-    eight LEDs, and why a broken pixel takes the ones behind it down with it.
+    **One data wire is enough, and a longer bar is the same wire.** The pixels are chained: data goes
+    into the first one, and each passes the rest of the message on after lighting itself. That is also
+    why a break in the middle leaves the pixels behind it dark.
 
-    **Current.** Eight white pixels at full brightness draw roughly half an amp. The sketch stays at a
-    brightness of 80, which keeps the whole bar around 150 mA — comfortable for USB. A lit bar that
-    makes the board reset is asking for more current than the 3.3 V regulator can give.
+    **What limits the length is current.** Every pixel adds its own draw, so eight of them at full
+    brightness already ask for about half an amp. The sketch runs at a brightness of 80, which keeps
+    this bar near 150 mA — fine on USB. A considerably longer bar needs its own supply instead of the
+    board's 3.3 V.
 
 2. Code
 -------
