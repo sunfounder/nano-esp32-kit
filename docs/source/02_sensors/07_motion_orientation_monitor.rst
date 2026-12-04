@@ -53,10 +53,6 @@ one plug into the module and the other into the **4-pin socket on the expansion 
 camera connector**. The plug housing is shaped, so it only goes in one way round; push it straight in
 until it sits flush with the socket.
 
-There is **no click** when it seats, so do not listen for one: look at the gap instead. A plug that is
-half out leaves a visible gap and loses contact when the cable is moved, which is exactly the kind of
-fault that comes and goes mid-lesson.
-
 .. list-table::
     :widths: 22 22 56
     :header-rows: 1
@@ -80,14 +76,7 @@ fault that comes and goes mid-lesson.
 .. note::
 
     **Two pins are now taken, and they are not the analog ones.** The socket is the board's **Qwiic**
-    connector, wired to ``D2`` (SDA) and ``D3`` (SCL) — the same bus the camera uses to control its own
-    sensor. ``A4`` and ``A5`` are a *different* I²C bus on this board, which is why a sketch that opens
-    the wrong pair finds nothing: the scan runs, the module stays silent, and every chip reports itself
-    missing.
-
-    **The cable is 20 cm, and that matters for the experiment.** The accelerometer reports how **the
-    module** lies, not how the board lies: hold the module in your hand and it answers about your hand.
-    Lay the module down and it answers about the desk.
+    connector: ``D2`` is SDA and ``D3`` is SCL, the same bus the camera uses for its own sensor.
 
 2. Code
 -------
@@ -325,8 +314,7 @@ its edge.
 * The accelerometer describes orientation, the gyroscope describes motion; the two answers are different and both are useful
 * A threshold turns raw axes into a word — and the threshold must match the unit the library chose
 * ``get_accel()`` returns m/s² while the thresholds are written in g; one helper keeps them honest
-* The module's bus owns ``D2`` and ``D3``; ``A4``/``A5`` are a different I²C bus on this board
-* A 20 cm cable means the numbers describe the *module*, wherever you point it
+* The module's bus takes ``D2`` and ``D3``, so plan the other sensors around them
 
 That is the end of the sensor chapter: every part of the kit that measures something has now been read
 once. Next the board gets a face — the 2.4-inch TFT panel, where these readings stop being numbers in
