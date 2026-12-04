@@ -118,11 +118,29 @@ module is still:
 
 .. code-block:: cpp
 
-   Vector3f accel = imu.get_accel();      // in g
-   Vector3f gyro  = imu.get_gyro();       // in deg/s
+   Vector3f accel = inG(imu.get_accel());   // the library gives m/s^2
+   Vector3f gyro  = imu.get_gyro();         // already deg/s
    float    speed = vectorLength(gyro);
 
-**Turning the raw values into a word.** A module lying flat has its acceleration on the z axis, near
+**The unit is part of the interface.** ``get_accel()`` does not return g: the library multiplies
+the raw value by 9.80665 and hands back **m/s²**, while ``get_gyro()`` is already in deg/s. The
+sketch converts once, in one small helper, and every threshold in the file is then written for g:
+
+.. code-block:: cpp
+
+   Vector3f inG(Vector3f a) {
+     const float G = 9.80665f;
+     a.x /= G;
+     a.y /= G;
+     a.z /= G;
+     return a;
+   }
+
+This is worth seeing once, because the mistake is invisible: a threshold of 0.85 written for g but
+compared against m/s² is satisfied by *every* value, so the orientation word would always answer
+``flat, top side up`` — and a module lying on its side would still print it.
+
+**Turning the values into a word.** A module lying flat has its acceleration on the z axis, near
 ±1 g. One standing on an edge has it on x or y. Four cases and a fallback are enough:
 
 .. code-block:: cpp
@@ -137,9 +155,10 @@ module is still:
 The threshold is 0.85 g rather than 1.0 g because real sensors are never exact, and because a module
 lying on a slightly uneven desk is still "flat".
 
-**Reading on a rhythm.** Once every 500 ms is plenty for a monitor and keeps the Serial Monitor
-readable. The sketch also checks that the motion sensor answered, because a module that is not talking
-should say so once instead of printing nonsense forever:
+**Reading on a rhythm, and checking the answer.** Once every 500 ms is plenty for a monitor.
+``read()`` returns a ``bool``, and a failed transaction leaves the previous values in place — so the
+sketch checks the result before it prints anything, and says so instead of repeating old numbers as
+if they were new:
 
 .. code-block:: cpp
 
@@ -215,17 +234,31 @@ its edge.
 4. Troubleshooting
 ------------------
 
-**Three ``[Warning]`` lines appear, then ``nothing found on the bus``**
+**Three [Warning] lines appear, then nothing found on the bus**
 
 * **Cause:** The library scanned the bus and found no chip at all — usually because the sketch opened the wrong pin pair, or because the cable is not seated. ``begin()`` returns ``true`` even then, so the warnings come from the library and the verdict from the sketch.
 * **Solution:** Check the two pins first: this socket is ``D2``/``D3``, **not** ``A4``/``A5``. Then push both plugs in until they click, and check that the board end sits in the Qwiic socket beside the camera connector, not in the camera socket itself.
 
-**Only one or two of the three ``[Warning]`` lines appear**
+**Only one or two of the three [Warning] lines appear**
 
 * **Cause:** The bus works and some chips answer, so the wiring and the pins are right — one sensor inside the module is not responding.
 * **Solution:** Unplug and reseat the cable once. If the same warning persists, it is a module fault rather than a wiring one, and the module needs replacing.
 
-**The orientation word flickers between two answers while the module sits still**
+**The monitor prints `[Error] Length error on register ... reads 0` in bursts**
+
+* **Cause:** An I²C transaction failed: the library retried it a few times, gave up, and printed
+  ``Failed to read all data``. Several chips failing at once means the *bus*, not a chip — usually a
+  connector that is not quite seated, or supply wires moving next to the signal wires.
+* **Solution:** Reseat both ends of the ribbon cable, keep the cable away from the motor and pump
+  wires, and check that the module's 3V3 is steady. The values printed in that cycle are the previous
+  ones: the sketch now says ``read failed`` instead of repeating them.
+
+**The orientation word is always flat, top side up**
+
+* **Cause:** The acceleration is being compared with a threshold written for g while the library
+  returns m/s² — then every value passes the first test.
+* **Solution:** Keep the ``inG()`` conversion. As a quick check, a module lying flat prints about
+  ``z +0.99``; if it prints ``z +9.8``, the conversion is missing.
 
 * **Cause:** The reading sits right at the 0.85 g threshold.
 * **Solution:** That is a property of a single threshold, not a bug: let the module settle on a flat surface, or raise the threshold slightly in ``orientationText()``.
@@ -245,7 +278,8 @@ its edge.
 
 * One keyed cable and one library open a module that reports several measurements at once
 * The accelerometer describes orientation, the gyroscope describes motion; the two answers are different and both are useful
-* A threshold turns raw axes into a word, and 0.85 g is a threshold chosen for real sensors, not for physics
+* A threshold turns raw axes into a word — and the threshold must match the unit the library chose
+* ``get_accel()`` returns m/s² while the thresholds are written in g; one helper keeps them honest
 * The module's bus owns ``D2`` and ``D3``; ``A4``/``A5`` are a different I²C bus on this board
 * A 20 cm cable means the numbers describe the *module*, wherever you point it
 
