@@ -35,8 +35,12 @@
 const uint8_t I2C_SDA = D2;
 const uint8_t I2C_SCL = D3;
 
-const unsigned long INTERVAL = 500;    // ms between two readings
-const float SHAKE_LIMIT = 120.0;       // deg/s that counts as "being moved"
+const unsigned long INTERVAL = 500;       // ms between two readings
+const unsigned long RETRY_PERIOD = 5000;   // ms between attempts once the bus fails
+const float SHAKE_LIMIT = 120.0;           // deg/s that counts as "being moved"
+
+uint16_t busErrors = 0;        // failed transactions since power-up
+uint8_t  busErrorStreak = 0;   // consecutive failures, drives the backoff
 
 // optional calibration, written by the library's calibration sketch
 #if __has_include("calibration_data.h")
@@ -79,20 +83,29 @@ void setup() {
 }
 
 void loop() {
-  if (millis() - lastRead < INTERVAL) return;
+  const unsigned long period = busErrorStreak ? RETRY_PERIOD : INTERVAL;
+  if (millis() - lastRead < period) return;
   lastRead = millis();
 
-  // read() returns false when a transaction failed; without this check the
-  // sketch would print the previous values as if they were new ones.
-  if (!imu.read()) {
-    Serial.println("read failed - the last values are kept, not reprinted");
+  // The library prints one line per retry, five times per register, so a dead
+  // bus buries the readings. Report once, then retry slowly and try to unstick
+  // the bus instead of hammering it.
+  if (!readMotion()) {
+    busErrors++;
+    busErrorStreak++;
+    if (busErrorStreak == 1) {
+      Serial.println();
+      Serial.printf("[bus] no answer - retrying every %lu s until it recovers\n",
+                    RETRY_PERIOD / 1000);
+    }
+    if (busErrorStreak % 3 == 0) busRecover();
     return;
   }
-  if (!imu.is_motion_sensor_found()) {
-    Serial.println("the motion sensor does not answer");
-    return;
+  if (busErrorStreak) {
+    Serial.printf("[bus] recovered after %u failed attempts (%u in total)\n",
+                  busErrorStreak, busErrors);
+    busErrorStreak = 0;
   }
-
   Vector3f accel = inG(imu.get_accel());   // the library gives m/s^2
   Vector3f gyro  = imu.get_gyro();         // already deg/s
   float    speed = vectorLength(gyro);
@@ -110,6 +123,37 @@ void loop() {
 }
 
 // ------------------------------------------------------------------ helpers
+
+// imu.read() reads the motion sensor, the magnetometer and the barometer. This
+// lesson needs only the motion sensor, and a failing bus answers three times
+// slower than it has to - so it is read on its own.
+bool readMotion() {
+  if (imu.motion_sensor == nullptr) return false;
+  return imu.motion_sensor->read();      // accel, gyro and temperature
+}
+
+// A slave can be left mid-byte holding SDA low, and then every transaction
+// fails until it is clocked out. Nine clock pulses plus a STOP release it.
+void busRecover() {
+  Wire.end();
+  pinMode(I2C_SCL, OUTPUT);
+  pinMode(I2C_SDA, INPUT_PULLUP);
+  for (uint8_t i = 0; i < 9; i++) {
+    digitalWrite(I2C_SCL, LOW);
+    delayMicroseconds(5);
+    digitalWrite(I2C_SCL, HIGH);
+    delayMicroseconds(5);
+  }
+  pinMode(I2C_SDA, OUTPUT);              // STOP: SDA low, SCL high, SDA high
+  digitalWrite(I2C_SDA, LOW);
+  delayMicroseconds(5);
+  digitalWrite(I2C_SCL, HIGH);
+  delayMicroseconds(5);
+  digitalWrite(I2C_SDA, HIGH);
+  delayMicroseconds(5);
+  Wire.begin(I2C_SDA, I2C_SCL);
+  Wire.setClock(100000);
+}
 
 // The library returns acceleration in m/s^2 (it multiplies by 9.80665). Every
 // threshold in this sketch is written for g, so convert once, here.
