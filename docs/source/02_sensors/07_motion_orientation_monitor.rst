@@ -73,11 +73,6 @@ until it sits flush with the socket.
         - ``SCL``
         - ``D3`` — the clock line of the same bus
 
-.. note::
-
-    **D2 and D3 are now in use.** The analog pins stay free, which is where the rest of the
-    chapter puts its sensors.
-
 2. Code
 -------
 
