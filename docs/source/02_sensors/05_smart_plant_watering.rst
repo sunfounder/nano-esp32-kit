@@ -59,8 +59,19 @@ The sensor keeps the pin it had: ``A3``, ``3V3`` and ``GND``. The driver takes i
 pins, its own supply from ``5V`` because a pump needs more than 3.3 V, and the pump hangs between its
 two outputs.
 
-The chip straddles the centre channel of the breadboard, so pins 1 to 4 are on one side and 5 to 8 on
-the other. The pinout drawing is on :ref:`the TA6586 page <cpn_ta6586>`.
+The chip straddles the centre channel of the breadboard: pins 1 to 4 along one side, 5 to 8 along the
+other, and **pin 1 is the corner next to the notch**. The drawing below carries the pin numbers, because
+they are the only thing that cannot be read off a list:
+
+.. figure:: img/schematic_watering.png
+   :width: 100%
+   :align: center
+   :alt: Schematic of the TA6586 with pin 1 next to the notch: pin 1 BI to D10, pin 2 FI to D9,
+         pin 3 GND, pin 4 VCC to 5V, pins 8 and 7 joined as one output to the pump, pins 6 and 5
+         joined as the other, and the soil sensor's red, black and yellow wires to 3V3, GND and A3
+
+   The TA6586 in its own pin order, with the pump between the two output nodes and the soil sensor on
+   ``A3``. Both output pins of each side are the same node, so they are joined here.
 
 .. list-table::
     :widths: 26 26 48
