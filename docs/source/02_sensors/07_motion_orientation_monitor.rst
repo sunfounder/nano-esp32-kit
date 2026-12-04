@@ -68,16 +68,18 @@ upside down.
         - shared ground
     *   - one
         - ``SDA``
-        - ``A4`` — the data line of the I²C bus
+        - ``D2`` — the data line of the I²C bus
     *   - one
         - ``SCL``
-        - ``A5`` — the clock line of the same bus
+        - ``D3`` — the clock line of the same bus
 
 .. note::
 
-    **Two pins are now taken.** ``A4`` and ``A5`` carry the bus for this module, so they are no longer
-    free analogue inputs for the rest of the lesson. Any sensor added alongside the IMU goes to ``A0``
-    to ``A3``.
+    **Two pins are now taken, and they are not the analog ones.** The socket is the board's **Qwiic**
+    connector, wired to ``D2`` (SDA) and ``D3`` (SCL) — the same bus the camera uses to control its own
+    sensor. ``A4`` and ``A5`` are a *different* I²C bus on this board, which is why a sketch that opens
+    the wrong pair finds nothing: the scan runs, the module stays silent, and every chip reports itself
+    missing.
 
     **The cable is 20 cm, and that matters for the experiment.** The accelerometer reports how **the
     module** lies, not how the board lies: hold the module in your hand and it answers about your hand.
@@ -101,7 +103,7 @@ upside down.
 
 .. code-block:: text
 
-   power on  ->  setup():  serial at 115200 baud, start the I²C bus on A4/A5,
+   power on  ->  setup():  serial at 115200 baud, start the I²C bus on D2/D3,
                            imu.begin(); if it fails, print the hint and stop
                            print whether a calibration file was found
    loop      ->  once every 500 ms: imu.read()
@@ -141,9 +143,11 @@ should say so once instead of printing nonsense forever:
 
 .. code-block:: cpp
 
-   imu.read();
+   // begin() prints a warning per chip it cannot find, and still returns true -
+   // so the sketch asks what was actually found before it trusts any reading.
+   imu.begin();
    if (!imu.is_motion_sensor_found()) {
-     Serial.println("the motion sensor does not answer");
+     Serial.println("nothing found on the bus - is the cable in the Qwiic socket?");
      return;
    }
 
@@ -211,15 +215,15 @@ its edge.
 4. Troubleshooting
 ------------------
 
-**The Serial Monitor prints the IMU does not answer - check 3V3, GND, SDA on A4, SCL on A5**
+**Three ``[Warning]`` lines appear, then ``nothing found on the bus``**
 
-* **Cause:** The cable is not fully seated, is in the wrong socket, or the module has no supply.
-* **Solution:** Push both plugs in until they click, and check that the board end is in the socket beside the camera connector — not in the camera socket itself. The plugs are keyed, so a plug that goes in easily is in the right way; one that resists is upside down.
+* **Cause:** The library scanned the bus and found no chip at all — usually because the sketch opened the wrong pin pair, or because the cable is not seated. ``begin()`` returns ``true`` even then, so the warnings come from the library and the verdict from the sketch.
+* **Solution:** Check the two pins first: this socket is ``D2``/``D3``, **not** ``A4``/``A5``. Then push both plugs in until they click, and check that the board end sits in the Qwiic socket beside the camera connector, not in the camera socket itself.
 
-**It prints the motion sensor does not answer instead**
+**Only one or two of the three ``[Warning]`` lines appear**
 
-* **Cause:** The bus works — ``begin()`` succeeded — but the motion sensor inside the module does not answer.
-* **Solution:** This is a module fault, not a wiring one. Unplug and reseat the cable once; if it persists, the module needs replacing.
+* **Cause:** The bus works and some chips answer, so the wiring and the pins are right — one sensor inside the module is not responding.
+* **Solution:** Unplug and reseat the cable once. If the same warning persists, it is a module fault rather than a wiring one, and the module needs replacing.
 
 **The orientation word flickers between two answers while the module sits still**
 
@@ -233,8 +237,8 @@ its edge.
 
 **The readings are wrong as soon as I add another sensor**
 
-* **Cause:** Something else was put on ``A4`` or ``A5``, which this module's bus occupies.
-* **Solution:** Move that sensor to ``A0`` to ``A3``. The bus needs those two pins to itself.
+* **Cause:** Something else was put on ``D2`` or ``D3``, which this socket's bus occupies — and those two are also the camera's control pins.
+* **Solution:** Move that sensor to ``A0`` to ``A3``. The Qwiic bus needs ``D2``/``D3`` to itself, and the camera needs them too whenever a camera lesson runs.
 
 5. Summary
 ----------
@@ -242,7 +246,7 @@ its edge.
 * One keyed cable and one library open a module that reports several measurements at once
 * The accelerometer describes orientation, the gyroscope describes motion; the two answers are different and both are useful
 * A threshold turns raw axes into a word, and 0.85 g is a threshold chosen for real sensors, not for physics
-* The module's bus owns ``A4`` and ``A5``; anything else you add goes to ``A0`` to ``A3``
+* The module's bus owns ``D2`` and ``D3``; ``A4``/``A5`` are a different I²C bus on this board
 * A 20 cm cable means the numbers describe the *module*, wherever you point it
 
 That is the end of the sensor chapter: every part of the kit that measures something has now been read
