@@ -155,10 +155,7 @@ void busRecover() {
 
 // The library returns acceleration in m/s^2 (it multiplies by 9.80665). Every
 // threshold in this sketch is written for g, so convert once, here.
-//
-// The constant is called GRAVITY and not G on purpose: the library header does
-// "#define G 9.80665f", so a local variable named G is replaced by the number
-// during preprocessing and the declaration stops compiling.
+// Named GRAVITY, not G: the library header defines G as a macro.
 Vector3f inG(Vector3f a) {
   const float GRAVITY = 9.80665f;
   a.x /= GRAVITY;
