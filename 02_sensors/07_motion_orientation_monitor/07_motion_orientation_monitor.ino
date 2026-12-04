@@ -5,8 +5,9 @@
   Components : 10-axis IMU x1 (SH3001 six-axis + SPL06-001 + QMC6310)
   Library    : SunFounder_IMU   (Library Manager: "SunFounder_IMU")
   Wiring     : no breadboard - the supplied SH1.0 4-pin cable goes from the
-               module into the 4-pin socket beside the camera connector, which
-               carries 3V3, GND, SDA (A4) and SCL (A5)
+               module into the Qwiic socket beside the camera connector. That
+               socket carries 3V3, GND, SDA on D2 and SCL on D3 - the same bus
+               the camera uses for its own control interface.
 
   What this lesson teaches
     - one I2C module can deliver several measurements at once
@@ -24,9 +25,9 @@
 #include <Wire.h>
 #include "SunFounder_IMU.hpp"
 
-// the bus pins the 4-pin socket carries
-const uint8_t I2C_SDA = A4;
-const uint8_t I2C_SCL = A5;
+// the bus pins of the Qwiic socket, as the expansion board wires them
+const uint8_t I2C_SDA = D2;
+const uint8_t I2C_SCL = D3;
 
 const unsigned long INTERVAL = 500;    // ms between two readings
 const float SHAKE_LIMIT = 120.0;       // deg/s that counts as "being moved"
@@ -48,8 +49,13 @@ void setup() {
   Serial.println("Motion & Orientation Monitor");
 
   Wire.begin(I2C_SDA, I2C_SCL);
-  if (!imu.begin()) {
-    Serial.println("the IMU does not answer - check 3V3, GND, SDA on A4, SCL on A5");
+
+  // begin() scans the bus and prints a warning for every chip it cannot find,
+  // but it still returns true in that case - so ask what was actually found.
+  imu.begin();
+  if (!imu.is_motion_sensor_found()) {
+    Serial.println("nothing found on the bus - is the cable in the Qwiic socket?");
+    Serial.println("D2 is SDA and D3 is SCL on that socket; A4/A5 are a different bus");
     return;
   }
 
