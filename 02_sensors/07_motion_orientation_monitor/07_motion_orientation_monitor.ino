@@ -5,9 +5,8 @@
   Components : 10-axis IMU x1 (SH3001 six-axis + SPL06-001 + QMC6310)
   Library    : SunFounder_IMU   (Library Manager: "SunFounder_IMU")
   Wiring     : no breadboard - the supplied SH1.0 4-pin cable goes from the
-               module into the Qwiic socket beside the camera connector. That
-               socket carries 3V3, GND, SDA on D2 and SCL on D3 - the same bus
-               the camera uses for its own control interface.
+               module into the 4-pin socket beside the camera connector, which
+               carries 3V3, GND, SDA on D2 and SCL on D3.
 
   Units: get_accel() returns m/s^2 - the library multiplies the raw value by
   9.80665 - so the sketch divides it back to g before printing or comparing.
@@ -31,7 +30,7 @@
 #include <Wire.h>
 #include "SunFounder_IMU.hpp"
 
-// the bus pins of the Qwiic socket, as the expansion board wires them
+// the bus pins of that socket, as the expansion board wires them
 const uint8_t I2C_SDA = D2;
 const uint8_t I2C_SCL = D3;
 
@@ -64,8 +63,7 @@ void setup() {
   // but it still returns true in that case - so ask what was actually found.
   imu.begin();
   if (!imu.is_motion_sensor_found()) {
-    Serial.println("nothing found on the bus - is the cable in the Qwiic socket?");
-    Serial.println("D2 is SDA and D3 is SCL on that socket; A4/A5 are a different bus");
+    Serial.println("nothing found - is the cable in the socket by the camera connector?");
     return;
   }
 
