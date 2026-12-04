@@ -17,7 +17,7 @@ two of them as two different questions — *which way is it lying* and *is it mo
 
 In this lesson, you will build:
 
-* connect a module with one keyed cable, and know which pins it occupies
+* connect a module with a single four-pin cable, and know which pins it occupies
 * tell orientation from the accelerometer and movement from the gyroscope
 * turn raw numbers into a sentence a person can read
 
@@ -48,10 +48,14 @@ library the course uses.
 
 **Connecting the module**
 
-The cable has two ends that look alike and fit only one way. Plug the small end into the module and the
-other into the **4-pin socket on the expansion board, right next to the camera connector**. The plugs
-are keyed, so a wrong orientation will not seat — if it does not click in with light pressure, it is
-upside down.
+The cable is the **same at both ends**: two four-pin SH1.0 plugs, no small end and no large one. Push
+one plug into the module and the other into the **4-pin socket on the expansion board, right next to the
+camera connector**. The plug housing is shaped, so it only goes in one way round; push it straight in
+until it sits flush with the socket.
+
+There is **no click** when it seats, so do not listen for one: look at the gap instead. A plug that is
+half out leaves a visible gap and loses contact when the cable is moved, which is exactly the kind of
+fault that comes and goes mid-lesson.
 
 .. list-table::
     :widths: 22 22 56
@@ -277,7 +281,7 @@ its edge.
 **Three [Warning] lines appear, then nothing found on the bus**
 
 * **Cause:** The library scanned the bus and found no chip at all — usually because the sketch opened the wrong pin pair, or because the cable is not seated. ``begin()`` returns ``true`` even then, so the warnings come from the library and the verdict from the sketch.
-* **Solution:** Check the two pins first: this socket is ``D2``/``D3``, **not** ``A4``/``A5``. Then push both plugs in until they click, and check that the board end sits in the Qwiic socket beside the camera connector, not in the camera socket itself.
+* **Solution:** Check the two pins first: this socket is ``D2``/``D3``, **not** ``A4``/``A5``. Then look at both plugs — this connector does not click, so a plug can look inserted while the contacts are not touching. Push each one in until the housing sits flush, and check that the board end is in the Qwiic socket beside the camera connector, not in the camera socket itself.
 
 **Only one or two of the three [Warning] lines appear**
 
@@ -317,7 +321,7 @@ its edge.
 5. Summary
 ----------
 
-* One keyed cable and one library open a module that reports several measurements at once
+* One four-pin cable and one library open a module that reports several measurements at once
 * The accelerometer describes orientation, the gyroscope describes motion; the two answers are different and both are useful
 * A threshold turns raw axes into a word — and the threshold must match the unit the library chose
 * ``get_accel()`` returns m/s² while the thresholds are written in g; one helper keeps them honest
