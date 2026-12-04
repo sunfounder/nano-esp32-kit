@@ -9,8 +9,14 @@
                socket carries 3V3, GND, SDA on D2 and SCL on D3 - the same bus
                the camera uses for its own control interface.
 
+  Units: get_accel() returns m/s^2 - the library multiplies the raw value by
+  9.80665 - so the sketch divides it back to g before printing or comparing.
+  get_gyro() is already in deg/s.
+
   What this lesson teaches
     - one I2C module can deliver several measurements at once
+    - a library's units are part of its interface: this one converts the
+      accelerometer to m/s^2, and every threshold has to be written for that
     - an accelerometer tells you how the board lies, a gyroscope tells you how it
       moves; together they answer "flat, on its side, tilted, being moved"
     - the compass and the barometer of this module are not printed here - see the
@@ -76,14 +82,19 @@ void loop() {
   if (millis() - lastRead < INTERVAL) return;
   lastRead = millis();
 
-  imu.read();
+  // read() returns false when a transaction failed; without this check the
+  // sketch would print the previous values as if they were new ones.
+  if (!imu.read()) {
+    Serial.println("read failed - the last values are kept, not reprinted");
+    return;
+  }
   if (!imu.is_motion_sensor_found()) {
     Serial.println("the motion sensor does not answer");
     return;
   }
 
-  Vector3f accel = imu.get_accel();      // in g
-  Vector3f gyro  = imu.get_gyro();       // in deg/s
+  Vector3f accel = inG(imu.get_accel());   // the library gives m/s^2
+  Vector3f gyro  = imu.get_gyro();         // already deg/s
   float    speed = vectorLength(gyro);
 
   Serial.println("-----------------------------------------");
@@ -99,6 +110,16 @@ void loop() {
 }
 
 // ------------------------------------------------------------------ helpers
+
+// The library returns acceleration in m/s^2 (it multiplies by 9.80665). Every
+// threshold in this sketch is written for g, so convert once, here.
+Vector3f inG(Vector3f a) {
+  const float G = 9.80665f;
+  a.x /= G;
+  a.y /= G;
+  a.z /= G;
+  return a;
+}
 
 // A flat module has its acceleration on one axis, near +1 g or -1 g. Which axis
 // carries it tells you how the board lies, which is all this function needs.
