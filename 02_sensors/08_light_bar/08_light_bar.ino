@@ -4,14 +4,14 @@
 
   Components
     - Arduino Nano ESP32 + expansion board
-    - WS2812 LED strip, 8 pixels (three wires: 5V, DIN, GND)
+    - WS2812 LED bar, 8 pixels (three wires: 5V, DIN, GND)
     - Phototransistor x1 and 5.1 kohm resistor x1 (the light sensor of chapter 1)
     - Breadboard and jumper wires
 
   Wiring (use the 3V3 and GND pins of the expansion board header)
-    3V3 -> strip "5V" wire        (the strip runs happily at 3.3 V and is a little dimmer)
-    GND -> strip "GND" wire
-    D7  -> strip "DIN" wire
+    3V3 -> bar "5V" wire          (the bar runs happily at 3.3 V and is a little dimmer)
+    GND -> bar "GND" wire
+    D7  -> bar "DIN" wire
     light sensor: 3V3 -> short leg of the phototransistor
                   long leg -> A0 and 5.1 kohm resistor -> GND
 
@@ -20,15 +20,15 @@
 
   What is new in this lesson
     - one data wire carries the colour of eight LEDs: each pixel has a tiny
-      controller of its own, and the strip reads the order you send
+      controller of its own, and the bar reads the order you send
     - the sensor reading decides HOW MANY pixels are lit, and the position
       decides the colour - a number becomes a picture
-    - the strip is a load: brightness and the number of lit pixels decide the
+    - the bar is a load: brightness and the number of lit pixels decide the
       current, so setBrightness() is not cosmetic
 
   Power: eight pixels at full white would draw about half an amp. The sketch keeps
   the brightness at 80 and lights at most eight pixels, which stays well inside what
-  the board can supply over USB. For a bright bar, power the strip from the 5 V pin
+  the board can supply over USB. For a bright bar, power it from the 5 V pin
   and keep the data wire on D7 - the 3.3 V logic level is then marginal, which is
   why the course stays on 3V3.
 
