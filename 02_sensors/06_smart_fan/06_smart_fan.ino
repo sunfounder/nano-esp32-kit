@@ -7,11 +7,11 @@
     - Thermistor (NTC) x1 + 10 kohm resistor x1
     - DC fan x1, TA6586 motor driver x1
 
-  Wiring
+  Wiring (TA6586 is an 8-pin DIP: pin 1 is the corner beside the notch)
     thermistor   -> A1 (divider with the 10 kohm resistor towards 3V3)
-    TA6586 FI    -> D9        TA6586 BI -> D10
-    TA6586 VCC   -> 5V        TA6586 GND -> GND
-    fan red wire -> TA6586 B0, fan black wire -> TA6586 F0
+    D9           -> pin 2 (FI)      D10 -> pin 1 (BI)
+    5V           -> pin 4 (VCC)     GND -> pin 3 (GND)
+    fan red wire -> pins 7 and 8 (BO),  fan black wire -> pins 6 and 5 (FO)
                     (with this polarity the air blows away from the board;
                      swap the two wires to blow the other way)
 
