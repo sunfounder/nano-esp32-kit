@@ -122,8 +122,8 @@ resistor continues to ``GND``.
 **How It Works**
 
 * A phototransistor is an ordinary NPN transistor with one difference: light creates its base
-  current. No base wire is needed, and the transistor's gain multiplies that tiny photocurrent, which
-  is why it reacts to far less light than a photoresistor does.
+  current. No base wire is needed, and the transistor's own gain multiplies that tiny photocurrent,
+  which is why a package this small still reacts to light you would not call bright.
 * It is wired as an **emitter follower**: the collector sits at 3.3 V, and the emitter feeds the
   5.1 kohm resistor to ``GND``. More light means more current, more current means a larger voltage
   across that resistor — and that voltage is what ``A0`` measures. The reading therefore **rises with

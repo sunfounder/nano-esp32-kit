@@ -175,6 +175,7 @@ Parts in the kit
 .. toctree::
     :maxdepth: 1
 
+    ../_shared/component/cpn_ws2812_bar
     ../_shared/component/cpn_ws2812_module
     ../_shared/component/cpn_soil_moisture
     ../_shared/component/cpn_thermistor

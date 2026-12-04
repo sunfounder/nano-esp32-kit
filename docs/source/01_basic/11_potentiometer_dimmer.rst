@@ -236,4 +236,4 @@ device that reacts to its environment.
 * Use ``A0`` to ``A3`` for analogue inputs; ``A4`` to ``A7`` fail as soon as Wi-Fi is switched on
 
 The next project replaces your hand on the knob with light: the same reading technique, but the
-voltage now comes from a photoresistor.
+voltage now comes from a phototransistor.

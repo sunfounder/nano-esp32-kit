@@ -5,12 +5,19 @@
 Chapter 2: Sensors & Smart Devices
 ==================================
 
-In this chapter, you'll turn sensor readings into smart devices. Starting with digital thermometers and environment monitors, you'll combine sensors — DHT11, photoresistor, PIR motion, ultrasonic, soil moisture, and the IMU — with actuators to build devices that sense their surroundings and act on them automatically.
+In this chapter, you'll turn sensor readings into smart devices. Every lesson is the same shape: a
+sensor produces a number, one threshold turns the number into a decision, and an output acts on it —
+an LED, a buzzer, a pump, a fan, a bar of eight LEDs, a servo. Along the way the sensors get harder:
+temperature and humidity, passive infrared motion, ultrasonic distance, capacitive soil moisture, a
+thermistor, a phototransistor, and an inertial measurement unit (IMU) that reports how a module is
+lying and how it is moving.
 
 By the end of this chapter, you will be able to:
 
 * Read temperature, humidity, light, motion, distance, and soil moisture
-* Use threshold logic to automate responses — alarms, parking, watering, fans, a light bar and a dial
+* Use threshold logic to automate a response — an alarm, a parking aid, watering, a fan speed, a light
+  bar and a dial
+* Drive a motor and a servo, and know which pin state means "off"
 * Read orientation and motion data from the IMU
 * Combine sensing, decision, and action into a complete smart device
 

@@ -10,7 +10,7 @@
 *You will turn the light reading of the light sensor into a bar of eight LEDs — one data wire, eight
 colours at once.*
 
-Everything so far drove **one** output. This strip holds eight LEDs with a tiny controller inside
+Everything so far drove **one** output. This bar holds eight LEDs with a tiny controller inside
 each, and a single data wire tells all of them what to show. The sensor decides how many pixels light
 up, so a number becomes a picture.
 
@@ -19,7 +19,7 @@ In this lesson, you will build:
 * drive eight addressable LEDs from one pin
 * turn a sensor reading into a number of lit pixels
 * give each pixel its own colour
-* keep the strip's brightness and current under control
+* keep the bar's brightness and current under control
 
 1. Setup
 --------
@@ -41,12 +41,12 @@ In this lesson, you will build:
         - \-
     *   - :ref:`cpn_resistor`
         - \-
-    *   - :ref:`cpn_circular_ws2812_module`
+    *   - :ref:`cpn_ws2812_bar`
         - \-
     *   - Phototransistor
         - \-
 
-The **WS2812 strip with eight pixels** comes with three wires already soldered: ``5V``, ``DIN`` and
+The **WS2812 bar with eight pixels** comes with three wires already soldered: ``5V``, ``DIN`` and
 ``GND``. The light sensor is the same phototransistor and 5.1 kohm resistor as in the light sensor
 project of chapter 1.
 
@@ -65,13 +65,13 @@ every library the course uses.
         - To
         - Note
     *   - ``3V3``
-        - strip ``5V`` wire
-        - the strip runs at 3.3 V; it is a little dimmer, and the data level matches
+        - bar ``5V`` wire
+        - the bar runs at 3.3 V; it is a little dimmer, and the data level matches
     *   - a ``GND`` socket
-        - strip ``GND`` wire
-        - shared ground — the strip has no other reference
+        - bar ``GND`` wire
+        - shared ground — the bar has no other reference
     *   - ``D7``
-        - strip ``DIN`` wire
+        - bar ``DIN`` wire
         - the one wire that carries all eight colours
     *   - ``3V3``
         - phototransistor, **short** leg
@@ -85,7 +85,7 @@ every library the course uses.
 
 .. note::
 
-    **Three wires, not four.** The strip's pixels are chained: data goes into the first one, and each
+    **Three wires, not four.** The bar's pixels are chained: data goes into the first one, and each
     pixel passes the rest of the message on after lighting itself. That is why one pin is enough for
     eight LEDs, and why a broken pixel takes the ones behind it down with it.
 
@@ -110,11 +110,11 @@ every library the course uses.
 
 .. code-block:: text
 
-   power on  ->  setup():  serial at 115200 baud, wait 3 s, start the strip,
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, start the bar,
                            brightness 80, all pixels off, print the prompt
    loop      ->  average four readings of A0
              ->  map the reading onto 0 ... 8 lit pixels
-             ->  clear the strip, colour the first "lit" pixels along a green-to-red ramp
+             ->  clear the bar, colour the first "lit" pixels along a green-to-red ramp
              ->  show() sends the whole picture
              ->  print the reading and the count, wait 150 ms
 
@@ -131,7 +131,7 @@ every library the course uses.
    strip.show();
 
 Nothing lights up until ``show()`` runs. That is a feature: you can build the whole picture first and
-send it once, so the strip never shows a half-drawn bar.
+send it once, so the bar never shows a half-drawn bar.
 
 **A reading becomes a count.** ``map()`` from the potentiometer dimmer returns a brightness; here it
 returns *how many pixels* are lit, which is the same idea used on something that counts:
@@ -155,7 +155,7 @@ bar is always green and the top always red, whatever the length:
    uint8_t green = 255 - i * step;
 
 **Brightness is a limit, not a preference.** ``setBrightness()`` scales every colour on the way out. It
-sets the current the strip draws and it also changes how the colours look: at very low values the dim
+sets the current the bar draws and it also changes how the colours look: at very low values the dim
 colours round to nothing and the ramp collapses to a few visible steps.
 
 .. literalinclude:: ../_code/02_sensors/08_light_bar/08_light_bar.ino
@@ -193,9 +193,9 @@ your own two calibration points and put them into ``DARK_LEVEL`` and ``BRIGHT_LE
     *   - ``setBrightness(80)`` → ``255``
         - the bar is bright and washes out toward white; watch for a reset if you power it from 3V3
     *   - ``NEO_GRB`` → ``NEO_RGB``
-        - the colours swap: green and red trade places, because the strip's byte order is no longer what the library sends
+        - the colours swap: green and red trade places, because the bar's byte order is no longer what the library sends
     *   - ``PIXELS`` ``8`` → ``4``
-        - only the first four pixels light, and the ramp is steeper — the rest of the strip stays dark
+        - only the first four pixels light, and the ramp is steeper — the rest of the bar stays dark
     *   - ``DARK_LEVEL`` ``300`` → ``1200``
         - the bar empties earlier: the lowest pixel now needs more light than before
     *   - remove ``constrain()``
@@ -215,32 +215,32 @@ lowest reading, the outer pixels the highest, so the bar grows outward from the 
 **Nothing lights up, and the monitor shows a plausible reading**
 
 * **Cause:** ``DIN`` is on the wrong pin, ``strip.show()`` never runs, or ``strip.begin()`` was left out.
-* **Solution:** Check the data wire against ``STRIP_PIN`` and the three wires against the table. ``begin()`` has to run before anything else, and ``show()`` is the only call that reaches the strip.
+* **Solution:** Check the data wire against ``STRIP_PIN`` and the three wires against the table. ``begin()`` has to run before anything else, and ``show()`` is the only call that reaches the bar.
 
-**The whole strip flashes random colours**
+**The whole bar flashes random colours**
 
 * **Cause:** The data wire is loose or too long, and the first pixel is receiving noise.
 * **Solution:** Press the wire in firmly and keep it short. A 330 ohm resistor in series with ``DIN`` and a 100 nF capacitor across ``5V`` and ``GND`` clean up a marginal signal — the two parts are in the kit for exactly this.
 
 **The colours are wrong: red looks green**
 
-* **Cause:** The strip's internal byte order does not match ``NEO_GRB``.
-* **Solution:** Change the third argument to ``NEO_RGB``. The physical strip has not changed; only the order of the three bytes in the message.
+* **Cause:** The bar's internal byte order does not match ``NEO_GRB``.
+* **Solution:** Change the third argument to ``NEO_RGB``. The physical bar has not changed; only the order of the three bytes in the message.
 
 **The bar only lights the first pixel, whatever the reading**
 
-* **Cause:** ``PIXELS`` is smaller than the strip, or the strip was built for fewer pixels than it has.
+* **Cause:** ``PIXELS`` is smaller than the bar, or the bar was built for fewer pixels than it has.
 * **Solution:** Count the pixels and set ``PIXELS`` to that number. Everything beyond it is simply left dark.
 
 **The board resets when the bar is bright**
 
 * **Cause:** Eight pixels at high brightness draw more current than the 3.3 V regulator of the board can supply.
-* **Solution:** Lower ``setBrightness()``, or power the strip from the ``5V`` pin. If you move to 5 V, keep in mind that the data level becomes marginal and the series resistor stops being optional.
+* **Solution:** Lower ``setBrightness()``, or power the bar from the ``5V`` pin. If you move to 5 V, keep in mind that the data level becomes marginal and the series resistor stops being optional.
 
 5. Summary
 ----------
 
-* An addressable strip is a chain: one data pin, one buffer of colours, one ``show()``
+* An addressable bar is a chain: one data pin, one buffer of colours, one ``show()``
 * Each pixel keeps its own colour, so a position can carry meaning
 * ``map()`` plus ``constrain()`` turns a sensor reading into a count that cannot run off the end
 * Brightness sets the current; the number of lit pixels does too
