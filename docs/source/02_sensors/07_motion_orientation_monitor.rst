@@ -2,15 +2,22 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
+.. _motion_orientation_monitor:
+
 07 Motion & Orientation Monitor
 ===============================
 
-*You will print the board's acceleration, rotation and a plain word for how it is
-lying, all from one I2C module.*
+*You will print the module's acceleration, its rotation and a plain word for how it is lying, all over
+one cable.*
+
+Every sensor before this one needed a breadboard and a resistor. This one is a **module that plugs into
+the expansion board**: four wires in a ribbon cable carry power and one shared bus, and the module does
+the rest. What comes back is not one number but six axes plus a compass, and the lesson is about reading
+two of them as two different questions — *which way is it lying* and *is it moving*.
 
 In this lesson, you will build:
 
-* read a multi-sensor module over I²C, with two wires and a library
+* connect a module with one keyed cable, and know which pins it occupies
 * tell orientation from the accelerometer and movement from the gyroscope
 * turn raw numbers into a sentence a person can read
 
@@ -26,128 +33,218 @@ In this lesson, you will build:
     *   - COMPONENT
         - PURCHASE LINK
 
-    *   - Arduino Nano ESP32
-        - \-
-    *   - Nano ESP32 Expansion Board
-        - \-
-    *   - :ref:`cpn_wires`
+    *   - Arduino Nano ESP32 + Nano ESP32 Expansion Board
         - \-
     *   - :ref:`cpn_10_axis_imu`
         - \-
 
+The module comes with its cable already attached: **SH1.0 4-pin, reversed, black, 20 cm, 28 AWG**. No
+breadboard, no jumper wires, no resistor.
+
 **Software Requirements**
 
-Install **SunFounder_IMU** from *Tools → Manage Libraries*. The module carries a
-six-axis motion sensor, a barometer and a magnetometer; the library talks to all
-three, but this lesson only uses the motion sensor.
+Install **SunFounder_IMU** from **Tools > Manage Libraries**. :doc:`/get_start/libraries` lists every
+library the course uses.
 
-**Wiring**
+**Connecting the module**
 
-``VCC`` to ``3V3``, ``GND`` to ``GND``, ``SDA`` to ``A4`` and ``SCL`` to ``A5``.
-Two signal wires are enough because I²C puts the clock and the data on a shared
-bus, and every device on that bus has its own address.
+The cable has two ends that look alike and fit only one way. Plug the small end into the module and the
+other into the **4-pin socket on the expansion board, right next to the camera connector**. The plugs
+are keyed, so a wrong orientation will not seat — if it does not click in with light pressure, it is
+upside down.
+
+.. list-table::
+    :widths: 22 22 56
+    :header-rows: 1
+
+    *   - Cable wire
+        - Signal
+        - What it reaches on the board
+    *   - one
+        - ``3V3``
+        - the module's supply
+    *   - one
+        - ``GND``
+        - shared ground
+    *   - one
+        - ``SDA``
+        - ``A4`` — the data line of the I²C bus
+    *   - one
+        - ``SCL``
+        - ``A5`` — the clock line of the same bus
+
+.. note::
+
+    **Two pins are now taken.** ``A4`` and ``A5`` carry the bus for this module, so they are no longer
+    free analogue inputs for the rest of the lesson. Any sensor added alongside the IMU goes to ``A0``
+    to ``A3``.
+
+    **The cable is 20 cm, and that matters for the experiment.** The accelerometer reports how **the
+    module** lies, not how the board lies: hold the module in your hand and it answers about your hand.
+    Lay the module down and it answers about the desk.
 
 2. Code
 -------
 
+#. Open ``07_motion_orientation_monitor.ino`` (**File > Open**, folder
+   ``02_sensors/07_motion_orientation_monitor``).
+#. Check the board and the port, then click **Upload**.
+#. Open the **Serial Monitor** at **115200 baud**.
 
-Open the sketch of this lesson, ``02_sensors/07_motion_orientation_monitor/07_motion_orientation_monitor.ino``, and
-upload it.
-**Two sensors, two different questions.** The accelerometer measures acceleration,
-which on a still board is simply gravity — one axis reads close to +1 g or -1 g,
-and which axis that is tells you how the board lies. The gyroscope measures rotation
-rate in degrees per second, which is zero when the board is still:
+.. note::
 
-**Turning the raw values into a sentence.** A flat board has its acceleration on
-the z axis, near ±1 g. A board standing on an edge has it on x or y. Four cases and
-a fallback are enough for a readable answer:
+    If the Nano sits on the expansion board, switch the expansion board **off** before the upload
+    and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
+    5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
-The threshold is 0.85 g rather than 1.0 g because real sensors are never exact, and
-because a board lying on a slightly uneven desk is still "flat".
+**Program flow**
 
-**Reading on a rhythm, not as fast as possible.** One read every 500 ms is plenty
-for a monitor, and it keeps the Serial Monitor readable:
+.. code-block:: text
 
-The sketch also checks ``imu.is_motion_sensor_found()`` after ``begin()``. A module
-that is not answering should say so once, not print nonsense forever.
+   power on  ->  setup():  serial at 115200 baud, start the I²C bus on A4/A5,
+                           imu.begin(); if it fails, print the hint and stop
+                           print whether a calibration file was found
+   loop      ->  once every 500 ms: imu.read()
+             ->  motion sensor answering?  otherwise print a hint and return
+             ->  print acceleration in g, rotation in deg/s, the movement verdict
+             ->  print the orientation word computed from the acceleration
 
-The sketch of this lesson is listed below in full. Read it top to bottom once, then
-come back to the experiment.
+**Two sensors, two different questions.** The accelerometer measures acceleration, which on a module
+lying still is simply gravity: one axis reads close to +1 g or −1 g, and *which* axis tells you how the
+module is lying. The gyroscope measures rotation rate in degrees per second, which is zero when the
+module is still:
+
+.. code-block:: cpp
+
+   Vector3f accel = imu.get_accel();      // in g
+   Vector3f gyro  = imu.get_gyro();       // in deg/s
+   float    speed = vectorLength(gyro);
+
+**Turning the raw values into a word.** A module lying flat has its acceleration on the z axis, near
+±1 g. One standing on an edge has it on x or y. Four cases and a fallback are enough:
+
+.. code-block:: cpp
+
+   String orientationText(float ax, float ay, float az) {
+     if (fabs(az) > 0.85) return az > 0 ? "flat, top side up" : "flat, top side down";
+     if (fabs(ax) > 0.85) return ax > 0 ? "on one edge (X)" : "on the other edge (X)";
+     if (fabs(ay) > 0.85) return ay > 0 ? "on one edge (Y)" : "on the other edge (Y)";
+     return "tilted";
+   }
+
+The threshold is 0.85 g rather than 1.0 g because real sensors are never exact, and because a module
+lying on a slightly uneven desk is still "flat".
+
+**Reading on a rhythm.** Once every 500 ms is plenty for a monitor and keeps the Serial Monitor
+readable. The sketch also checks that the motion sensor answered, because a module that is not talking
+should say so once instead of printing nonsense forever:
+
+.. code-block:: cpp
+
+   imu.read();
+   if (!imu.is_motion_sensor_found()) {
+     Serial.println("the motion sensor does not answer");
+     return;
+   }
+
+**Nothing in this sketch is calibrated by hand.** The module's own library holds the defaults; if you
+want the last few percent, run the calibration sketch that ships with the library, copy the numbers it
+writes into ``calibration_data.h`` next to this sketch, and the sketch will pick them up on the next
+build — the ``#if __has_include`` block at the top is what makes that optional.
 
 .. literalinclude:: ../_code/02_sensors/07_motion_orientation_monitor/07_motion_orientation_monitor.ino
    :language: cpp
    :linenos:
 
+**Expected result**
+
+.. code-block:: text
+
+   Motion & Orientation Monitor
+   no calibration_data.h - the defaults are good enough for this lesson
+   -----------------------------------------
+   accel    x  +0.02  y  -0.01  z  +0.99  g
+   gyro     x    +0.3  y    -0.2  z    +0.1  deg/s
+   movement 0 deg/s -> still
+   position: flat, top side up
+
+The first two lines come from ``setup()``. Then a block every half second: the three acceleration axes,
+the three rotation rates, a verdict on movement, and one word for the orientation. The numbers are
+illustrative — lay the module on its side and the ``+0.99`` moves from ``z`` to ``x`` or ``y``, and the
+word changes with it.
+
 3. Experiment
 -------------
 
-**Make it yours.** One value at a time, then upload again.
+**Vary one thing at a time.** Change one value or one position, then watch the monitor.
 
 .. list-table::
-    :widths: 45 55
+    :widths: 44 56
     :header-rows: 1
 
     *   - Change this
         - What you will see
-    *   - wave the board gently
-        - the axes change in the Serial Monitor: it is an accelerometer, not a compass
-    *   - lay the board flat and leave it
-        - one axis settles near 1 g and the other two near zero
-    *   - ``SHAKE_LIMIT`` ``120.0`` → ``40.0``
-        - a small knock now counts as being moved
-    *   - shake it hard and stop
-        - the message latches for a moment: the sketch keeps the last event, not the instantaneous value
-
-
-.. list-table::
-    :widths: 40 60
-    :header-rows: 1
-
-    *   - Try this
-        - What to watch for
-    *   - lay the board flat on the desk
-        - one axis reads about ±1 g, the other two about 0, the word is "flat"
+    *   - lay the module flat on the desk
+        - one axis reads about ±1 g and the other two about 0, the word is ``flat, top side up``
     *   - stand it on its long edge
-        - the 1 g moves to another axis, and the word changes to "on one edge"
-    *   - shake it gently
-        - the gyro values jump, ``movement`` crosses the threshold and says "being
-          moved"
-    *   - turn it slowly about a vertical axis
-        - the gyro shows the rotation while the accelerometer barely moves — the
-          clearest demonstration of why the two sensors are different
+        - the 1 g moves to another axis and the word becomes ``on one edge (X)`` or ``(Y)``
+    *   - turn it top side down
+        - the same axis, the opposite sign, and the word says ``top side down``
+    *   - hold it still in your hand and turn your chair slowly
+        - the gyro shows the rotation while the accelerometer barely changes: the clearest demonstration that the two sensors answer different questions
+    *   - ``SHAKE_LIMIT`` ``120.0`` → ``40.0``
+        - a gentle knock now counts as ``being moved``
+    *   - ``INTERVAL`` ``500`` → ``50``
+        - twenty blocks per second, and the numbers become hard to read: a monitor does not need to be fast
+    *   - unplug the cable while the sketch runs
+        - the next reading prints ``the motion sensor does not answer``, and the sketch keeps trying instead of freezing
 
-**Challenge.** Print an angle instead of a word: with the board tilted about the y
-axis, ``atan2(ax, az)`` gives the tilt in radians. Convert it to degrees and watch
-it reach 90 when the board stands on its edge.
+**Try it yourself.** No upload needed. Tilt the module slowly through 45° and watch the three
+acceleration values: none of them reaches 1 g, all three are non-zero, and the word stays ``tilted``.
+That is the honest answer — a single axis only carries the full 1 g when the module is exactly flat or
+exactly on edge.
+
+**Challenge.** Print an angle instead of a word: with the module tilted about the y axis, ``atan2(ax,
+az)`` gives the tilt in radians. Convert it to degrees and watch it reach 90 when the module stands on
+its edge.
 
 4. Troubleshooting
 ------------------
 
-**The Serial Monitor prints** ``the IMU does not answer``.
- * *Cause:* the I²C wires are swapped, or the module is not powered.
- * *Solution:* check ``SDA`` on ``A4``, ``SCL`` on ``A5``, ``VCC`` on ``3V3``.
+**The Serial Monitor prints the IMU does not answer - check 3V3, GND, SDA on A4, SCL on A5**
 
-**The reading is there but the values are nonsense.**
- * *Cause:* the module was never calibrated, or it is a different module than the
-   library expects.
- * *Solution:* run the calibration sketch that ships with the library and place the
-   generated ``calibration_data.h`` next to the sketch; the lesson picks it up
-   automatically. Without the file the defaults still work well enough for this
-   lesson.
+* **Cause:** The cable is not fully seated, is in the wrong socket, or the module has no supply.
+* **Solution:** Push both plugs in until they click, and check that the board end is in the socket beside the camera connector — not in the camera socket itself. The plugs are keyed, so a plug that goes in easily is in the right way; one that resists is upside down.
 
-**The orientation word flickers between "flat" and "tilted" while the board sits still.**
- * *Cause:* the readings sit right at the 0.85 g threshold.
- * *Solution:* that is a property of a single threshold, not a bug: hold the board
-   still, or raise the threshold slightly in ``orientationText()``.
+**It prints the motion sensor does not answer instead**
+
+* **Cause:** The bus works — ``begin()`` succeeded — but the motion sensor inside the module does not answer.
+* **Solution:** This is a module fault, not a wiring one. Unplug and reseat the cable once; if it persists, the module needs replacing.
+
+**The orientation word flickers between two answers while the module sits still**
+
+* **Cause:** The reading sits right at the 0.85 g threshold.
+* **Solution:** That is a property of a single threshold, not a bug: let the module settle on a flat surface, or raise the threshold slightly in ``orientationText()``.
+
+**The values look plausible but drift over minutes**
+
+* **Cause:** The module is not calibrated, and its gyroscope in particular integrates small errors.
+* **Solution:** Run the library's calibration sketch, put the generated ``calibration_data.h`` next to the sketch, and upload again. The monitor prints ``calibration_data.h loaded`` when it is in use.
+
+**The readings are wrong as soon as I add another sensor**
+
+* **Cause:** Something else was put on ``A4`` or ``A5``, which this module's bus occupies.
+* **Solution:** Move that sensor to ``A0`` to ``A3``. The bus needs those two pins to itself.
 
 5. Summary
 ----------
 
-* Two wires and one library open up a module that reports several measurements.
-* The accelerometer describes orientation, the gyroscope describes motion; the two
-  answers are different, and both are useful.
-* Raw numbers become teachable once a small function turns them into words.
+* One keyed cable and one library open a module that reports several measurements at once
+* The accelerometer describes orientation, the gyroscope describes motion; the two answers are different and both are useful
+* A threshold turns raw axes into a word, and 0.85 g is a threshold chosen for real sensors, not for physics
+* The module's bus owns ``A4`` and ``A5``; anything else you add goes to ``A0`` to ``A3``
+* A 20 cm cable means the numbers describe the *module*, wherever you point it
 
-That is the end of the sensor chapter: every part of the kit that measures something has
-now been read once. Next the board gets a face — the 2.4-inch TFT panel, where these
-readings stop being numbers in the Serial Monitor and become gauges, charts and menus.
+That is the end of the sensor chapter: every part of the kit that measures something has now been read
+once. Next the board gets a face — the 2.4-inch TFT panel, where these readings stop being numbers in
+the Serial Monitor and become gauges, charts and menus.
