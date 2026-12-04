@@ -4,7 +4,9 @@
 
   Components : 10-axis IMU x1 (SH3001 six-axis + SPL06-001 + QMC6310)
   Library    : SunFounder_IMU   (Library Manager: "SunFounder_IMU")
-  Wiring     : VCC -> 3V3   GND -> GND   SDA -> A4   SCL -> A5
+  Wiring     : no breadboard - the supplied SH1.0 4-pin cable goes from the
+               module into the 4-pin socket beside the camera connector, which
+               carries 3V3, GND, SDA (A4) and SCL (A5)
 
   What this lesson teaches
     - one I2C module can deliver several measurements at once
@@ -22,7 +24,7 @@
 #include <Wire.h>
 #include "SunFounder_IMU.hpp"
 
-// the I2C pins of the expansion board header
+// the bus pins the 4-pin socket carries
 const uint8_t I2C_SDA = A4;
 const uint8_t I2C_SCL = A5;
 
