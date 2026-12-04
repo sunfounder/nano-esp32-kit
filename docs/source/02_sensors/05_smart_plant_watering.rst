@@ -59,6 +59,9 @@ The sensor keeps the pin it had: ``A3``, ``3V3`` and ``GND``. The driver takes i
 pins, its own supply from ``5V`` because a pump needs more than 3.3 V, and the pump hangs between its
 two outputs.
 
+The chip straddles the centre channel of the breadboard, so pins 1 to 4 are on one side and 5 to 8 on
+the other. The pinout drawing is on :ref:`the TA6586 page <cpn_ta6586>`.
+
 .. list-table::
     :widths: 26 26 48
     :header-rows: 1
@@ -73,20 +76,23 @@ two outputs.
         - sensor **red** / **black**
         - unchanged as well
     *   - ``D9``
-        - driver ``FI``
+        - chip pin **2** (``FI``)
         - forward input
     *   - ``D10``
-        - driver ``BI``
+        - chip pin **1** (``BI``)
         - backward input
     *   - ``5V``
-        - driver ``VCC``
+        - chip pin **4** (``VCC``)
         - the pump's supply, not the board's 3.3 V
     *   - a ``GND`` socket
-        - driver ``GND``
-        - shared ground, or the driver has no reference
-    *   - driver ``F0`` / ``B0``
-        - the two pump wires
-        - either way round; the pump turns one way or the other
+        - chip pin **3** (``GND``)
+        - shared ground, or the chip has no reference
+    *   - one pump wire
+        - chip pins **5** and **6** (``FO``)
+        - the two pins are one node; join them if the wires reach
+    *   - the other pump wire
+        - chip pins **7** and **8** (``BO``)
+        - likewise; either wire either way round
 
 **The driver has a truth table.** The TA6586 is an H-bridge: two inputs, and the pair decides what the
 motor does. The middle two rows are the ones that matter here:
