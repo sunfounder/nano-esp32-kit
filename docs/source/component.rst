@@ -156,6 +156,8 @@ Parts in the kit
     :maxdepth: 1
 
     ../_shared/component/cpn_motor_dc
+    ../_shared/component/cpn_ta6586
+    ../_shared/component/cpn_pump
     ../_shared/component/cpn_servo_sg90
 
 **Controller**

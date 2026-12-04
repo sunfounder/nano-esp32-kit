@@ -41,9 +41,9 @@ In this lesson, you will build:
         - \-
     *   - :ref:`cpn_soil_moisture`
         - \-
-    *   - TA6586 motor driver
+    *   - :ref:`cpn_ta6586`
         - \-
-    *   - Water pump with tube
+    *   - :ref:`cpn_pump`
         - \-
 
 The **capacitive soil sensor from the previous lesson** (leave it in the pot), the small DC pump with
