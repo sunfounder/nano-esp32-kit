@@ -85,9 +85,10 @@ every library the course uses.
 
 .. note::
 
-    **One data wire is enough, and a longer bar is the same wire.** The pixels are chained: data goes
-    into the first one, and each passes the rest of the message on after lighting itself. That is also
-    why a break in the middle leaves the pixels behind it dark.
+    **Only one of the three wires carries data.** That one wire is enough because the pixels are
+    chained: the message goes into the first pixel, and each one passes the rest of it on after
+    lighting itself. A longer bar is the same single wire with more pixels on it — and a break in the
+    middle leaves everything behind it dark.
 
     **What limits the length is current.** Every pixel adds its own draw, so eight of them at full
     brightness already ask for about half an amp. The sketch runs at a brightness of 80, which keeps
