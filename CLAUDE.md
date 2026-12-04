@@ -356,6 +356,25 @@ than ten real mistakes in chapters 3 and 4.
   keep the silkscreen name in a comment: the TFT is **CS 13, DC 17, SCK 18, MOSI 14,
   RST -1**. Copy those five values out of ``docs/source/_code/03_tft/common/panel.h``
   rather than deriving them from a silkscreen photo, and never rewrite them from memory.
+- **A library's units are part of its interface.** ``SunFounder_IMU::get_accel()``
+  multiplies by 9.80665 and returns **m/s²**, while ``get_gyro()`` is already in deg/s. A
+  sketch that labels the first one "g" and compares it with a 0.85 g threshold gets a test
+  that *every* value passes - the reported symptom was an orientation word stuck on "flat"
+  for a module lying on its side. Convert once in a helper, and let every threshold in the
+  file use one unit.
+- **Library headers define macros.** ``SunFounder_IMU`` ships ``#define G 9.80665f``, so a
+  local ``const float G = 9.80665f;`` is replaced by the number during preprocessing and
+  fails with "expected unqualified-id before numeric constant". Prefix or rename the local
+  (``GRAVITY``); a macro does not respect scope.
+- **``imu.read()`` reads all three chips; ``imu.motion_sensor->read()`` reads one.** The
+  magnetometer and barometer are unused in the sensor chapter, and a failing bus then
+  prints three groups of retries instead of one. The module's pointers are public for
+  exactly this.
+- **The Qwiic socket and the camera share ``D2``/``D3``.** ``SNE_QWIIC_SDA``=5 (``D2``),
+  ``SNE_QWIIC_SCL``=6 (``D3``); the camera's ``SIOD``/``SIOC`` are the same pair. ``A4``/
+  ``A5`` are a *second* I²C bus on this board, so a sketch that opens the wrong pair finds
+  nothing at all - the scan runs, every chip reports itself missing, and ``begin()`` still
+  returns ``true``.
 - **A wrong or stale picture usually means the board has not restarted.** The panel keeps
   its last frame until a sketch re-initialises it. Ask for RESET first, then a power
   cycle (USB out, expansion board switch off and on), before reading the code.

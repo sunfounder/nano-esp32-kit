@@ -129,16 +129,21 @@ sketch converts once, in one small helper, and every threshold in the file is th
 .. code-block:: cpp
 
    Vector3f inG(Vector3f a) {
-     const float G = 9.80665f;
-     a.x /= G;
-     a.y /= G;
-     a.z /= G;
+     const float GRAVITY = 9.80665f;
+     a.x /= GRAVITY;
+     a.y /= GRAVITY;
+     a.z /= GRAVITY;
      return a;
    }
 
-This is worth seeing once, because the mistake is invisible: a threshold of 0.85 written for g but
-compared against m/s² is satisfied by *every* value, so the orientation word would always answer
-``flat, top side up`` — and a module lying on its side would still print it.
+The constant is called ``GRAVITY`` and not ``G`` on purpose. The library's header contains
+``#define G 9.80665f``, so a local variable named ``G`` is replaced by the number before the compiler
+ever sees it, and the declaration turns into ``const float 9.80665f = 9.80665f;``. A macro does not
+respect scope.
+
+The unit mistake itself is invisible in the output: a threshold of 0.85 written for g but compared
+against m/s² is satisfied by *every* value, so the orientation word would always answer ``flat, top
+side up`` — and a module lying on its side would still print it.
 
 **Turning the values into a word.** A module lying flat has its acceleration on the z axis, near
 ±1 g. One standing on an edge has it on x or y. Four cases and a fallback are enough:
