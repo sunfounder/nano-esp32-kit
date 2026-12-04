@@ -19,7 +19,7 @@
 import sphinx_rtd_theme
 import time
 
-project = 'SunFounder AI & IoT Learning Kit for Arduino Nano ESP32'
+project = 'SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32'
 copyright = f'{time.localtime().tm_year}, SunFounder'
 author = 'www.sunfounder.com'
 

@@ -1,8 +1,8 @@
-# Nano ESP32 AI & IoT Learning Kit — Project Documentation
+# Nano ESP32 IoT & AI STARTER KIT - Project Documentation
 
 ## Project Overview
 
-This is the documentation and course repository for the **SunFounder AI & IoT Learning Kit for Arduino Nano ESP32**. Through hardware experiments, IoT applications, and AI technology practices, learners progress from basic hardware control to IoT systems to AI agents — See, Sense, Think, Act.
+This is the documentation and course repository for the **SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32**. Through hardware experiments, IoT applications, and AI technology practices, learners progress from basic hardware control to IoT systems to AI agents — See, Sense, Think, Act.
 
 - **Docs engine**: Sphinx (RST format, sphinx_rtd_theme)
 - **Source**: `docs/source/`

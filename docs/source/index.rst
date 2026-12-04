@@ -17,12 +17,12 @@
 .. end_hello_message
 
 
-SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 =======================================================
 
-Thank You for Choosing the SunFounder AI & IoT Learning Kit.
+Thank You for Choosing the SunFounder IoT & AI STARTER KIT.
 
-The SunFounder AI & IoT Learning Kit for Arduino Nano ESP32 is an all-in-one learning platform for AI, IoT, and interactive electronics. Built around the original Arduino Nano ESP32 and a dedicated expansion board that integrates a camera, a 2.4-inch TFT display, a TF card slot, and rechargeable power, it takes learners from their first LED to their first AI agent — See, Sense, Think, Act.
+The SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32 is an all-in-one learning platform for AI, IoT, and interactive electronics. Built around the original Arduino Nano ESP32 and a dedicated expansion board that integrates a camera, a 2.4-inch TFT display, a TF card slot, and rechargeable power, it takes learners from their first LED to their first AI agent — See, Sense, Think, Act.
 
 Questions, feedback, or support: **service@sunfounder.com**
 

@@ -296,7 +296,7 @@ def fzp(module_id):
     p.append('  <property name="part number">ST0222</property>')
     p.append('  <property name="mn"/>')
     p.append(' </properties>')
-    p.append(' <description>The expansion board of the SunFounder AI &amp; IoT Learning Kit for the '
+    p.append(' <description>The expansion board of the SunFounder IoT &amp; AI STARTER KIT with the Arduino Nano ESP32 for the '
              'Arduino Nano ESP32, with the Nano ESP32 mounted on it, drawn as a single part. '
              'On each side the board carries a 14 pin header row, which is where the user plugs the '
              'jumper wires in, and a 14 position screw terminal block carrying the same signals. '

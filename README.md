@@ -1,5 +1,5 @@
-# SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
-This repository is for the SunFounder AI & IoT Learning Kit for Arduino Nano ESP32. you can buy it on [our website](https://www.sunfounder.com/), or search sunfounder in Amazon.
+# SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
+This repository is for the SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32. you can buy it on [our website](https://www.sunfounder.com/), or search sunfounder in Amazon.
 
 Quick Links:
 
@@ -13,11 +13,11 @@ Quick Links:
 <a id="about_this_kit"></a>
 ## About this kit:
 
-The SunFounder AI & IoT Learning Kit for Arduino Nano ESP32 is an all-in-one learning platform for AI, IoT, and interactive electronics. Built around the original Arduino Nano ESP32 and a dedicated expansion board that integrates a camera, a 2.5-inch TFT display, a TF card slot, and rechargeable power, it takes learners from their first LED to their first AI agent — See, Sense, Think, Act.
+The SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32 is an all-in-one learning platform for AI, IoT, and interactive electronics. Built around the original Arduino Nano ESP32 and a dedicated expansion board that integrates a camera, a 2.4-inch TFT display, a TF card slot, and rechargeable power, it takes learners from their first LED to their first AI agent — See, Sense, Think, Act.
 
 **Main Content**
 
-Features the Nano ESP32 expansion board, camera, 2.5-inch TFT display, TF card, sensors, actuators, and electronic components, enabling hands-on projects from basic electronics to IoT connectivity, camera & vision AI, Edge AI / TinyML, LLM interaction, Telegram voice control, and AI agents.
+Features the Nano ESP32 expansion board, camera, 2.4-inch TFT display, TF card, sensors, actuators, and electronic components, enabling hands-on projects from basic electronics to IoT connectivity, camera & vision AI, Edge AI / TinyML, LLM interaction, Telegram voice control, and AI agents.
 
 **Target Users**
 
@@ -42,7 +42,7 @@ SunFounder is a company focused on STEAM education with products like open sourc
 
 <a id="license"></a>
 ## License
-This is the code for SunFounder AI & IoT Learning Kit for Arduino Nano ESP32.
+This is the code for SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32.
 This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
