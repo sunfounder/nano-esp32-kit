@@ -155,20 +155,54 @@ compared against m/s² is satisfied by *every* value, so the orientation word wo
 The threshold is 0.85 g rather than 1.0 g because real sensors are never exact, and because a module
 lying on a slightly uneven desk is still "flat".
 
-**Reading on a rhythm, and checking the answer.** Once every 500 ms is plenty for a monitor.
-``read()`` returns a ``bool``, and a failed transaction leaves the previous values in place — so the
-sketch checks the result before it prints anything, and says so instead of repeating old numbers as
-if they were new:
+**Reading one sensor out of three, and checking the answer.** ``imu.read()`` reads the motion
+sensor, the magnetometer *and* the barometer. This lesson only uses the motion sensor, so it calls that
+one directly — a bus that is unwell then answers once instead of three times. The module's pointers are
+public, which is what makes that possible:
 
 .. code-block:: cpp
 
-   // begin() prints a warning per chip it cannot find, and still returns true -
-   // so the sketch asks what was actually found before it trusts any reading.
-   imu.begin();
-   if (!imu.is_motion_sensor_found()) {
-     Serial.println("nothing found on the bus - is the cable in the Qwiic socket?");
+   bool readMotion() {
+     if (imu.motion_sensor == nullptr) return false;
+     return imu.motion_sensor->read();      // accel, gyro and temperature
+   }
+
+``read()`` returns a ``bool``, and a failed transaction leaves the previous values in place — so the
+sketch checks the result before printing. It also stops hammering a bus that is down: the library
+retries every transaction five times and prints a line per retry, which buries the readings in a real
+fault. One report, then one attempt every five seconds:
+
+.. code-block:: cpp
+
+   if (!readMotion()) {
+     busErrors++;
+     busErrorStreak++;
+     if (busErrorStreak == 1) {
+       Serial.printf("[bus] no answer - retrying every %lu s until it recovers\n",
+                     RETRY_PERIOD / 1000);
+     }
+     if (busErrorStreak % 3 == 0) busRecover();
      return;
    }
+
+**A bus that is stuck gets unstuck, not just waited out.** A slave interrupted mid-byte can hold the
+data line low, and then no transaction ever succeeds again. Nine clock pulses plus a STOP condition
+make it let go, after which the bus is set up again:
+
+.. code-block:: cpp
+
+   void busRecover() {
+     Wire.end();
+     for (uint8_t i = 0; i < 9; i++) {      // let the slave finish its byte
+       digitalWrite(I2C_SCL, LOW);  delayMicroseconds(5);
+       digitalWrite(I2C_SCL, HIGH); delayMicroseconds(5);
+     }
+     ...                                    // STOP, then Wire.begin() and 100 kHz
+   }
+
+The sketch calls it every third consecutive failure, and prints ``[bus] recovered after N failed
+attempts`` when the readings come back. If they never come back, the problem is the cable or the
+supply, and the next section is the place to look.
 
 **Nothing in this sketch is calibrated by hand.** The module's own library holds the defaults; if you
 want the last few percent, run the calibration sketch that ships with the library, copy the numbers it
@@ -191,7 +225,8 @@ build — the ``#if __has_include`` block at the top is what makes that optional
    movement 0 deg/s -> still
    position: flat, top side up
 
-The first two lines come from ``setup()``. Then a block every half second: the three acceleration axes,
+The first two lines come from ``setup()``. Then a block every half second — and, if the bus ever
+drops out, a single ``[bus]`` line instead of a screenful of retries: the three acceleration axes,
 the three rotation rates, a verdict on movement, and one word for the orientation. The numbers are
 illustrative — lay the module on its side and the ``+0.99`` moves from ``z`` to ``x`` or ``y``, and the
 word changes with it.
@@ -246,12 +281,13 @@ its edge.
 
 **The monitor prints `[Error] Length error on register ... reads 0` in bursts**
 
-* **Cause:** An I²C transaction failed: the library retried it a few times, gave up, and printed
-  ``Failed to read all data``. Several chips failing at once means the *bus*, not a chip — usually a
-  connector that is not quite seated, or supply wires moving next to the signal wires.
-* **Solution:** Reseat both ends of the ribbon cable, keep the cable away from the motor and pump
-  wires, and check that the module's 3V3 is steady. The values printed in that cycle are the previous
-  ones: the sketch now says ``read failed`` instead of repeating them.
+* **Cause:** An I²C transaction failed. The library retries each one five times and prints a line per
+  retry, so a fault buries the readings. Failures on several chips at once mean the *bus*, not a chip —
+  usually a connector that is not quite seated, or supply wires running beside the signal wires.
+* **Solution:** The sketch already fights back: it reports once, retries every five seconds instead of
+  twice a second, and clocks the bus free on every third failure. If it keeps printing ``[bus] no answer``
+  and never ``recovered``, the cable or the supply is the problem — reseat both ends, keep the ribbon away
+  from the motor and pump wires, and check that the module's 3V3 stays steady while it fails.
 
 **The orientation word is always flat, top side up**
 
