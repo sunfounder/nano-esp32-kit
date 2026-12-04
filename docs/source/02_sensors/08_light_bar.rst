@@ -10,9 +10,14 @@
 *You will turn the light reading of the light sensor into a bar of eight LEDs — one data wire, eight
 colours at once.*
 
-Everything so far drove **one** output. This bar holds eight LEDs with a tiny controller inside
-each, and a single data wire tells all of them what to show. The sensor decides how many pixels light
-up, so a number becomes a picture.
+Everything so far drove **one** output: one LED, one buzzer, one motor. This part is different in
+kind. It is a **chain of eight RGB LEDs**, and no pixel is just a lamp: each one has a small controller
+built in, so it remembers its own colour and passes the rest of the message on.
+
+That raises the question this lesson answers. Eight LEDs, each with its own colour and brightness —
+**how many signal wires do you think that takes?** Eight? Three for colour and one more for
+brightness? The answer is one, and the rest of this page is about how that is possible and what it
+costs.
 
 In this lesson, you will build:
 
@@ -46,9 +51,9 @@ In this lesson, you will build:
     *   - Phototransistor
         - \-
 
-The **WS2812 bar with eight pixels** comes with three wires already soldered: ``5V``, ``DIN`` and
-``GND``. The light sensor is the same phototransistor and 5.1 kohm resistor as in the light sensor
-project of chapter 1.
+The **WS2812 bar with eight pixels** comes with three wires already soldered, labelled ``5V``,
+``DIN`` and ``GND`` on the board. The light sensor is the same phototransistor and 5.1 kohm resistor
+as in the light sensor project of chapter 1.
 
 **Software Requirements**
 
@@ -84,6 +89,12 @@ every library the course uses.
         - turns the light-driven current into a voltage
 
 .. note::
+
+    **Why the bar's 5V wire goes to 3V3.** A pixel decides what counts as a high bit by
+    comparing the data line with its own supply, so the data line has to reach close to that supply.
+    Fed from 5 V, the board's 3.3 V signal stays below that mark: the bar then flickers, ignores
+    colours, or does nothing at all. Fed from 3.3 V, the two match and it works every time. The price
+    is brightness.
 
     **Only one of the three wires carries data.** That one wire is enough because the pixels are
     chained: the message goes into the first pixel, and each one passes the rest of it on after
