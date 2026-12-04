@@ -1,6 +1,6 @@
 /*
   The Model Is Just Numbers
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Last lesson the classifier existed only while the board was running: reset it and the
   centres were gone. This sketch writes them to the card and reads them back.

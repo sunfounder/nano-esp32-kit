@@ -1,6 +1,6 @@
 /*
   Connect the Nano ESP32 to a Language Model
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Type a question into the Serial Monitor and the answer appears a few seconds later. The
   board does no thinking itself: it sends your words over HTTPS to a chat model and prints

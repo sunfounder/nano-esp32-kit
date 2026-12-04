@@ -1,6 +1,6 @@
 /*
   Let It Decide
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Last lesson the model could look at the room. This lesson it can change it.
 

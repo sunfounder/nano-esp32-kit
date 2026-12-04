@@ -1,6 +1,6 @@
 /*
   Display Text
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Five text sizes, a right-aligned label placed by measurement, and text with no background
   so it can sit on top of a shape.

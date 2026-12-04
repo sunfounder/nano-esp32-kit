@@ -1,6 +1,6 @@
 /*
   Live Gesture Recognition
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Everything so far looked at recordings that were already on the card. This sketch does the
   same thing on data that is being measured right now.

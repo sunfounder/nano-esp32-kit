@@ -1,6 +1,6 @@
 /*
   Hello Nano ESP32
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Components
     - Arduino Nano ESP32 (mounted on the expansion board)

@@ -1,6 +1,6 @@
 /*
   Scores Instead of Distance
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The previous lessons picked the label whose centre was closest. That works, but it answers
   with a word and nothing else: "wave", and you have no idea how sure it is.

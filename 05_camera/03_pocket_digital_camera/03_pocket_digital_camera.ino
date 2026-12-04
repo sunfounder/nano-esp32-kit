@@ -1,6 +1,6 @@
 /*
   Pocket Digital Camera
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   A viewfinder, a shutter and a card in one loop. Point, press BOOT, and the frame you
   were looking at is the file on the card.

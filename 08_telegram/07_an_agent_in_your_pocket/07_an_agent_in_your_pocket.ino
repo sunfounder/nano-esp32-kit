@@ -1,6 +1,6 @@
 /*
   An Agent in Your Pocket
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The last lesson of the book, and the only one that puts everything together:
 

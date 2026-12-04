@@ -1,6 +1,6 @@
 /*
   Ask the Sensors on Telegram
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The board becomes a reporter. Ask it "status" and it measures the room and answers in words;
   leave it alone and it sends a short report every five minutes, so you can read the room from

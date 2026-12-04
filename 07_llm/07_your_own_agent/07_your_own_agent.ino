@@ -1,6 +1,6 @@
 /*
   Your Own Agent
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The last lesson of the chapter, and the first one that is a product rather than a technique.
 

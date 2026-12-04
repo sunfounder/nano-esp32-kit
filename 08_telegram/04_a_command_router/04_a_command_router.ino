@@ -1,6 +1,6 @@
 /*
   A Command Router
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   One bot, several devices. Instead of a growing if-chain, the sketch keeps a small table:
   each entry has a name, a pin and a state. A message like "/relay on" is split into a device

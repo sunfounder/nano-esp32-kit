@@ -1,6 +1,6 @@
 /*
   Read It Back
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The recordings are on the card, one CSV per take. This sketch reads them back and turns
   each three second recording into four numbers - a feature row - then prints the rows as a

@@ -1,6 +1,6 @@
 /*
   Fonts
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The default text is one 5x7 pixel font, and setTextSize only makes it bigger. To get a real
   typeface you hand the library a FONT OBJECT. A handful ship with Adafruit GFX.

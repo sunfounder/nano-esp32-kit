@@ -1,6 +1,6 @@
 # nanoesp32code
 
-Example code for the **SunFounder AI & IoT Learning Kit for Arduino Nano ESP32**.
+Example code for the **SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32**.
 
 Every project of the course gets its own folder, and every folder contains one
 sketch with the same name as the folder, which is what the Arduino IDE expects.

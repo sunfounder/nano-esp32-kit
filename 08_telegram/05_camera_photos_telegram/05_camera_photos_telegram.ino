@@ -1,6 +1,6 @@
 /*
   Send Camera Photos to Telegram
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Send /photo and the picture arrives in the chat a second or two later. No base64, no AI, no
   question - just the camera, the card and an HTTP request.

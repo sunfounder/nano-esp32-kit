@@ -1,6 +1,6 @@
 /*
   Bitmap Icons
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   An icon is not a shape and not text: it is an array of numbers, one bit per pixel.
   The 16 x 16 heart is 16 rows of 2 bytes; the 16 x 16 sun is one RGB565 colour per pixel,

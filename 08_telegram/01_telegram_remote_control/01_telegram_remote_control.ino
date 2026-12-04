@@ -1,6 +1,6 @@
 /*
   Telegram Remote Control
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   A bot answers messages you send from your phone. Type "on" and the on-board LED lights; type
   "off" and it goes out. The board is not reachable from the internet at all: it asks Telegram

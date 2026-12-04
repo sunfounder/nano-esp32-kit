@@ -1,6 +1,6 @@
 /*
   An AI Advisor on the Panel
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The board measures the room, asks a model what it means, and puts the answer on the screen
   instead of the Serial Monitor. Type a question in the Serial Monitor; every answer is shown

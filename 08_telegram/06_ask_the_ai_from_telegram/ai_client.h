@@ -1,6 +1,6 @@
 /*
   ai_client.h - one text question to a chat model, one text answer back
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The provider lives in four lines below. They are written for DeepSeek, which speaks the
   OpenAI chat format, so switching provider is a change of three strings - not of code:

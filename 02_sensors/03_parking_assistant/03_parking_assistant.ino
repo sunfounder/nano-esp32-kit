@@ -1,6 +1,6 @@
 /*
   Parking Assistant
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Components : ultrasonic distance module x1, active buzzer x1, red LED x1 + 220 ohm
   Wiring     : module VCC -> 3V3   GND -> GND   TRIG -> D9   ECHO -> D10

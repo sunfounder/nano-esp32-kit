@@ -1,6 +1,6 @@
 /*
   Motion-Triggered Camera
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   A PIR sensor decides when a photo is worth taking: three photos per event, then a
   cool-down so one visitor is not fifty photos.

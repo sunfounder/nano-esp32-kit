@@ -1,6 +1,6 @@
 /*
   Ask About Your Data
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The board already knows how to measure. This lesson is about the sentence you build around
   the measurement: a number on its own means nothing to a language model, a number with

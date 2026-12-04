@@ -1,6 +1,6 @@
 /*
   Send a Picture, and Act on the Answer
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Press BOOT: the camera takes a picture, the picture is kept on the card, and the same picture
   is sent to a model that can see. The answer comes back as text, and a small function turns it

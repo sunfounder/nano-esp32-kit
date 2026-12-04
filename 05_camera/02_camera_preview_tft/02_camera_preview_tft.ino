@@ -1,6 +1,6 @@
 /*
   Camera Preview on TFT
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   You will see yourself on the little screen, moving, a fraction of a second behind.
 

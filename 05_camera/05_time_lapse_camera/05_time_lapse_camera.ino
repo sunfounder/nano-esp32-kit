@@ -1,6 +1,6 @@
 /*
   Time-Lapse Camera
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   One photo every ten seconds, on its own, with a numbered file name and a stop after
   a hundred photos so the card cannot silently fill up.

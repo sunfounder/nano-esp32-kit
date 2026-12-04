@@ -1,6 +1,6 @@
 /*
   Who Is Allowed to Talk
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The previous lesson worked with an empty CHAT_ID: whoever wrote first became the owner. That
   is fine on a desk and wrong everywhere else, because the owner is forgotten on every reset.

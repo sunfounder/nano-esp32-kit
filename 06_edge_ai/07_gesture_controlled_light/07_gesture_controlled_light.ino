@@ -1,6 +1,6 @@
 /*
   Gesture-Controlled Light
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The last lesson of the chapter, and the one where everything has to behave like a product.
 

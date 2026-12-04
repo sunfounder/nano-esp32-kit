@@ -1,6 +1,6 @@
 /*
   Photo Album
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The card already holds photos; the panel becomes a way to look at them. BOOT turns
   the page. A JPEG on the card is decoded by the same code that decodes a live frame.

@@ -1,6 +1,6 @@
 /*
   Ask the AI From Telegram
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Chapter 7 taught the board to talk to a model, and to remember the conversation. Chapter 8 taught
   it to talk to Telegram. This lesson puts the two together, and the result is the thing you

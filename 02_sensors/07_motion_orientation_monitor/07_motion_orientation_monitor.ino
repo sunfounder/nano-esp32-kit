@@ -1,6 +1,6 @@
 /*
   Motion & Orientation Monitor
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Components : 10-axis IMU x1 (SH3001 six-axis + SPL06-001 + QMC6310)
   Library    : SunFounder_IMU   (Library Manager: "SunFounder_IMU")

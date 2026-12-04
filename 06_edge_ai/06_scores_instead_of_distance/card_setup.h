@@ -1,6 +1,6 @@
 /*
   card_setup.h - the TF card, mounted the one way that works on this board
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The card on the expansion board is wired as SDMMC in 1-bit mode, not as SPI. The pins are
   fixed by the board, so they are written here once:

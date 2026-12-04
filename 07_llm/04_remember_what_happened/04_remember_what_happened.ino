@@ -1,6 +1,6 @@
 /*
   Remember What Happened
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The last two lessons forgot everything between goals: each run started from a fresh system
   prompt and one question. This one keeps the conversation, so the second goal can refer to the

@@ -1,6 +1,6 @@
 /*
   Collect Data on the Card
-  SunFounder AI & IoT Learning Kit for Arduino Nano ESP32
+  SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   Press BOOT and the board records the light sensor for three seconds, fifty times a second,
   and writes the result to the card as a CSV file. The file name is the label.
