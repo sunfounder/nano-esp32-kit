@@ -75,8 +75,8 @@ until it sits flush with the socket.
 
 .. note::
 
-    **Two pins are now taken, and they are not the analog ones.** The socket is the board's **Qwiic**
-    connector: ``D2`` is SDA and ``D3`` is SCL, the same bus the camera uses for its own sensor.
+    **D2 and D3 are now in use.** The analog pins stay free, which is where the rest of the
+    chapter puts its sensors.
 
 2. Code
 -------
@@ -270,7 +270,9 @@ its edge.
 **Three [Warning] lines appear, then nothing found on the bus**
 
 * **Cause:** The library scanned the bus and found no chip at all — usually because the sketch opened the wrong pin pair, or because the cable is not seated. ``begin()`` returns ``true`` even then, so the warnings come from the library and the verdict from the sketch.
-* **Solution:** Check the two pins first: this socket is ``D2``/``D3``, **not** ``A4``/``A5``. Then look at both plugs — this connector does not click, so a plug can look inserted while the contacts are not touching. Push each one in until the housing sits flush, and check that the board end is in the Qwiic socket beside the camera connector, not in the camera socket itself.
+* **Solution:** Check that the board end is in the 4-pin socket beside the camera connector, not in the
+  camera socket itself, and that both plugs sit flush. Then check the sketch's two pins: ``D2`` and
+  ``D3``.
 
 **Only one or two of the three [Warning] lines appear**
 
@@ -304,8 +306,8 @@ its edge.
 
 **The readings are wrong as soon as I add another sensor**
 
-* **Cause:** Something else was put on ``D2`` or ``D3``, which this socket's bus occupies — and those two are also the camera's control pins.
-* **Solution:** Move that sensor to ``A0`` to ``A3``. The Qwiic bus needs ``D2``/``D3`` to itself, and the camera needs them too whenever a camera lesson runs.
+* **Cause:** Something else was put on ``D2`` or ``D3``, which this module needs for its bus.
+* **Solution:** Move that sensor to ``A0`` to ``A3``.
 
 5. Summary
 ----------
@@ -314,7 +316,6 @@ its edge.
 * The accelerometer describes orientation, the gyroscope describes motion; the two answers are different and both are useful
 * A threshold turns raw axes into a word — and the threshold must match the unit the library chose
 * ``get_accel()`` returns m/s² while the thresholds are written in g; one helper keeps them honest
-* The module's bus takes ``D2`` and ``D3``, so plan the other sensors around them
 
 That is the end of the sensor chapter: every part of the kit that measures something has now been read
 once. Next the board gets a face — the 2.4-inch TFT panel, where these readings stop being numbers in
