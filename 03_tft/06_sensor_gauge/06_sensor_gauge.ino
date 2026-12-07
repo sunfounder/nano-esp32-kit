@@ -4,14 +4,18 @@
 
   Wiring
     light sensor : one leg to 3V3, the other to A0 and to a 10k resistor to GND
+
+  Library : SunFounder_NanoESP32_Extension (Library Manager)
 */
-#include "panel.h"
+#include <SunFounder_NanoESP32_Extension.h>
 
 
 
 // >>> edit these two lines <<<
 
 #include <DHT.h>
+
+SNE_Ext ext;                       // the expansion board: display, camera, card slot
 #define DHTPIN D4
 #define DHTTYPE DHT11
 DHT dht(DHTPIN, DHTTYPE);
@@ -19,34 +23,34 @@ DHT dht(DHTPIN, DHTTYPE);
 const int LIGHT_PIN = A4;   // A0 is the panel DC pin
 
 void drawGauge(int percent, const char *label) {
-  const int W = tft.width();
-  const int H = tft.height();
-  tft.fillRect(0, 0, W, 34, ST77XX_BLUE);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
-  tft.setTextSize(2);
-  tft.setCursor(8, 8);
-  tft.print(label);
+  const int W = ext.display.width();
+  const int H = ext.display.height();
+  ext.display.fillRect(0, 0, W, 34, ST77XX_BLUE);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
+  ext.display.setTextSize(2);
+  ext.display.setCursor(8, 8);
+  ext.display.print(label);
 
   // the big number
   char line[8];
   snprintf(line, sizeof(line), "%d%%", percent);
-  tft.setTextSize(7);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
-  tft.setCursor(20, 60);
-  tft.print(line);
+  ext.display.setTextSize(7);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+  ext.display.setCursor(20, 60);
+  ext.display.print(line);
 
   // the bar
   const int barX = 20, barY = 150, barW = W - 40, barH = 30;
-  tft.drawRect(barX - 2, barY - 2, barW + 4, barH + 4, ST77XX_WHITE);
-  tft.fillRect(barX, barY, barW, barH, ST77XX_BLACK);
+  ext.display.drawRect(barX - 2, barY - 2, barW + 4, barH + 4, ST77XX_WHITE);
+  ext.display.fillRect(barX, barY, barW, barH, ST77XX_BLACK);
   int filled = map(percent, 0, 100, 0, barW);
   uint16_t colour = percent < 30 ? ST77XX_RED : (percent < 70 ? ST77XX_YELLOW : ST77XX_GREEN);
-  tft.fillRect(barX, barY, filled, barH, colour);
+  ext.display.fillRect(barX, barY, filled, barH, colour);
 
   // a tick every 25 %
   for (int i = 1; i < 4; i++) {
     int x = barX + barW * i / 4;
-    tft.drawLine(x, barY - 6, x, barY + barH + 6, ST77XX_WHITE);
+    ext.display.drawLine(x, barY - 6, x, barY + barH + 6, ST77XX_WHITE);
   }
 }
 
@@ -54,7 +58,8 @@ void setup() {
   Serial.begin(115200);
   delay(3000);
   Serial.println("Sensor Gauge");
-  panelBegin();
+  ext.display.begin(1);   // 1 = landscape, 320 x 240
+  ext.display.fillScreen(ST77XX_BLACK);
   pinMode(LIGHT_PIN, INPUT);
   dht.begin();
   Serial.println("reading every 2 seconds");
@@ -69,15 +74,15 @@ void loop() {
 
   drawGauge(percent, "Light");
 
-  tft.setTextSize(2);
+  ext.display.setTextSize(2);
   if (isnan(humidity) || isnan(celsius)) {
-    tft.setTextColor(ST77XX_RED, ST77XX_BLACK);
-    tft.setCursor(20, 200);
-    tft.print("DHT11 not answering");
+    ext.display.setTextColor(ST77XX_RED, ST77XX_BLACK);
+    ext.display.setCursor(20, 200);
+    ext.display.print("DHT11 not answering");
   } else {
-    tft.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
-    tft.setCursor(20, 200);
-    tft.printf("%.0f C   %.0f %%RH", celsius, humidity);
+    ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+    ext.display.setCursor(20, 200);
+    ext.display.printf("%.0f C   %.0f %%RH", celsius, humidity);
   }
 
   Serial.printf("light %d raw = %d %%, %.1f C, %.1f %%RH\n", raw, percent, celsius, humidity);

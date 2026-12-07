@@ -20,7 +20,7 @@ void setup() {
   delay(3000);                     // let the USB serial re-enumerate: setup() prints at once
   Serial.println("Hello TFT");
 
-  ext.display.begin();             // bus, size, speed, orientation, colour order
+  ext.display.begin(1);          // landscape, 320 x 240; the library sets bus, speed, colours
   Serial.printf("panel: %u x %u\n", ext.display.width(), ext.display.height());
 
   // Three full screens, so a wrong colour order is obvious at a glance.

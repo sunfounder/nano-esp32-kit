@@ -11,12 +11,16 @@
   hexadecimal numbers. The experiment asks you to compare those numbers with the heart on
   the screen - that is where "one bit is one pixel" stops being a slogan.
 
-  The panel setup lives in panel.h. Upload tip: switch the expansion board OFF, upload,
+  The panel setup lives in the board support library. Upload tip: switch the expansion board OFF, upload,
   switch it ON, then press RESET.
 
   Libraries : Adafruit GFX, Adafruit ST7735 and ST7789
+
+  Library : SunFounder_NanoESP32_Extension (Library Manager)
 */
-#include "panel.h"
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;                       // the expansion board: display, camera, card slot
 
 // 16 x 16, one bit per pixel, two bytes per row. 1 = lit.
 const uint8_t HEART16[32] PROGMEM = {
@@ -67,44 +71,45 @@ void setup() {
   delay(3000);
   Serial.println("Bitmap Icons");
 
-  panelBegin();
+  ext.display.begin(1);   // 1 = landscape, 320 x 240
+  ext.display.fillScreen(ST77XX_BLACK);
 
-  tft.setFont();
-  tft.fillRect(0, 0, tft.width(), 30, ST77XX_BLUE);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
-  tft.setTextSize(2);
-  tft.setCursor(8, 8);
-  tft.print("Bitmap Icons");
+  ext.display.setFont();
+  ext.display.fillRect(0, 0, ext.display.width(), 30, ST77XX_BLUE);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
+  ext.display.setTextSize(2);
+  ext.display.setCursor(8, 8);
+  ext.display.print("Bitmap Icons");
 
   // three icons down the left edge, one per idea
-  tft.drawBitmap(16, 42,  HEART16, 16, 16, ST77XX_RED);       // monochrome, one colour
-  tft.drawBitmap(16, 100, HEART16, 16, 16, ST77XX_MAGENTA);   // same bits, other colour
-  tft.drawRGBBitmap(16, 158, SUN16, 16, 16);                 // colour pixels
+  ext.display.drawBitmap(16, 42,  HEART16, 16, 16, ST77XX_RED);       // monochrome, one colour
+  ext.display.drawBitmap(16, 100, HEART16, 16, 16, ST77XX_MAGENTA);   // same bits, other colour
+  ext.display.drawRGBBitmap(16, 158, SUN16, 16, 16);                 // colour pixels
 
-  tft.setTextSize(1);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+  ext.display.setTextSize(1);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
 
-  tft.setCursor(44, 44);
-  tft.print("16 x 16 icon");
-  tft.setCursor(44, 56);
-  tft.print("1 bit = 1 pixel, in flash");
+  ext.display.setCursor(44, 44);
+  ext.display.print("16 x 16 icon");
+  ext.display.setCursor(44, 56);
+  ext.display.print("1 bit = 1 pixel, in flash");
 
-  tft.setCursor(44, 102);
-  tft.print("same bits, new colour");
-  tft.setCursor(44, 114);
-  tft.print("colour is a parameter");
+  ext.display.setCursor(44, 102);
+  ext.display.print("same bits, new colour");
+  ext.display.setCursor(44, 114);
+  ext.display.print("colour is a parameter");
 
-  tft.setCursor(44, 160);
-  tft.print("RGB565 colour icon");
-  tft.setCursor(44, 172);
-  tft.print("2 bytes per pixel, in RAM");
+  ext.display.setCursor(44, 160);
+  ext.display.print("RGB565 colour icon");
+  ext.display.setCursor(44, 172);
+  ext.display.print("2 bytes per pixel, in RAM");
   // where to make icons like these, named on screen as well
-  tft.setTextSize(1);
-  tft.setTextColor(ST77XX_CYAN, ST77XX_BLACK);
-  tft.setCursor(12, 200);
-  tft.print("make your own icon with:");
-  tft.setCursor(12, 212);
-  tft.print("any image-to-array tool");
+  ext.display.setTextSize(1);
+  ext.display.setTextColor(ST77XX_CYAN, ST77XX_BLACK);
+  ext.display.setCursor(12, 200);
+  ext.display.print("make your own icon with:");
+  ext.display.setCursor(12, 212);
+  ext.display.print("any image-to-array tool");
 
   Serial.println();
   Serial.println("The heart is 16 rows of 2 bytes. Here are the first four rows:");
@@ -124,9 +129,9 @@ void loop() {
     last = millis();
     on = !on;
     if (on) {
-      tft.drawRGBBitmap(16, 158, SUN16, 16, 16);
+      ext.display.drawRGBBitmap(16, 158, SUN16, 16, 16);
     } else {
-      tft.fillRect(16, 158, 16, 16, ST77XX_BLACK);
+      ext.display.fillRect(16, 158, 16, 16, ST77XX_BLACK);
     }
   }
 }

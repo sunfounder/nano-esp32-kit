@@ -5,8 +5,12 @@
   Wiring
     panel  : CS 13, DC 17, SCK 18, MOSI 14
     button : one leg to D5, the other to GND (internal pull-up)
+
+  Library : SunFounder_NanoESP32_Extension (Library Manager)
 */
-#include "panel.h"
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;                       // the expansion board: display, camera, card slot
 
 
 
@@ -20,20 +24,20 @@ unsigned long best = 0;
 void centreText(const char *text, uint8_t size, uint16_t colour) {
   int16_t x1, y1;
   uint16_t w, h;
-  tft.setTextSize(size);
-  tft.getTextBounds(text, 0, 0, &x1, &y1, &w, &h);
-  tft.setTextColor(colour, ST77XX_BLACK);
-  tft.setCursor((tft.width() - w) / 2, (tft.height() - h) / 2 - 20);
-  tft.print(text);
+  ext.display.setTextSize(size);
+  ext.display.getTextBounds(text, 0, 0, &x1, &y1, &w, &h);
+  ext.display.setTextColor(colour, ST77XX_BLACK);
+  ext.display.setCursor((ext.display.width() - w) / 2, (ext.display.height() - h) / 2 - 20);
+  ext.display.print(text);
 }
 
 void showState() {
-  tft.fillScreen(ST77XX_BLACK);
-  tft.fillRect(0, 0, tft.width(), 26, ST77XX_BLUE);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
-  tft.setTextSize(2);
-  tft.setCursor(8, 5);
-  tft.print("Reaction Game");
+  ext.display.fillScreen(ST77XX_BLACK);
+  ext.display.fillRect(0, 0, ext.display.width(), 26, ST77XX_BLUE);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
+  ext.display.setTextSize(2);
+  ext.display.setCursor(8, 5);
+  ext.display.print("Reaction Game");
 
   switch (state) {
     case WAITING:
@@ -49,16 +53,16 @@ void showState() {
       char line[16];
       snprintf(line, sizeof(line), "%lu ms", (unsigned long)(millis() - goAt));
       centreText(line, 4, ST77XX_CYAN);
-      tft.setTextSize(2);
-      tft.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
-      tft.setCursor(20, tft.height() - 60);
+      ext.display.setTextSize(2);
+      ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+      ext.display.setCursor(20, ext.display.height() - 60);
       if (best > 0) {
-        tft.printf("best %lu ms", best);
+        ext.display.printf("best %lu ms", best);
       }
-      tft.setTextSize(1);
-      tft.setTextColor(ST77XX_GREEN, ST77XX_BLACK);
-      tft.setCursor(10, tft.height() - 14);
-      tft.print("press to play again");
+      ext.display.setTextSize(1);
+      ext.display.setTextColor(ST77XX_GREEN, ST77XX_BLACK);
+      ext.display.setCursor(10, ext.display.height() - 14);
+      ext.display.print("press to play again");
       break;
     }
   }
@@ -68,14 +72,14 @@ void setup() {
   Serial.begin(115200);
   delay(3000);
   Serial.println("Reaction Game");
-  panelBegin();
+  ext.display.begin(1);   // 1 = landscape, 320 x 240
 
   // Diagnostics: if the panel did not answer, width and height are 0.
-  Serial.printf("panel after init: %u x %u\n", tft.width(), tft.height());
-  tft.fillScreen(ST77XX_RED);
+  Serial.printf("panel after init: %u x %u\n", ext.display.width(), ext.display.height());
+  ext.display.fillScreen(ST77XX_RED);
   Serial.println("screen should be red now");
   delay(700);
-  tft.fillScreen(ST77XX_BLACK);
+  ext.display.fillScreen(ST77XX_BLACK);
   pinMode(PIN_BUTTON, INPUT_PULLUP);
   showState();
 }

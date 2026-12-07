@@ -8,8 +8,12 @@
 
   What is new here: the panel is redrawn on a grid, and the game state is an ARRAY of
   positions. Everything else you have already met.
+
+  Library : SunFounder_NanoESP32_Extension (Library Manager)
 */
-#include "panel.h"
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;                       // the expansion board: display, camera, card slot
 
 
 
@@ -48,23 +52,23 @@ void resetGame() {
   dx = 1; dy = 0;
   dead = false;
   placeApple();
-  tft.fillScreen(ST77XX_BLACK);
+  ext.display.fillScreen(ST77XX_BLACK);
 }
 
 void drawCell(int x, int y, uint16_t colour) {
-  tft.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2, colour);
+  ext.display.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2, colour);
 }
 
 void drawBoard() {
-  tft.fillScreen(ST77XX_BLACK);
+  ext.display.fillScreen(ST77XX_BLACK);
   drawCell(apple.x, apple.y, ST77XX_RED);
   for (int i = 0; i < length; i++) {
     drawCell(snake[i].x, snake[i].y, i == 0 ? ST77XX_GREEN : ST77XX_WHITE);
   }
-  tft.setTextSize(1);
-  tft.setTextColor(ST77XX_CYAN, ST77XX_BLACK);
-  tft.setCursor(2, 2);
-  tft.printf("%d  best %d", length - 3, best);
+  ext.display.setTextSize(1);
+  ext.display.setTextColor(ST77XX_CYAN, ST77XX_BLACK);
+  ext.display.setCursor(2, 2);
+  ext.display.printf("%d  best %d", length - 3, best);
 }
 
 void readDirection() {
@@ -80,15 +84,15 @@ void readDirection() {
 void gameOver() {
   dead = true;
   if (length - 3 > best) best = length - 3;
-  tft.fillRect(40, 90, 240, 60, ST77XX_RED);
-  tft.setTextSize(3);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_RED);
-  tft.setCursor(60, 104);
-  tft.print("GAME OVER");
-  tft.setTextSize(1);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
-  tft.setCursor(90, 170);
-  tft.print("press the stick to restart");
+  ext.display.fillRect(40, 90, 240, 60, ST77XX_RED);
+  ext.display.setTextSize(3);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_RED);
+  ext.display.setCursor(60, 104);
+  ext.display.print("GAME OVER");
+  ext.display.setTextSize(1);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+  ext.display.setCursor(90, 170);
+  ext.display.print("press the stick to restart");
 }
 
 void step() {
@@ -113,7 +117,7 @@ void setup() {
   Serial.begin(115200);
   delay(3000);
   Serial.println("Snake Game");
-  panelBegin();
+  ext.display.begin(1);   // 1 = landscape, 320 x 240
   pinMode(D5, INPUT_PULLUP);
   randomSeed(analogRead(A5));
   resetGame();

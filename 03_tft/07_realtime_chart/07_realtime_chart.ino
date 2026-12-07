@@ -4,8 +4,12 @@
 
   Wiring
     light sensor : one leg to 3V3, the other to A0 and to a 10k resistor to GND
+
+  Library : SunFounder_NanoESP32_Extension (Library Manager)
 */
-#include "panel.h"
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;                       // the expansion board: display, camera, card slot
 
 
 
@@ -17,22 +21,22 @@ int history[SAMPLES];
 int count = 0;
 
 void drawAxes() {
-  const int W = tft.width();
-  const int H = tft.height();
-  tft.fillScreen(ST77XX_BLACK);
-  tft.fillRect(0, 0, W, 26, ST77XX_BLUE);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
-  tft.setTextSize(2);
-  tft.setCursor(8, 5);
-  tft.print("Light over time");
+  const int W = ext.display.width();
+  const int H = ext.display.height();
+  ext.display.fillScreen(ST77XX_BLACK);
+  ext.display.fillRect(0, 0, W, 26, ST77XX_BLUE);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
+  ext.display.setTextSize(2);
+  ext.display.setCursor(8, 5);
+  ext.display.print("Light over time");
   // horizontal grid every 25 %
   for (int i = 0; i <= 4; i++) {
     int y = 30 + i * 40;
-    tft.drawLine(0, y, W - 1, y, tft.color565(80, 80, 80));
-    tft.setTextSize(1);
-    tft.setTextColor(tft.color565(80, 80, 80), ST77XX_BLACK);
-    tft.setCursor(2, y + 1);
-    tft.print(100 - i * 25);
+    ext.display.drawLine(0, y, W - 1, y, ext.display.color565(80, 80, 80));
+    ext.display.setTextSize(1);
+    ext.display.setTextColor(ext.display.color565(80, 80, 80), ST77XX_BLACK);
+    ext.display.setCursor(2, y + 1);
+    ext.display.print(100 - i * 25);
   }
 }
 
@@ -44,8 +48,8 @@ int valueToY(int value, int H) {
 
 void redraw() {
   drawAxes();
-  const int W = tft.width();
-  const int H = tft.height();
+  const int W = ext.display.width();
+  const int H = ext.display.height();
   int peak = 0;
   int peakX = 0;
   for (int i = 0; i < count; i++) {
@@ -53,15 +57,15 @@ void redraw() {
     if (x < 2) continue;
     int y1 = valueToY(history[i > 0 ? i - 1 : 0], H);
     int y2 = valueToY(history[i], H);
-    tft.drawLine(x - 1, y1, x, y2, ST77XX_GREEN);
+    ext.display.drawLine(x - 1, y1, x, y2, ST77XX_GREEN);
     if (history[i] > peak) { peak = history[i]; peakX = x; }
   }
   if (count > 0) {
-    tft.fillCircle(peakX, valueToY(peak, H), 3, ST77XX_YELLOW);
-    tft.setTextSize(1);
-    tft.setTextColor(ST77XX_YELLOW, ST77XX_BLACK);
-    tft.setCursor(W - 60, H - 10);
-    tft.printf("peak %d", peak);
+    ext.display.fillCircle(peakX, valueToY(peak, H), 3, ST77XX_YELLOW);
+    ext.display.setTextSize(1);
+    ext.display.setTextColor(ST77XX_YELLOW, ST77XX_BLACK);
+    ext.display.setCursor(W - 60, H - 10);
+    ext.display.printf("peak %d", peak);
   }
 }
 
@@ -69,7 +73,7 @@ void setup() {
   Serial.begin(115200);
   delay(3000);
   Serial.println("Real-Time Chart");
-  panelBegin();
+  ext.display.begin(1);   // 1 = landscape, 320 x 240
   pinMode(LIGHT_PIN, INPUT);
   drawAxes();
   Serial.println("sampling every 200 ms");

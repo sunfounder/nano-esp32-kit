@@ -8,8 +8,12 @@
 
   What is new here: not the joystick - that was lesson 16 of chapter 1 - but the MENU:
   a list, a highlighted item, and an action that runs when you confirm.
+
+  Library : SunFounder_NanoESP32_Extension (Library Manager)
 */
-#include "panel.h"
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;                       // the expansion board: display, camera, card slot
 
 
 
@@ -22,63 +26,63 @@ const uint8_t ITEM_COUNT = 3;
 int selected = 0;
 
 void drawMenu() {
-  tft.fillScreen(ST77XX_BLACK);
-  tft.fillRect(0, 0, tft.width(), 26, ST77XX_BLUE);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
-  tft.setTextSize(2);
-  tft.setCursor(8, 5);
-  tft.print("Menu");
+  ext.display.fillScreen(ST77XX_BLACK);
+  ext.display.fillRect(0, 0, ext.display.width(), 26, ST77XX_BLUE);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
+  ext.display.setTextSize(2);
+  ext.display.setCursor(8, 5);
+  ext.display.print("Menu");
 
   for (uint8_t i = 0; i < ITEM_COUNT; i++) {
     int y = 46 + i * 40;
     bool on = (i == selected);
     if (on) {
-      tft.fillRect(8, y - 4, tft.width() - 16, 34, tft.color565(0, 0, 128));
+      ext.display.fillRect(8, y - 4, ext.display.width() - 16, 34, ext.display.color565(0, 0, 128));
     }
-    tft.setTextSize(2);
-    tft.setTextColor(on ? ST77XX_YELLOW : ST77XX_WHITE, on ? tft.color565(0, 0, 128) : ST77XX_BLACK);
-    tft.setCursor(20, y);
-    tft.print(ITEMS[i]);
+    ext.display.setTextSize(2);
+    ext.display.setTextColor(on ? ST77XX_YELLOW : ST77XX_WHITE, on ? ext.display.color565(0, 0, 128) : ST77XX_BLACK);
+    ext.display.setCursor(20, y);
+    ext.display.print(ITEMS[i]);
     if (on) {
-      tft.setCursor(tft.width() - 26, y);
-      tft.print(">");
+      ext.display.setCursor(ext.display.width() - 26, y);
+      ext.display.print(">");
     }
   }
 
-  tft.setTextSize(1);
-  tft.setTextColor(ST77XX_GREEN, ST77XX_BLACK);
-  tft.setCursor(10, tft.height() - 14);
-  tft.print("up/down to move, press to choose");
+  ext.display.setTextSize(1);
+  ext.display.setTextColor(ST77XX_GREEN, ST77XX_BLACK);
+  ext.display.setCursor(10, ext.display.height() - 14);
+  ext.display.print("up/down to move, press to choose");
 }
 
 void runAction() {
-  tft.fillScreen(ST77XX_BLACK);
-  tft.setTextSize(3);
-  tft.setTextColor(ST77XX_CYAN, ST77XX_BLACK);
-  tft.setCursor(20, 60);
-  tft.print(ITEMS[selected]);
+  ext.display.fillScreen(ST77XX_BLACK);
+  ext.display.setTextSize(3);
+  ext.display.setTextColor(ST77XX_CYAN, ST77XX_BLACK);
+  ext.display.setCursor(20, 60);
+  ext.display.print(ITEMS[selected]);
 
-  tft.setTextSize(2);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
-  tft.setCursor(20, 120);
+  ext.display.setTextSize(2);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+  ext.display.setCursor(20, 120);
   if (selected == 0) {
-    tft.print("LED blinked 3x");
+    ext.display.print("LED blinked 3x");
     for (int i = 0; i < 3; i++) {
       digitalWrite(LED_BUILTIN, LOW); delay(150);
       digitalWrite(LED_BUILTIN, HIGH); delay(150);
     }
   } else if (selected == 1) {
-    tft.print("no Wi-Fi yet");
+    ext.display.print("no Wi-Fi yet");
   } else {
-    tft.print("Joystick Menu");
-    tft.setCursor(20, 152);
-    tft.print("chapter 2, lesson 7");
+    ext.display.print("Joystick Menu");
+    ext.display.setCursor(20, 152);
+    ext.display.print("chapter 2, lesson 7");
   }
 
-  tft.setTextSize(1);
-  tft.setTextColor(ST77XX_GREEN, ST77XX_BLACK);
-  tft.setCursor(10, tft.height() - 14);
-  tft.print("press again to go back");
+  ext.display.setTextSize(1);
+  ext.display.setTextColor(ST77XX_GREEN, ST77XX_BLACK);
+  ext.display.setCursor(10, ext.display.height() - 14);
+  ext.display.print("press again to go back");
   delay(400);
 }
 
@@ -86,7 +90,7 @@ void setup() {
   Serial.begin(115200);
   delay(3000);
   Serial.println("Joystick Menu");
-  panelBegin();
+  ext.display.begin(1);   // 1 = landscape, 320 x 240
   pinMode(PIN_SW, INPUT_PULLUP);
   pinMode(LED_BUILTIN, OUTPUT);
   digitalWrite(LED_BUILTIN, HIGH);
