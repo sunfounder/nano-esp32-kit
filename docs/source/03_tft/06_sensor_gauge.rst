@@ -13,7 +13,7 @@ not.
 
 In this lesson, you will build:
 
-* read the light sensor on ``A4`` and the DHT11 on ``D4``
+* read the light sensor on ``A2`` and the DHT11 on ``D4``
 * turn a raw reading into a percentage with ``map`` and ``constrain``
 * draw a bar whose colour changes at 30 and 70 percent
 
@@ -23,16 +23,18 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into it
-* light sensor (photoresistor) and a 10 kΩ resistor
+* the 2.4 inch TFT panel that plugs into it
+* phototransistor and a 5.1 kΩ resistor
 * DHT11 temperature and humidity sensor
 
 **Three steps to see it**
 
-#. Install **Adafruit GFX Library**, **Adafruit ST7735 and ST7789 Library** and
-   **DHT sensor library**.
+#. Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries*. It brings
+   the graphics library the panel needs with it. Then install **DHT sensor library** for the
+   temperature and humidity sensor.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
-#. Light sensor: one leg to ``3V3``, the other to ``A4`` and to 10 kΩ to ``GND``.
+#. Light sensor: **short** leg to ``3V3``, **long** leg to ``A2`` and to the 5.1 kΩ
+   resistor, whose other end goes to ``GND``.
    DHT11: ``VCC`` to ``3V3``, ``GND`` to ``GND``, ``DATA`` to ``D4``.
 
 Then switch the expansion board **off**, upload, switch it **on**, and press **RESET**.
@@ -42,15 +44,13 @@ You should get a blue title bar, a big percentage, a bar and a line with the tem
 .. note::
 
    ``A0`` and ``A1`` belong to the panel from this chapter on, which is why the light sensor
-   moved to ``A4``. Any sensor from an earlier chapter that sat on ``A0`` has to move too.
+   sits on ``A2``. Any sensor from an earlier chapter that was on ``A0`` has to move too.
 
 .. note::
 
-   **A pin that will bite later.** ``A0`` and ``A1`` belong to the panel, so the light sensor
-   moved to ``A4``. That works here, but ``A4`` is on the chip's **second** analog unit, and
-   that unit stops working once Wi-Fi is on - which is exactly what happens in the next
-   chapter. A sensor that has to survive both the panel and the radio has only ``A2`` and
-   ``A3`` left.
+   **Why A2 and not A4.** ``A4`` and ``A5`` are wired to the I²C bus, and they are also
+   the chip's second analog unit, which stops working once Wi-Fi is on — a radio lesson would
+   read zero from them. ``A2`` and ``A3`` stay usable next to both the panel and the radio.
 
 2. Code
 -------
@@ -105,8 +105,8 @@ the value but whether it is above or below usual. One ``drawLine`` and one store
 ------------------
 
 **The light reading barely changes.**
- * *Cause:* the 10 kΩ resistor is missing, so the sensor does not form a divider.
- * *Solution:* one leg to 3V3, the other to ``A4``, and 10 kΩ from ``A4`` to GND.
+ * *Cause:* the 5.1 kΩ resistor is missing, so the sensor does not form a divider.
+ * *Solution:* short leg to ``3V3``, long leg to ``A2``, and 5.1 kΩ from ``A2`` to ``GND``.
 
 **DHT11 not answering every time.**
  * *Cause:* the data pin is not ``D4``, or the sensor is powered from 5 V.

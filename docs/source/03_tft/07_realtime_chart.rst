@@ -22,14 +22,16 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into it
-* light sensor and a 10 kΩ resistor
+* the 2.4 inch TFT panel that plugs into it
+* phototransistor and a 5.1 kΩ resistor
 
 **Three steps to see it**
 
-#. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library**.
+#. Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries*. It brings
+   the graphics library the panel needs with it.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
-#. Light sensor: one leg to ``3V3``, the other to ``A4`` and to 10 kΩ to ``GND``.
+#. Light sensor: **short** leg to ``3V3``, **long** leg to ``A2`` and to the 5.1 kΩ
+   resistor, whose other end goes to ``GND``.
 
 Then switch the expansion board **off**, upload, switch it **on**, and press **RESET**.
 
@@ -93,7 +95,7 @@ scaled onto the same chart. That is the moment you find out why real charts labe
 
 **The line jumps to the top in spikes.**
  * *Cause:* a reading outside 0 to 100, usually a loose sensor leg.
- * *Solution:* the sketch clamps with ``constrain``; check the divider on ``A4`` if it stays.
+ * *Solution:* the sketch clamps with ``constrain``; check the divider on ``A2`` if it stays.
 
 **The chart flickers while it scrolls.**
  * *Cause:* the grid and the line are both redrawn every sample.

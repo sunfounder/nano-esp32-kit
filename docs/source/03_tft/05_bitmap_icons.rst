@@ -22,11 +22,12 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into it
+* the 2.4 inch TFT panel that plugs into it
 
 **Three steps to see it**
 
-#. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library**.
+#. Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries*. It brings
+   the graphics library the panel needs with it.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Switch the expansion board **off**, upload, switch it **on**, then press **RESET**.
 
@@ -63,7 +64,7 @@ shape:
    0b11111111     ## ########
    0b01111110     . ###### .
 
-``tft.drawBitmap(x, y, HEART8, 8, 8, ST77XX_RED)`` paints every lit bit red at that corner.
+``ext.display.drawBitmap(x, y, HEART8, 8, 8, ST77XX_RED)`` paints every lit bit red at that corner.
 
 .. note::
 
@@ -93,7 +94,7 @@ shape:
         - the sun's body turns cyan: that is one RGB565 colour
     *   - the icon position ``(12, 50)`` → ``(150, 50)``
         - the heart moves right, and nothing else moves
-    *   - ``tft.fillScreen(ST77XX_BLACK)`` in ``panel.h`` → a colour
+    *   - ``ext.display.fillScreen(ST77XX_BLACK)`` at the top of ``setup()`` → a colour
         - the whole background changes, which makes a single-colour icon hard to see
 
 **Then try a challenge.** Turn your own small picture into one of these arrays and draw it.

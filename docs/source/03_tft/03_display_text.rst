@@ -22,11 +22,12 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into it
+* the 2.4 inch TFT panel that plugs into it
 
 **Three steps to see it**
 
-#. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library**.
+#. Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries*. It brings
+   the graphics library the panel needs with it.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Switch the expansion board **off**, upload, switch it **on**, then press **RESET**.
 
@@ -45,17 +46,17 @@ Size 2 is exactly twice size 1, which is why the glyphs stay crisp and a line is
 
 .. code:: cpp
 
-   tft.setTextSize(3);
-   tft.setCursor(8, y);            // where the next character starts
-   tft.print("Size 3");            // draw it
+   ext.display.setTextSize(3);
+   ext.display.setCursor(8, y);            // where the next character starts
+   ext.display.print("Size 3");            // draw it
 
 **Two colours or one.** With a background colour the text erases what is under it; with one
 colour it lets the shapes show through:
 
 .. code:: cpp
 
-   tft.setTextColor(ST77XX_WHITE, ST77XX_BLUE);   // a label on a bar
-   tft.setTextColor(ST77XX_WHITE);                // an overlay on a picture
+   ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLUE);   // a label on a bar
+   ext.display.setTextColor(ST77XX_WHITE);                // an overlay on a picture
 
 .. note::
 
@@ -81,11 +82,11 @@ colour it lets the shapes show through:
         - What you will see
     *   - ``for (uint8_t size = 1; size <= 5; ...)`` → ``<= 3``
         - three lines, with more blank space below
-    *   - ``tft.print("Size ")`` → your own word
+    *   - ``ext.display.print("Size ")`` → your own word
         - every line shows your word at that size
     *   - the red bar ``ST77XX_RED`` → ``ST77XX_NAVY``
         - the overlay text now sits on dark blue
-    *   - ``tft.setTextColor(ST77XX_WHITE)`` → ``(ST77XX_WHITE, ST77XX_BLACK)``
+    *   - ``ext.display.setTextColor(ST77XX_WHITE)`` → ``(ST77XX_WHITE, ST77XX_BLACK)``
         - a black box appears behind the overlay: that is the erase
 
 **Then try a challenge.** Centre a word on the second line, and a number on the last. It is the

@@ -22,12 +22,13 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into it
+* the 2.4 inch TFT panel that plugs into it
 * one push button
 
 **Three steps to see it**
 
-#. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library**.
+#. Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries*. It brings
+   the graphics library the panel needs with it.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Button: one leg to ``D5``, the other to ``GND``. The sketch uses the internal pull-up.
 

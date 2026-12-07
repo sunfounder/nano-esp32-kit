@@ -23,11 +23,12 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into it
+* the 2.4 inch TFT panel that plugs into it
 
 **Three steps to see it**
 
-#. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library**.
+#. Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries*. It brings
+   the graphics library the panel needs with it.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Switch the expansion board **off**, upload, switch it **on**, then press **RESET**.
 
@@ -45,18 +46,18 @@ There is nothing to keep, nothing to update - draw it and it stays:
 
 .. code:: cpp
 
-   tft.fillRect(10, 40, 90, 50, ST77XX_RED);      // x, y, width, height
-   tft.fillCircle(240, 65, 26, ST77XX_GREEN);     // centre, radius
-   tft.drawLine(0, 0, 319, 239, ST77XX_YELLOW);   // two points
+   ext.display.fillRect(10, 40, 90, 50, ST77XX_RED);      // x, y, width, height
+   ext.display.fillCircle(240, 65, 26, ST77XX_GREEN);     // centre, radius
+   ext.display.drawLine(0, 0, 319, 239, ST77XX_YELLOW);   // two points
 
 .. note::
 
    **Going deeper — only if you are curious.** A colour on this panel is **16 bits**:
    five bits red, six green, five blue. The named colours (``ST77XX_RED`` and friends) are
-   already in that form, so ``fillScreen(ST77XX_RED)`` just works. ``tft.color565(r, g, b)``
+   already in that form, so ``fillScreen(ST77XX_RED)`` just works. ``ext.display.color565(r, g, b)``
    builds the same 16 bits from three ordinary 0 to 255 values, which is what the sketch
-   does three times in its colour ladder - look for ``tft.color565(0, 0, 128)``,
-   ``tft.color565(255, 105, 180)`` and ``tft.color565(30, 90, 200)`` near the bottom of the
+   does three times in its colour ladder - look for ``ext.display.color565(0, 0, 128)``,
+   ``ext.display.color565(255, 105, 180)`` and ``ext.display.color565(30, 90, 200)`` near the bottom of the
    sketch. Green gets six bits because the eye is most sensitive to it, which is also why
    ``color565(0, 255, 0)`` is a slightly different green from ``color565(0, 252, 0)``.
 
@@ -80,11 +81,11 @@ There is nothing to keep, nothing to update - draw it and it stays:
         - What you will see
     *   - the first rectangle's ``ST77XX_RED`` → ``ST77XX_GREEN``
         - that one shape changes; nothing else moves
-    *   - ``tft.fillRect(128, 48, 74, 34, ST77XX_BLACK)`` → ``(140, 60, 50, 10, ...)``
+    *   - ``ext.display.fillRect(128, 48, 74, 34, ST77XX_BLACK)`` → ``(140, 60, 50, 10, ...)``
         - the yellow frame gets thicker; that call is the hole in it
-    *   - ``tft.fillCircle(240, 65, 26, ...)`` radius ``26`` → ``10``
+    *   - ``ext.display.fillCircle(240, 65, 26, ...)`` radius ``26`` → ``10``
         - the green circle shrinks on the same centre
-    *   - the ladder's ``tft.color565(30, 90, 200)`` → ``(200, 30, 30)``
+    *   - the ladder's ``ext.display.color565(30, 90, 200)`` → ``(200, 30, 30)``
         - the bottom bar turns red: those three numbers are all a colour is
 
 **Then try a challenge.** Draw a seven-segment digit: seven rectangles, lit or dark, chosen
@@ -102,7 +103,7 @@ by a number. No font, no text call - only ``fillRect`` and a lookup.
 
 **The bottom of the picture is missing.**
  * *Cause:* a shape was placed beyond ``height()``, which is 240 in landscape, not 320.
- * *Solution:* use ``tft.height()`` instead of a number.
+ * *Solution:* use ``ext.display.height()`` instead of a number.
 
 **The picture flickers while the dot moves.**
  * *Cause:* the dot is erased and redrawn over the whole strip it travels along.

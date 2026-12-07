@@ -23,11 +23,12 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into it
+* the 2.4 inch TFT panel that plugs into it
 
 **Three steps to see it**
 
-#. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library**.
+#. Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries*. It brings
+   the graphics library the panel needs with it.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Switch the expansion board **off**, upload, switch it **on**, then press **RESET**.
 
@@ -44,10 +45,10 @@ library. After that, ``print`` uses it:
 .. code:: cpp
 
    #include <Fonts/FreeSans9pt7b.h>
-   tft.setFont(&FreeSans9pt7b);       // a real typeface
-   tft.setCursor(8, 90);
-   tft.print("FreeSans9");
-   tft.setFont();                     // no argument: back to the built-in font
+   ext.display.setFont(&FreeSans9pt7b);       // a real typeface
+   ext.display.setCursor(8, 90);
+   ext.display.print("FreeSans9");
+   ext.display.setFont();                     // no argument: back to the built-in font
 
 **You are not limited to these.** The library ships 52 font files - FreeSans, FreeSerif and
 FreeMono, each in regular, bold, oblique and bold-oblique, at 9, 12, 18 and 24 pt, plus four
@@ -84,7 +85,7 @@ tool, and then ``setFont`` works exactly the same way.
         - that line only changes typeface; the sentence stays the same
     *   - add ``#include <Fonts/FreeMonoBold9pt7b.h>`` and one more ``showLine``
         - a sixth line appears in bold monospace
-    *   - ``tft.setFont()`` before the green note → ``tft.setFont(&FreeSerif9pt7b)``
+    *   - ``ext.display.setFont()`` before the green note → ``ext.display.setFont(&FreeSerif9pt7b)``
         - the note changes typeface too
     *   - ``y += h + 6`` → ``y += h - 4``
         - the lines overlap: ``h`` is the measured height, and the gap is what keeps them apart
