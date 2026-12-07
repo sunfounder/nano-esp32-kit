@@ -95,12 +95,13 @@ work too, and the square would flicker.
 
 .. note::
 
-   **Going deeper — only if you are curious.** The origin is the **top left** corner and y grows
-   **downwards**, which is the opposite of the graphs drawn in a maths lesson. ``setCursor(0, 0)``
-   lands in that corner; ``(0, ext.display.height() - 1)`` lands on the bottom edge. ``width()``
-   and ``height()`` say where the far edges are, which is why the four corner labels are placed
-   with them rather than with numbers — the same sketch then works whatever orientation the
-   panel is in.
+   **Going deeper — only if you are curious.** Coordinates start at the **top left** corner, and y
+   grows **downwards**. ``(0, 0)`` is the top left; ``(0, ext.display.height() - 1)`` is the bottom
+   left; ``(ext.display.width() - 1, 0)`` is the top right. A maths graph is the other way round:
+   there a bigger y means higher up.
+
+   The sketch asks the panel for ``width()`` and ``height()`` instead of typing 320 and 240. That
+   is what keeps the four labels in the four corners when the orientation changes.
 
 .. literalinclude:: ../_code/03_tft/01_hello_tft/01_hello_tft.ino
    :language: cpp
