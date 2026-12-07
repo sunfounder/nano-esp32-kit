@@ -13,8 +13,8 @@ it, and every colour is a number you can compute.
 
 In this lesson, you will build:
 
-* a filled rectangle, a hollow rectangle, a filled circle and an outlined circle
-* a row of lines, to see what a diagonal costs
+* a filled rectangle, a rectangle with a hole in it, a filled circle and an outlined circle
+* a fan of lines, all drawn with the same call
 * a colour ladder, and one colour mixed by hand
 
 1. Setup
@@ -41,25 +41,41 @@ ladder and a red dot sliding along the bottom.
 Open the sketch of this lesson, ``03_tft/02_draw_shapes_colors/02_draw_shapes_colors.ino``,
 and upload it.
 
-**One thing to notice.** A shape call paints once and takes a corner, a size and a colour.
-There is nothing to keep, nothing to update - draw it and it stays:
+**Program flow**
 
-.. code:: cpp
+.. code-block:: text
 
-   ext.display.fillRect(10, 40, 90, 50, ST77XX_RED);      // x, y, width, height
-   ext.display.fillCircle(240, 65, 26, ST77XX_GREEN);     // centre, radius
-   ext.display.drawLine(0, 0, 319, 239, ST77XX_YELLOW);   // two points
+   setup()  ->  serial, then bring up the panel in landscape and clear it
+            ->  ask the panel for its width and height, print them
+            ->  title bar, three rectangles, two circles, eight lines
+            ->  colour ladder, then one colour mixed by hand
+   loop()   ->  erase the dot where it was, draw it where it is, move it 4 px
+            ->  wrap at the right edge, 40 ms per step
+
+**One thing to notice.** Every shape is one call, and each call paints immediately and keeps
+nothing: a rectangle takes a corner, a size and a colour; a circle takes a centre and a radius;
+a line takes two points.
+
+.. code-block:: cpp
+
+   ext.display.fillRect(10, 40, 90, 50, ST77XX_RED);       // x, y, width, height
+   ext.display.fillRect(128, 48, 74, 34, ST77XX_BLACK);     // a hole: fill it again
+   ext.display.fillCircle(240, 65, 26, ST77XX_GREEN);       // centre, radius
+   ext.display.drawCircle(290, 65, 20, ST77XX_WHITE);       // outline only
+   for (int i = 0; i < 8; i++)
+     ext.display.drawLine(10 + i * 12, 100, 10 + i * 12 + 90, 130, ST77XX_CYAN);
 
 .. note::
 
    **Going deeper — only if you are curious.** A colour on this panel is **16 bits**:
    five bits red, six green, five blue. The named colours (``ST77XX_RED`` and friends) are
    already in that form, so ``fillScreen(ST77XX_RED)`` just works. ``ext.display.color565(r, g, b)``
-   builds the same 16 bits from three ordinary 0 to 255 values, which is what the sketch
-   does three times in its colour ladder - look for ``ext.display.color565(0, 0, 128)``,
-   ``ext.display.color565(255, 105, 180)`` and ``ext.display.color565(30, 90, 200)`` near the bottom of the
-   sketch. Green gets six bits because the eye is most sensitive to it, which is also why
-   ``color565(0, 255, 0)`` is a slightly different green from ``color565(0, 252, 0)``.
+   builds the same 16 bits from three ordinary 0 to 255 values, which is what the sketch does
+   twice - look for ``ext.display.color565(0, 0, 128)`` in the ladder and
+   ``ext.display.color565(30, 90, 200)`` in the band at the bottom.
+
+   Green gets six bits because the eye is most sensitive to it, and that is also the price of
+   packing: the green channel keeps steps of four, so 252 and 255 arrive as the same green.
 
    ``fillRect`` beats ``drawRect`` for an outline: two fills are both faster and easier to
    reason about.
@@ -71,7 +87,7 @@ There is nothing to keep, nothing to update - draw it and it stays:
 3. Experiment
 -------------
 
-**Make it yours.** One value at a time, then upload again.
+**Vary one thing at a time.** Change one value, upload again, and look.
 
 .. list-table::
     :widths: 45 55
@@ -95,20 +111,21 @@ by a number. No font, no text call - only ``fillRect`` and a lookup.
 ------------------
 
 **The shapes are there but the colours are wrong.**
- * *Cause:* the panel's colour order does not match what the sketch asked for — a panel from a
-   different batch, not the one the kit ships.
- * *Solution:* report it with a photo rather than editing the sketch. ``display.begin()``
-   inherits the panel settings from the board support, so a colour fix belongs there, once, and
+ * *Cause:* the colour order the panel uses does not match the sketch's idea of red, green and
+   blue - a board-support setting, not something the sketch chose.
+ * *Solution:* report it with a photo rather than editing the sketch. ``ext.display.begin()``
+   takes the panel settings from the board support, so a colour fix belongs there, once, and
    not in every lesson.
 
 **The bottom of the picture is missing.**
  * *Cause:* a shape was placed beyond ``height()``, which is 240 in landscape, not 320.
  * *Solution:* use ``ext.display.height()`` instead of a number.
 
-**The picture flickers while the dot moves.**
- * *Cause:* the dot is erased and redrawn over the whole strip it travels along.
- * *Solution:* that is the price of drawing straight on the panel; the game lessons show
-   how to redraw only what changed.
+**The dot leaves a trail behind it.**
+ * *Cause:* the dot was erased at its new position instead of the old one, so the previous dot
+   stays on the panel.
+ * *Solution:* keep the last position and erase that, which is what ``last`` is for in the sketch.
+   Erasing the position you are about to draw leaves the one behind it.
 
 5. Summary
 ----------
