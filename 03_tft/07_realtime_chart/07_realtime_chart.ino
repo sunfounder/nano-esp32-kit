@@ -3,7 +3,8 @@
   Draw a scrolling line chart of the light sensor, with a peak marker and a grid.
 
   Wiring
-    light sensor : one leg to 3V3, the other to A0 and to a 10k resistor to GND
+    phototransistor : short leg to 3V3, long leg to A2 and to 5.1k to GND
+                      (A0 and A1 belong to the panel, so the sensor sits on A2)
 
   Library : SunFounder_NanoESP32_Extension (Library Manager)
 */
@@ -15,7 +16,7 @@ SNE_Ext ext;                       // the expansion board: display, camera, card
 
 // >>> edit these two lines <<<
 
-const int LIGHT_PIN = A4;   // A0 is the panel DC pin
+const int LIGHT_PIN = A2;   // A0 and A1 belong to the panel
 const int SAMPLES = 120;           // one sample per pixel column at most
 int history[SAMPLES];
 int count = 0;
