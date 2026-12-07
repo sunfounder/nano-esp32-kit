@@ -61,11 +61,16 @@ map, SPI clock, rotation table, colour order and inversion for the board that sh
 note, screenshot, concept render or older pin table - including the first table in
 ``hardware/README.md``, which describes an older prototype board with an ILI9341.
 
-``panel.h``, ``camera_setup.h`` and ``card_setup.h`` inside the lesson folders are
-**transitional mirrors** of that library. They exist so that a lesson folder still compiles on its
-own, and they are deleted as each chapter moves over to the library (chapter 3 first, chapter 5
-after it). When a mirror and the library disagree, the library is right and the mirror is what
-gets fixed.
+``camera_setup.h`` and ``card_setup.h`` inside the lesson folders are **transitional mirrors** of
+that library. They exist so that a lesson folder still compiles on its own, and they are deleted as
+each chapter moves over. **Chapter 3 is done**: all ten lessons declare ``SNE_Ext ext`` and draw
+through ``ext.display``, and every ``panel.h`` is gone, including ``03_tft/common``. The camera
+chapter is next. When a mirror and the library disagree, the library is right and the mirror is
+what gets fixed.
+
+**A chapter 3 sketch asks for landscape explicitly**: ``ext.display.begin(1)``. The library's
+default is rotation 0, which is 240 x 320, and those layouts were drawn on 320 x 240 - a circle at
+``x = 240`` or a 16 x 12 snake grid only makes sense in landscape.
 
 **A student-facing page never repeats the library's register values.** ``0xE8``, ``0xA0``,
 ``10 MHz``, ``27 MHz``, ``invertDisplay()`` and the MADCTL discussion belong to the library header
