@@ -33,8 +33,8 @@ Sphinx can resolve a single ``literalinclude``.
 Three things stay out of the repository on purpose and live in a private
 development folder beside it:
 
-- ``tools\`` — ``sync_headers.ps1``, ``sync_panel_header.ps1``,
-  ``sync_camera_header.ps1``, ``audit_chapter_deps.ps1``
+- ``tools\`` — ``sync_headers.ps1``, ``sync_camera_header.ps1``,
+  ``audit_chapter_deps.ps1`` (``sync_panel_header.ps1`` retired with the panel mirrors)
 - ``reference\`` — the vendor example sets and their library zips
 - the product plan document and the parts list
 
@@ -359,7 +359,8 @@ than ten real mistakes in chapters 3 and 4.
 - **Pin macros are not portable between cores.** ``A0`` is GPIO 1 on ``esp32:esp32`` and
   17 on ``arduino``; ``B0`` is 46 versus 14. Use fixed numbers for hardware buses and
   keep the silkscreen name in a comment: the TFT is **CS 13, DC 17, SCK 18, MOSI 14,
-  RST -1**. Copy those five values out of ``docs/source/_code/03_tft/common/panel.h``
+  RST -1**. Those five values live in the library header
+  (``src/SunFounder_NanoESP32_Extension.h``, the ``SNE_TFT_*`` defines); read them there
   rather than deriving them from a silkscreen photo, and never rewrite them from memory.
 - **A library's units are part of its interface.** ``SunFounder_IMU::get_accel()``
   multiplies by 9.80665 and returns **m/s²**, while ``get_gyro()`` is already in deg/s. A
@@ -413,7 +414,7 @@ folder) shows how:
 - **Turn the expansion board OFF to upload.** With it on, the camera, card, panel and
   backlight load the same USB 5 V rail, and the DFU transfer dies with
   ``LIBUSB_ERROR_PIPE`` (exit 74). Order that works: switch off, upload, switch on, then
-  press RESET last (``panelBegin()`` runs at sketch start, so the panel must already
+  press RESET last (``ext.display.begin()`` runs at sketch start, so the panel must already
   have power). This is a power problem, not a code or cable problem, and ``dfu-util``
   fails the same way.
 - **A lesson never mentions that more than one camera module exists.** The student owns
@@ -464,5 +465,5 @@ by the student. Anything a student has to edit therefore lives in the `.ino`:
 The reason is not tidiness. A key typed into a synced header is lost the next time the headers
 are synced, and the student sees "it worked a minute ago" with no code change to explain it.
 The header sync script (``tools\sync_headers.ps1``, private development folder) refreshes
-``panel.h``, ``camera_setup.h`` and ``ai_client.h`` into the lesson folders; the sketch is
+``camera_setup.h`` and ``ai_client.h`` into the lesson folders; the sketch is
 the only file a reader is expected to edit.
