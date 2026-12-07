@@ -40,15 +40,27 @@ edge, and white words on a red bar.
 Open the sketch of this lesson, ``03_tft/03_display_text/03_display_text.ino``,
 and upload it.
 
-**One thing to notice.** Text size is a multiplier of one built-in font, not a font you load.
-Size 2 is exactly twice size 1, which is why the glyphs stay crisp and a line is always
-``8 * size`` pixels tall:
+**Program flow**
 
-.. code:: cpp
+.. code-block:: text
+
+   setup()  ->  serial, bring up the panel, clear it, ask for the width
+            ->  title bar with a background colour
+            ->  five lines, size 1 to 5, each line lower than the last
+            ->  measure "Measured", place it against the right edge
+            ->  red bar, then the same words on it with no background
+   loop()   ->  nothing: the picture is finished
+
+**One thing to notice.** Text size is a multiplier of one built-in font, not a font you load.
+At size 1 each character sits in a cell six pixels wide and eight tall, so a line is
+``8 * size`` pixels tall and the next line starts that far below:
+
+.. code-block:: cpp
 
    ext.display.setTextSize(3);
    ext.display.setCursor(8, y);            // where the next character starts
-   ext.display.print("Size 3");            // draw it
+   ext.display.print("Size ");
+   ext.display.print(3);                   // two calls, one line of text
 
 **Two colours or one.** With a background colour the text erases what is under it; with one
 colour it lets the shapes show through:
@@ -72,7 +84,7 @@ colour it lets the shapes show through:
 3. Experiment
 -------------
 
-**Make it yours.**
+**Vary one thing at a time.** Change one value, upload again, and look.
 
 .. list-table::
     :widths: 45 55
@@ -103,9 +115,11 @@ same ``getTextBounds`` arithmetic the sketch already does for the right edge.
  * *Cause:* a background colour was passed to ``setTextColor``.
  * *Solution:* call it with a single colour.
 
-**The text looks doubled or smeared.**
- * *Cause:* it was drawn twice, usually inside a ``loop()`` that redraws every pass.
- * *Solution:* fill the area first, or draw text only when the value changes.
+**Two lines of text overlap.**
+ * *Cause:* the cursor went to a y that is less than ``8 * size`` below the previous line, so the
+   new line starts inside the old one.
+ * *Solution:* step y by ``8 * size + a few pixels``, which is what ``y += 8 + size * 8 + 4`` does
+   in the sketch.
 
 5. Summary
 ----------
