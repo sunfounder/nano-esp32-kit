@@ -3,16 +3,12 @@
   Read the light sensor and draw it as a bar gauge with a big number.
 
   Wiring
-    light sensor : one leg to 3V3, the other to A0 and to a 10k resistor to GND
+    phototransistor : short leg to 3V3, long leg to A2 and to 5.1k to GND
+                      (A0 and A1 belong to the panel, so the sensor sits on A2)
 
   Library : SunFounder_NanoESP32_Extension (Library Manager)
 */
 #include <SunFounder_NanoESP32_Extension.h>
-
-
-
-// >>> edit these two lines <<<
-
 #include <DHT.h>
 
 SNE_Ext ext;                       // the expansion board: display, camera, card slot
@@ -20,7 +16,7 @@ SNE_Ext ext;                       // the expansion board: display, camera, card
 #define DHTTYPE DHT11
 DHT dht(DHTPIN, DHTTYPE);
 
-const int LIGHT_PIN = A4;   // A0 is the panel DC pin
+const int LIGHT_PIN = A2;   // A0 and A1 belong to the panel
 
 void drawGauge(int percent, const char *label) {
   const int W = ext.display.width();
