@@ -50,21 +50,18 @@ library. After that, ``print`` uses it:
    ext.display.print("FreeSans9");
    ext.display.setFont();                     // no argument: back to the built-in font
 
-**You are not limited to these.** The library ships 52 font files - FreeSans, FreeSerif and
-FreeMono, each in regular, bold, oblique and bold-oblique, at 9, 12, 18 and 24 pt, plus four
-tiny pixel fonts. For any other typeface - or for Chinese, which none of them contains - you
-convert the font file to the same ``.h`` format yourself with Adafruit's ``fontconvert``
-tool, and then ``setFont`` works exactly the same way.
+**You are not limited to these four.** The graphics library ships 52 font files - FreeSans,
+FreeSerif and FreeMono, each in regular, bold, oblique and bold-oblique, at 9, 12, 18 and 24 pt,
+plus four tiny pixel fonts. Any of them is one ``#include`` and one ``setFont`` away, so a line
+of text can have the weight and the size that suits it.
 
 .. note::
 
    **Going deeper — only if you are curious.** A ``GFXfont`` carries its own glyph bitmaps,
    ascent and descent, so ``setTextSize`` is ignored while one is set - the size *is* the
    font, which is why the names end in ``9pt``, ``12pt``. Adafruit GFX ships FreeSans,
-   FreeMono and FreeSerif at several sizes; they are all in the ``Fonts`` folder of the
-   library. For **your own typeface** (Ubuntu, or a Chinese face) you convert the TTF with
-   Adafruit's ``fontconvert`` tool, which writes exactly such a header. That is a
-   developer-side step, and the note below the sketch in this lesson says the same thing.
+   FreeMono and FreeSerif at several sizes, and the graphics library brings them along, so
+   any of them works by including its header: ``#include <Fonts/FreeMonoBold9pt7b.h>``.
 
 .. literalinclude:: ../_code/03_tft/04_fonts/04_fonts.ino
    :language: cpp
@@ -115,6 +112,6 @@ You can now choose a typeface instead of only a size:
 
 * a font is an object from a header, handed to ``setFont``
 * a GFX font carries its own size; ``setTextSize`` is ignored while it is set
-* your own TTF can be turned into such a header with Adafruit's ``fontconvert``
+* a font is chosen by its header, and a GFX font brings its own size with it
 
 Next icons: pictures that are not shapes and not text, but arrays of bits.
