@@ -23,12 +23,12 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into that board
+* the 2.4 inch TFT panel that plugs into that board
 
 **Three steps to see it**
 
-#. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library** from
-   *Tools → Manage Libraries*.
+#. Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries*. It brings
+   the graphics libraries the panel needs with it, so there is nothing else to fetch.
 #. Board: **Tools → Board → Arduino Nano ESP32**, then set
    **Tools → Pin Numbering → By Arduino pin**.
 #. Switch the expansion board **off**, upload, press **RESET**, then switch the expansion
@@ -68,16 +68,20 @@ pins, so they are not free for anything else:
 Open the sketch of this lesson, ``03_tft/01_hello_tft/01_hello_tft.ino``,
 and upload it.
 
-**One thing to notice.** The whole panel setup is one call, and after it the panel has a
-320 by 240 surface whose origin is the **top left corner**. That is all you need to know to
-use it; the rest of this section is optional reading.
+**One thing to notice.** The whole panel setup is one call, and after it the panel is a
+surface whose origin is the **top left corner**. Its size comes back from the panel itself, so
+nothing has to be typed twice:
 
 .. code:: cpp
 
-   panelBegin();                                  // bus, size, rotation, colours
-   tft.fillScreen(ST77XX_RED);                    // a colour, by name
-   tft.setCursor(30, 140);                        // x, y - measured from the top left
-   tft.print("RED");                              // text at that spot
+   #include <SunFounder_NanoESP32_Extension.h>
+
+   SNE_Ext ext;                                   // the expansion board
+
+   ext.display.begin();                           // bus, size, speed, orientation
+   ext.display.fillScreen(ST77XX_RED);            // a colour, by name
+   ext.display.setCursor(30, ext.display.height() / 2);   // x, y from the top left
+   ext.display.print("RED");                      // text at that spot
 
 **Draw once, and it stays.** There is no redraw loop: a call paints now, and the picture
 stays until something paints over it. That is why the sketch can draw a screen and then do
@@ -85,12 +89,13 @@ nothing but blink a small square.
 
 .. note::
 
-   **Going deeper — only if you are curious.** ``panelBegin()`` also starts its own SPI
-   bus (``SPIClass tftSPI(FSPI)``, MISO unconnected) and sets the handful of panel
-   registers that decide orientation and colour order. Those values are not something you
-   have to understand: they are fixed in the board support and they match the panel that
-   ships with the kit. A driver initialised with its own defaults can look mirrored or
-   swap red and blue, which is why the course does not leave the panel setup to the sketch.
+   **Going deeper — only if you are curious.** ``ext`` is the expansion board as one object:
+   ``ext.display`` is the panel, and the same object also holds ``ext.camera`` and ``ext.sd``
+   for the later chapters. ``begin()`` gives the panel its own SPI bus (so the camera keeps
+   the main one) and sets the orientation, the speed and the colour order that the panel
+   shipped with the kit needs. Those choices live in the library, not in your sketch — a
+   display driven with another driver's defaults can come out mirrored or with red and blue
+   swapped, and that is a board-support problem, not a code problem for you to solve.
 
 .. literalinclude:: ../_code/03_tft/01_hello_tft/01_hello_tft.ino
    :language: cpp
@@ -140,13 +145,16 @@ differently.
    the same setting.
 
 **The picture is upside down or mirrored.**
- * *Cause:* the orientation passed to ``panelBegin()`` does not match how the panel is mounted.
- * *Solution:* try ``panelBegin(0)``, ``panelBegin(2)`` and ``panelBegin(3)``; the four
-   corner labels say which one is right.
+ * *Cause:* the orientation does not match how the panel is mounted — usually because the panel
+   was replaced, not because the sketch changed.
+ * *Solution:* pass a rotation to the call instead of taking the default: ``ext.display.begin(1)``,
+   ``begin(2)`` or ``begin(3)``. The four corner labels say which one is right.
 
 **The picture is noisy or striped.**
- * *Cause:* the SPI clock is too fast for this wiring.
- * *Solution:* lower ``setSPISpeed`` in ``panel.h`` from ``10000000`` to ``4000000``.
+ * *Cause:* the panel's bus speed does not suit the panel in your hands — a support setting, not
+   something the sketch changed.
+ * *Solution:* report it with a photo. The speed is chosen inside the library for the panel the
+   kit ships, so it is not a value a lesson asks you to tune.
 
 5. Summary
 ----------
@@ -154,7 +162,7 @@ differently.
 You can now put text and colour anywhere on the panel, and you know how to change them
 without breaking anything:
 
-* ``panelBegin()`` gives you a 320 by 240 surface with the origin at the top left.
+* ``ext.display.begin()`` gives you the whole panel as a surface with the origin at the top left.
 * A drawing call paints once and stays; there is no redraw loop to worry about.
 * ``setCursor`` and ``fillRect`` take the same coordinates, so a layout is just numbers.
 
