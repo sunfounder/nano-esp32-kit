@@ -2,19 +2,15 @@
   Bitmap Icons
   SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
-  An icon is not a shape and not text: it is an array of numbers, one bit per pixel.
-  The 16 x 16 heart is 16 rows of 2 bytes; the 16 x 16 sun is one RGB565 colour per pixel,
-  two bytes each. Both were generated from a picture with a converter on the web,
-  does for your own icons.
+  An icon is neither a shape nor text: it is an array of numbers, one bit per pixel.
+  The 8 x 8 heart is one byte per row, the 16 x 16 heart is two bytes per row, and the
+  16 x 16 sun stores one RGB565 colour per pixel.
 
-  While the sketch runs, the Serial Monitor prints the first four rows of the heart as
-  hexadecimal numbers. The experiment asks you to compare those numbers with the heart on
-  the screen - that is where "one bit is one pixel" stops being a slogan.
+  The Serial Monitor prints the eight bytes of the small heart, so the numbers can be
+  compared with the pixels on the panel.
 
-  The panel setup lives in the board support library. Upload tip: switch the expansion board OFF, upload,
-  switch it ON, then press RESET.
-
-  Libraries : Adafruit GFX, Adafruit ST7735 and ST7789
+  The panel setup lives in the board support library. Upload tip: switch the expansion
+  board OFF, upload, switch it ON, then press RESET.
 
   Library : SunFounder_NanoESP32_Extension (Library Manager)
 */
@@ -22,7 +18,12 @@
 
 SNE_Ext ext;                       // the expansion board: display, camera, card slot
 
-// 16 x 16, one bit per pixel, two bytes per row. 1 = lit.
+// 8 x 8, one bit per pixel, one byte per row. 1 = lit.
+const uint8_t HEART8[8] PROGMEM = {
+  0x66, 0xFF, 0xFF, 0xFF, 0x7E, 0x3C, 0x18, 0x00,
+};
+
+// 16 x 16, one bit per pixel, two bytes per row: the same idea, twice as wide.
 const uint8_t HEART16[32] PROGMEM = {
   0x00, 0x00, 0x0E, 0x70, 0x1F, 0xF8, 0x3F, 0xFC,
   0x7F, 0xFE, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
@@ -82,43 +83,44 @@ void setup() {
   ext.display.print("Bitmap Icons");
 
   // three icons down the left edge, one per idea
-  ext.display.drawBitmap(16, 42,  HEART16, 16, 16, ST77XX_RED);       // monochrome, one colour
-  ext.display.drawBitmap(16, 100, HEART16, 16, 16, ST77XX_MAGENTA);   // same bits, other colour
-  ext.display.drawRGBBitmap(16, 158, SUN16, 16, 16);                 // colour pixels
+  ext.display.drawBitmap(16, 42,  HEART8,   8,  8,  ST77XX_RED);      // 1 byte per row
+  ext.display.drawBitmap(16, 90,  HEART16, 16, 16, ST77XX_MAGENTA);   // same idea, 2 bytes per row
+  ext.display.drawRGBBitmap(16, 158, SUN16, 16, 16);                  // colour pixels
 
   ext.display.setTextSize(1);
   ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
 
-  ext.display.setCursor(44, 44);
-  ext.display.print("16 x 16 icon");
-  ext.display.setCursor(44, 56);
-  ext.display.print("1 bit = 1 pixel, in flash");
+  ext.display.setCursor(34, 42);
+  ext.display.print("8 x 8");
+  ext.display.setCursor(34, 54);
+  ext.display.print("8 bytes, 1 bit each");
 
+  ext.display.setCursor(44, 90);
+  ext.display.print("16 x 16");
   ext.display.setCursor(44, 102);
-  ext.display.print("same bits, new colour");
-  ext.display.setCursor(44, 114);
-  ext.display.print("colour is a parameter");
+  ext.display.print("2 bytes per row");
 
-  ext.display.setCursor(44, 160);
+  ext.display.setCursor(44, 158);
   ext.display.print("RGB565 colour icon");
-  ext.display.setCursor(44, 172);
+  ext.display.setCursor(44, 170);
   ext.display.print("2 bytes per pixel, in RAM");
-  // where to make icons like these, named on screen as well
-  ext.display.setTextSize(1);
+
   ext.display.setTextColor(ST77XX_CYAN, ST77XX_BLACK);
   ext.display.setCursor(12, 200);
   ext.display.print("make your own icon with:");
   ext.display.setCursor(12, 212);
   ext.display.print("any image-to-array tool");
 
-  Serial.println();
-  Serial.println("The heart is 16 rows of 2 bytes. Here are the first four rows:");
-  for (uint8_t r = 0; r < 4; r++) {
-    uint8_t hi = pgm_read_byte(&HEART16[r * 2]);
-    uint8_t lo = pgm_read_byte(&HEART16[r * 2 + 1]);
-    Serial.printf("  row %u: %02X %02X\n", r, hi, lo);
+  Serial.println("The 8 x 8 heart is eight bytes, one per row:");
+  for (uint8_t r = 0; r < 8; r++) {
+    uint8_t b = pgm_read_byte(&HEART8[r]);
+    Serial.printf("  row %u: 0x%02X ", r, b);
+    for (int8_t bit = 7; bit >= 0; bit--) {
+      Serial.print((b >> bit) & 1 ? '#' : '.');
+    }
+    Serial.println();
   }
-  Serial.println("Read a row as 16 bits: 1 = a lit pixel. Compare with the screen.");
+  Serial.println("A # is a lit pixel on the panel; the 16 x 16 heart needs two bytes per row.");
 }
 
 void loop() {
