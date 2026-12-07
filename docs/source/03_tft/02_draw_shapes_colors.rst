@@ -77,6 +77,44 @@ a line takes two points.
    Green gets six bits because the eye is most sensitive to it, and that is also the price of
    packing: the green channel keeps steps of four, so 252 and 255 arrive as the same green.
 
+   A name is nothing more than one of those sixteen-bit numbers. They lie side by side: five
+   bits of red, then six of green, then five of blue - which is why red is the top field
+   (``0xF800``), green the middle one (``0x07E0``) and blue the bottom one (``0x001F``). The
+   nine names the course uses are these:
+
+   .. list-table::
+       :widths: 30 20 30 20
+       :header-rows: 1
+
+       *   - Name
+           - Value
+           - Name
+           - Value
+       *   - ``ST77XX_BLACK``
+           - ``0x0000``
+           - ``ST77XX_CYAN``
+           - ``0x07FF``
+       *   - ``ST77XX_WHITE``
+           - ``0xFFFF``
+           - ``ST77XX_MAGENTA``
+           - ``0xF81F``
+       *   - ``ST77XX_RED``
+           - ``0xF800``
+           - ``ST77XX_YELLOW``
+           - ``0xFFE0``
+       *   - ``ST77XX_GREEN``
+           - ``0x07E0``
+           - ``ST77XX_ORANGE``
+           - ``0xFC00``
+       *   - ``ST77XX_BLUE``
+           - ``0x001F``
+           - \-
+           - \-
+
+   Those values are the library's, not the panel's: any display that takes 16-bit colour
+   understands them, and a sketch that writes the number instead of the name draws the same
+   thing. The name is the version a reader can edit without a lookup.
+
    ``fillRect`` beats ``drawRect`` for an outline: two fills are both faster and easier to
    reason about.
 
