@@ -125,9 +125,35 @@ servo has three wires and they carry **two** supplies: the signal from the board
              ->  moved by at least ANGLE_STEP?  write the new angle and print it
              ->  wait 500 ms, read again
 
-**A servo takes a position.** The library sends a 50 Hz pulse train and varies the width of each
-pulse: about 0.5 ms for one end, 1.5 ms for the middle and 2.5 ms for the other. That is why the
-call takes an angle and not a duty cycle:
+**A servo is told where to go, not how fast to turn.** The fan of the previous lesson took a duty
+cycle and spun at a speed; when the duty went to zero it stopped wherever it happened to be. A
+servo is the opposite: inside it there is a small motor *and* a feedback circuit, so you name a
+position, it drives itself there, and it holds that position — push the horn with your finger and
+it pushes back.
+
+**The position travels as the width of a pulse.** The board sends one pulse every 20 ms — fifty of
+them a second — and only the *width* changes:
+
+.. list-table::
+    :widths: 28 22 50
+    :header-rows: 1
+
+    *   - Pulse width
+        - Angle
+        - Where the horn ends up
+    *   - about 0.5 ms
+        - 0°
+        - one end of the travel
+    *   - about 1.5 ms
+        - 90°
+        - the middle
+    *   - about 2.5 ms
+        - 180°
+        - the other end
+
+The 20 ms rhythm never varies; only the width does. The servo measures how long each pulse lasted
+and turns its motor until the horn matches, which is the entire protocol. That is why the library
+can hide it behind one call, and why what you write is an angle and not a duty cycle:
 
 .. code-block:: cpp
 
@@ -141,6 +167,9 @@ call takes an angle and not a duty cycle:
 ``write()`` is absolute, not incremental. Calling it with the same angle again costs nothing visible,
 which is exactly why the sketch can be so simple — but it is also why a sketch that calls
 ``write()`` with a jittering value makes a servo buzz all day.
+
+The three widths above are the usual ones; the exact endpoints differ slightly between servos.
+``attach()`` accepts a minimum and maximum pulse width if a servo of yours disagrees.
 
 **A temperature becomes an angle.** The thermistor maths is the one from chapter 1: solve the divider
 for the resistance, then the Beta equation for the temperature. Only the output side is new:
