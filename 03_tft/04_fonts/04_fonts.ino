@@ -78,7 +78,7 @@ void setup() {
   ext.display.setCursor(8, ext.display.height() - 10);
   ext.display.print("a GFXfont ignores setTextSize; its height is measured, not guessed");
 
-  Serial.println("for your own typeface, convert the TTF with Adafruit fontconvert");
+  Serial.printf("five lines drawn, the last one %u px lower\n", y);
 }
 
 void loop() { }
