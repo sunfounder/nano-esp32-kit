@@ -176,6 +176,34 @@ Inherited from the UNO Q AI Kit docs (unoq-ai-kit); see that repository's CLAUDE
   mechanical tolerance, so an axis rests a few dozen counts from 2048" - and then give the reader
   the correction to make. A tolerance is a fact the reader can act on; "cheap" is an opinion about
   the product we sell, and it also tells the reader nothing about what to do.
+- **Write only what the reader can check and do.** A page says where a part goes, which pin it
+  uses and what to look for. The reason behind it earns its place only when it changes what the
+  reader does or how they read a failure - otherwise it belongs in this file, not in a lesson.
+  That test rejected a whole class of paragraphs during the chapter 2 and 3 reviews: that `D2`/`D3`
+  is *not* the analog bus, why the library picked its SPI speed, what a different panel batch would
+  look like, that a 20 cm cable means the numbers describe the module. A reader following the page
+  meets none of it.
+- **A note that repeats the table above it is noise.** The IMU page carried a note saying
+  "`D2` and `D3` are now in use, the analog pins stay free" directly under a table that already read
+  `SDA -> D2`, `SCL -> D3`. If deleting a sentence loses nothing, delete it.
+- **Never describe what a connector feels like.** "It will click", "it will not seat if it is upside
+  down" - a reader holding the cable reported that the SH1.0 plugs are identical at both ends and
+  give no click at all. Write the judgement the reader can make: colour, silkscreen, a visible gap,
+  which way the shaped housing faces. A wrong feel-based instruction sends fault-finding the wrong
+  way, and it is worse than saying nothing.
+- **A paragraph's first sentence picks up the last concrete thing.** After a table of pads, start
+  from the pads; after a code block, start from that call. "One data wire is enough" written after a
+  table that never mentioned wires is a paragraph with no head - the reader has to guess what
+  question it is answering.
+- **Teach a new interface against the old one.** Before explaining a pulse train, say what is
+  different from the duty cycle the reader already uses; the protocol then explains why the call
+  looks the way it does, instead of arriving as an assertion. Three cases in a table beat three
+  clauses in a sentence.
+- **One idea per sentence.** A second dash, a second semicolon or a `which` clause is the place to
+  split. Examples in a series use one shape each ("`(0, 0)` is the top left, `(0, height() - 1)` the
+  bottom left"), and a pronoun goes back to the name it stands for (`width()`/`height()`, not
+  "them"). A sentence that survived two review rounds unchanged was still the one the reader could
+  not follow.
 - **Never** use ASCII art (``├──``) for directory trees or flows — use RST nested lists and Mermaid (``.. mermaid::``) instead.
 - Wiring diagrams live in ``docs/source/img/wiring/``, referenced with absolute paths (``/img/wiring/wiring_*.png``). Lesson screenshots live in each module's own ``img/`` folder.
 - Modules that live on the expansion board (the TFT panel, the camera, the TF card slot) are never wired by the reader. Do not write "connect it", do not draw it: list **which pins the module occupies**, each silkscreen name beside its Arduino number, and say which pins are therefore no longer free.
