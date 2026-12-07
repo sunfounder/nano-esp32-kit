@@ -95,13 +95,12 @@ work too, and the square would flicker.
 
 .. note::
 
-   **Going deeper — only if you are curious.** ``ext`` is the expansion board as one object:
-   ``ext.display`` is the panel, and the same object also holds ``ext.camera`` and ``ext.sd``
-   for the later chapters. ``begin()`` gives the panel its own SPI bus (so the camera keeps
-   the main one) and sets the orientation, the speed and the colour order that the panel
-   shipped with the kit needs. Those choices live in the library, not in your sketch — a
-   display driven with another driver's defaults can come out mirrored or with red and blue
-   swapped, and that is a board-support problem, not a code problem for you to solve.
+   **Going deeper — only if you are curious.** The origin is the **top left** corner and y grows
+   **downwards**, which is the opposite of the graphs drawn in a maths lesson. ``setCursor(0, 0)``
+   lands in that corner; ``(0, ext.display.height() - 1)`` lands on the bottom edge. ``width()``
+   and ``height()`` say where the far edges are, which is why the four corner labels are placed
+   with them rather than with numbers — the same sketch then works whatever orientation the
+   panel is in.
 
 .. literalinclude:: ../_code/03_tft/01_hello_tft/01_hello_tft.ino
    :language: cpp
@@ -144,11 +143,10 @@ differently.
    sketch re-initialises it.
 
 **The picture is there, but red and blue are swapped.**
- * *Cause:* the colour order does not match this panel — which happens with a screen from a
-   different batch, not with the one the kit ships.
- * *Solution:* this is a panel-support setting, not a sketch setting. Report it with a photo;
-   do not start editing the colour order in the sketch, because every later lesson inherits
-   the same setting.
+ * *Cause:* the colour order the driver uses does not match the panel — a board-support
+   setting, not something the sketch chose.
+ * *Solution:* report it with a photo. Do not edit the colour order in the sketch: the panel
+   setup is shared, so every later lesson inherits whatever you change.
 
 **The picture is upside down or mirrored.**
  * *Cause:* the orientation does not match how the panel is mounted — usually because the panel
