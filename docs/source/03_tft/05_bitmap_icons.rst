@@ -13,8 +13,8 @@ bit per pixel, and drawing it means copying those bits to the screen in one colo
 In this lesson, you will build:
 
 * an 8 by 8 pattern, small enough to read the bits by eye
-* a 32 by 32 icon, the size a real interface uses
-* a 16 by 16 icon with real colours, and a tool that turns your own picture into an array
+* the same idea at 16 by 16, where a row needs two bytes
+* a 16 by 16 icon with real colours
 
 1. Setup
 --------
@@ -31,7 +31,8 @@ In this lesson, you will build:
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Switch the expansion board **off**, upload, switch it **on**, then press **RESET**.
 
-You should get a small red heart, a white Wi-Fi symbol and a yellow sun.
+You should get a small red heart, a larger magenta heart below it, and a yellow sun that
+blinks.
 
 2. Code
 -------
@@ -53,27 +54,28 @@ The same eight numbers, drawn on the panel:
    :width: 90%
    :alt: The same grid drawn as filled pixels, forming a heart
 
-**One thing to notice.** Eight numbers make an eight-pixel-tall picture, and each **1** in those
-numbers is a lit pixel. Read the first three rows of the heart and you can already see the
-shape:
+**One thing to notice.** Eight numbers make a picture eight pixels tall, because each number is
+one row of eight pixels. The first four rows of the heart are enough to see the shape:
 
 .. code:: text
 
-   0b01100110     . ## .. ## .
-   0b11111111     ## ########
-   0b11111111     ## ########
-   0b01111110     . ###### .
+   0x66   .##..##.
+   0xFF   ########
+   0xFF   ########
+   0xFF   ########
 
-``ext.display.drawBitmap(x, y, HEART8, 8, 8, ST77XX_RED)`` paints every lit bit red at that corner.
+``ext.display.drawBitmap(16, 42, HEART8, 8, 8, ST77XX_RED)`` paints every lit bit red at that
+corner. The 16 by 16 heart below it is the same idea one size up: a row of sixteen pixels no
+longer fits in one byte, so it takes two.
 
 .. note::
 
    **Going deeper — only if you are curious.** The bits live in **flash** because of
-   ``PROGMEM`` - a 32 by 32 icon is 128 bytes there instead of in RAM. ``drawBitmap`` takes no
-   scale argument, so a small pattern only looks bigger if you draw it source-larger. And a
-   **colour** icon is not bits at all: it is two bytes per pixel, ``RGB565``, drawn with
-   ``drawRGBBitmap``, and that one must be in **RAM** because the library does not read flash
-   for it.
+   ``PROGMEM``: the 16 by 16 heart is 32 bytes there instead of in RAM. ``drawBitmap`` takes no
+   scale argument, so a small pattern only looks bigger if you draw it source-larger - which is
+   why this sketch shows 8 by 8 and 16 by 16 as two separate arrays. And a **colour** icon is
+   not bits at all: it is two bytes per pixel, ``RGB565``, drawn with ``drawRGBBitmap``, and
+   that one must be in **RAM** because the library does not read flash for it.
 
 .. literalinclude:: ../_code/03_tft/05_bitmap_icons/05_bitmap_icons.ino
    :language: cpp
@@ -82,7 +84,7 @@ shape:
 3. Experiment
 -------------
 
-**Make it yours.**
+**Vary one thing at a time.** Change one value, upload again, and look.
 
 .. list-table::
     :widths: 45 55
@@ -92,8 +94,10 @@ shape:
         - one pixel of the heart disappears: you are editing the picture by hand
     *   - ``SUN16``'s ``0xFFE0`` → ``0x07FF``
         - the sun's body turns cyan: that is one RGB565 colour
-    *   - the icon position ``(12, 50)`` → ``(150, 50)``
+    *   - the small heart's position ``(16, 42)`` → ``(150, 42)``
         - the heart moves right, and nothing else moves
+    *   - ``HEART8`` → ``HEART16`` with ``16, 16`` in the same call
+        - the small icon is replaced by the larger one, drawn from the other array
     *   - ``ext.display.fillScreen(ST77XX_BLACK)`` at the top of ``setup()`` → a colour
         - the whole background changes, which makes a single-colour icon hard to see
 
@@ -123,6 +127,7 @@ whole workflow - the numbers are just a picture written down.
 You can now draw a picture on the panel from data:
 
 * one bit is one pixel, and a byte holds eight of them
+* one row of pixels is one byte - or two, once a row is wider than eight
 * monochrome icons live in flash; colour icons are RGB565 in RAM
 * an image-to-array tool turns your own picture into the same arrays
 
