@@ -8,8 +8,6 @@
   The panel setup lives in the board support library. Upload tip: switch the expansion board OFF, upload,
   switch it ON, then press RESET.
 
-  Libraries : Adafruit GFX, Adafruit ST7735 and ST7789
-
   Library : SunFounder_NanoESP32_Extension (Library Manager)
 */
 #include <SunFounder_NanoESP32_Extension.h>
