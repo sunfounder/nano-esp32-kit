@@ -1,7 +1,7 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
-06 Real-Time Data Chart
+07 Real-Time Data Chart
 =======================
 
 *You will plot the light sensor as a line that scrolls across the screen, with a grid to read
