@@ -83,9 +83,15 @@ nothing has to be typed twice:
    ext.display.setCursor(30, ext.display.height() / 2);   // x, y from the top left
    ext.display.print("RED");                      // text at that spot
 
-**Draw once, and it stays.** There is no redraw loop: a call paints now, and the picture
-stays until something paints over it. That is why the sketch can draw a screen and then do
-nothing but blink a small square.
+**Draw once, and it stays.** The panel keeps the pixels you send it. A call paints *now*, and
+nothing in the sketch has to remember the picture or send it again — the screen shows your last
+paint until you paint over it. Leave ``loop()`` doing nothing for an hour and the picture is still
+there.
+
+So this sketch paints the whole screen in ``setup()``, and in ``loop()`` it repaints only the one
+thing that changes: a 20 by 20 square. A moving picture is not a different mode, it is the same
+calls made again over the parts that changed. Repainting the whole screen every half second would
+work too, and the square would flicker.
 
 .. note::
 

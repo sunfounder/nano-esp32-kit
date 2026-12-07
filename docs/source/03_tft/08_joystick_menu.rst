@@ -63,10 +63,12 @@ second; comparing with the previous direction means one step per push:
 
 .. note::
 
-   **Going deeper — only if you are curious.** Redrawing all three rows after a change costs
-   almost nothing and means there is never a stale highlight to chase. The press is handled
-   the same way as the direction, with its own previous state, which is why one press does not
-   run the action repeatedly.
+   **Going deeper — only if you are curious.** The menu repaints a whole row rather than the few
+   pixels that changed, and that is a consequence of the first display lesson: the panel keeps
+   whatever was painted on it. Redrawing only the highlight would leave the old frame of the row
+   around it, so the cheapest correct thing is to paint the row again. It costs almost nothing, and
+   there is never a stale edge to chase. The press is handled the same way as the direction, with
+   its own previous state, which is why one press does not run the action repeatedly.
 
 .. literalinclude:: ../_code/03_tft/08_joystick_menu/08_joystick_menu.ino
    :language: cpp
