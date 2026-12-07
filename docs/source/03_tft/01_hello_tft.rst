@@ -78,10 +78,16 @@ nothing has to be typed twice:
 
    SNE_Ext ext;                                   // the expansion board
 
-   ext.display.begin();                           // bus, size, speed, orientation
+   ext.display.begin(1);                          // bus, size, speed, orientation
    ext.display.fillScreen(ST77XX_RED);            // a colour, by name
    ext.display.setCursor(30, ext.display.height() / 2);   // x, y from the top left
    ext.display.print("RED");                      // text at that spot
+
+**What the colour names are.** ``ST77XX_RED`` looks like a variable, but it is a name the
+graphics library gives to one **number**: the sixteen bits this panel uses for red. So
+``fillScreen(ST77XX_RED)`` and ``fillScreen(0xF800)`` are the same call, and the name is there
+only so the line can be read. ``ST77XX_BLACK``, ``ST77XX_GREEN`` and the rest work the same way.
+A colour that has no name is built with ``color565(r, g, b)``, which the colour lesson uses.
 
 **Draw once, and it stays.** The panel keeps the pixels you send it. A call paints *now*, and
 nothing in the sketch has to remember the picture or send it again — the screen shows your last
