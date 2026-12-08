@@ -1,0 +1,6 @@
+# Sphinx output, build logs and the throwaway scripts written while reviewing pages
+docs/build/
+
+# The Fritzing part, its generator scripts and the wiring .fzz diagrams live outside the
+# repository, in _publish/dev-only/hardware/fritzing/ - see hardware/README.md
+hardware/fritzing/

@@ -30,13 +30,17 @@ Two submodules hang off ``docs/source`` on `docs-en`:
 A fresh clone therefore needs ``git submodule update --init --recursive`` before
 Sphinx can resolve a single ``literalinclude``.
 
-Three things stay out of the repository on purpose and live in a private
+Four things stay out of the repository on purpose and live in a private
 development folder beside it:
 
 - ``tools\`` — ``sync_headers.ps1``, ``sync_camera_header.ps1``,
   ``audit_chapter_deps.ps1`` (``sync_panel_header.ps1`` retired with the panel mirrors)
 - ``reference\`` — the vendor example sets and their library zips
 - the product plan document and the parts list
+- ``hardware\fritzing\`` — the Fritzing part of the board, the scripts that generate it and the
+  wiring ``.fzz`` diagrams. It is tooling for drawing pictures, not documentation, and a part is
+  a binary blob that goes stale with the next board revision. The repository keeps only the board
+  photos and the pin record under ``hardware/``
 
 ## Hardware
 
@@ -44,8 +48,10 @@ The kit is built around the **Arduino Nano ESP32** and a dedicated **expansion b
 
 Do not mirror the component list, pin assignments, or board specs in this file — they change with the kit. The Get Started pages are the source of truth:
 
-- ``docs/source/component.rst`` — the Nano ESP32 board with its analog table, the expansion
-  board with what its modules occupy and how the boards go together, and every part in the kit
+- ``docs/source/component.rst`` — the index of every part; the three board pages it lists under
+  **Parts in the kit** are ``nano_esp32.rst`` (the board, with its analog table),
+  ``expansion_board.rst`` (what the modules occupy, the analog matrix, the assembly order) and
+  ``tft_panel.rst`` (the panel and its connector)
 
 The prototype expansion board itself is recorded in ``hardware/README.md``
 (photo, header row and screw terminal pin map). Note that the concept renders
@@ -218,7 +224,8 @@ Inherited from the UNO Q AI Kit docs (unoq-ai-kit); see that repository's CLAUDE
 - ``conf.py`` — Sphinx configuration: extensions, theme, and the ``|list_xxx|``
   component image substitutions
 - ``outline.rst`` — course outline, the authoritative lesson list
-- ``faq.rst`` and ``component.rst`` — FAQ and the component index
+- ``faq.rst`` and ``component.rst`` — FAQ and the component index; the three board pages sit
+  beside them: ``nano_esp32.rst``, ``expansion_board.rst``, ``tft_panel.rst``
 - ``get_start/`` — the pages a reader sees before lesson one
 - ``01_basic/`` … ``08_telegram/`` — one directory per chapter: its chapter page
   (``basic.rst``), its ``NN_name.rst`` lesson pages and that chapter's own ``img/``
@@ -229,8 +236,8 @@ Inherited from the UNO Q AI Kit docs (unoq-ai-kit); see that repository's CLAUDE
 - ``_shared/`` — submodule, ``sunfounder/sf-shared``
 
 The rest of this branch: ``docs/`` (``Makefile``, ``make.bat``, ``requirements.txt``),
-``hardware/`` (prototype board notes, photos, Fritzing sources), ``.readthedocs.yaml``,
-``LICENSE``, ``README.md`` and ``show``.
+``hardware/`` (the board record and its photos; the Fritzing part lives in the private
+folder), ``.readthedocs.yaml``, ``LICENSE``, ``README.md`` and ``show``.
 
 ## Code Delivery Convention
 

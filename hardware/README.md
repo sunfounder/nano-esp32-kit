@@ -1,152 +1,96 @@
 # Nano ESP32 Camera Extension — hardware reference
 
-Reference record of the **actual prototype expansion board** of this kit, as
-photographed by the project owner on **2026-10-12**. This is the authoritative
-source for pin naming; the concept renders in the product plan document are not.
+The board this kit ships: silkscreen `Nano ESP32 Extension`, revision **01107V10-B1**, for the
+Arduino Nano ESP32 (ABX00083). Two photos of it live in this folder; the prototype board of
+October 2026 is a different PCB and is recorded at the end of this file.
+
+**The board support library is the authority** for every number on this page:
+`SunFounder_NanoESP32_Extension`, `src/SunFounder_NanoESP32_Extension.h`. It beats this file,
+any photo and any older pin table. What this file adds is what the library does not say: how the
+rows are ordered, what the silkscreen prints, and which mistakes cost time.
 
 | File | What it is |
 | ---- | ---------- |
-| `nano-esp32-camera-extension_photo.jpg` | the photo, unmodified |
-| `terminals_labels_zoom.png` | the two terminal blocks, rotated and cropped so the silkscreen can be read |
-| `battery_connector_u6_zoom.png` | the U6 battery connector, zoomed 7x to count the contacts |
-| `fritzing/` | a Fritzing part of the board, for drawing the lesson wiring diagrams |
+| `expansion_board_top_photo.jpg` | the board from above with the camera plugged in and no panel: every connector and the four header rows; source of `docs/source/img/expansion_board_photo.jpg` |
+| `nano_esp32_top_photo.jpg` | the bare Nano ESP32 from above, the pin names a sketch writes; source of `docs/source/img/nano_esp32_top.jpg` |
+| `panel_mounted_photo.jpg` | the same board with the display mounted and the camera off; source of `docs/source/img/panel_mounting.jpg` |
+| `nano-esp32-camera-extension_photo.jpg`, `terminals_labels_zoom.png`, `battery_connector_u6_zoom.png` | the October prototype and the zoomed evidence read off it - **private**, in `_publish/dev-only/hardware/` |
+| `fritzing/` | the Fritzing part and the scripts that generate it - **private**, in `_publish/dev-only/hardware/fritzing/` |
 
-## Board identity
+## What the board carries
 
-* Silkscreen title: `Nano ESP32 Camera Extension`
-  * The board is printed as **"Extention"** (missing the "s") — a silkscreen typo
-    to fix in the next revision.
-* Carrier for the Arduino Nano ESP32, which plugs into the two rows of female
-  headers in the middle of the board.
-* The camera and the micro SD slot are on board, as in the product plan.
+From the edge inwards, on each side, **four rows**:
+
+```text
+14-position screw terminal (3.5 mm)
+  -> 14-pin header row, printed with the D / A / B pin names
+  -> 14-pin header row, printed with the module signals
+  -> the Nano ESP32's own row
+```
+
+The row with the pin names is where the reader plugs jumpers in, and the screw terminal below it
+is the same net pin by pin. Beyond that the board carries a QWIIC socket (SH1.0, 4-pin), a 24-pin
+camera FFC, a micro SD slot, a USB-C socket labelled **USB SERIAL**, a battery connector (PH2.0,
+2-pin), a power switch, and the **BOOT** and **RST** buttons.
+
+Mechanical: the product spec sheet says **72.1 × 64.1 × 1.6 mm** with four M3 holes; the photo
+does not have that aspect (at the 3.5 mm terminal pitch its visible board measures about
+69 × 81 mm). The Fritzing drawing is **66 × 70 mm** because it has to look like the board and
+place the pins on their real pitch, not to reproduce the outline to the millimetre.
 
 ## Screw terminal blocks — pin map
 
-Each side carries a **3.5 mm** screw terminal block with 14 positions (see the
-correction about the pitch further down), labelled with **Arduino Nano ESP32 pin
-names** (`D0`-`D13`, `A0`-`A7`, plus `B0`/`B1`).
+Each side carries a **3.5 mm** terminal block with 14 positions, labelled with Arduino pin names.
+Measured on the photo: 14 positions span 49.1 mm, and a 3.5 mm block is 8.4 mm wide.
 
-### J3 — left block (top of the board to the bottom)
+### J3 — left block, top of the board to the bottom
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | D1 | D0 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | D9 | D10 | D11 | D12 | GND |
 
-### J4 — right block (bottom of the board to the top)
+### J4 — right block, bottom of the board to the top
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | GND | 5V | 3V3 | D13 | B0 | A0 | A1 | A2 | A3 | A4 | A5 | A6 | A7 | B1 |
 
-Taken together, the two blocks break out **every** Nano ESP32 GPIO of the Nano
-form factor: `D0`-`D13`, `A0`-`A7`, `B0`, `B1`, plus `3V3`, `5V` and `GND`.
+Together the two blocks break out every pin of the Nano form factor: `D0`-`D13`, `A0`-`A7`,
+`B0`, `B1`, `3V3`, `5V` and `GND`.
 
-`B0` and `B1` are the two strapping pins of the module (BOOT0 = GPIO46,
-BOOT1 = GPIO0). Avoid using them as inputs in lessons where the boot behaviour
-matters.
+`B0` and `B1` are strapping pins (BOOT0 = GPIO46, BOOT1 = GPIO0), so a lesson should not use them
+as inputs where the boot behaviour matters.
 
-## Inner headers
+## Inner header rows — what the silkscreen prints
 
-The two rows of female headers that carry the Nano ESP32 (J2 on the left,
-J5 on the right) repeat the `D`/`A`/`B` labels and additionally expose the
-camera / display signals of the reference design:
+These rows repeat the same 14 pins as the row beside them, and each pin is also labelled with the
+module signal that shares it. Left row, top to bottom:
 
-* left row, above the `D` pins: `TX0`, `RX0`, `SDA`, `SCL`, `VSYNC`, `HREF`,
-  `Y9`, `XCLK`, `Y8`, `Y7`, `PCLK`, `Y6`, `Y2`
-* right row: `BOOT`, `Y5`, `Y3`, `Y4`, `MOSI`, `SCLK`, `MISO`, `SD_SS`
+| Pin | D1 | D0 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | D9 | D10 | D11 | D12 | GND |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| also | TX0 | RX0 | SDA | SCL | VSYNC | HREF | Y9 | XCLK | Y8 | Y7 | PCLK | Y6 | Y2 | - |
 
-## On-board features seen in the photo
+Right row, top to bottom:
 
-* `CAMERA` — 24-pin FPC connector (J6), camera module marked
-  `DZ176-OV3660-V1.0` (matches BOM item `A0001370`)
-* `micro SD` — card slot
-* USB-C connector plus a `BOOT` button (U7) on the left edge of the expansion
-  board, in addition to the Nano ESP32's own USB-C and buttons
-* power switch, `PWR` LED (D1) and `CHG` LED (D3)
-* battery connector U6 — **2 pins**, PH2.0 (`battery_connector_u6_zoom.png`)
+| Pin | B1 | A7 | A6 | A5 | A4 | A3 | A2 | A1 | A0 | B0 | D13 | 3V3 | 5V | GND |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| also | BOOT | Y5 | Y3 | Y4 | SD_CMD | SD_SCK | SD_D0 | - | - | - | - | - | - | - |
 
-## Corrections to earlier records
+The October prototype printed `MOSI SCLK MISO SD_SS` there instead. The shipping board prints the
+SDMMC names, which is why the library has `SNE_SD_CMD`, `SNE_SD_CLK`, `SNE_SD_D0` and no SPI card
+path at all.
 
-**1. The GPIO terminal silkscreen in the product plan document is obsolete.**
-The two concept renders in
-`Arduino_Nano_ESP32_AI_IoT_Learning_Kit_Plan_with_Product_Images.docx` show the
-terminals of the older ESP32-WROOM reference board:
+## Camera pin map — verified on hardware
 
-* Figure 1: `3V3 GND IO13 IO14 IO27 IO26 IO25 TI32 RX0 SCL SDA 5V`
-  (rendered as `TI32`, and `TX0` is missing)
-* Figure 2: `3V3 GND IO13 IO14 IO27 IO26 IO25 IO32 TX0 RX0 SCL SDA 5V`
-
-The real board uses the Nano ESP32 names listed above, and callouts in both
-renders are annotated "(Same as reference)", which is consistent with the board
-having been derived from an existing ESP32 camera expansion board (BOM item
-`ST0222 / O3101V12 / ESP32摄像头扩展板`). Those renders should be redrawn before
-they are used in the documentation.
-
-**2. Battery connector — verified as 2-pin.** The first pass of this record read
-U6 as a 3-pin connector; that was wrong. U6 is a **2-pin PH2.0** connector, which
-matches BOM item `A0001381` (`SFB10001S1C` with a PH2.0-**2P** wire). Confirmed
-by the project owner and re-checked on the photo
-(`battery_connector_u6_zoom.png`): two contacts with the centre locating rib
-between them, not a third contact.
-
-**3. Board outline — 65 × 68 mm.** Measuring the photo gave about 66 × 63 mm, but
-that value carries the perspective error of a hand-held camera. A better source was
-found in the Fritzing library of this project: the part
-`ESP32-Camera-Extensiton_3a29940cd4828a41ef4168f05be802ff_4.fzp`, the WROOM based
-board of the same family, has a breadboard SVG of exactly
-2.5590551 in × 2.6771653 in = **65.0 × 68.0 mm**. The Fritzing part of the Nano board
-in `fritzing/` uses that outline. The terminal pitch is **3.5 mm** (not 5.08 mm):
-14 positions measure 49.1 mm on the photo, and a 3.5 mm block is 8.4 mm wide, which
-is exactly what the photo shows.
-
-**4. Where the user connects.** Per side the board carries four rows of contacts. A
-cross-section of the photo shows the order from the board edge inwards:
-
-```
-screw terminal  ->  header row printed with D / A / B pin names  ->  header row printed
-with display and camera signals (VSYNC, HREF, XCLK, SD_SS, ...)  ->  Nano ESP32
-```
-
-The **header row with the pin names is the primary connection point** used by the
-students, not the screw terminal. The two rows have different pitches: the header row
-is a 2.54 mm row (14 pins, about 35.6 mm), the screw terminal is a 3.5 mm block
-(14 positions, 49.1 mm), and both are centred vertically.
-
-## Drawing the lesson wiring diagrams
-
-`fritzing/Nano ESP32 Camera Extension.fzpz` is a Fritzing part of this board with the
-Nano already mounted on it. It has 56 connectors: for every signal one pin on the
-**header row** (where the jumper wires are plugged in) and one on the **screw
-terminal**, tied together by a bus. Import it with **File > Open** in Fritzing and
-confirm that it should be stored in *My Parts*; see `fritzing/README.md` for details,
-including what is modelled and what is decoration only.
-
-## What the example code assumes
-
-See `../docs/source/_code/README.md`. In short:
-
-* digital outputs on `D2`-`D8`, analog inputs on `A0`-`A3`
-* everything powered from the `3V3` rail; `5V` is available on J4 if a louder
-  buzzer or a 5 V load is wanted
-* pins kept free: `D0`/`D1` (UART), `D11`-`D13` (SPI, `D13` = LED_BUILTIN),
-  `A4`/`A5` (I2C), `A6`/`A7` (`ADC2`, unusable while Wi-Fi is on)
-
-All of those pins are present on J3/J4, so the chapter 1 examples can be wired
-directly to the header rows without a breadboard for the simple LED/button
-projects.
-
-## Camera pin map - verified on hardware
-
-Confirmed on **2026-10-21** with a working `esp_camera_init()` on the actual board
-(`sensor id 0x3660`, QVGA JPEG frames). The pairing was read from the inner header
-silkscreen, where each camera signal sits on the same row as a Nano ESP32 pin name,
-and converted to the **GPIO number** that ESP-IDF expects.
+Confirmed with a working `esp_camera_init()`. The pairing was read from the inner header
+silkscreen, where each camera signal sits on the same row as a Nano ESP32 pin name, and converted
+to the **GPIO number** that ESP-IDF expects.
 
 | Camera signal | Header row shows | GPIO | note |
 |---|---|---|---|
 | XCLK | D7 | 10 | |
-| SIOD (SCCB data) | D2 | 5 | |
-| SIOC (SCCB clock) | D3 | 6 | |
+| SIOD (SCCB data) | D2 | 5 | also the QWIIC `SDA` |
+| SIOC (SCCB clock) | D3 | 6 | also the QWIIC `SCL` |
 | Y9 (D7) | D6 | 9 | |
 | Y8 (D6) | D8 | 17 | |
 | Y7 (D5) | D9 | 18 | |
@@ -159,99 +103,25 @@ and converted to the **GPIO number** that ESP-IDF expects.
 | HREF | D5 | 8 | |
 | PCLK | D10 | 21 | |
 
-PWDN and RESET are not broken out on the header; they are handled on the board, so
-both stay ``-1`` in ``camera_config_t``.
+PWDN and RESET are not broken out on the header; they are handled on the board, so both stay
+`-1` in `camera_config_t`.
 
-**The trap that cost the most time:** the Nano ESP32 variant exposes two numberings.
-Arduino pin names are remapped indexes, while ESP-IDF (and therefore ``esp_camera``)
-needs the hardware GPIO. ``D10``, ``D11`` and ``D12`` differ between the two
-(21/38/47 versus 10/11/12); using the wrong column keeps ``esp_camera_init()``
-returning ``ESP_ERR_NOT_FOUND`` (0x0105) forever.
+**The trap that cost the most time:** the Nano ESP32 variant exposes two numberings. Arduino pin
+names are remapped indexes, while ESP-IDF (and therefore `esp_camera`) needs the hardware GPIO.
+`D10`, `D11` and `D12` differ between the two (21/38/47 versus 10/11/12); using the wrong column
+keeps `esp_camera_init()` returning `ESP_ERR_NOT_FOUND` (0x0105) forever.
 
-Verified working configuration: ``xclk_freq_hz`` 20 MHz, ``PIXFORMAT_JPEG``,
-``FRAMESIZE_QVGA``, ``fb_count`` 1, on the Espressif core (``esp32:esp32:nano_nora``).
+Also: **GPIO 26 to 37 must never be touched** - they belong to the SPI flash and PSRAM on the
+ESP32-S3, and using GPIO 28 as a chip select reboots the board.
 
-## micro SD slot - status: not working yet
+## Display and card — what the library sets up
 
-Tested on **2026-10-21**. The card is a known-good **FAT32** card, fully seated, and
-the vendor states the slot is **SPI**. Everything below still fails:
+Display: **ST7789, 240 × 320**, on its own SPI instance. Pins in Arduino numbers:
+**CS 13 (`D13`), DC 17 (`A0`), SCK 18 (`A1`), MOSI 14 (`B0`)**, and **no reset pin** - the board
+resets the panel through an RC network, so the constructor gets `-1`. Orientation, colour order
+and clock live in the library header; a page never repeats them.
 
-- ``SD_MMC.begin()``, 4-bit and 1-bit
-- ``SD.begin(cs)`` with the default SPI bus, on 12 candidate chip-select pins
-  (1, 2, 3, 4, 11, 15, 16, 39, 40, 41, 42, 48)
-- ``SPI.begin(4, miso, mosi, cs)`` + ``SD.begin(cs, SPI, 1 MHz or 4 MHz)`` with
-  MOSI/MISO in both orders, on CS pins A1, A0, D8 and D5
-
-Note that GPIO 26..37 must never be touched: they belong to the SPI flash and PSRAM
-on the ESP32-S3, and using GPIO 28 as a chip select reboots the board.
-
-**Next step:** ask SunFounder for a working micro SD example for this board, or for
-the schematic of the slot. Until that arrives, the storage lessons stay parked and
-the camera lessons that only need Wi-Fi (live streaming, Telegram upload) are the
-ones to run.
-
-## Display, SD card and camera - verified 2026-10-21
-
-All three peripherals were brought up on the real board. The authoritative example
-is the vendor example set that ships with the expansion board (kept outside this repository); the table
-below is what it confirms.
-
-**Display on this prototype board: the controller is ILI9341.** The board the lessons
-actually run on is the newer revision, with an **ST7789** and different pins - see
-"CORRECTIONS" below, and ``../docs/source/_code/03_tft/common/panel.h`` for the configuration
-that is proven.
-
-| Signal | Board pin | GPIO |
-|---|---|---|
-| CS | D13 | 48 |
-| DC | A0 | 1 |
-| SCK | A3 | 4 |
-| MOSI | A4 | 11 |
-| RST | RC network (10k + 100nF) | - |
-| BL | 3.3 V | - |
-
-It is driven with ``Adafruit_ILI9341 tft(TFT_CS, TFT_DC, -1)``. Earlier work in
-this repository assumed an ST7789 and fought mirroring and colour order for days;
-with the right driver none of that is needed.
-
-**micro SD card**
-
-| Signal | Board pin | GPIO |
-|---|---|---|
-| CS | A1 | 2 |
-| MISO | A2 | 3 |
-| SCK | A3 | 4 |
-| MOSI | A4 | 11 |
-
-Rules that the experiments forced, one by one:
-
-- use the **pin names** (``A1``..``A4``) in ``SPI.begin()``, not raw GPIO numbers;
-  on the Arduino core a number is remapped again and lands on the wrong pin
-- pass **A1 as the fourth argument** of ``SPI.begin()`` (the card's own CS)
-- **400 kHz**; 4 MHz and 1 MHz both failed
-- **mount once per power cycle**: repeated ``SD.begin()`` corrupts the card state
-- **mount the card before starting the camera**; the other order fails
-- a JPEG frame lives in PSRAM, so copy it into internal RAM before writing
-- **CORRECTION (same day).** An earlier version of this file claimed that a
-
-**Camera**
-
-Pins and order are in the "Camera pin map" section above. ``esp_camera_init()``
-must run **after** the card is mounted, and ``esp_camera`` wants hardware GPIO
-numbers, not pin names.
-
-## CORRECTIONS to the section above (read this first)
-
-The board used for this project is **O1107V10-B1** with the **ST0367 / O1312V10-B1
-screen**. Two facts in the section above were measured on a different prototype and
-do not apply:
-
-**1. The card interface also depends on the revision.** On the board in hand the card
-is on **SPI** (see ``nano_esp32_sd_test``: ``SPI.begin(A3, A2, A4, A1)`` then
-``SD.begin(A1, SPI, 4000000)``, and the vendor notes that 4 MHz works while a lower
-clock is needed when the mount fails). On the newer ``O1107V10-B1`` board the card is
-**SDMMC 1-bit** (CLK = A3 = GPIO4, CMD = A4 = GPIO11, D0 = A2 = GPIO3) and is mounted
-with ``esp_vfs_fat_sdmmc_mount`` and written with ``fopen``/``fwrite``.
+Card: **SDMMC in one-bit mode**, not SPI.
 
 | Signal | Board pin | GPIO |
 |---|---|---|
@@ -260,121 +130,26 @@ with ``esp_vfs_fat_sdmmc_mount`` and written with ``fopen``/``fwrite``.
 | D0 | A2 | 3 |
 | DAT3 | not connected (47k pull-up to 3V3) | - |
 
-Mount it with ``esp_vfs_fat_sdmmc_mount("/sdcard", &host, &slot, &mc, &card)``, using
-``SDMMC_HOST_FLAG_1BIT`` and ``slot.clk = 4, slot.cmd = 11, slot.d0 = 3, width = 1``.
-Write files with ``fopen`` / ``fwrite`` / ``fclose``, not with ``SD.open``. All the
-SPI recipes above (400 kHz, "mount once", the 4095-byte stall) were symptoms of
-driving an SDMMC card through the SPI layer. Ignore them.
+Mount with `esp_vfs_fat_sdmmc_mount()`, `SDMMC_HOST_FLAG_1BIT`,
+`slot.clk = 4, slot.cmd = 11, slot.d0 = 3, width = 1`, and write with `fopen` / `fwrite`. The SPI
+recipes that appear in the history below were symptoms of driving an SDMMC card through the SPI
+layer.
 
-**2. The display controller depends on the board revision.** The board in hand uses
-**ILI9341**; a newer revision (``O1107V10-B1`` with the ``ST0367`` screen) uses
-ST7789. Do not copy one pin table onto the other revision.
+## The numbering rule
 
-*ILI9341 board (the one in hand):* CS = D13, DC = A0, SCK = **A3**, MOSI = **A4**,
-RST = RC network (10k + 100nF, so ``-1`` in code), backlight = 3.3 V. Driven with
-``Adafruit_ILI9341 tft(TFT_CS, TFT_DC, -1)``; this is the configuration described
-above and proven by ``NanoESP32-扩展板-测试例程/nano_esp32_final_test``.
+> The display and the buttons use **Arduino pin numbers** (13, 17, 18, 14, 15); the camera and
+> the card use **hardware GPIO numbers**. Never mix the two: `A1` is Arduino pin 18, while GPIO18
+> is the camera's D5.
 
-*ST7789 board (newer revision):* CS = D13 (Arduino pin 13), DC = A0 (17),
-SCK = A1 (18), MOSI = B0 (14), RST not connected (``-1``); 10 MHz, ``setRotation(1)``
-and ``MADCTL = 0xE8`` (landscape, RGB order).
+Pin macros are not portable between cores either: `A0` is GPIO 1 on `esp32:esp32` and pin 17 on
+`arduino`, `B0` is 46 in one and 14 in the other. A `#define TFT_DC A0` therefore silently moved
+the panel's data/command line and the screen kept its previous frame. The library uses fixed
+numbers with the silkscreen name in a comment.
 
-| Signal | Board pin | Code value |
-|---|---|---|
-| CS | D13 | 13 (Arduino pin) |
-| DC | A0 | 17 (Arduino pin) |
-| SCK | A1 | 18 (Arduino pin) |
-| MOSI | B0 | 14 (Arduino pin) |
-| RST | not connected | -1 (soft reset) |
-
-Driven with the Adafruit ST7789 library at 10 MHz, ``setRotation(1)`` and
-``MADCTL = 0xE8`` (landscape, RGB order). That one register value explains the mirroring
-and the swapped colours that this repository fought with for days.
-
-**3. The numbering rule.**
-
-> The display and the buttons use **Arduino pin numbers** (13, 17, 18, 14, 15); the
-> camera and the SD card use **hardware GPIO numbers**. Never mix the two: A1 is
-> Arduino pin 18, while GPIO18 is the camera's D5.
-
-The authoritative source is the vendor example set SunFounder ships with the expansion board (kept outside this repository).
-
-## The power switch (this cost half a day)
-
-The expansion board has its own **power switch** next to the battery connector. With
-it **off** the Nano ESP32 still runs from USB, the camera still answers on I2C, and
-the firmware looks healthy - but the micro SD card is unpowered. The result is a
-maddening set of symptoms, all of which were observed here before the switch was
-found:
-
-- ``esp_vfs_fat_sdmmc_mount()`` returns ``ESP_ERR_TIMEOUT`` at every clock rate
-- an occasional mount succeeds, then the next write stalls at byte 4095
-- the second file of a session cannot be created
-- a camera frame is captured fine, because the camera is fed from the module
-
-**Rule: switch the expansion board on before debugging anything about the card.**
-Confirmed by the project owner on 2026-10-21, after which the time-lapse example
-wrote four JPEGs without a single retry.
-
-## Components confirmed in the kit
-
-* **Joystick module `ST0001`** with its cap — two analog axes plus a push button, so the
-  joystick menu lesson in this chapter has the part it needs.
-
-## Panel lessons verified (2026-10-21)
-
-The chapter 2 sketches `01`, `02`, `03` and `08` were each flashed and checked on the
-board: three colours and four corner labels, a colour ladder with circles, the five text
-sizes with a right-aligned ``Measured``, and the reaction game's four states. With those
-four working, the remaining six lessons use the same header and the same API calls.
-
-Two things were learned the hard way while getting there.
-
-**Pin macros are not portable.** ``A0`` is GPIO 1 on the ``esp32:esp32`` core and pin 17
-on the ``arduino`` core; ``B0`` is 46 in one and 14 in the other. Writing
-``#define TFT_DC A0`` therefore silently moved the panel's data/command line and the
-screen kept the previous frame. The panel pins are fixed numbers now:
-**CS 13, DC 17, SCK 18, MOSI 14**, with the silkscreen name in the comment.
-
-**A screen that keeps the previous picture, or goes white, is usually a board that has
-not restarted.** The panel holds its last frame until a sketch re-initialises it, so the
-fix order is: press RESET, then power-cycle (unplug USB, switch the expansion board off
-and on again), and only then suspect the code.
-
-## Board package requirement
-
-Everything in this repository is built with **``esp32:esp32`` (Espressif) 3.3.12 or
-newer** and the board **Arduino Nano ESP32** from that package. The Arduino-branded
-``arduino:esp32`` 2.0.18 cannot drive the camera on this expansion board: its
-``esp32-camera`` has no driver for the sensor and returns ``ESP_ERR_NOT_SUPPORTED``,
-and because the driver is compiled into the core, installing a library does not help.
-The 3.x package also ships ``esp_jpeg``, so no JPEG library needs to be installed.
-
-## Uploading: switch the expansion board OFF first
-
-``LIBUSB_ERROR_PIPE`` / ``uploading error: exit status 74`` is not a code problem and not
-a broken board. With the expansion board switched **on**, the camera, the card slot, the
-panel and its backlight all draw from the same USB 5 V rail, and the current spike during
-a DFU upload drops the USB link. The upload then dies in the middle of the transfer.
-
-**The working order, confirmed on the bench:**
-
-
-
-2. Upload the sketch.
-3. Press **RESET**.
-4. Switch the expansion board **on** again - the sketch is already running, and the
-   camera, card and panel come alive.
-
-``dfu-util`` fails the same way for the same reason; turning the switch off fixes that
-too. If an upload still fails with the switch off, close the Arduino IDE (it holds the
-DFU device) and check the cable and port.
-
-## Analog inputs — the authoritative table
+## Analog inputs
 
 `A0` .. `A7` are the eight analog pins. Their **Arduino numbers are not GPIO numbers**; the
-mapping lives in the board package:
-
+mapping lives in the board package, in
 `packages/arduino/hardware/esp32/2.0.18-arduino.5/variants/arduino_nano_nora/io_pin_remap.cpp`
 (`TO_GPIO_NUMBER[]`).
 
@@ -392,10 +167,107 @@ mapping lives in the board package:
 Rules that follow from it:
 
 - **ADC1 is GPIO 1-10, ADC2 is GPIO 11-20, and ADC2 cannot be used while Wi-Fi is on.** So a
-  sketch that connects to Wi-Fi may only read `A0` .. `A3`.
-- The TFT panel occupies `A0` and `A1` from the display chapter on, so a sensor that must keep
-  working once Wi-Fi appears has only **`A2` and `A3`** left.
-- `A4` and `A5` are also the I2C pins (`SDA`/`SCL`), so an I2C device takes them out of the
-  analog pool as well.
-- `A0` is used in chapter 6 with **no Wi-Fi and no panel**, which is why that chapter can use it
-  freely - see the note in its first lesson.
+  sketch that connects to Wi-Fi may only read `A0` .. `A3` - and of those, the display takes `A0`
+  and `A1` from the display chapter on, and the card takes `A2` to `A4`.
+- `A4` and `A5` are also the I2C pins (`SDA`/`SCL` on the QWIIC socket), so an I2C device takes
+  them out of the analog pool too.
+- The full picture of who owns what, and which analog pins stay free in each combination, is the
+  table on the expansion board page in the docs, not in this file.
+
+## Power and uploading
+
+The board runs from USB-C or from a 3.7 V cell on the PH2.0 connector, which the USB-C socket
+charges. The Nano's own cable powers the board as well, so a lesson runs on one cable.
+
+The **power switch** decides what the modules get, and it cost half a day:
+
+- switched **off**, the Nano still runs from USB, the camera still answers - but the micro SD
+  card and the panel are unpowered. `esp_vfs_fat_sdmmc_mount()` then returns `ESP_ERR_TIMEOUT` at
+  every clock rate, an occasional mount succeeds and the next write stalls at byte 4095, and the
+  second file of a session cannot be created.
+- it must be **off while a sketch is uploaded**: with it on, the camera, card, panel and its
+  backlight draw from the same USB 5 V rail and the DFU transfer dies with `LIBUSB_ERROR_PIPE`
+  (exit 74). `dfu-util` fails the same way, for the same reason.
+
+The order that works every time:
+
+1. Switch the expansion board **off**.
+2. Upload the sketch - through the **Nano's own USB-C socket**, see below.
+3. Press **RESET**.
+4. Switch the expansion board **on** again: the panel, the card and the camera need the power.
+
+**Uploads do not go through the board's USB-C.** The product spec sheet lists that socket as
+"power, charging and program download", and this record assumed all three. Bench test: the
+Arduino IDE cannot flash through it - it only ever sees the Nano. The socket, labelled
+**USB SERIAL**, is the power input and charges the battery.
+
+## Board package
+
+Everything here is built with the **Arduino-branded `arduino:esp32` package, 2.0.18**, because
+that is what a Nano ESP32 owner already has. It does contain a `gc2145` driver inside its prebuilt
+`libesp32-camera.a`, so the camera of the shipping board works there too - the trap is the pixel
+format, not the driver. The reader installs `SunFounder_NanoESP32_Extension`, which pulls
+`esp_new_jpeg`, Adafruit GFX and the Adafruit ST7789 library with it.
+
+An earlier version of this file claimed the package had to be `esp32:esp32` 3.3.12 or newer
+because 2.0.18 "cannot drive the camera". That was wrong: the failure it saw was a GC2145 asked
+for JPEG, and the fix is the YUV422 fallback, not a different core.
+
+## What was verified on the board
+
+- `esp_camera_init()` with the pin map above, QVGA JPEG frames.
+- The card mounting over SDMMC 1-bit and a time-lapse writing four JPEGs without a retry.
+- Panel lessons 01, 02, 03 and 08 of the display chapter flashed and checked: three colours and
+  four corner labels, the colour ladder with circles, the five text sizes with a right-aligned
+  measure, and the reaction game's four states.
+- The chapter 1 examples can be wired straight to the header rows; no breadboard is needed for
+  the simple LED and button projects.
+
+Two lessons from that work are worth keeping:
+
+- **A screen that keeps its previous picture, or goes white, is usually a board that has not
+  restarted.** The panel holds its last frame until a sketch re-initialises it. Press RESET, then
+  power-cycle, and only then suspect the code.
+- **A wrong or stale picture usually means the same thing** - so ask for a RESET before reading
+  the code.
+
+## Components confirmed in the kit
+
+* **Joystick module `ST0001`** with its cap - two analog axes plus a push button, which is what
+  the joystick menu lesson needs.
+
+## Drawing the lesson wiring diagrams
+
+`_publish/dev-only/hardware/fritzing/Nano ESP32 Camera Extension.fzpz` is a Fritzing part of this
+board with the Nano already in place. It has 84 connectors: for every signal one pin on the outer
+header row (where the reader plugs jumpers in), one on the inner row beside it and one on the
+screw terminal, all three tied to one bus. The outline is 66 × 70 mm, drawn from the photo, with
+the rows on their real 2.54 mm and 3.5 mm pitches.
+
+`generate_part.py` builds the part, `render_previews.py` screenshots both SVG views with headless
+Chrome into `preview_breadboard.png` and `preview_schematic.png`, and `install_part.py` copies the
+five files into Fritzing's user parts folder (`Documents\Fritzing\parts\user` plus
+`parts\svg\user\<view>\`) and backs up what it replaces. The module id is stable, so the
+`wiring_*.fzz` diagrams in that folder keep working; a part already imported into *My Parts*
+keeps the old drawing until it is deleted there and imported again.
+
+## History — the October 2026 prototype board
+
+A different PCB, photographed on 2026-10-12 and called `Nano ESP32 Camera Extention` on its own
+silkscreen (missing the "s"; the shipping board prints it correctly). The photo and the zoomed
+evidence are in the private folder. What it recorded, and why it does not apply:
+
+- **Inner row labels:** `MOSI SCLK MISO SD_SS` on the right, from the WROOM camera reference
+  design. The shipping board prints `SD_CMD SD_SCK SD_D0` and the card is SDMMC 1-bit, so the
+  prototype's card section - SPI, CS on `A1`, 400 kHz, the 4095-byte stall - describes hardware
+  the kit no longer ships.
+- **Display:** the prototype ran an **ILI9341** (CS `D13`, DC `A0`, SCK `A3`, MOSI `A4`); the
+  shipping board is **ST7789** (SCK `A1`, MOSI `B0`). One pin table cannot cover both - that is
+  the transferable lesson from this whole file.
+- **Card:** tested for days and left "not working"; it was an SDMMC card driven through the SPI
+  layer, with the power switch off. Both are fixed by knowing the board.
+- **Battery connector:** first read as 3-pin, then confirmed as **2-pin PH2.0** on the zoom.
+
+The project plan document still carries concept renders of the older ESP32-WROOM board, whose
+terminals are silkscreened `3V3 GND IO13 IO14 IO27 IO26 IO25 ...`. They are not a pin reference
+for this board and should be redrawn before they are used in any document.
