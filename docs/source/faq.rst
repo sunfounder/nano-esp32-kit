@@ -14,7 +14,7 @@ Two usual reasons: the cable carries power but no data, or the port is held by a
 the USB-C cable from the kit, try another USB port on the computer, and close any second IDE window
 or serial monitor. If the board is still not found, **press its reset button twice in quick
 succession**: it restarts in bootloader mode, the LED pattern changes, and it appears in the list
-again. Plug the cable into the **Nano ESP32's own socket**, not into the expansion board's
+again. Plug the cable into the **Nano ESP32's own USB-C socket**, not into the expansion board's
 **USB SERIAL** socket - the IDE talks to the board, and only one of the two sockets is the board.
 
 **The upload fails with LIBUSB_ERROR_PIPE or uploading error: exit status 74.**
