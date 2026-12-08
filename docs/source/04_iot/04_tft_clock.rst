@@ -38,8 +38,10 @@ second.
 
 .. note::
 
-   ``A0`` and ``A1`` belong to the panel, so a clock sketch that also reads a sensor has to
-   move that sensor to ``A4``. This sketch has no sensor: it needs only the network.
+   ``A0`` and ``A1`` belong to the panel, so a clock sketch that also reads a sensor has to put
+   that sensor on ``A2`` or ``A3``. ``A4`` to ``A7`` are the chip's second analog unit, which
+   cannot be read while Wi-Fi is on - and this sketch turns Wi-Fi on. This lesson has no sensor: it
+   needs only the network.
 
 2. Code
 -------
