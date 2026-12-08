@@ -30,6 +30,8 @@ void drawGauge(int percent, const char *label) {
   // the big number
   char line[8];
   snprintf(line, sizeof(line), "%d%%", percent);
+  // clear the area first: a shorter number would leave the tail of the old one
+  ext.display.fillRect(16, 56, W - 32, 60, ST77XX_BLACK);
   ext.display.setTextSize(7);
   ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
   ext.display.setCursor(20, 60);
@@ -57,6 +59,7 @@ void setup() {
   ext.display.begin(1);   // 1 = landscape, 320 x 240
   ext.display.fillScreen(ST77XX_BLACK);
   pinMode(LIGHT_PIN, INPUT);
+  analogReadResolution(12);          // 0 ... 4095, which is what map() below assumes
   dht.begin();
   Serial.println("reading every 2 seconds");
 }
@@ -70,6 +73,7 @@ void loop() {
 
   drawGauge(percent, "Light");
 
+  ext.display.fillRect(16, 196, ext.display.width() - 32, 22, ST77XX_BLACK);  // clear the small print
   ext.display.setTextSize(2);
   if (isnan(humidity) || isnan(celsius)) {
     ext.display.setTextColor(ST77XX_RED, ST77XX_BLACK);
