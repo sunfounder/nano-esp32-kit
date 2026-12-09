@@ -48,7 +48,7 @@ In this lesson, you will build:
         - \-
     *   - :ref:`cpn_ws2812_bar`
         - \-
-    *   - Phototransistor
+    *   - :ref:`cpn_phototransistor`
         - \-
 
 The **WS2812 bar with eight pixels** comes with three wires already soldered, labelled ``5V``,

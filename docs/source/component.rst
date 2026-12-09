@@ -76,6 +76,7 @@ Parts in the kit
     ../_shared/component/cpn_ws2812_module
     ../_shared/component/cpn_soil_moisture
     ../_shared/component/cpn_thermistor
+    ../_shared/component/cpn_phototransistor
     ../_shared/component/cpn_dht11_module
     ../_shared/component/cpn_pir_module
     ../_shared/component/cpn_ultrasonic_module

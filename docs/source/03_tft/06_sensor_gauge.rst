@@ -41,7 +41,7 @@ In this lesson, you will build:
         - \-
     *   - :ref:`cpn_resistor`
         - \-
-    *   - Phototransistor
+    *   - :ref:`cpn_phototransistor`
         - \-
     *   - :ref:`cpn_humiture_sensor`
         - \-

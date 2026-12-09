@@ -38,7 +38,7 @@ In this lesson, you will learn to:
         - \-
     *   - :ref:`cpn_resistor`
         - \-
-    *   - Phototransistor
+    *   - :ref:`cpn_phototransistor`
         - \-
 
 One **5.1 kohm** resistor. The 10 kohm resistors of the other projects are not used here — the
@@ -73,7 +73,7 @@ resistor continues to ``GND``.
         - a ``GND`` socket
         - this resistor turns the emitter current into a voltage
 
-.. image:: /img/wiring/wiring_photoresistor.png
+.. image:: /img/wiring/wiring_phototransistor.png
     :width: 100%
     :align: center
     :alt: Breadboard with a phototransistor feeding A0 and a 5.1 kohm resistor to GND, plus 3V3
