@@ -35,8 +35,6 @@ In this lesson, you will learn to:
 
     *   - Arduino Nano ESP32 + Nano ESP32 Expansion Board
         - \-
-    *   - :ref:`cpn_breadboard`
-        - \-
     *   - :ref:`cpn_wires`
         - \-
     *   - :ref:`cpn_joystick`
@@ -75,6 +73,14 @@ Five wires, all of them on the expansion board header:
     *   - ``SW``
         - ``D5``
         - the button; the sketch provides the pull-up
+
+The module does not go on the breadboard: five jumper wires take its pins straight to the
+header, VCC and GND to the supply and the two axes plus the button to A4, A5 and D5.
+
+.. image:: /img/wiring/wiring_joystick.png
+    :width: 100%
+    :align: center
+    :alt: Joystick module beside the expansion board, its five pins on jumper wires to 3V3, GND, A4, A5 and D5
 
 .. note::
 
@@ -228,7 +234,8 @@ instead of constants. The sketch then adapts to any module, and the constants be
 
 **One axis only ever reads 0 or 4095**
 
-* **Cause:** ``VRx`` and ``VRy`` are swapped, or one leg does not reach the breadboard.
+* **Cause:** ``VRx`` and ``VRy`` are swapped, or one jumper does not reach the header pin
+  it is named for.
 * **Solution:** Swap the two wires and watch which number now moves.
 
 **PRESSED never appears**

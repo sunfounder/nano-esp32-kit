@@ -65,6 +65,11 @@ The thermistor is the lower leg of a divider, exactly as in chapter 1, and its j
 The chip takes its two inputs from the board, its supply from ``5V``, and the fan hangs between its two
 output nodes.
 
+.. image:: /img/wiring/wiring_smart_fan.png
+    :width: 100%
+    :align: center
+    :alt: Thermistor divider on A1 with a 10 kohm resistor to 3V3, the TA6586 straddling the centre channel with D9 on FI and D10 on BI, 5V on VCC, ground on GND, and the fan between its two output sides
+
 .. figure:: img/schematic_fan.png
    :width: 100%
    :align: center

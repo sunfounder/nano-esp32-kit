@@ -75,6 +75,14 @@ No library is needed: the module turns the probe's capacitance into a voltage, a
         - a ``GND`` socket
         - the short leg
 
+The probe is not on the breadboard: three jumpers take it to ``3V3``, ``A3`` and a ground rail,
+and the warning LED sits on the board with its resistor.
+
+.. image:: /img/wiring/wiring_soil_moisture.png
+    :width: 100%
+    :align: center
+    :alt: Capacitive soil probe on three jumpers to 3V3, A3 and ground, with the warning LED on D2
+
 .. note::
 
     **Only the blade goes into the soil.** Everything above the line at the top of the board is the

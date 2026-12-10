@@ -83,6 +83,14 @@ goes to ``D8`` through the transistor, exactly as in the alarm project of chapte
         - 1 kohm resistor, then S8050 **base**
         - middle leg
 
+The module and the buzzer share one supply: ``3V3`` and ``GND`` each run to a rail, and the
+two devices tap those rails with their own jumpers.
+
+.. image:: /img/wiring/wiring_motion_alarm.png
+    :width: 100%
+    :align: center
+    :alt: PIR module and buzzer on the breadboard, the PIR output on D5 and the buzzer switched by an S8050 on D8
+
 .. note::
 
     **Set the module before you test.** Turn the board over so you are looking at its back and the

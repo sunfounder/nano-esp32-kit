@@ -72,6 +72,14 @@ Hold the sensor with the grille facing you and the pins pointing down. Pin 1 is 
         - GND
         - a ``GND`` socket
 
+Pin 3 is the one that stays empty, so the four legs go into four adjacent holes and the
+10 kohm resistor reaches from the DATA column to the supply column beside it.
+
+.. image:: /img/wiring/wiring_temp_humidity.png
+    :width: 100%
+    :align: center
+    :alt: DHT11 on the breadboard, DATA on D2 with a 10 kohm pull-up to 3V3, and the power pins on the supply
+
 .. note::
 
     **The pull-up is the whole difference between working and not.** DATA is an open-drain line: the

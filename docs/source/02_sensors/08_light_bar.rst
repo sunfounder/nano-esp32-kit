@@ -88,6 +88,11 @@ every library the course uses.
         - a ``GND`` socket
         - turns the light-driven current into a voltage
 
+.. image:: /img/wiring/wiring_light_bar.png
+    :width: 100%
+    :align: center
+    :alt: Breadboard with a phototransistor feeding A0 and a 5.1 kohm resistor to GND, and the eight-pixel bar's 5V, GND and DIN wires on 3V3, GND and D7
+
 .. note::
 
     **Why the bar's 5V wire goes to 3V3.** A pixel decides what counts as a high bit by

@@ -59,6 +59,11 @@ The sensor keeps the pin it had: ``A3``, ``3V3`` and ``GND``. The driver takes i
 pins, its own supply from ``5V`` because a pump needs more than 3.3 V, and the pump hangs between its
 two outputs.
 
+.. image:: /img/wiring/wiring_plant_watering.png
+    :width: 100%
+    :align: center
+    :alt: Soil probe on three jumpers to 3V3, GND and A3, the TA6586 straddling the centre channel with D9 on FI and D10 on BI, 5V on VCC, ground on GND, and the pump between its two output sides
+
 The chip straddles the centre channel of the breadboard: pins 1 to 4 along one side, 5 to 8 along the
 other, and **pin 1 is the corner next to the notch**. The drawing below carries the pin numbers, because
 they are the only thing that cannot be read off a list:

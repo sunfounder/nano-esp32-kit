@@ -87,6 +87,11 @@ servo has three wires and they carry **two** supplies: the signal from the board
         - servo, **orange** or **yellow** wire
         - the control pulse
 
+.. image:: /img/wiring/wiring_servo_dial.png
+    :width: 100%
+    :align: center
+    :alt: Breadboard with a thermistor divider on A1 and a 9G servo on 5V, GND and D10
+
 .. note::
 
     **Wire colours are not a standard.** Nearly every 9G servo uses red for supply, brown or black

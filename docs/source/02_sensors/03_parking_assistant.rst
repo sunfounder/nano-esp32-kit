@@ -97,6 +97,14 @@ No library is needed: the distance comes from a pulse, not from a driver.
         - a ``GND`` socket
         - the short leg
 
+The ultrasonic module is not on the breadboard either: four jumpers take it straight to the
+header, and the buzzer, the transistor and the LED sit on the board beside it.
+
+.. image:: /img/wiring/wiring_parking_assistant.png
+    :width: 100%
+    :align: center
+    :alt: HC-SR04 on four jumpers to 3V3, D9, D10 and GND, with the buzzer on 5 V through an S8050 and an LED on D6
+
 2. Code
 -------
 
