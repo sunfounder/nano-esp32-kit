@@ -69,9 +69,9 @@ every library the course uses.
     *   - From
         - To
         - Note
-    *   - ``3V3``
+    *   - ``5V``
         - bar ``5V`` wire
-        - the bar runs at 3.3 V; it is a little dimmer, and the data level matches
+        - the strip's own supply; the wire is labelled ``5V`` on the bar
     *   - a ``GND`` socket
         - bar ``GND`` wire
         - shared ground — the bar has no other reference
@@ -91,15 +91,17 @@ every library the course uses.
 .. image:: /img/wiring/wiring_light_bar.png
     :width: 100%
     :align: center
-    :alt: Breadboard with a phototransistor feeding A0 and a 5.1 kohm resistor to GND, and the eight-pixel bar's 5V, GND and DIN wires on 3V3, GND and D7
+    :alt: Breadboard with a phototransistor feeding A0 and a 5.1 kohm resistor to GND, and the eight-pixel bar's 5V, GND and DIN wires on 5V, GND and D7
 
 .. note::
 
-    **Why the bar's 5V wire goes to 3V3.** A pixel decides what counts as a high bit by
-    comparing the data line with its own supply, so the data line has to reach close to that supply.
-    Fed from 5 V, the board's 3.3 V signal stays below that mark: the bar then flickers, ignores
-    colours, or does nothing at all. Fed from 3.3 V, the two match and it works every time. The price
-    is brightness.
+    **Why the bar runs at 5 V while the data is 3.3 V.** A pixel decides what counts as a high
+    bit by comparing the data line with its own supply, and the number in the WS2812 datasheet is
+    70 % of it: 3.5 V at 5 V. The board's output is 3.3 V, a little under that number, and the
+    pixels in this kit accept it - the bar lights and the eight colours arrive in the right order.
+    The margin is thin, so keep the ``DIN`` jumper short, and a bar that flickers on a longer wire
+    wants the 330 ohm series resistor. Powering the bar from ``3V3`` instead lifts the margin, at
+    the cost of brightness.
 
     **Only one of the three wires carries data.** That one wire is enough because the pixels are
     chained: the message goes into the first pixel, and each one passes the rest of it on after
@@ -109,7 +111,7 @@ every library the course uses.
     **What limits the length is current.** Every pixel adds its own draw, so eight of them at full
     brightness already ask for about half an amp. The sketch runs at a brightness of 80, which keeps
     this bar near 150 mA — fine on USB. A considerably longer bar needs its own supply instead of the
-    board's 3.3 V.
+    board's 5 V rail.
 
 2. Code
 -------
@@ -209,7 +211,7 @@ your own two calibration points and put them into ``DARK_LEVEL`` and ``BRIGHT_LE
     *   - ``setBrightness(80)`` → ``10``
         - a much dimmer bar, and fewer visible colour steps: the ramp is being rounded away
     *   - ``setBrightness(80)`` → ``255``
-        - the bar is bright and washes out toward white; watch for a reset if you power it from 3V3
+        - the bar is bright and washes out toward white; eight pixels at full white ask more than a USB port gives, so watch for a reset
     *   - ``NEO_GRB`` → ``NEO_RGB``
         - the colours swap: green and red trade places, because the bar's byte order is no longer what the library sends
     *   - ``PIXELS`` ``8`` → ``4``
@@ -252,8 +254,8 @@ lowest reading, the outer pixels the highest, so the bar grows outward from the 
 
 **The board resets when the bar is bright**
 
-* **Cause:** Eight pixels at high brightness draw more current than the 3.3 V regulator of the board can supply.
-* **Solution:** Lower ``setBrightness()``, or power the bar from the ``5V`` pin. If you move to 5 V, keep in mind that the data level becomes marginal and the series resistor stops being optional.
+* **Cause:** Eight pixels at full white ask for close to half an amp, and that comes out of the same USB supply the board runs from: the port gives about 500 mA in total.
+* **Solution:** Lower ``setBrightness()``. The sketch already runs at 80, so a bar that still resets is a longer one, and a longer bar needs its own supply next to the pixels.
 
 5. Summary
 ----------
