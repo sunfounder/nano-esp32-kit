@@ -49,6 +49,11 @@ BLE explorer — *LightBlue* on iOS, *nRF Connect* on Android. No account is inv
 One LED on ``D2`` with a 220 ohm resistor to ``GND``. The radio is inside the module, so
 the wiring is the same as any LED lesson.
 
+.. image:: /img/wiring/wiring_led.png
+    :width: 100%
+    :align: center
+    :alt: Breadboard with one LED, its 220 ohm resistor and the two jumper wires to D2 and GND
+
 2. Code
 -------
 

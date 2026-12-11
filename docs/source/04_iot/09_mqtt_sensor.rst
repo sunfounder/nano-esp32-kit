@@ -51,6 +51,11 @@ A phototransistor from ``3V3`` to ``A2``: the **short** leg is the collector and
 ``3V3``, the **long** leg goes to ``A2`` and to a **5.1 kohm** resistor whose other end
 reaches ``GND``. The voltage at that junction is what the sketch publishes.
 
+.. image:: /img/wiring/wiring_realtime_chart.png
+    :width: 100%
+    :align: center
+    :alt: Phototransistor on the breadboard: short leg to 3V3, long leg to A2 and through the 5.1 kohm resistor to GND
+
 2. Code
 -------
 

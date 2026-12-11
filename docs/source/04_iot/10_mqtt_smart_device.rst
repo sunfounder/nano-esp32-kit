@@ -48,6 +48,11 @@ The same **PubSubClient** library as the previous lesson, and the same public br
 One LED on ``D2`` with a 220 ohm resistor to ``GND``. The value from the previous lesson
 can stay on ``A2`` — publishing and subscribing are independent of the circuit.
 
+.. image:: /img/wiring/wiring_led.png
+    :width: 100%
+    :align: center
+    :alt: Breadboard with one LED, its 220 ohm resistor and the two jumper wires to D2 and GND
+
 2. Code
 -------
 

@@ -65,6 +65,11 @@ end reaches ``GND``.
 A red LED on ``D2``, with its 220 ohm resistor, shows a value the dashboard can
 switch — the cloud variable is read and written, like the last lesson's topic.
 
+.. image:: /img/wiring/wiring_cloud_dashboard.png
+    :width: 100%
+    :align: center
+    :alt: Breadboard with a phototransistor on A2 through its 5.1 kohm resistor to GND, and a red LED on D2 with its 220 ohm resistor
+
 2. Code
 -------
 

@@ -50,6 +50,11 @@ The ``WebServer`` class is part of the board package, so there is nothing to ins
 One LED on ``D2`` with a 220 ohm resistor to ``GND``. Nothing else: the interesting part
 of this lesson happens over the network.
 
+.. image:: /img/wiring/wiring_led.png
+    :width: 100%
+    :align: center
+    :alt: Breadboard with one LED, its 220 ohm resistor and the two jumper wires to D2 and GND
+
 2. Code
 -------
 
