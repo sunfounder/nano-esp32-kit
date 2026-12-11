@@ -73,6 +73,11 @@ until it sits flush with the socket.
         - ``SCL``
         - ``D3`` — the clock line of the same bus
 
+.. image:: /img/wiring/wiring_motion_orientation.png
+    :width: 100%
+    :align: center
+    :alt: 10-axis IMU module on its four-wire cable to the QWIIC socket on the expansion board
+
 2. Code
 -------
 
