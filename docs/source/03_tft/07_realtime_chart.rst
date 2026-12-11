@@ -33,6 +33,11 @@ In this lesson, you will build:
 #. Light sensor: **short** leg to ``3V3``, **long** leg to ``A2`` and to the 5.1 kΩ
    resistor, whose other end goes to ``GND``.
 
+.. image:: /img/wiring/wiring_realtime_chart.png
+    :width: 100%
+    :align: center
+    :alt: Phototransistor on the breadboard: short leg to 3V3, long leg to A2 and through the 5.1 kohm resistor to GND
+
 Then switch the expansion board **off**, upload, switch it **on**, and press **RESET**.
 
 You should get a titled grid, and a green line that creeps in from the right.

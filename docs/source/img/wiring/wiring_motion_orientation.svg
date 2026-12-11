@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="349.80 -181.20 576.04 501.20" width="162.57mm" height="141.45mm">
+<g transform="translate(596.000,-25.590) scale(0.900000)">
+<g id="breadboardbreadboard" transform="scale(3.937007874)">
+
+<rect id="board" x="0" y="0" width="66.0" height="70.0" rx="3" ry="3" fill="#1b1b1b" stroke="#000000" stroke-width="0.4"/>
+<circle cx="4.8" cy="4.8" r="3.2" fill="#0d0d0d" stroke="#988958" stroke-width="0.7"/>
+<circle cx="4.8" cy="4.8" r="1.6" fill="#111111"/>
+<circle cx="4.8" cy="65.2" r="3.2" fill="#0d0d0d" stroke="#988958" stroke-width="0.7"/>
+<circle cx="4.8" cy="65.2" r="1.6" fill="#111111"/>
+<circle cx="61.2" cy="4.8" r="3.2" fill="#0d0d0d" stroke="#988958" stroke-width="0.7"/>
+<circle cx="61.2" cy="4.8" r="1.6" fill="#111111"/>
+<circle cx="61.2" cy="65.2" r="3.2" fill="#0d0d0d" stroke="#988958" stroke-width="0.7"/>
+<circle cx="61.2" cy="65.2" r="1.6" fill="#111111"/>
+<rect x="10.8" y="1.4" width="5.0" height="4.0" rx="0.5" fill="#f2f2f2" stroke="#b5b5b5" stroke-width="0.3"/>
+<rect x="11.5" y="2.2" width="3.6" height="2.4" rx="0.3" fill="#141414"/>
+<text x="13.30" y="8.00" font-family="Helvetica,Arial,sans-serif" font-size="1.5" fill="#cfcfcf" text-anchor="middle">QWIIC</text>
+<rect x="16.7" y="1.6" width="11.2" height="3.4" rx="0.4" fill="#f2f2f2" stroke="#b5b5b5" stroke-width="0.3"/>
+<rect x="17.20" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="17.64" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="18.08" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="18.52" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="18.96" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="19.40" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="19.84" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="20.28" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="20.72" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="21.16" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="21.60" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="22.04" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="22.48" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="22.92" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="23.36" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="23.80" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="24.24" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="24.68" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="25.12" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="25.56" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="26.00" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="26.44" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="26.88" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<rect x="27.32" y="2.0" width="0.22" height="1.2" fill="#9a9a9a"/>
+<text x="22.30" y="8.00" font-family="Helvetica,Arial,sans-serif" font-size="1.5" fill="#cfcfcf" text-anchor="middle">CAMERA</text>
+<rect x="34.6" y="1.2" width="10.6" height="8.2" rx="0.6" fill="#c9c9c9" stroke="#8f8f8f" stroke-width="0.4"/>
+<rect x="35.5" y="2.2" width="8.8" height="6.2" rx="0.3" fill="#e6e6e6" stroke="#a8a8a8" stroke-width="0.3"/>
+<text x="39.90" y="5.80" font-family="Helvetica,Arial,sans-serif" font-size="1.4" fill="#666666" text-anchor="middle">micro</text>
+<text x="39.90" y="7.50" font-family="Helvetica,Arial,sans-serif" font-size="1.4" fill="#666666" text-anchor="middle">SD</text>
+<text x="33.00" y="13.40" font-family="Helvetica,Arial,sans-serif" font-size="1.9" fill="#dde7f1" text-anchor="middle">Nano ESP32</text>
+<text x="33.00" y="16.60" font-family="Helvetica,Arial,sans-serif" font-size="1.9" fill="#dde7f1" text-anchor="middle">Extension</text>
+<rect x="11.60" y="18.90" width="2.5" height="35.56" rx="0.4" fill="#141414" stroke="#4a4a4a" stroke-width="0.3"/>
+<rect x="14.14" y="18.90" width="2.5" height="35.56" rx="0.4" fill="#141414" stroke="#4a4a4a" stroke-width="0.3"/>
+<rect x="51.90" y="18.90" width="2.5" height="35.56" rx="0.4" fill="#141414" stroke="#4a4a4a" stroke-width="0.3"/>
+<rect x="49.36" y="18.90" width="2.5" height="35.56" rx="0.4" fill="#141414" stroke="#4a4a4a" stroke-width="0.3"/>
+<text x="18.34" y="20.62" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">TX0</text>
+<text x="47.66" y="20.62" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">BOOT</text>
+<text x="10.40" y="20.62" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D1</text>
+<text x="55.60" y="20.62" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">B1</text>
+<text x="18.34" y="23.16" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">RX0</text>
+<text x="47.66" y="23.16" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">Y5</text>
+<text x="10.40" y="23.16" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D0</text>
+<text x="55.60" y="23.16" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">A7</text>
+<text x="18.34" y="25.70" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">SDA</text>
+<text x="47.66" y="25.70" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">Y3</text>
+<text x="10.40" y="25.70" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D2</text>
+<text x="55.60" y="25.70" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">A6</text>
+<text x="18.34" y="28.24" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">SCL</text>
+<text x="47.66" y="28.24" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">Y4</text>
+<text x="10.40" y="28.24" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D3</text>
+<text x="55.60" y="28.24" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">A5</text>
+<text x="18.34" y="30.78" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">VSYNC</text>
+<text x="47.66" y="30.78" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">SD_CMD</text>
+<text x="10.40" y="30.78" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D4</text>
+<text x="55.60" y="30.78" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">A4</text>
+<text x="18.34" y="33.32" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">HREF</text>
+<text x="47.66" y="33.32" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">SD_SCK</text>
+<text x="10.40" y="33.32" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D5</text>
+<text x="55.60" y="33.32" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">A3</text>
+<text x="18.34" y="35.86" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">Y9</text>
+<text x="47.66" y="35.86" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">SD_D0</text>
+<text x="10.40" y="35.86" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D6</text>
+<text x="55.60" y="35.86" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">A2</text>
+<text x="18.34" y="38.40" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">XCLK</text>
+<text x="10.40" y="38.40" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D7</text>
+<text x="55.60" y="38.40" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">A1</text>
+<text x="18.34" y="40.94" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">Y8</text>
+<text x="10.40" y="40.94" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D8</text>
+<text x="55.60" y="40.94" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">A0</text>
+<text x="18.34" y="43.48" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">Y7</text>
+<text x="10.40" y="43.48" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D9</text>
+<text x="55.60" y="43.48" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">B0</text>
+<text x="18.34" y="46.02" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">PCLK</text>
+<text x="10.40" y="46.02" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D10</text>
+<text x="55.60" y="46.02" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D13</text>
+<text x="18.34" y="48.56" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">Y6</text>
+<text x="10.40" y="48.56" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D11</text>
+<text x="55.60" y="48.56" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">3V3</text>
+<text x="18.34" y="51.10" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#e6e6e6" text-anchor="middle">Y2</text>
+<text x="10.40" y="51.10" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">D12</text>
+<text x="55.60" y="51.10" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">5V</text>
+<text x="10.40" y="53.64" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">GND</text>
+<text x="55.60" y="53.64" font-family="Helvetica,Arial,sans-serif" font-size="1.05" fill="#d0d0d0" text-anchor="middle">GND</text>
+<rect x="0.80" y="11.50" width="8.4" height="49.1" rx="0.6" fill="#6c926c" stroke="#466446" stroke-width="0.45"/>
+<rect x="1.40" y="12.50" width="7.20" height="47.10" fill="#5a7f5a"/>
+<rect x="56.80" y="11.50" width="8.4" height="49.1" rx="0.6" fill="#6c926c" stroke="#466446" stroke-width="0.45"/>
+<rect x="57.40" y="12.50" width="7.20" height="47.10" fill="#5a7f5a"/>
+<rect id="connector0pin" x="12.10" y="19.42" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector0terminal" x="11.85" y="19.17" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector1pin" x="12.10" y="21.96" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector1terminal" x="11.85" y="21.71" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector2pin" x="12.10" y="24.50" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector2terminal" x="11.85" y="24.25" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector3pin" x="12.10" y="27.04" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector3terminal" x="11.85" y="26.79" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector4pin" x="12.10" y="29.58" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector4terminal" x="11.85" y="29.33" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector5pin" x="12.10" y="32.12" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector5terminal" x="11.85" y="31.87" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector6pin" x="12.10" y="34.66" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector6terminal" x="11.85" y="34.41" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector7pin" x="12.10" y="37.20" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector7terminal" x="11.85" y="36.95" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector8pin" x="12.10" y="39.74" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector8terminal" x="11.85" y="39.49" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector9pin" x="12.10" y="42.28" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector9terminal" x="11.85" y="42.03" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector10pin" x="12.10" y="44.82" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector10terminal" x="11.85" y="44.57" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector11pin" x="12.10" y="47.36" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector11terminal" x="11.85" y="47.11" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector12pin" x="12.10" y="49.90" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector12terminal" x="11.85" y="49.65" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector13pin" x="12.10" y="52.44" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector13terminal" x="11.85" y="52.19" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector14pin" x="52.40" y="19.42" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector14terminal" x="52.15" y="19.17" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector15pin" x="52.40" y="21.96" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector15terminal" x="52.15" y="21.71" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector16pin" x="52.40" y="24.50" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector16terminal" x="52.15" y="24.25" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector17pin" x="52.40" y="27.04" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector17terminal" x="52.15" y="26.79" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector18pin" x="52.40" y="29.58" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector18terminal" x="52.15" y="29.33" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector19pin" x="52.40" y="32.12" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector19terminal" x="52.15" y="31.87" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector20pin" x="52.40" y="34.66" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector20terminal" x="52.15" y="34.41" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector21pin" x="52.40" y="37.20" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector21terminal" x="52.15" y="36.95" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector22pin" x="52.40" y="39.74" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector22terminal" x="52.15" y="39.49" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector23pin" x="52.40" y="42.28" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector23terminal" x="52.15" y="42.03" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector24pin" x="52.40" y="44.82" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector24terminal" x="52.15" y="44.57" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector25pin" x="52.40" y="47.36" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector25terminal" x="52.15" y="47.11" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector26pin" x="52.40" y="49.90" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector26terminal" x="52.15" y="49.65" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector27pin" x="52.40" y="52.44" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector27terminal" x="52.15" y="52.19" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector28pin" cx="5.00" cy="13.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="12.30" x2="5.90" y2="14.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector28terminal" x="4.00" y="12.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector29pin" cx="5.00" cy="16.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="15.80" x2="5.90" y2="17.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector29terminal" x="4.00" y="15.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector30pin" cx="5.00" cy="20.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="19.30" x2="5.90" y2="21.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector30terminal" x="4.00" y="19.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector31pin" cx="5.00" cy="23.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="22.80" x2="5.90" y2="24.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector31terminal" x="4.00" y="22.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector32pin" cx="5.00" cy="27.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="26.30" x2="5.90" y2="28.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector32terminal" x="4.00" y="26.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector33pin" cx="5.00" cy="30.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="29.80" x2="5.90" y2="31.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector33terminal" x="4.00" y="29.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector34pin" cx="5.00" cy="34.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="33.30" x2="5.90" y2="35.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector34terminal" x="4.00" y="33.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector35pin" cx="5.00" cy="37.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="36.80" x2="5.90" y2="38.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector35terminal" x="4.00" y="36.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector36pin" cx="5.00" cy="41.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="40.30" x2="5.90" y2="42.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector36terminal" x="4.00" y="40.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector37pin" cx="5.00" cy="44.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="43.80" x2="5.90" y2="45.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector37terminal" x="4.00" y="43.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector38pin" cx="5.00" cy="48.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="47.30" x2="5.90" y2="49.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector38terminal" x="4.00" y="47.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector39pin" cx="5.00" cy="51.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="50.80" x2="5.90" y2="52.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector39terminal" x="4.00" y="50.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector40pin" cx="5.00" cy="55.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="54.30" x2="5.90" y2="56.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector40terminal" x="4.00" y="54.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector41pin" cx="5.00" cy="58.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="4.10" y1="57.80" x2="5.90" y2="59.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector41terminal" x="4.00" y="57.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector42pin" cx="61.00" cy="13.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="12.30" x2="61.90" y2="14.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector42terminal" x="60.00" y="12.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector43pin" cx="61.00" cy="16.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="15.80" x2="61.90" y2="17.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector43terminal" x="60.00" y="15.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector44pin" cx="61.00" cy="20.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="19.30" x2="61.90" y2="21.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector44terminal" x="60.00" y="19.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector45pin" cx="61.00" cy="23.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="22.80" x2="61.90" y2="24.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector45terminal" x="60.00" y="22.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector46pin" cx="61.00" cy="27.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="26.30" x2="61.90" y2="28.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector46terminal" x="60.00" y="26.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector47pin" cx="61.00" cy="30.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="29.80" x2="61.90" y2="31.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector47terminal" x="60.00" y="29.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector48pin" cx="61.00" cy="34.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="33.30" x2="61.90" y2="35.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector48terminal" x="60.00" y="33.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector49pin" cx="61.00" cy="37.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="36.80" x2="61.90" y2="38.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector49terminal" x="60.00" y="36.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector50pin" cx="61.00" cy="41.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="40.30" x2="61.90" y2="42.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector50terminal" x="60.00" y="40.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector51pin" cx="61.00" cy="44.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="43.80" x2="61.90" y2="45.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector51terminal" x="60.00" y="43.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector52pin" cx="61.00" cy="48.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="47.30" x2="61.90" y2="49.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector52terminal" x="60.00" y="47.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector53pin" cx="61.00" cy="51.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="50.80" x2="61.90" y2="52.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector53terminal" x="60.00" y="50.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector54pin" cx="61.00" cy="55.20" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="54.30" x2="61.90" y2="56.10" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector54terminal" x="60.00" y="54.20" width="2.0" height="2.0" fill="none" stroke="none"/>
+<circle id="connector55pin" cx="61.00" cy="58.70" r="1.5" fill="#c9cbc8" stroke="#7d7d7d" stroke-width="0.35"/>
+<line x1="60.10" y1="57.80" x2="61.90" y2="59.60" stroke="#5f5f5f" stroke-width="0.45"/>
+<rect id="connector55terminal" x="60.00" y="57.70" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector56pin" x="14.64" y="19.42" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector56terminal" x="14.39" y="19.17" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector57pin" x="14.64" y="21.96" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector57terminal" x="14.39" y="21.71" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector58pin" x="14.64" y="24.50" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector58terminal" x="14.39" y="24.25" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector59pin" x="14.64" y="27.04" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector59terminal" x="14.39" y="26.79" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector60pin" x="14.64" y="29.58" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector60terminal" x="14.39" y="29.33" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector61pin" x="14.64" y="32.12" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector61terminal" x="14.39" y="31.87" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector62pin" x="14.64" y="34.66" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector62terminal" x="14.39" y="34.41" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector63pin" x="14.64" y="37.20" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector63terminal" x="14.39" y="36.95" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector64pin" x="14.64" y="39.74" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector64terminal" x="14.39" y="39.49" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector65pin" x="14.64" y="42.28" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector65terminal" x="14.39" y="42.03" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector66pin" x="14.64" y="44.82" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector66terminal" x="14.39" y="44.57" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector67pin" x="14.64" y="47.36" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector67terminal" x="14.39" y="47.11" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector68pin" x="14.64" y="49.90" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector68terminal" x="14.39" y="49.65" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector69pin" x="14.64" y="52.44" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector69terminal" x="14.39" y="52.19" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector70pin" x="49.86" y="19.42" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector70terminal" x="49.61" y="19.17" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector71pin" x="49.86" y="21.96" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector71terminal" x="49.61" y="21.71" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector72pin" x="49.86" y="24.50" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector72terminal" x="49.61" y="24.25" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector73pin" x="49.86" y="27.04" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector73terminal" x="49.61" y="26.79" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector74pin" x="49.86" y="29.58" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector74terminal" x="49.61" y="29.33" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector75pin" x="49.86" y="32.12" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector75terminal" x="49.61" y="31.87" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector76pin" x="49.86" y="34.66" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector76terminal" x="49.61" y="34.41" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector77pin" x="49.86" y="37.20" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector77terminal" x="49.61" y="36.95" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector78pin" x="49.86" y="39.74" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector78terminal" x="49.61" y="39.49" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector79pin" x="49.86" y="42.28" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector79terminal" x="49.61" y="42.03" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector80pin" x="49.86" y="44.82" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector80terminal" x="49.61" y="44.57" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector81pin" x="49.86" y="47.36" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector81terminal" x="49.61" y="47.11" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector82pin" x="49.86" y="49.90" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector82terminal" x="49.61" y="49.65" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect id="connector83pin" x="49.86" y="52.44" width="1.5" height="1.5" rx="0.15" fill="#aa9962" stroke="#675b37" stroke-width="0.22"/>
+<rect id="connector83terminal" x="49.61" y="52.19" width="2.0" height="2.0" fill="none" stroke="none"/>
+<rect x="11.0" y="62.4" width="6.6" height="4.2" rx="0.6" fill="#c4c4c4" stroke="#8d8d8d" stroke-width="0.4"/>
+<rect x="11.6" y="62.9" width="5.4" height="3.2" rx="0.4" fill="#3a3a3a"/>
+<text x="14.30" y="68.20" font-family="Helvetica,Arial,sans-serif" font-size="1.2" fill="#cfcfcf" text-anchor="middle">USB SERIAL</text>
+<rect x="19.4" y="63.0" width="4.2" height="3.2" rx="0.4" fill="#d8d8d8" stroke="#9a9a9a" stroke-width="0.3"/>
+<text x="21.50" y="68.20" font-family="Helvetica,Arial,sans-serif" font-size="1.2" fill="#cfcfcf" text-anchor="middle">BOOT</text>
+<rect x="13.2" y="13.4" width="4.2" height="3.4" rx="0.4" fill="#d8d8d8" stroke="#9a9a9a" stroke-width="0.3"/>
+<text x="15.30" y="18.10" font-family="Helvetica,Arial,sans-serif" font-size="1.2" fill="#cfcfcf" text-anchor="middle">RST</text>
+<rect x="43.2" y="62.3" width="6.2" height="4.6" rx="0.5" fill="#f4f4f4" stroke="#bdbdbd" stroke-width="0.35"/>
+<rect x="44.1" y="63.1" width="1.2" height="3.0" fill="#cfcfcf"/>
+<rect x="47.2" y="63.1" width="1.2" height="3.0" fill="#cfcfcf"/>
+<text x="46.40" y="68.20" font-family="Helvetica,Arial,sans-serif" font-size="1.2" fill="#cfcfcf" text-anchor="middle">BATTERY</text>
+<rect x="50.8" y="62.7" width="5.8" height="3.0" rx="0.3" fill="#1c1c1c" stroke="#6a6a6a" stroke-width="0.35"/>
+<rect x="52.2" y="63.3" width="2.9" height="1.9" rx="0.2" fill="#9a9a9a"/>
+<text x="53.70" y="68.20" font-family="Helvetica,Arial,sans-serif" font-size="1.2" fill="#cfcfcf" text-anchor="middle">POWER</text>
+<rect x="24.60" y="25.80" width="17.8" height="43.2" rx="1" fill="#070709"/>
+<rect x="24.10" y="25.20" width="17.8" height="43.2" rx="1" fill="#314c65" stroke="#1e2e3e" stroke-width="0.4"/>
+<rect x="25.70" y="35.20" width="14.6" height="11.0" rx="0.4" fill="#cfcfcf" stroke="#8f8f8f" stroke-width="0.35"/>
+<text x="33.00" y="41.20" font-family="Helvetica,Arial,sans-serif" font-size="1.4" fill="#555555" text-anchor="middle">ESP32-S3</text>
+<rect x="29.10" y="66.20" width="7.8" height="2.6" rx="0.5" fill="#b9b9b9" stroke="#8a8a8a" stroke-width="0.3"/>
+<rect x="25.90" y="27.40" width="4.2" height="3.4" rx="0.4" fill="#d8d8d8" stroke="#9a9a9a" stroke-width="0.3"/>
+<circle cx="37.90" cy="29.20" r="1.0" fill="#b4a670"/>
+<text x="33.00" y="63.80" font-family="Helvetica,Arial,sans-serif" font-size="1.5" fill="#eff3f8" text-anchor="middle">NANO ESP32</text>
+</g></g>
+<g transform="translate(419.801,-111.200) scale(0.999990)">
+  <!-- 10-Axis IMU, 01252V10: a 25 mm Qwiic board, one SH1.0 socket on each side -->
+  <rect x="6" y="6" width="88" height="88" rx="7" ry="7" fill="#1b1b1b" stroke="#000000" stroke-width="0.8"/>
+  <!-- four mounting holes -->
+  <circle cx="15" cy="15" r="6.2" fill="#0d0d0d" stroke="#6f6f6f" stroke-width="1.1"/>
+  <circle cx="85" cy="15" r="6.2" fill="#0d0d0d" stroke="#6f6f6f" stroke-width="1.1"/>
+  <circle cx="15" cy="85" r="6.2" fill="#0d0d0d" stroke="#6f6f6f" stroke-width="1.1"/>
+  <circle cx="85" cy="85" r="6.2" fill="#0d0d0d" stroke="#6f6f6f" stroke-width="1.1"/>
+  <circle cx="15" cy="15" r="3.2" fill="#050505"/>
+  <circle cx="85" cy="15" r="3.2" fill="#050505"/>
+  <circle cx="15" cy="85" r="3.2" fill="#050505"/>
+  <circle cx="85" cy="85" r="3.2" fill="#050505"/>
+  <!-- silkscreen: name and part number, left of the axis mark -->
+  <text x="23" y="20" font-family="Helvetica,Arial,sans-serif" font-size="6.2" fill="#e8e8e8">10-Axis IMU</text>
+  <text x="23" y="28.4" font-family="Helvetica,Arial,sans-serif" font-size="4.6" fill="#a6a6a6">01252V10</text>
+  <!-- axis mark: X up, Z towards the reader, Y to its left -->
+  <text x="76" y="15" font-family="Helvetica,Arial,sans-serif" font-size="5.6" fill="#e8e8e8" text-anchor="middle">X</text>
+  <path d="M76 24 v-6.5 m-2 2.2 l2 -2.2 l2 2.2" fill="none" stroke="#e8e8e8" stroke-width="0.9"/>
+  <circle cx="76" cy="32" r="4.4" fill="none" stroke="#e8e8e8" stroke-width="0.9"/>
+  <text x="76" y="34.1" font-family="Helvetica,Arial,sans-serif" font-size="4.8" fill="#e8e8e8" text-anchor="middle">Z</text>
+  <text x="59.5" y="34.1" font-family="Helvetica,Arial,sans-serif" font-size="5.6" fill="#e8e8e8" text-anchor="middle">Y</text>
+  <path d="M67 31.4 h-2.2 m2 -2 l-2 2 l2 2" fill="none" stroke="#e8e8e8" stroke-width="0.9"/>
+  <!-- sensors and passives, top side -->
+  <rect x="30" y="46" width="13" height="13" rx="1" fill="#2c2c2c" stroke="#454545" stroke-width="0.8"/>
+  <rect x="47" y="44" width="10" height="10" rx="0.8" fill="#3a3a3a" stroke="#4d4d4d" stroke-width="0.8"/>
+  <rect x="62" y="47" width="8" height="8" rx="0.6" fill="#262626" stroke="#3d3d3d" stroke-width="0.8"/>
+  <rect x="31" y="63" width="9" height="3.2" fill="#7a5136"/>
+  <rect x="43" y="63" width="9" height="3.2" fill="#7a5136"/>
+  <rect x="55" y="62" width="3.2" height="8" fill="#7a5136"/>
+  <rect x="61" y="62" width="3.2" height="8" fill="#7a5136"/>
+  <rect x="70" y="63" width="3.2" height="7" fill="#7a5136"/>
+  <!-- the two SH1.0 sockets, four pads each -->
+  <rect x="3" y="40" width="11" height="20" rx="1.8" ry="1.8" fill="#f2f2f2" stroke="#b5b5b5" stroke-width="0.9"/>
+  <rect x="4.4" y="42.2" width="7.2" height="2.2" fill="#8f8f8f"/>
+  <rect x="4.4" y="46.2" width="7.2" height="2.2" fill="#8f8f8f"/>
+  <rect x="4.4" y="50.2" width="7.2" height="2.2" fill="#8f8f8f"/>
+  <rect x="4.4" y="54.2" width="7.2" height="2.2" fill="#8f8f8f"/>
+  <rect x="86" y="40" width="11" height="20" rx="1.8" ry="1.8" fill="#f2f2f2" stroke="#b5b5b5" stroke-width="0.9"/>
+  <rect x="88.4" y="42.2" width="7.2" height="2.2" fill="#8f8f8f"/>
+  <rect x="88.4" y="46.2" width="7.2" height="2.2" fill="#8f8f8f"/>
+  <rect x="88.4" y="50.2" width="7.2" height="2.2" fill="#8f8f8f"/>
+  <rect x="88.4" y="54.2" width="7.2" height="2.2" fill="#8f8f8f"/>
+  <circle id="connector0pin" cx="96.2" cy="42.2" r="1.5" fill="#b8b8b8"/>
+  <circle id="connector1pin" cx="96.2" cy="46.2" r="1.5" fill="#b8b8b8"/>
+  <circle id="connector2pin" cx="96.2" cy="50.2" r="1.5" fill="#b8b8b8"/>
+  <circle id="connector3pin" cx="96.2" cy="54.2" r="1.5" fill="#b8b8b8"/>
+</g>
+<path d="M516.00,-69.00 L641.40,-69.00 L648.40,-62.00 L648.40,-13.50" fill="none" stroke="#1c1c1c" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"/><path d="M516.00,-69.00 L641.40,-69.00 L648.40,-62.00 L648.40,-13.50" fill="none" stroke="#ffffff" stroke-opacity="0.30" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M516.00,-65.00 L637.80,-65.00 L644.80,-58.00 L644.80,-13.50" fill="none" stroke="#1c1c1c" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"/><path d="M516.00,-65.00 L637.80,-65.00 L644.80,-58.00 L644.80,-13.50" fill="none" stroke="#ffffff" stroke-opacity="0.30" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M516.00,-61.00 L634.20,-61.00 L641.20,-54.00 L641.20,-13.50" fill="none" stroke="#1c1c1c" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"/><path d="M516.00,-61.00 L634.20,-61.00 L641.20,-54.00 L641.20,-13.50" fill="none" stroke="#ffffff" stroke-opacity="0.30" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M516.00,-57.00 L630.60,-57.00 L637.60,-50.00 L637.60,-13.50" fill="none" stroke="#1c1c1c" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"/><path d="M516.00,-57.00 L630.60,-57.00 L637.60,-50.00 L637.60,-13.50" fill="none" stroke="#ffffff" stroke-opacity="0.30" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

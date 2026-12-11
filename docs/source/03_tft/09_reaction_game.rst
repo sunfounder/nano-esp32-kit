@@ -32,6 +32,11 @@ In this lesson, you will build:
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Button: one leg to ``D5``, the other to ``GND``. The sketch uses the internal pull-up.
 
+.. image:: /img/wiring/wiring_reaction_game.png
+    :width: 100%
+    :align: center
+    :alt: Push button on the breadboard: one leg to D5, the other to GND
+
 Then switch the expansion board **off**, upload, switch it **on**, and press **RESET**.
 
 You should see ``press to start`` in the middle of the screen.

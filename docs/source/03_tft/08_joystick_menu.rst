@@ -34,6 +34,11 @@ In this lesson, you will build:
 #. Joystick: ``VCC`` to ``3V3``, ``GND`` to ``GND``, ``VRx`` to ``A4``, ``VRy`` to ``A5``,
    ``SW`` to ``D5``.
 
+.. image:: /img/wiring/wiring_joystick.png
+    :width: 100%
+    :align: center
+    :alt: Joystick module on five jumper wires to 3V3, GND, A4, A5 and D5
+
 Then switch the expansion board **off**, upload, switch it **on**, and press **RESET**.
 
 You should get a title bar and three rows, with the first one highlighted in yellow.

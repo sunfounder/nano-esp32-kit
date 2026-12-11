@@ -118,6 +118,11 @@ Hold the DHT11 with the grille facing you and the pins pointing down; pin 1 is t
         - a ``GND`` socket
         - shared ground
 
+.. image:: /img/wiring/wiring_sensor_gauge.png
+    :width: 100%
+    :align: center
+    :alt: Phototransistor on A2 with its 5.1 kohm resistor, and the DHT11 with a 10 kohm pull-up on D4, both on the breadboard beside the expansion board
+
 .. note::
 
     **Why not A0 or A1.** Those two carry the panel's data/command and clock lines, and every
