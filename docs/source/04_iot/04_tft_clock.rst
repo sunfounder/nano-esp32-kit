@@ -23,7 +23,7 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into it
+* the 2.4-inch TFT panel that plugs into it
 * a **2.4 GHz** Wi-Fi network
 
 **Three steps to see it**

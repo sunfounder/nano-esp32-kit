@@ -34,7 +34,7 @@ In this lesson, you will build:
         - \-
     *   - :ref:`cpn_wires`
         - \-
-    *   - :ref:`cpn_photoresistor`
+    *   - :ref:`cpn_phototransistor`
         - \-
     *   - :ref:`cpn_resistor`
         - \-
@@ -47,8 +47,9 @@ broker used here.
 
 **Wiring**
 
-A photoresistor from ``3V3`` to ``A0``, and a 10 kohm resistor from ``A0`` to ``GND``.
-The junction of that divider is the voltage that gets published.
+A phototransistor from ``3V3`` to ``A2``: the **short** leg is the collector and goes to
+``3V3``, the **long** leg goes to ``A2`` and to a **5.1 kohm** resistor whose other end
+reaches ``GND``. The voltage at that junction is what the sketch publishes.
 
 2. Code
 -------

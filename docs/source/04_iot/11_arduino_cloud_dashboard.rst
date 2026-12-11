@@ -34,7 +34,9 @@ In this lesson, you will build:
         - \-
     *   - :ref:`cpn_wires`
         - \-
-    *   - :ref:`cpn_potentiometer`
+    *   - :ref:`cpn_phototransistor`
+        - \-
+    *   - :ref:`cpn_resistor`
         - \-
 
 **Software Requirements**
@@ -49,15 +51,17 @@ The web interface is revised from time to time, so follow the current official s
 three objects to create are always the same:
 
 #. create a **Thing** and choose *Arduino Nano ESP32* as the board
-#. add a **variable** — a name such as ``sensorValue``, type ``int``, permission
+#. add a **variable** — a name such as ``light``, type ``int``, permission
    *Read Only* for a sensor
 #. open *Configure* and copy the **device ID** and **secret key**; they belong in the
    sketch, together with your Wi-Fi name and password
-#. add a **dashboard** and put a widget on it, bound to ``sensorValue``
+#. add a **dashboard** and put a widget on it, bound to ``light``
 
 **Wiring**
 
-A potentiometer with its middle pin on ``A0`` and the ends on ``3V3`` and ``GND``.
+A phototransistor from ``3V3`` to ``A2``: the **short** leg is the collector and goes
+to ``3V3``, the **long** leg goes to ``A2`` and to a **5.1 kohm** resistor whose other
+end reaches ``GND``.
 A red LED on ``D2``, with its 220 ohm resistor, shows a value the dashboard can
 switch — the cloud variable is read and written, like the last lesson's topic.
 
@@ -73,7 +77,7 @@ widgets bind to, which is why the variable name matters more here than anywhere 
 
 .. code:: cpp
 
-   cloud.add("sensorValue", &sensorValue, READ_ONLY);
+   ArduinoCloud.addProperty(light, Permission::Read).publishOnChange(20);
 
 **The connection is managed for you.** Unlike the previous lessons, the board does not
 open sockets by hand. The connection handler keeps a TLS link alive, reconnects after a
@@ -82,7 +86,7 @@ drop, and hands the cloud object a channel when it is ready:
 .. code:: cpp
 
    ArduinoCloud.begin(ArduinoIoTPreferredConnection);
-   cloud.update();                  // in loop()
+   ArduinoCloud.update();           // in loop()
 
 **Push, not poll.** ``cloud.update()`` sends whatever changed since the last call, so the
 dashboard follows without any request from the browser. That is the difference from the
@@ -90,8 +94,8 @@ web server lesson: there the browser asked, here the board tells:
 
 .. code:: cpp
 
-   sensorValue = analogRead(A0);
-   cloud.update();
+   light = analogRead(A2);
+   ArduinoCloud.update();
 
 **The cloud is not your server.** You do not get a hostname and you cannot serve files.
 What you get is a synchronised variable and a dashboard. If you need a page of your own,
@@ -129,7 +133,7 @@ is.
 
     *   - Try this
         - What to watch for
-    *   - open the dashboard while turning the knob
+    *   - open the dashboard while covering the sensor
         - the widget follows within a few seconds, from any network, not just yours
     *   - watch the Serial Monitor during a reconnect
         - the handler retries by itself; the sketch keeps running

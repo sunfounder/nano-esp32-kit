@@ -46,7 +46,7 @@ The same **PubSubClient** library as the previous lesson, and the same public br
 **Wiring**
 
 One LED on ``D2`` with a 220 ohm resistor to ``GND``. The value from the previous lesson
-can stay on ``A0`` — publishing and subscribing are independent of the circuit.
+can stay on ``A2`` — publishing and subscribing are independent of the circuit.
 
 2. Code
 -------
