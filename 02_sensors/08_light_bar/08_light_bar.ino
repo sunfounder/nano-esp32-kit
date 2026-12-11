@@ -8,8 +8,8 @@
     - Phototransistor x1 and 5.1 kohm resistor x1 (the light sensor of chapter 1)
     - Breadboard and jumper wires
 
-  Wiring (use the 3V3 and GND pins of the expansion board header)
-    3V3 -> bar "5V" wire          (the bar runs happily at 3.3 V and is a little dimmer)
+  Wiring (use the 5V and GND pins of the expansion board header)
+    5V  -> bar "5V" wire          (the strip's own supply; the data level is 3.3 V)
     GND -> bar "GND" wire
     D7  -> bar "DIN" wire
     light sensor: 3V3 -> short leg of the phototransistor
@@ -27,10 +27,9 @@
       current, so setBrightness() is not cosmetic
 
   Power: eight pixels at full white would draw about half an amp. The sketch keeps
-  the brightness at 80 and lights at most eight pixels, which stays well inside what
-  the board can supply over USB. For a bright bar, power it from the 5 V pin
-  and keep the data wire on D7 - the 3.3 V logic level is then marginal, which is
-  why the course stays on 3V3.
+  the brightness at 80 and lights at most eight pixels, which stays well inside the
+  500 mA a USB port gives. Keep the DIN jumper short: 3.3 V data is a little under
+  the 3.5 V a pixel expects at 5 V, and wire length is what eats the margin.
 
   Board  : Arduino Nano ESP32
   Serial : 115200 baud
