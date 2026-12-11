@@ -4,11 +4,11 @@
 
   Components
     - Arduino Nano ESP32 + expansion board
-    - Photoresistor (light sensor) x1, 10 kohm resistor x1
+    - Phototransistor x1, 5.1 kohm resistor x1
 
   Wiring
-    3V3 -> photoresistor -> A0        (the divider node)
-    A0  -> 10 kohm resistor -> GND
+    3V3 -> phototransistor, short leg  (the collector)
+    long leg -> A2 and to the 5.1 kohm resistor -> GND
 
   What this lesson teaches
     - a broker is a post office, a topic is the address on the envelope
@@ -29,7 +29,7 @@ const char *BROKER = "test.mosquitto.org";   // a public test broker
 const uint16_t PORT = 1883;                 // 1883 plain, 8883 encrypted
 const char *PREFIX = "sunfounder/nanoesp32/change-me";
 
-const uint8_t LIGHT_PIN = A0;
+const uint8_t LIGHT_PIN = A2;
 const unsigned long PUBLISH_PERIOD = 5000;
 
 WiFiClient net;
