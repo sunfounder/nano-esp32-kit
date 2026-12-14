@@ -20,7 +20,7 @@
 const char  *MODEL_PATH = "/sdcard/model.csv";
 const uint8_t MAX_LABELS = 8;
 
-const uint8_t  LIGHT_PIN = A0;
+const uint8_t  LIGHT_PIN = A2;
 const uint8_t  LED_PIN   = LED_BUILTIN;
 const uint16_t SAMPLE_MS = 20;
 const uint16_t WINDOW    = 150;      // 3 s

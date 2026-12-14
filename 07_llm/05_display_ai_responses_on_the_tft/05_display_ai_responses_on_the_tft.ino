@@ -45,7 +45,7 @@
 
 #include "panel.h"
 
-const uint8_t LIGHT_PIN = A4;       // A0/A1 belong to the panel
+const uint8_t LIGHT_PIN = A2;       // A0/A1 belong to the panel
 const uint8_t LINES       = 17;     // (240 - 34) / 12, the lines that fit under the header
 const uint8_t CHAR_WIDTH  = 6;      // the built-in font is 5 px wide plus 1 px spacing
 const uint8_t LINE_HEIGHT = 12;

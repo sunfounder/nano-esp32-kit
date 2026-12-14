@@ -13,7 +13,7 @@
   lesson 07, the loop from lesson 08, the memory from lesson 09, and the camera from the camera
   chapter. Nothing new - and that is the point of a final project.
 
-  Wiring: light sensor one leg to 3V3, the other to A0 and to 10 kOhm to GND.
+  Wiring: light sensor short leg to 3V3, long leg to A2, and 5.1 kohm from that leg to GND.
 
   Libraries : ArduinoJson, esp_new_jpeg
 */
@@ -47,7 +47,7 @@ const char *TOOLS_JSON = R"json([
     "parameters":{"type":"object","properties":{},"required":[]}}}
 ])json";
 
-const uint8_t  LIGHT_PIN   = A0;
+const uint8_t  LIGHT_PIN   = A2;
 const uint8_t  LAMP_PIN    = D2;
 const uint8_t  BUTTON_PIN  = 15;          // BOOT
 const uint8_t  MAX_ROUNDS  = 8;

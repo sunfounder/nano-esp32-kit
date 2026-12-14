@@ -41,7 +41,7 @@
 #include "ai_client.h"
 
 
-const uint8_t  LIGHT_PIN  = A0;      // no panel in this lesson, so A0 is free
+const uint8_t  LIGHT_PIN  = A2;      // A0/A1 belong to the panel
 const uint32_t INTERVAL_MS = 20000;
 
 void setup() {
@@ -63,7 +63,7 @@ void loop() {
   int percent = map(raw, 0, 4095, 0, 100);
 
   // A number alone means nothing. A number with its sensor, range, direction and meaning does.
-  String prompt = String("A photoresistor on a Nano ESP32 measures light as an ADC reading of ") + raw +
+  String prompt = String("A phototransistor on a Nano ESP32 measures light as an ADC reading of ") + raw +
                   " on a scale of 0 to 4095, where a higher value means more light. It is a relative "
                   "reading, not a calibrated value in lux. In one short sentence, say how bright it "
                   "is around the sensor and whether someone nearby might want a light on.";

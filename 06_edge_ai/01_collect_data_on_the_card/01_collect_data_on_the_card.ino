@@ -14,7 +14,7 @@
     3. hold the board where you will hold it, then press BOOT
     4. repeat ten times per label, moving your hand the same way every time
 
-  Wiring: light sensor one leg to 3V3, the other to A0 and to 10 kohm to GND.
+  Wiring: light sensor short leg to 3V3, long leg to A2, and 5.1 kohm from that leg to GND.
   Card  : mounted by card_setup.h - SDMMC, the same way as the camera chapter.
 
   Libraries : none beyond the board package
@@ -26,7 +26,7 @@ const char *LABEL = "still";      // still / wave / cover - the label goes into 
 const uint16_t RECORD_MS = 3000;  // how long one take lasts
 const uint16_t SAMPLE_MS = 20;    // 20 ms = 50 samples per second
 
-const uint8_t LIGHT_PIN = A0;
+const uint8_t LIGHT_PIN = A2;
 const uint8_t BUTTON_PIN = 15;    // BOOT on this board
 
 uint16_t fileNumber = 1;

@@ -38,7 +38,7 @@
 // ---------------------------------------------------------------- the hardware
 // No card and no camera here on purpose: one sensor and one LED is enough to prove the point, and
 // nothing in this lesson can fail for a reason that is not the lesson.
-const uint8_t  LIGHT_PIN    = A0;
+const uint8_t  LIGHT_PIN    = A2;
 const uint8_t  LED_PIN      = LED_BUILTIN;
 const uint8_t  MAX_ROUNDS   = 5;
 const uint8_t  MAX_MESSAGES = 20;

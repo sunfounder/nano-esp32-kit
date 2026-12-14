@@ -12,7 +12,7 @@
     - a periodic sender needs a clock that survives the wait for Wi-Fi, so the first report does
       not arrive in the same second as the connection
 
-  Wiring: light sensor one leg to 3V3, the other to A0 and to 10 kohm to GND.
+  Wiring: light sensor short leg to 3V3, long leg to A2, and 5.1 kohm from that leg to GND.
 
   Libraries : UniversalTelegramBot (Brian Lough), ArduinoJson
 */
@@ -27,7 +27,7 @@
 #define BOT_TOKEN    "your-bot-token"
 #define CHAT_ID      "your-chat-id"        // required - see the previous lesson
 
-const uint8_t  LIGHT_PIN   = A0;           // no panel in this lesson, so A0 is free
+const uint8_t  LIGHT_PIN   = A2;           // A0/A1 belong to the panel
 const uint32_t POLL_MS     = 1000;         // how often new messages are checked
 const uint32_t REPORT_MS   = 5UL * 60UL * 1000UL;   // one automatic report every 5 minutes
 

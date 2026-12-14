@@ -38,7 +38,7 @@ const char *TOOLS_JSON = R"json([
       "required":["state"]}}}
 ])json";
 
-const uint8_t  LIGHT_PIN  = A0;          // A4 if the TFT panel is attached
+const uint8_t  LIGHT_PIN  = A2;          // A0/A1 belong to the panel
 const uint8_t  LED_PIN    = LED_BUILTIN;
 const uint8_t  MAX_ROUNDS = 6;
 const uint8_t  BUTTON_PIN = 15;          // BOOT

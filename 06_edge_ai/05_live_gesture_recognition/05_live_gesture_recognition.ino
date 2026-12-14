@@ -19,7 +19,7 @@
 const char  *MODEL_PATH  = "/sdcard/model.csv";
 const uint8_t MAX_LABELS = 8;
 
-const uint8_t  LIGHT_PIN  = A0;
+const uint8_t  LIGHT_PIN  = A2;
 const uint16_t SAMPLE_MS  = 20;      // 50 samples a second, same as the recordings
 const uint16_t WINDOW     = 150;     // 150 * 20 ms = 3 s, same as the recordings
 const uint16_t STEP_MS    = 250;     // how often the window is classified

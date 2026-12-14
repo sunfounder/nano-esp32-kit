@@ -40,7 +40,7 @@ const char *TOOLS_JSON = R"json([
       "required":["state"]}}}
 ])json";
 
-const uint8_t  LIGHT_PIN    = A0;
+const uint8_t  LIGHT_PIN    = A2;
 const uint8_t  LED_PIN      = LED_BUILTIN;
 const uint8_t  MAX_ROUNDS   = 6;
 
