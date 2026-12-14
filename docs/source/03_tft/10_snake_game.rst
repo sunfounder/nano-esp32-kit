@@ -1,119 +1,271 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
+
+.. _snake_game:
+
 10 Snake Game
 =============
 
-*You will steer a snake around a grid with the joystick, eat apples to grow, and see the round
-end when you run into a wall or into yourself.*
+*You will build a snake that grows: a grid of cells, an apple somewhere on it, and a joystick that
+decides which way the head goes next.*
 
-**What is new here.** Every drawing so far was placed by hand. A game is different: the picture
-follows a state that changes on its own, and the state is an **array of positions**. Once that
-array exists, the drawing is the easy part.
+**What is new here.** The screen stops being a list of drawing calls and becomes a *view of a state*.
+The game state is an array of cells; every frame is redrawn from that array, so the picture cannot
+drift away from the game.
 
 In this lesson, you will build:
 
-* a grid of 16 by 12 cells, and a snake stored as a list of cells
-* an apple placed at random, and growth when it is eaten
-* collision checks against the walls and against the snake itself
+* divide the panel into cells once, and think in cells instead of pixels
+* keep the snake as an array of positions and move it by shifting
+* stop the snake turning back on itself, by ignoring the axis it already travels on
 
 1. Setup
 --------
 
 **What You Need**
 
-* Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.4 inch TFT panel that plugs into it
-* joystick module
+.. list-table::
+    :widths: 30 20
+    :header-rows: 1
 
-**Three steps to see it**
+    *   - COMPONENT
+        - PURCHASE LINK
 
-#. Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries*. It brings
-   the graphics library the panel needs with it.
-#. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
-#. Joystick: ``VRx`` to ``A4``, ``VRy`` to ``A5``, ``SW`` to ``D5``, ``VCC`` to ``3V3``,
-   ``GND`` to ``GND``.
+    *   - Arduino Nano ESP32 + Nano ESP32 Camera Extension Board
+        - \-
+    *   - the 2.4-inch TFT panel, already mounted on that board
+        - \-
+    *   - :ref:`cpn_wires`
+        - \-
+    *   - :ref:`cpn_joystick`
+        - \-
+
+The joystick is the same module as the menu lesson, on the same five jumper wires, so a reader who
+did that project has nothing to change.
+
+**Software Requirements**
+
+Install **SunFounder Nano ESP32 Extension** from **Tools > Manage Libraries**. It brings the
+graphics library the panel needs with it, and this lesson needs nothing else.
+:doc:`/get_start/libraries` lists every library the course uses.
+
+The rest of the one-time setup, the board package and the pin numbering, is on
+:doc:`/get_start/first_run`.
+
+**Pins the panel occupies**
+
+The panel is part of the expansion board, so nothing is wired to it. It keeps these four pins, which
+are therefore not available to anything else in this chapter:
+
+.. list-table::
+    :widths: 26 26 48
+    :header-rows: 1
+
+    *   - Silkscreen
+        - Arduino pin
+        - Role
+    *   - ``D13``
+        - 13
+        - chip select
+    *   - ``A0``
+        - 17
+        - data / command
+    *   - ``A1``
+        - 18
+        - SPI clock
+    *   - ``B0``
+        - 14
+        - SPI data out
+
+**Wiring**
+
+The joystick from the menu lesson, unchanged: two analog axes and a button.
+
+.. list-table::
+    :widths: 26 26 48
+    :header-rows: 1
+
+    *   - Module pin
+        - To
+        - Note
+    *   - ``VCC``
+        - ``3V3``
+        - the module works from 3.3 V
+    *   - ``GND``
+        - a ``GND`` socket
+        - shared ground
+    *   - ``VRx``
+        - ``A4``
+        - left and right
+    *   - ``VRy``
+        - ``A5``
+        - up and down
+    *   - ``SW``
+        - ``D5``
+        - restarts after the snake dies; the sketch switches the pull-up on
 
 .. image:: /img/wiring/wiring_joystick.png
     :width: 100%
     :align: center
     :alt: Joystick module on five jumper wires to 3V3, GND, A4, A5 and D5
 
-Then switch the expansion board **off**, upload, switch it **on**, and press **RESET**.
+.. note::
 
-You should see a short snake, a red apple, and a score in the corner.
+    **Why the axes are on A4 and A5.** ``A0`` and ``A1`` carry the panel's data/command and clock
+    lines, so the joystick cannot use them. That is the same reason the menu lesson put them here.
 
 2. Code
 -------
 
-Open the sketch of this lesson, ``03_tft/10_snake_game/10_snake_game.ino``,
-and upload it.
+#. Open the sketch: **File > Open**, then ``03_tft/10_snake_game/10_snake_game.ino`` in the code you
+   downloaded.
+#. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
+#. Open the **Serial Monitor** at **115200 baud**; the game needs it only for the title it prints.
 
-**One thing to notice.** A cell is 20 pixels, so the panel is 16 by 12 cells, and the snake is a
-list of cells. **Moving is a shift, not a move** - every segment copies its neighbour, then the
-head is written:
+**Program flow**
 
-.. code:: cpp
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, panel in landscape,
+                           D5 as an input with the pull-up, seed the random number, draw the board
+   loop      ->  dead?  a press on the stick restarts the game and redraws
+             ->  read the stick and set the direction, if the turn is allowed
+             ->  every 220 ms: move the head one cell, check the walls and the body,
+                 grow if the apple was eaten, move the apple, redraw the board
+             ->  wait 10 ms
+
+**A cell is 20 pixels, and the game is 16 by 12 of them.** Fixing the cell size once means the whole
+game can be written in cells, and one helper converts a cell into a rectangle:
+
+.. code-block:: cpp
+
+   const int CELL = 20;
+   const int COLS = 320 / CELL;      // 16
+   const int ROWS = 240 / CELL;      // 12
+   void drawCell(int x, int y, uint16_t colour) {
+     ext.display.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2, colour);
+   }
+
+**Moving is a shift, not a move.** Every segment copies its neighbour, then the head is written into
+the first slot. The tail's old position disappears on its own, which is exactly the behaviour a snake
+needs:
+
+.. code-block:: cpp
 
    for (int i = length - 1; i > 0; i--) snake[i] = snake[i - 1];
    snake[0] = head;
 
-.. note::
+**Turns are allowed only on the other axis.** A snake that could reverse would run into its own neck
+on the next step. Refusing a direction while the snake already travels on that axis makes reverse
+unrepresentable, which is stronger than checking for it:
 
-   **Going deeper — only if you are curious.** Reverse is forbidden by ignoring the axis the
-   snake already travels on, ``if (x < 2048 - DEAD && dx == 0)``, which prevents the instant
-   self-collision you would otherwise get from pushing backwards. Collision is a loop over the
-   body after the head moves; growth happens only when the head lands on the apple, and the
-   apple is then placed on a free cell.
+.. code-block:: cpp
+
+   if (y < 2048 - DEAD && dy == 0)      { dx = 0; dy = -1; }
+   else if (x < 2048 - DEAD && dx == 0) { dx = -1; dy = 0; }
+
+**Collision and growth are two short loops.** A wall is a bounds check, the body is a loop over the
+array, and growth is one extra cell when the head lands on the apple - after which the apple is
+placed again, on a cell the snake does not occupy:
+
+.. code-block:: cpp
+
+   bool ate = (head.x == apple.x && head.y == apple.y);
+   if (ate && length < MAX_LEN) length++;
+   for (int i = length - 1; i > 0; i--) snake[i] = snake[i - 1];
+   snake[0] = head;
+   if (ate) placeApple();
+
+**The speed is a clock, not a delay.** ``STEP_MS`` compares against ``millis()`` so the stick is read
+ten times more often than the snake moves. The game feels responsive while the snake keeps its own
+pace:
+
+.. code-block:: cpp
+
+   if (millis() - lastStep >= STEP_MS) {
+     lastStep = millis();
+     step();
+   }
 
 .. literalinclude:: ../_code/03_tft/10_snake_game/10_snake_game.ino
    :language: cpp
    :linenos:
 
+**Expected result**
+
+.. code-block:: text
+
+   Snake Game
+
+The panel shows a green head, two white segments behind it and a red apple somewhere on a black
+field, with ``0  best 0`` in the top left corner: the score is the number of apples eaten, and the
+snake grows by one cell each time. Steer with the stick; the walls and the snake's own body end the
+round with a red ``GAME OVER`` panel, and a press on the stick starts again with the best score kept.
+
 3. Experiment
 -------------
 
-**Make it yours.**
+**Vary one thing at a time.** Keep the panel in view; the score in the corner is what most of these
+changes move:
 
 .. list-table::
     :widths: 45 55
     :header-rows: 1
 
-    *   - play until you lose, then press the stick
-        - a new round starts, and "best" stays on screen
+    *   - Change this
+        - What you will see
     *   - ``STEP_MS`` ``220`` → ``400``
-        - the snake moves half as fast, which makes a long snake manageable
+        - the snake moves half as fast, which makes a long snake manageable and a short one boring
     *   - ``CELL`` ``20`` → ``10``
-        - the grid doubles to 32 by 24 cells, with the same code
-    *   - ``length = 3`` at the start → ``6``
-        - a longer snake from the first frame, and less room to turn
+        - the grid becomes 32 by 24 cells with the same code, and the snake is suddenly tiny
+    *   - ``length = 3`` in ``resetGame`` → ``6``
+        - a longer snake from the first frame, and much less room to turn
+    *   - ``drawCell(snake[i].x, snake[i].y, ... )`` head colour ``ST77XX_GREEN`` → ``ST77XX_RED``
+        - the head stops standing out from the apple, and the game is harder to play
+    *   - ``delay(10)`` at the end of ``loop`` → ``delay(100)``
+        - the stick feels sticky: the snake can leave the screen between two reads
 
-**Then try a challenge.** Make the snake speed up every fifth apple, or add a second apple.
-Each is a small change to the state, not to the drawing - which is the lesson.
+**Try it yourself.** No upload needed. Push the stick towards the tail - nothing happens, and the
+snake keeps going. That is the axis rule working: the turn is not stored, so there is no way to ask
+for it in the next step either.
+
+**Further exercise.** Make the snake speed up every fifth apple by lowering ``STEP_MS`` when the
+score crosses a multiple of five. It is a change to the state and one line in the step, not to the
+drawing - which is the point of keeping the picture derived from the state.
 
 4. Troubleshooting
 ------------------
 
 **The snake does not respond to the joystick.**
- * *Cause:* the stick is pushed in the direction the snake already travels, which is ignored.
- * *Solution:* push perpendicular to the current direction.
+
+* **Cause:** the stick is pushed in the direction the snake already travels, which the sketch ignores.
+* **Solution:** push perpendicular to the current direction: to turn down from horizontal, push down.
 
 **The snake dies immediately at start.**
- * *Cause:* the initial three cells point into each other.
- * *Solution:* keep them in a line and start moving away from the tail, as the sketch does.
+
+* **Cause:** the starting three cells are not in a line, so the head is inside the body.
+* **Solution:** keep them in a line, as ``resetGame`` does, and start moving away from the tail.
 
 **The joystick does nothing at all.**
- * *Cause:* ``VRx``/``VRy`` are on ``A0``/``A1``, which belong to the panel.
- * *Solution:* move them to ``A4`` and ``A5``.
+
+* **Cause:** ``VRx`` and ``VRy`` are on ``A0`` and ``A1``, which belong to the panel.
+* **Solution:** move them to ``A4`` and ``A5``.
+
+**The score says 0 after eating an apple.**
+
+* **Cause:** the apple was placed on a cell the snake already occupied, so the head never reached it.
+* **Solution:** ``placeApple`` loops until it finds a free cell; check it is being called after the growth.
 
 5. Summary
 ----------
 
 You can now run a game whose state drives its own picture:
 
-* a game state can be an array of positions; the drawing follows the state
+* a game state can be an array of positions, and the drawing follows the state
 * a grid turns pixels into cells, and cells into arithmetic you can reason about
 * movement is a shift, collision is a loop, and both are short
+* refusing an illegal input is simpler than checking for it afterwards
 
-Next the last screen of the chapter asks nothing of you: a dashboard that reports the board
-itself.
+That is the end of the screen. The next chapter takes the same board onto the network: the readings
+this chapter draws become values another computer can see.

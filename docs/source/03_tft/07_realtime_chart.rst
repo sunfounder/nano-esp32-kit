@@ -1,19 +1,22 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
+
+.. _realtime_chart:
+
 07 Real-Time Data Chart
 =======================
 
-*You will plot the light sensor as a line that scrolls across the screen, with a grid to read
-it against and a dot on the highest value so far.*
+*You will plot the light sensor as a line that scrolls across the screen, with a grid to read it
+against and a dot on the highest value so far.*
 
-**What is new here.** A gauge shows one moment; a chart shows a history. History needs a place
-to keep the last readings, and redrawing from that memory is what makes the chart cheap.
+**What is new here.** A gauge shows one moment; a chart shows a history. History needs a place to
+keep the last readings, and redrawing from that memory is what makes the chart cheap.
 
 In this lesson, you will build:
 
-* keep the last 120 readings in an array
-* draw them as a line with a percentage grid
+* keep the last 120 readings in an array, oldest first
+* turn each reading into a pixel with one function, so the grid, the line and the peak agree
 * mark the peak, and watch it move as the light changes
 
 1. Setup
@@ -21,57 +24,179 @@ In this lesson, you will build:
 
 **What You Need**
 
-* Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.4 inch TFT panel that plugs into it
-* phototransistor and a 5.1 kΩ resistor
+.. list-table::
+    :widths: 30 20
+    :header-rows: 1
 
-**Three steps to see it**
+    *   - COMPONENT
+        - PURCHASE LINK
 
-#. Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries*. It brings
-   the graphics library the panel needs with it.
-#. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
-#. Light sensor: **short** leg to ``3V3``, **long** leg to ``A2`` and to the 5.1 kΩ
-   resistor, whose other end goes to ``GND``.
+    *   - Arduino Nano ESP32 + Nano ESP32 Camera Extension Board
+        - \-
+    *   - the 2.4-inch TFT panel, already mounted on that board
+        - \-
+    *   - :ref:`cpn_breadboard`
+        - \-
+    *   - :ref:`cpn_wires`
+        - \-
+    *   - :ref:`cpn_resistor`
+        - \-
+    *   - :ref:`cpn_phototransistor`
+        - \-
+
+One **5.1 kohm** resistor. The light projects before this one use the same part and the same value,
+so a reader who did them already has the circuit.
+
+**Software Requirements**
+
+Install **SunFounder Nano ESP32 Extension** from **Tools > Manage Libraries**. It brings the
+graphics library the panel needs with it, and this lesson needs nothing else.
+:doc:`/get_start/libraries` lists every library the course uses.
+
+The rest of the one-time setup, the board package and the pin numbering, is on
+:doc:`/get_start/first_run`.
+
+**Pins the panel occupies**
+
+The panel is part of the expansion board, so nothing is wired to it. It keeps these four pins, which
+are therefore not available to anything else in this chapter:
+
+.. list-table::
+    :widths: 26 26 48
+    :header-rows: 1
+
+    *   - Silkscreen
+        - Arduino pin
+        - Role
+    *   - ``D13``
+        - 13
+        - chip select
+    *   - ``A0``
+        - 17
+        - data / command
+    *   - ``A1``
+        - 18
+        - SPI clock
+    *   - ``B0``
+        - 14
+        - SPI data out
+
+**Wiring**
+
+The phototransistor is the sensor of the light projects: the **short** leg is the collector and goes
+to ``3V3``, the **long** leg goes to ``A2`` and to the 5.1 kohm resistor, whose other end reaches
+``GND``.
+
+.. list-table::
+    :widths: 26 26 48
+    :header-rows: 1
+
+    *   - From
+        - To
+        - Note
+    *   - ``3V3``
+        - phototransistor, **short** leg
+        - the collector
+    *   - phototransistor, **long** leg
+        - ``A2`` **and** the 5.1 kohm resistor
+        - the emitter; all three in the same row
+    *   - other leg of the resistor
+        - a ``GND`` socket
+        - turns the light-driven current into a voltage
 
 .. image:: /img/wiring/wiring_realtime_chart.png
     :width: 100%
     :align: center
     :alt: Phototransistor on the breadboard: short leg to 3V3, long leg to A2 and through the 5.1 kohm resistor to GND
 
-Then switch the expansion board **off**, upload, switch it **on**, and press **RESET**.
+.. note::
 
-You should get a titled grid, and a green line that creeps in from the right.
+    **Why not A0 or A1.** Those two carry the panel's data/command and clock lines, and every sketch
+    in this chapter sets the panel up, so the light sensor cannot sit there. The sketch uses ``A2``.
 
 2. Code
 -------
 
-Open the sketch of this lesson, ``03_tft/07_realtime_chart/07_realtime_chart.ino``,
-and upload it.
+#. Open the sketch: **File > Open**, then ``03_tft/07_realtime_chart/07_realtime_chart.ino`` in the
+   code you downloaded.
+#. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
+#. Open the **Serial Monitor** at **115200 baud**, then cover the light sensor with your hand.
 
-**One thing to notice.** History is just an array. One reading per column, oldest first, and
-when the array is full every new sample shifts it down by one. That shift **is** the scroll:
+**Program flow**
 
-.. code:: cpp
+.. code-block:: text
 
-   for (int i = 1; i < SAMPLES; i++) history[i - 1] = history[i];
-   history[SAMPLES - 1] = percent;
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, panel in landscape,
+                           the title bar and the grid drawn once
+   loop      ->  read A2, map it to 0 ... 100 % and clamp it
+             ->  append it to the history array, dropping the oldest when the array is full
+             ->  redraw the grid, the line and the peak dot
+             ->  print the percentage, wait 200 ms
 
-.. note::
+**The history array is the chart.** One reading per pixel column, oldest first. When the array is
+full, every new sample shifts the whole thing down by one, and that shift is the scroll:
 
-   **Going deeper — only if you are curious.** One function, ``valueToY``, converts a value to
-   a pixel, so the grid, the line and the peak dot cannot disagree about where 50 percent is.
-   The line itself is 119 short ``drawLine`` calls - there is no polyline in this library and
-   there does not need to be. And the frame is redrawn whole each pass: erasing one pixel of
-   an old line is harder than clearing the plot area and drawing again.
+.. code-block:: cpp
+
+   if (count < SAMPLES) {
+     history[count++] = percent;
+   } else {
+     for (int i = 1; i < SAMPLES; i++) history[i - 1] = history[i];
+     history[SAMPLES - 1] = percent;
+   }
+
+**One function decides where a value goes.** ``valueToY`` converts a percentage into a pixel row, and
+the grid, the line and the peak dot all go through it. That is why they cannot disagree about where
+50 percent is:
+
+.. code-block:: cpp
+
+   int valueToY(int value, int H) {
+     int top = 34;
+     int bottom = H - 8;
+     return bottom - map(constrain(value, 0, 100), 0, 100, 0, bottom - top);
+   }
+
+**The line is a hundred short segments, and that is enough.** The library has no polyline, so the
+line is one ``drawLine`` per adjacent pair of samples. The peak is found in the same pass, which is
+why it costs no second loop:
+
+.. code-block:: cpp
+
+   int y1 = valueToY(history[i > 0 ? i - 1 : 0], H);
+   int y2 = valueToY(history[i], H);
+   ext.display.drawLine(x - 1, y1, x, y2, ST77XX_GREEN);
+   if (history[i] > peak) { peak = history[i]; peakX = x; }
+
+**The whole frame is redrawn every sample.** Erasing one pixel of an old line is harder than filling
+the plot area and drawing again, and at 200 ms the panel is nowhere near its limit. The title bar is
+part of that frame too, which is why the line does not smear across it.
 
 .. literalinclude:: ../_code/03_tft/07_realtime_chart/07_realtime_chart.ino
    :language: cpp
    :linenos:
 
+**Expected result**
+
+.. code-block:: text
+
+   Real-Time Chart
+   sampling every 200 ms
+   52 %
+   51 %
+   49 %
+   23 %
+
+The panel shows a blue title bar reading ``Light over time``, five horizontal grid lines labelled 100
+down to 0 on the left, a green line that enters from the right edge and creeps leftwards, and a
+yellow dot on the highest sample with ``peak`` and its value beside it. The first second is empty on
+purpose: there is nothing to draw until samples arrive. The percentages belong to your room, so the
+numbers above are illustrative.
+
 3. Experiment
 -------------
 
-**Make it yours.**
+**Vary one thing at a time.** Upload after each change and watch the panel rather than the monitor:
 
 .. list-table::
     :widths: 45 55
@@ -80,31 +205,47 @@ when the array is full every new sample shifts it down by one. That shift **is**
     *   - Change this
         - What you will see
     *   - ``SAMPLES`` 120 → ``30``
-        - the same history fills the same width, so it scrolls four times faster
+        - the same 30 readings fill the full width, so the line scrolls four times faster and each step is wider
     *   - ``delay(200)`` → ``20``
-        - ten times the data per second, and a much smoother line
-    *   - the grid's ``ST77XX_GREEN`` → ``ST77XX_MAGENTA``
-        - the line changes colour; the grid and the peak dot do not
+        - ten times the data per second: the line is smoother, and the same 120 samples now cover 2.4 seconds instead of 24
+    *   - ``ST77XX_GREEN`` → ``ST77XX_MAGENTA``
+        - the line changes colour; the grid and the peak dot do not, because they are drawn by other calls
     *   - ``i <= 4`` (the grid loop) → ``i <= 1``
-        - only the top and bottom lines are drawn, and the chart is harder to read
+        - only the top and bottom lines remain, and a value in the middle is now hard to read
+    *   - the peak dot's ``ST77XX_YELLOW`` → ``ST77XX_BLACK``
+        - the dot disappears into the background and only the ``peak`` number is left
 
-**Then try a challenge.** Add a second line for the DHT11 temperature, in a second colour,
-scaled onto the same chart. That is the moment you find out why real charts label their axes.
+**Try it yourself.** No upload needed. Cover the sensor for a few seconds, then uncover it: the peak
+stays where it was, because the array still holds the brighter samples until they scroll off the
+left edge. Wait a full 24 seconds and watch the peak follow the current light instead. That lag is
+the point of the lesson: what you see is a memory, not a measurement.
+
+**Further exercise.** Add a second line for the DHT11 temperature, in a second colour, scaled onto
+the same chart. Two values on one plot need their own scales or their own axes, and that is the
+moment you find out why real charts label theirs.
 
 4. Troubleshooting
 ------------------
 
 **The chart is empty for the first few seconds.**
- * *Cause:* ``count`` starts at zero, so there is nothing to draw yet.
- * *Solution:* wait; the line appears as samples arrive.
+
+* **Cause:** ``count`` starts at zero, so there is nothing to draw yet.
+* **Solution:** wait; the line appears as samples arrive.
 
 **The line jumps to the top in spikes.**
- * *Cause:* a reading outside 0 to 100, usually a loose sensor leg.
- * *Solution:* the sketch clamps with ``constrain``; check the divider on ``A2`` if it stays.
 
-**The chart flickers while it scrolls.**
- * *Cause:* the grid and the line are both redrawn every sample.
- * *Solution:* draw the grid once in ``setup`` and redraw only the plot area.
+* **Cause:** a reading outside 0 to 100, usually a loose sensor leg.
+* **Solution:** the sketch clamps with ``constrain``; check the divider on ``A2`` if it stays.
+
+**The grid disappears while the line scrolls.**
+
+* **Cause:** every pass fills the whole screen before drawing, and a pass that fails part way leaves the black fill behind.
+* **Solution:** nothing is wrong with the sketch; check that the panel is not being reset by a brown-out, and press **RESET**.
+
+**The peak number sits on top of the line.**
+
+* **Cause:** ``peak`` is printed in the bottom right corner, which the newest samples pass through.
+* **Solution:** move the ``setCursor`` call, or print it under the title bar instead.
 
 5. Summary
 ----------
@@ -114,5 +255,6 @@ You can now keep and show a short history of a sensor:
 * a chart is an array of values plus a rule for turning each into a pixel
 * one conversion function keeps the grid, the line and the markers in agreement
 * redraw the frame, not the differences, when the frame is cheap enough
+* what the array holds is the past, so the peak is a memory and not a measurement
 
 Next the screen and the joystick meet: a menu you move through, with one action per entry.
