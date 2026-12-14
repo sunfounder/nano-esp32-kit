@@ -30,6 +30,29 @@ Two submodules hang off ``docs/source`` on `docs-en`:
 A fresh clone therefore needs ``git submodule update --init --recursive`` before
 Sphinx can resolve a single ``literalinclude``.
 
+**Where a sketch is edited, and how the documentation follows it.** ``main`` is checked out twice on
+a development machine: ``_publish\main``, and ``_publish\work\docs\source\_code``, the submodule the
+build reads. They are the same branch, so a commit in either one is a commit to ``main`` - but the
+copy a reader opens is ``_publish\main``, and nothing keeps two checkouts in step. Write and commit
+in ``_publish\main``, then move the submodule pointer to that commit:
+
+```powershell
+git -C _publish\main commit -am "07_realtime_chart: ..."
+git -C _publish\main push origin main          # GitHub
+git -C _publish\main push bare main            # the local bare repository, for offline builds
+git -C _publish\work\docs\source\_code fetch origin
+git -C _publish\work\docs\source\_code merge --ff-only origin/main
+git -C _publish\work add docs/source/_code
+git -C _publish\work commit -m "docs/source/_code: pick up the chart fix"
+```
+
+Both submodules resolve ``origin`` to GitHub, which is what ``.gitmodules`` records, so a fresh clone
+gets the sketches and the shared pages from the same place. The bare repository under ``_publish`` is
+a backup remote only. Committing straight into ``docs/source/_code`` also works - it is the same
+branch - and that is how the flicker fix was first landed. It cost a day: ``_publish\main`` stayed
+five commits behind, the sketch was built and flashed from it, and the panel kept showing the black
+frame that the fix was supposed to remove. One editing copy, one direction of sync.
+
 Four things stay out of the repository on purpose and live in a private
 development folder beside it:
 
