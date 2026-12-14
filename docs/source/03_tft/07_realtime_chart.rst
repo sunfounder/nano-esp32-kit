@@ -130,7 +130,7 @@ to ``3V3``, the **long** leg goes to ``A2`` and to the 5.1 kohm resistor, whose 
                            the title bar and the grid drawn once
    loop      ->  read A2, map it to 0 ... 100 % and clamp it
              ->  append it to the history array, dropping the oldest when the array is full
-             ->  redraw the grid, the line and the peak dot
+             ->  wipe the line that is on the panel, then draw the new one and the peak dot
              ->  print the percentage, wait 200 ms
 
 **The history array is the chart.** One reading per pixel column, oldest first. When the array is
@@ -168,9 +168,21 @@ why it costs no second loop:
    ext.display.drawLine(x - 1, y1, x, y2, ST77XX_GREEN);
    if (history[i] > peak) { peak = history[i]; peakX = x; }
 
-**The whole frame is redrawn every sample.** Erasing one pixel of an old line is harder than filling
-the plot area and drawing again, and at 200 ms the panel is nowhere near its limit. The title bar is
-part of that frame too, which is why the line does not smear across it.
+**Only the line is redrawn.** The frame - the title bar and the grid - is drawn once in ``setup``.
+Each pass wipes the line that is on the panel and draws the new one over it, so nothing ever fills
+the screen again. That fill was what made the whole panel blink five times a second:
+
+.. code-block:: cpp
+
+   for (int i = 1; i < drawnCount; i++) {
+     int x = W - 1 - (drawnCount - 1 - i);
+     ext.display.drawLine(x - 1, valueToY(drawn[i - 1], H), x, valueToY(drawn[i], H), ST77XX_BLACK);
+   }
+   drawGrid();                      // the wipe cut through it
+
+**Two copies of the data, for one reason.** ``history`` is the chart; ``drawn`` is the line that is
+on the glass right now. The panel cannot be read back, so without the second copy there would be
+nothing to erase - which is also why the last thing each pass does is copy one into the other.
 
 .. literalinclude:: ../_code/03_tft/07_realtime_chart/07_realtime_chart.ino
    :language: cpp
@@ -237,10 +249,10 @@ moment you find out why real charts label theirs.
 * **Cause:** a reading outside 0 to 100, usually a loose sensor leg.
 * **Solution:** the sketch clamps with ``constrain``; check the divider on ``A2`` if it stays.
 
-**The grid disappears while the line scrolls.**
+**The old line stays on the panel and the chart smears.**
 
-* **Cause:** every pass fills the whole screen before drawing, and a pass that fails part way leaves the black fill behind.
-* **Solution:** nothing is wrong with the sketch; check that the panel is not being reset by a brown-out, and press **RESET**.
+* **Cause:** ``drawn`` is not being updated, so each pass wipes a line that is no longer there.
+* **Solution:** keep the bookkeeping at the end of ``redraw()`` - ``drawnCount``, ``drawnPeak``, ``drawnPeakX`` and the copy of ``history``.
 
 **The peak number sits on top of the line.**
 
