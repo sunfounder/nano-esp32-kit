@@ -3,8 +3,9 @@
   A three item menu on the panel, driven by the joystick you already know.
 
   Wiring
-    panel : CS 13, DC 17, SCK 18, MOSI 14 (fixed on the board)
-    stick : VRx A0, VRy A1, SW D5, VCC 3V3, GND GND
+    panel : part of the expansion board, brought up by the support library
+    stick : VRx A4, VRy A5, SW D5, VCC 3V3, GND GND
+            (A0 and A1 belong to the panel, so the axes sit on A4 and A5)
 
   What is new here: not the joystick - that was lesson 16 of chapter 1 - but the MENU:
   a list, a highlighted item, and an action that runs when you confirm.
@@ -76,7 +77,7 @@ void runAction() {
   } else {
     ext.display.print("Joystick Menu");
     ext.display.setCursor(20, 152);
-    ext.display.print("chapter 2, lesson 7");
+    ext.display.print("a list plus an index");
   }
 
   ext.display.setTextSize(1);

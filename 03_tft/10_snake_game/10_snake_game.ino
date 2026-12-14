@@ -3,8 +3,9 @@
   The classic: eat the apple, grow, do not run into yourself or the wall.
 
   Wiring
-    panel : CS 13, DC 17, SCK 18, MOSI 14
-    stick : VRx A0, VRy A1 (direction), SW D5 (restart)
+    panel : part of the expansion board, brought up by the support library
+    stick : VRx A4, VRy A5 (direction), SW D5 (restart)
+            (A0 and A1 belong to the panel, so the axes sit on A4 and A5)
 
   What is new here: the panel is redrawn on a grid, and the game state is an ARRAY of
   positions. Everything else you have already met.

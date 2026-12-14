@@ -3,7 +3,7 @@
   The panel shows a target; you press the button as fast as you can.
 
   Wiring
-    panel  : CS 13, DC 17, SCK 18, MOSI 14
+    panel  : part of the expansion board, brought up by the support library
     button : one leg to D5, the other to GND (internal pull-up)
 
   Library : SunFounder_NanoESP32_Extension (Library Manager)
