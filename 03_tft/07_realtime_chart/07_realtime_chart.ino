@@ -21,7 +21,7 @@ SNE_Ext ext;                       // the expansion board: display, camera, card
 // >>> edit these two lines <<<
 
 const int LIGHT_PIN = A2;   // A0 and A1 belong to the panel
-const int SAMPLES = 120;           // one sample per pixel column at most
+const int SAMPLES = 320;           // one sample per pixel column, so the line can fill the plot
 int history[SAMPLES];              // the samples, oldest first
 int count = 0;
 
