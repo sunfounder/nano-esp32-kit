@@ -36,14 +36,14 @@ the next one yourself.
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension Board
 * the camera module, already fitted, and a microSD card formatted as FAT32
 * a 2.4 GHz Wi-Fi network, and an API key for a model that can call tools
-* a light sensor and a 10 kΩ resistor
+* a light sensor (phototransistor) and a 5.1 kΩ resistor
 * an LED or a relay for the lamp, on ``D2``
 
 **Wiring the sensor and the lamp**
 
-Sensor: one leg to ``3V3``, the other to ``A0`` and through 10 kΩ to ``GND``. Lamp: the signal leg to
-``D2``, through a 220 Ω resistor if it is a bare LED. A relay module is powered as its own data sheet
-says, not from a GPIO.
+Sensor: the **short** leg to ``3V3``, the **long** leg to ``A2`` and through the **5.1 kΩ** resistor
+to ``GND``. Lamp: the signal leg to ``D2``, through a 220 Ω resistor if it is a bare LED. A relay
+module is powered as its own data sheet says, not from a GPIO.
 
 **Configuring the sketch**
 
@@ -51,7 +51,7 @@ Open ``07_llm/07_your_own_agent/07_your_own_agent.ino`` and check the settings:
 
 * ``WIFI_SSID``, ``WIFI_PASS`` - your network
 * ``AI_KEY``, ``AI_MODEL``, ``AI_PATH`` - the three lines from lesson 01
-* ``LIGHT_PIN``, ``LAMP_PIN`` - ``A0`` and ``D2``
+* ``LIGHT_PIN``, ``LAMP_PIN`` - ``A2`` and ``D2``
 * ``MAX_ROUNDS``, ``MAX_MESSAGES`` - ``8`` and ``30``
 
 The tools are described in ``TOOLS_JSON`` and implemented in ``runTool()``; the policy is the

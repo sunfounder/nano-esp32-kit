@@ -38,21 +38,19 @@ which is the foundation of the monitoring projects later in this book.
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension Board
 * a 2.4 GHz Wi-Fi network
 * the API key used in lesson 01
-* a light sensor and a 10 kΩ resistor
+* a light sensor (phototransistor) and a 5.1 kΩ resistor
 
 **Wiring the sensor**
 
-One leg of the sensor goes to ``3V3``. The other leg goes to ``A0``, and from that same leg a 10 kΩ
-resistor goes to ``GND``. The pair forms a voltage divider: more light lowers the sensor's resistance,
-which raises the voltage on ``A0``, which raises the reading.
+The phototransistor is the sensor of the light projects: the **short** leg is the collector and
+goes to ``3V3``, the **long** leg goes to ``A2`` and to the **5.1 kΩ** resistor, whose other end
+reaches ``GND``. More light raises the emitter current, which raises the voltage on ``A2``.
 
 .. note::
 
-   ``A0`` is used here because this chapter uses no display. The TFT panel, if it is plugged into the
-   expansion board, is wired to the header pins labelled ``A0`` and ``A1`` - as a **digital** DC and
-   clock line - and it holds them whether or not a sketch initialises the display. If your panel is
-   attached, move the sensor to ``A4`` and change ``LIGHT_PIN`` to ``A4``; ``A0`` will not read a
-   sensor while the panel is connected.
+   The sensor sits on ``A2``, the pin every light project has used since the display chapter.
+   ``A0`` and ``A1`` are the panel's data/command and clock lines, and they stay the panel's
+   whether or not a sketch initialises it.
 
 **Configuring the sketch**
 
@@ -60,7 +58,7 @@ Open ``07_llm/02_understanding_sensor_data_with_ai/02_understanding_sensor_data_
 
 * ``WIFI_SSID``, ``WIFI_PASS`` - your network
 * ``AI_KEY``, ``AI_MODEL``, ``AI_PATH`` - the same three lines as lesson 01
-* ``LIGHT_PIN`` - ``A0``, or ``A4`` if the TFT panel is attached
+* ``LIGHT_PIN`` - ``A2``, the pin every light project uses
 * ``INTERVAL_MS`` - ``20000``, one request every twenty seconds
 
 .. warning::
@@ -130,14 +128,14 @@ The number becomes a question only when the context travels with it:
 
 .. code:: cpp
 
-   String prompt = String("A photoresistor on a Nano ESP32 measures light as an ADC reading of ") + raw +
+   String prompt = String("A phototransistor on a Nano ESP32 measures light as an ADC reading of ") + raw +
                    " on a scale of 0 to 4095, where a higher value means more light. It is a relative "
                    "reading, not a calibrated value in lux. In one short sentence, say how bright it "
                    "is around the sensor and whether someone nearby might want a light on.";
 
 Four pieces of context are in there, and each one changes the answer:
 
-* **what the sensor is** - a photoresistor, not a camera, not a thermometer;
+* **what the sensor is** - a phototransistor, not a camera, not a thermometer;
 * **the range** - 0 to 4095, so the model can judge whether 742 is near an end;
 * **the direction** - higher means brighter, which is not obvious and is not universal;
 * **the task** - one sentence, about the light near the sensor, with a decision attached.
@@ -185,7 +183,7 @@ an asynchronous client, and that is beyond this lesson.
         - the reading falls, and the answer describes a darker place around the sensor
     *   - shine a torch on it
         - the reading rises, and the answer changes direction
-    *   - take the sensor off ``A0``
+    *   - take the sensor off ``A2``
         - the reading floats and the answer becomes nonsense: it believes the number it is given
     *   - remove the range from the prompt, keep only the number
         - the answer turns vague, because 742 on an unknown scale means nothing
@@ -233,8 +231,8 @@ one, instead of on a fixed interval. That is how a real monitoring device saves 
 
 **The reading stays at 0, or jumps between 0 and 4095.**
  * *Cause:* the divider is missing or on the wrong leg, so the pin floats.
- * *Solution:* one leg to ``3V3``, the other to ``A0`` and through 10 kΩ to ``GND``. If the TFT panel is
-   attached, ``A0`` is held by the display - use ``A4``.
+ * *Solution:* the **short** leg to ``3V3``, the **long** leg to ``A2`` and through the 5.1 kΩ
+   resistor to ``GND``.
 
 **Nothing appears for twenty seconds after RESET.**
  * *Cause:* that is the interval. The first request is sent once ``INTERVAL_MS`` has passed.

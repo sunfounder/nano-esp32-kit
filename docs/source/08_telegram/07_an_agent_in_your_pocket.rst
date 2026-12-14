@@ -37,7 +37,7 @@ from anywhere, and that will only listen to you.
 * a 2.4 GHz Wi-Fi network
 * the bot and Chat ID from lesson 02
 * an API key for a model that can call tools
-* a light sensor and a 10 kΩ resistor on ``A0`` - the on-board LED is the lamp
+* a light sensor (phototransistor) and a 5.1 kΩ resistor on ``A2`` - the on-board LED is the lamp
 
 **Configuring the sketch**
 
@@ -54,7 +54,7 @@ The tools themselves are described further down, in ``TOOLS_JSON``, and implemen
 
 **Running the project**
 
-#. Wire the sensor: one leg to ``3V3``, the other to ``A0`` and through 10 kΩ to ``GND``.
+#. Wire the sensor: the **short** leg to ``3V3``, the **long** leg to ``A2`` and through the 5.1 kΩ resistor to ``GND``.
 #. Switch the extension board **off**, upload, switch it **on**, then press **RESET**.
 #. In Telegram, send ``turn the light on``.
 

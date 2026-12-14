@@ -34,13 +34,14 @@ of what that convenience costs.
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension Board
 * a 2.4 GHz Wi-Fi network
 * the API key used in lesson 01
-* a light sensor and a 10 kΩ resistor
+* a light sensor (phototransistor) and a 5.1 kΩ resistor
 * the on-board LED, which needs no wiring
 
 **Wiring the sensor**
 
-One leg of the sensor to ``3V3``, the other to ``A0`` and through 10 kΩ to ``GND``. With the TFT panel
-attached, ``A0`` is held by the display - use ``A4`` and change ``LIGHT_PIN``.
+The phototransistor is the sensor of the light projects: the **short** leg is the collector and
+goes to ``3V3``, the **long** leg goes to ``A2`` and to the **5.1 kΩ** resistor, whose other end
+reaches ``GND``. More light raises the emitter current, which raises the voltage on ``A2``.
 
 **Configuring the sketch**
 
@@ -49,7 +50,7 @@ settings:
 
 * ``WIFI_SSID``, ``WIFI_PASS`` - your network
 * ``AI_KEY``, ``AI_MODEL``, ``AI_PATH`` - the three lines from lesson 01
-* ``LIGHT_PIN`` - ``A0``, or ``A4`` if the TFT panel is attached
+* ``LIGHT_PIN`` - ``A2``, the pin every light project uses
 * ``MAX_MESSAGES`` - ``24``, the most messages the history may hold
 
 **Running the project**

@@ -40,9 +40,9 @@ portable assistant, an information panel, or a monitoring terminal.
 **Required components**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension Board
-* the 2.5 inch TFT display, 320 x 240 pixels, plugged into the expansion board
+* the 2.4-inch TFT display, 320 x 240 pixels, plugged into the expansion board
 * a 2.4 GHz Wi-Fi network, and the API key from lesson 01
-* a light sensor and a 10 kΩ resistor
+* a light sensor (phototransistor) and a 5.1 kΩ resistor
 
 **Wiring the sensor**
 
@@ -50,18 +50,18 @@ portable assistant, an information panel, or a monitoring terminal.
     :widths: 45 55
     :header-rows: 1
 
-    *   - Photoresistor, leg 1
+    *   - Phototransistor, **short** leg (the collector)
         - ``3V3``
-    *   - Photoresistor, leg 2
-        - ``A4`` and one end of the 10 kΩ resistor
-    *   - 10 kΩ resistor, other end
+    *   - Phototransistor, **long** leg (the emitter)
+        - ``A2`` and one end of the 5.1 kΩ resistor
+    *   - 5.1 kΩ resistor, other end
         - ``GND``
 
 .. note::
 
-   The display uses the header pins labelled ``A0`` and ``A1`` - as its data/command and clock lines -
-   whenever it is plugged in, whether or not a sketch initialises it. The sensor therefore sits on
-   ``A4`` in this lesson.
+   The sensor sits on ``A2``, the pin every light project has used since the display chapter.
+   ``A0`` and ``A1`` are the panel's data/command and clock lines, and they stay the panel's
+   whether or not a sketch initialises it.
 
 **Configuring the sketch**
 
@@ -70,7 +70,7 @@ and check the settings:
 
 * ``WIFI_SSID``, ``WIFI_PASS`` - your network
 * ``AI_KEY``, ``AI_MODEL``, ``AI_PATH`` - the three lines from lesson 01
-* ``LIGHT_PIN`` - ``A4``
+* ``LIGHT_PIN`` - ``A2``, the pin every light project uses
 * ``LINE_CHARS``, ``LINE_HEIGHT``, ``LINES`` - the text layout, explained in section 2
 
 **Running the project**
@@ -271,6 +271,6 @@ device itself.
 * Wrapping and truncation are layout decisions made in code, not limits of the display.
 * A bitmap font has no glyph for a curly quote, so the text is filtered before it is drawn.
 * A status bar is not decoration: a second of silence looks like a crash.
-* The display holds ``A0`` and ``A1``, so the sensor moves to ``A4``.
+* The display holds ``A0`` and ``A1``, so the sensor stays on ``A2`` - the pin every light lesson uses.
 
 Lesson 06 gives the board eyes, so it can answer questions about a picture as well as a reading.

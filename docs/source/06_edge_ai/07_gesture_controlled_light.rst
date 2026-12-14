@@ -24,7 +24,7 @@ In this lesson, you will build:
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
 * the card with ``model.csv``
-* the light sensor on ``A0``, and the on-board LED
+* the light sensor on ``A2``, and the on-board LED
 
 **Three steps to see it**
 

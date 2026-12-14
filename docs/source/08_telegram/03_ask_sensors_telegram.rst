@@ -38,7 +38,7 @@ page.
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension Board
 * a 2.4 GHz Wi-Fi network
 * the bot and Chat ID from lesson 02
-* a light sensor (photoresistor) and a 10 kΩ resistor
+* a light sensor (phototransistor) and a 5.1 kΩ resistor
 
 **Configuring the sketch**
 
@@ -52,7 +52,7 @@ the four settings at the top:
 
 **Running the project**
 
-#. Wire the sensor: one leg to ``3V3``, the other to ``A0`` and through 10 kΩ to ``GND``.
+#. Wire the sensor: the **short** leg to ``3V3``, the **long** leg to ``A2`` and through the 5.1 kΩ resistor to ``GND``.
 #. Switch the extension board **off**, upload, switch it **on**, then press **RESET**.
 #. In Telegram, send ``status``.
 
@@ -64,9 +64,9 @@ change.
 
 .. note::
 
-   ``A0`` is free here because this lesson uses no display. On a board with the TFT panel fitted,
-   ``A0`` and ``A1`` belong to the panel - see the analog table in
-   :ref:`the board section <board_overview>` of the components.
+   The sensor sits on ``A2``, the pin every light project has used since the display chapter.
+   ``A0`` and ``A1`` are the panel's data/command and clock lines, and they stay the panel's
+   whether or not a sketch initialises it.
 
 2. Code
 -------
@@ -173,7 +173,8 @@ percent, prefix the next message with ``ALERT``. The board then stops reporting 
 
 **The reading is always 0 or always 4095.**
  * *Cause:* the divider is missing or on the wrong leg, so the pin floats or sits at a rail.
- * *Solution:* one leg to ``3V3``, the other to ``A0`` and through 10 kΩ to ``GND``.
+ * *Solution:* the **short** leg to ``3V3``, the **long** leg to ``A2`` and through the 5.1 kΩ
+   resistor to ``GND``.
 
 **status gets no answer.**
  * *Cause:* the word is compared exactly; ``status`` and ``/status`` work, ``what is the light`` does

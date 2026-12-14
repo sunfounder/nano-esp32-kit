@@ -25,11 +25,11 @@ In this lesson, you will build:
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
 * a micro SD card, FAT32
-* light sensor (photoresistor) and a 10 kΩ resistor
+* light sensor (phototransistor) and a 5.1 kΩ resistor
 
 **Three steps to see it**
 
-#. Light sensor: one leg to ``3V3``, the other to ``A0`` and to 10 kΩ to ``GND``.
+#. Light sensor: **short** leg to ``3V3``, **long** leg to ``A2`` and through the 5.1 kΩ resistor to ``GND``.
 #. Set ``LABEL`` at the top of the sketch - ``"still"`` to begin with.
 #. Switch the expansion board **off**, upload, switch it **on**, then press **RESET**.
 
@@ -37,16 +37,10 @@ You should see ``card mounted at 400 kHz`` and a line telling you which label is
 
 .. note::
 
-   The panel is not used in this chapter at all, which is deliberate: the light sensor sits on
-   ``A0``, and from the display chapter on that pin belongs to the screen. With the screen out
-   of the way, ``A0`` is free.
-
-.. note::
-
-   **Why A0 is free here.** This chapter uses no panel and no Wi-Fi, which is what makes
-   ``A0`` available again. It is also the best choice: ``A0`` is GPIO 1 on the chip's first
-   analog unit, so it would even keep working if a later version of this sketch joined a
-   network.
+   This chapter draws nothing on the panel, but the panel is still fitted to the board, so its
+   pins stay its own: ``A0`` and ``A1``. The sensor sits on ``A2``, the pin every light project
+   has used since the display chapter, and ``A2`` is on the chip's first analog unit as well, so
+   a later version of this sketch may join a network without moving it.
 
 2. Code
 -------
