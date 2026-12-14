@@ -15,7 +15,7 @@ keep the last readings, and redrawing from that memory is what makes the chart c
 
 In this lesson, you will build:
 
-* keep the last 120 readings in an array, oldest first
+* keep the last 320 readings in an array, oldest first - a minute of light at five samples a second
 * turn each reading into a pixel with one function, so the grid, the line and the peak agree
 * mark the peak, and watch it move as the light changes
 
@@ -133,8 +133,9 @@ to ``3V3``, the **long** leg goes to ``A2`` and to the 5.1 kohm resistor, whose 
              ->  wipe the line that is on the panel, then draw the new one and the peak dot
              ->  print the percentage, wait 200 ms
 
-**The history array is the chart.** One reading per pixel column, oldest first. When the array is
-full, every new sample shifts the whole thing down by one, and that shift is the scroll:
+**The history array is the chart.** One reading per pixel column, oldest first, so a full array is
+one pixel wide for every column of the plot. When the array is full, every new sample shifts the
+whole thing down by one, and that shift is the scroll:
 
 .. code-block:: cpp
 
@@ -201,8 +202,9 @@ nothing to erase - which is also why the last thing each pass does is copy one i
 
 The panel shows a blue title bar reading ``Light over time``, five horizontal grid lines labelled 100
 down to 0 on the left, a green line that enters from the right edge and creeps leftwards, and a
-yellow dot on the highest sample with ``peak`` and its value beside it. The first second is empty on
-purpose: there is nothing to draw until samples arrive. The percentages belong to your room, so the
+yellow dot on the highest sample with ``peak`` and its value beside it. The plot is mostly empty at
+first on purpose: the line enters from the right edge and needs 320 samples - a minute at five a
+second - to reach the left one. The percentages belong to your room, so the
 numbers above are illustrative.
 
 3. Experiment
@@ -216,8 +218,8 @@ numbers above are illustrative.
 
     *   - Change this
         - What you will see
-    *   - ``SAMPLES`` 120 → ``30``
-        - the same 30 readings fill the full width, so the line scrolls four times faster and each step is wider
+    *   - ``SAMPLES`` ``320`` → ``60``
+        - a twelve-second window instead of a minute: the line reaches the left edge in twelve seconds and scrolls five times faster
     *   - ``delay(200)`` → ``20``
         - ten times the data per second: the line is smoother, and the same 120 samples now cover 2.4 seconds instead of 24
     *   - ``ST77XX_GREEN`` → ``ST77XX_MAGENTA``
@@ -229,8 +231,8 @@ numbers above are illustrative.
 
 **Try it yourself.** No upload needed. Cover the sensor for a few seconds, then uncover it: the peak
 stays where it was, because the array still holds the brighter samples until they scroll off the
-left edge. Wait a full 24 seconds and watch the peak follow the current light instead. That lag is
-the point of the lesson: what you see is a memory, not a measurement.
+left edge. Wait a full minute and watch the peak follow the current light instead. That lag is the
+point of the lesson: what you see is a memory, not a measurement.
 
 **Further exercise.** Add a second line for the DHT11 temperature, in a second colour, scaled onto
 the same chart. Two values on one plot need their own scales or their own axes, and that is the
