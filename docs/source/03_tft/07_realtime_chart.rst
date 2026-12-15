@@ -200,6 +200,13 @@ nothing to erase - which is also why the last thing each pass does is copy one i
    49 %
    23 %
 
+.. figure:: img/realtime_chart.png
+    :width: 100%
+    :align: center
+
+    The chart after a minute of sampling, reconstructed from the sketch's own coordinates:
+    one point per column, the grid every 25 percent, and the peak dot with its value.
+
 The panel shows a blue title bar reading ``Light over time``, five horizontal grid lines labelled 100
 down to 0 on the left, a green line that enters from the right edge and creeps leftwards, and a
 yellow dot on the highest sample with ``peak`` and its value beside it. The plot is mostly empty at
