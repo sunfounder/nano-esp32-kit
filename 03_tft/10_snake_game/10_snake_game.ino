@@ -10,6 +10,18 @@
   What is new here: the panel is redrawn on a grid, and the game state is an ARRAY of
   positions. Everything else you have already met.
 
+  Two details that decide whether the game feels right:
+
+    - the tail cell is not a collision. The tail moves away in the same step that the head
+      moves into its cell, so a tight turn around your own tail is legal and skipping that
+      one cell is what lets it be.
+    - the stick is a request, not a command. loop() stores what the stick asks for and the
+      step applies it once, refusing a reversal. Reading the stick every pass instead lets a
+      diagonal push flip the direction twice in one step.
+
+  Only the cells that changed are painted - the cell the tail left, the old head, the new
+  head - so the screen does not flash. Filling the whole panel every step would.
+
   Library : SunFounder_NanoESP32_Extension (Library Manager)
 */
 #include <SunFounder_NanoESP32_Extension.h>
@@ -27,9 +39,10 @@ struct Point { int8_t x, y; };
 Point snake[MAX_LEN];
 int length = 3;
 int dx = 1, dy = 0;
+int reqDx = 0, reqDy = 0;         // the direction the stick is asking for
 Point apple;
 unsigned long lastStep = 0;
-const unsigned long STEP_MS = 220;
+const unsigned long STEP_MS = 300;
 bool dead = false;
 int best = 0;
 
@@ -51,6 +64,7 @@ void resetGame() {
   snake[1] = { 4, 6 };
   snake[2] = { 3, 6 };
   dx = 1; dy = 0;
+  reqDx = 0; reqDy = 0;
   dead = false;
   placeApple();
   ext.display.fillScreen(ST77XX_BLACK);
@@ -60,26 +74,32 @@ void drawCell(int x, int y, uint16_t colour) {
   ext.display.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2, colour);
 }
 
-void drawBoard() {
-  ext.display.fillScreen(ST77XX_BLACK);
-  drawCell(apple.x, apple.y, ST77XX_RED);
-  for (int i = 0; i < length; i++) {
-    drawCell(snake[i].x, snake[i].y, i == 0 ? ST77XX_GREEN : ST77XX_WHITE);
-  }
+void drawScore() {
+  ext.display.fillRect(0, 0, 80, 10, ST77XX_BLACK);
   ext.display.setTextSize(1);
   ext.display.setTextColor(ST77XX_CYAN, ST77XX_BLACK);
   ext.display.setCursor(2, 2);
   ext.display.printf("%d  best %d", length - 3, best);
 }
 
+void drawBoard() {
+  ext.display.fillScreen(ST77XX_BLACK);
+  drawCell(apple.x, apple.y, ST77XX_RED);
+  for (int i = 0; i < length; i++) {
+    drawCell(snake[i].x, snake[i].y, i == 0 ? ST77XX_GREEN : ST77XX_WHITE);
+  }
+  drawScore();
+}
+
 void readDirection() {
   int x = analogRead(A4);     // A0/A1 are the panel pins
   int y = analogRead(A5);
   const int DEAD = 400;
-  if (y < 2048 - DEAD && dy == 0)      { dx = 0; dy = -1; }
-  else if (y > 2048 + DEAD && dy == 0) { dx = 0; dy = 1; }
-  else if (x < 2048 - DEAD && dx == 0) { dx = -1; dy = 0; }
-  else if (x > 2048 + DEAD && dx == 0) { dx = 1; dy = 0; }
+  if (y < 2048 - DEAD)      { reqDx = 0;  reqDy = -1; }
+  else if (y > 2048 + DEAD) { reqDx = 0;  reqDy = 1;  }
+  else if (x < 2048 - DEAD) { reqDx = -1; reqDy = 0;  }
+  else if (x > 2048 + DEAD) { reqDx = 1;  reqDy = 0;  }
+  else                      { reqDx = 0;  reqDy = 0;  }
 }
 
 void gameOver() {
@@ -97,21 +117,34 @@ void gameOver() {
 }
 
 void step() {
+  // take the request the stick made, unless it would reverse the snake
+  if ((reqDx != 0 || reqDy != 0) && (reqDx + dx != 0 || reqDy + dy != 0)) {
+    dx = reqDx;
+    dy = reqDy;
+  }
+
   Point head = snake[0];
   head.x += dx;
   head.y += dy;
 
   if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) { gameOver(); return; }
-  for (int i = 0; i < length; i++) {
+  for (int i = 0; i < length - 1; i++) {        // the tail moves away in this same step
     if (snake[i].x == head.x && snake[i].y == head.y) { gameOver(); return; }
   }
 
   bool ate = (head.x == apple.x && head.y == apple.y);
+  if (!ate) drawCell(snake[length - 1].x, snake[length - 1].y, ST77XX_BLACK);
   if (ate && length < MAX_LEN) length++;
   for (int i = length - 1; i > 0; i--) snake[i] = snake[i - 1];
   snake[0] = head;
-  if (ate) placeApple();
-  drawBoard();
+
+  if (length > 1) drawCell(snake[1].x, snake[1].y, ST77XX_WHITE);   // the old head, now body
+  drawCell(head.x, head.y, ST77XX_GREEN);
+  if (ate) {
+    placeApple();
+    drawCell(apple.x, apple.y, ST77XX_RED);
+    drawScore();
+  }
 }
 
 void setup() {
