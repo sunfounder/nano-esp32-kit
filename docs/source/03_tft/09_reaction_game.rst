@@ -192,6 +192,12 @@ before it places it, which is why every screen is centred rather than nearly cen
    reaction 284 ms
    reaction 251 ms
 
+.. figure:: img/reaction_game.png
+    :width: 100%
+    :align: center
+
+    The four states the sketch switches between: waiting, the unpredictable wait, the target, and the result with the best time underneath.
+
 The panel flashes red once, then shows a blue title bar reading ``Reaction Game`` and ``press to
 start``. Press: ``wait...`` appears in yellow for a random second or two, then ``NOW!`` in green.
 Press again and the screen shows your time in milliseconds, ``best`` underneath once there is one, and

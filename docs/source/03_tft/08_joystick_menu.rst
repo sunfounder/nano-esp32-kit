@@ -194,6 +194,12 @@ same reason the direction does - otherwise one press would run the action again 
    selected 2
    selected 0
 
+.. figure:: img/joystick_menu.png
+    :width: 100%
+    :align: center
+
+    The menu with its first entry highlighted, and the screen a press on Blink LED shows; the menu is drawn from the sketch's own coordinates.
+
 The panel shows a blue title bar reading ``Menu``, three entries with the first one in a dark blue
 band and a ``>`` beside it, and the footer ``up/down to move, press to choose``. Push down twice and
 the highlight wraps from ``About`` back to ``Blink LED``. Press on ``Blink LED`` and the screen

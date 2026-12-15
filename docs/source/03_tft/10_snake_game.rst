@@ -198,6 +198,12 @@ pace:
 
    Snake Game
 
+.. figure:: img/snake_game.png
+    :width: 100%
+    :align: center
+
+    A round at its start - green head, two white segments, red apple, score top left - and the GAME OVER panel that follows a wall or the snake's own body.
+
 The panel shows a green head, two white segments behind it and a red apple somewhere on a black
 field, with ``0  best 0`` in the top left corner: the score is the number of apples eaten, and the
 snake grows by one cell each time. Steer with the stick; the walls and the snake's own body end the
