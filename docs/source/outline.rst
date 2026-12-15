@@ -47,7 +47,7 @@ Chapter 2: Sensors & Smart Devices (9 lessons)
 24. Light Bar — Smart device
 25. Servo Dial — Smart device
 
-Chapter 3: TFT & Interactive Applications (10 lessons)
+Chapter 3: TFT & Interactive Applications (11 lessons)
 ------------------------------------------------------
 
 26. Hello TFT — TFT / UI
@@ -60,63 +60,64 @@ Chapter 3: TFT & Interactive Applications (10 lessons)
 33. Joystick Menu — TFT / UI
 34. Reaction Game — TFT / UI
 35. Snake Game — TFT / UI
+36. LVGL Widgets — TFT / UI
 
 Chapter 4: Wi-Fi, Bluetooth & IoT (11 lessons)
 ----------------------------------------------
 
-36. Wi-Fi Scanner — IoT / Connectivity
-37. Connect to Wi-Fi — IoT / Connectivity
-38. Internet Clock — IoT / Connectivity
-39. TFT Clock — IoT / Connectivity
-40. Internet Weather Station — IoT / Connectivity
-41. Build a Web Server — IoT / Connectivity
-42. Web Control Dashboard — IoT / Connectivity
-43. Bluetooth Remote Control — IoT / Connectivity
-44. MQTT Sensor — IoT / Connectivity
-45. MQTT Smart Device — IoT / Connectivity
-46. Arduino Cloud Dashboard — IoT / Connectivity
+37. Wi-Fi Scanner — IoT / Connectivity
+38. Connect to Wi-Fi — IoT / Connectivity
+39. Internet Clock — IoT / Connectivity
+40. TFT Clock — IoT / Connectivity
+41. Internet Weather Station — IoT / Connectivity
+42. Build a Web Server — IoT / Connectivity
+43. Web Control Dashboard — IoT / Connectivity
+44. Bluetooth Remote Control — IoT / Connectivity
+45. MQTT Sensor — IoT / Connectivity
+46. MQTT Smart Device — IoT / Connectivity
+47. Arduino Cloud Dashboard — IoT / Connectivity
 
 Chapter 5: Camera & Smart Vision (7 lessons)
 ---------------------------------------------
 
-47. Hello Camera — Camera / Vision
-48. Take Your First Photo — Camera / Vision
-49. Camera Preview on TFT — TFT / UI
-50. Pocket Digital Camera — Camera / Vision
-51. Photo Album — Camera / Vision
-52. Time-Lapse Camera — Camera / Vision
-53. Wi-Fi Camera — Camera / Vision
-54. Motion-Triggered Camera — Camera / Vision
+48. Hello Camera — Camera / Vision
+49. Take Your First Photo — Camera / Vision
+50. Camera Preview on TFT — TFT / UI
+51. Pocket Digital Camera — Camera / Vision
+52. Photo Album — Camera / Vision
+53. Time-Lapse Camera — Camera / Vision
+54. Wi-Fi Camera — Camera / Vision
+55. Motion-Triggered Camera — Camera / Vision
 
 Chapter 6: Data & Edge AI (7 lessons)
 -------------------------------------
 
-55. Collect Data on the Card — Data / Edge AI
-56. Read It Back — Data / Edge AI
-57. Recognise by Distance — Data / Edge AI
-58. The Model Is Just Numbers — Data / Edge AI
-59. Live Gesture Recognition — Data / Edge AI
-60. Scores Instead of Distance — Data / Edge AI
-61. Gesture-Controlled Light — Data / Edge AI
+56. Collect Data on the Card — Data / Edge AI
+57. Read It Back — Data / Edge AI
+58. Recognise by Distance — Data / Edge AI
+59. The Model Is Just Numbers — Data / Edge AI
+60. Live Gesture Recognition — Data / Edge AI
+61. Scores Instead of Distance — Data / Edge AI
+62. Gesture-Controlled Light — Data / Edge AI
 
 Chapter 7: LLM & AI Agents (7 lessons)
 ---------------------------------------
 
-62. Connect to a Language Model — LLM / AI Agents
-63. Understanding Sensor Data with AI — LLM / AI Agents
-64. Control Hardware with AI — LLM / AI Agents
-65. Remember What Happened — LLM / AI Agents
-66. Display AI Responses on the TFT — LLM / AI Agents
-67. Give It Eyes — LLM / AI Agents
-68. Your Own Agent — LLM / AI Agents
+63. Connect to a Language Model — LLM / AI Agents
+64. Understanding Sensor Data with AI — LLM / AI Agents
+65. Control Hardware with AI — LLM / AI Agents
+66. Remember What Happened — LLM / AI Agents
+67. Display AI Responses on the TFT — LLM / AI Agents
+68. Give It Eyes — LLM / AI Agents
+69. Your Own Agent — LLM / AI Agents
 
 Chapter 8: Telegram & AI Control (7 lessons)
 --------------------------------------------
 
-69. Telegram Remote Control — Telegram / AI & Voice
-70. Who Is Allowed to Talk — Telegram / AI & Voice
-71. Sensor Report on Telegram — Telegram / AI & Voice
-72. A Command Router — Telegram / AI & Voice
-73. Camera Photos on Telegram — Telegram / AI & Voice
-74. Ask the AI From Telegram — Telegram / AI & Voice
-75. An Agent in Your Pocket — Telegram / AI & Voice
+70. Telegram Remote Control — Telegram / AI & Voice
+71. Who Is Allowed to Talk — Telegram / AI & Voice
+72. Sensor Report on Telegram — Telegram / AI & Voice
+73. A Command Router — Telegram / AI & Voice
+74. Camera Photos on Telegram — Telegram / AI & Voice
+75. Ask the AI From Telegram — Telegram / AI & Voice
+76. An Agent in Your Pocket — Telegram / AI & Voice

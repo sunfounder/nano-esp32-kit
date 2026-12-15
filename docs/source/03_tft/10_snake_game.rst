@@ -267,5 +267,6 @@ You can now run a game whose state drives its own picture:
 * movement is a shift, collision is a loop, and both are short
 * refusing an illegal input is simpler than checking for it afterwards
 
-That is the end of the screen. The next chapter takes the same board onto the network: the readings
-this chapter draws become values another computer can see.
+One screen is left to build. The next lesson hands the panel to a widget toolkit and assembles a
+control panel out of ready-made parts, so a screen costs a few declarations instead of a few hundred
+drawing calls.

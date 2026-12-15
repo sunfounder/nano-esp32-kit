@@ -7,7 +7,7 @@ This is the documentation and course repository for the **SunFounder IoT & AI ST
 - **Docs engine**: Sphinx (RST format, sphinx_rtd_theme)
 - **Source**: `docs/source/`
 - **Language**: English
-- **Status**: Eight chapters and 73 lessons written; chapter 9 (AI agents) has no
+- **Status**: Eight chapters and 76 lessons written; chapter 9 (AI agents) has no
   pages yet.
 
 ## Repository Layout
@@ -92,7 +92,7 @@ note, screenshot, concept render or older pin table - including the first table 
 
 ``camera_setup.h`` and ``card_setup.h`` inside the lesson folders are **transitional mirrors** of
 that library. They exist so that a lesson folder still compiles on its own, and they are deleted as
-each chapter moves over. **Chapter 3 is done**: all ten lessons declare ``SNE_Ext ext`` and draw
+each chapter moves over. **Chapter 3 is done**: all eleven lessons declare ``SNE_Ext ext`` and draw
 through ``ext.display``, and every ``panel.h`` is gone, including ``03_tft/common``. The camera
 chapter is next. When a mirror and the library disagree, the library is right and the mirror is
 what gets fixed.
@@ -145,7 +145,7 @@ settings rather than installs and the lessons assume both:
 
 The lesson inventory belongs to the course, not to this file. The per-chapter toctrees in ``docs/source/`` are the single source of truth for which lessons exist, their order, and how many there are — read them before writing or renumbering a lesson instead of assuming a count from this file.
 
-Eight chapters, 73 lessons in total — chapter 9 (AI agents) has no pages yet.
+Eight chapters, 76 lessons in total — chapter 9 (AI agents) has no pages yet.
 ``docs/source/outline.rst`` lists all of them with their global numbers.
 
 **Pedagogical principle** (inherited from the UNO Q AI Kit): Each lesson introduces at most one genuinely new concept. Everything else builds on previously learned knowledge, so students feel "I already know this, just one small new thing."

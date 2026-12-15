@@ -5,7 +5,7 @@
 Chapter 3: TFT & Interactive Applications
 =========================================
 
-This chapter puts the 2.4-inch TFT display on the expansion board to work. You'll learn to draw shapes, text, and icons, then build interactive applications — clocks, sensor gauges, real-time data charts, menus, and games driven by the joystick.
+This chapter puts the 2.4-inch TFT display on the expansion board to work. You'll learn to draw shapes, text, and icons, then build interactive applications — clocks, sensor gauges, real-time data charts, menus, games driven by the joystick, and a screen assembled from widgets with LVGL.
 
 By the end of this chapter, you will be able to:
 
@@ -14,6 +14,7 @@ By the end of this chapter, you will be able to:
 * Display time, sensor values, and live data charts
 * Build a joystick-controlled menu interface
 * Create interactive games that run entirely on the Nano ESP32
+* Build a screen out of widgets with LVGL instead of drawing every pixel
 
 .. toctree::
    :maxdepth: 1
@@ -28,3 +29,4 @@ By the end of this chapter, you will be able to:
    08_joystick_menu
    09_reaction_game
    10_snake_game
+   11_lvgl_widgets
