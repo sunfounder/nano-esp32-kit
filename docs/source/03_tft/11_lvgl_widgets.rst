@@ -121,21 +121,10 @@ The LED is the slider's load, and the phototransistor is the chart's source:
         - a ``GND`` socket
         - turns the light-driven current into a voltage
 
-.. image:: /img/wiring/wiring_led.png
+.. image:: /img/wiring/wiring_cloud_dashboard.png
     :width: 100%
     :align: center
-    :alt: Breadboard with one LED, its 220 ohm resistor and the two jumper wires to D2 and GND
-
-.. image:: /img/wiring/wiring_realtime_chart.png
-    :width: 100%
-    :align: center
-    :alt: Phototransistor on the breadboard: short leg to 3V3, long leg to A2 and through the 5.1 kohm resistor to GND
-
-.. note::
-
-    **Why the two halves are drawn apart.** The LED and the sensor share no wire except ground, so
-    the two circuits are exactly the ones the earlier lessons drew - put both on the breadboard and
-    the panel still needs nothing.
+    :alt: Breadboard with a phototransistor on A2 through its 5.1 kohm resistor to GND, and a red LED on D2 with its 220 ohm resistor
 
 **The BOOT button**
 
