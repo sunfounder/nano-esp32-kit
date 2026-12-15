@@ -130,7 +130,7 @@ The joystick from the menu lesson, unchanged: two analog axes and a button.
    power on  ->  setup():  serial at 115200 baud, wait 3 s, panel in landscape,
                            D5 as an input with the pull-up, seed the random number, draw the board
    loop      ->  dead?  a press on the stick restarts the game and redraws
-             ->  read the stick into the direction it is asking for
+             ->  read the stick; the axis that leans further becomes the request
              ->  every 300 ms: take that request unless it reverses, move the head one cell,
                  check the walls and the body, grow if the apple was eaten, and paint
                  only the cells that changed
@@ -160,18 +160,25 @@ needs:
 **A turn is a request, and the step decides whether to take it.** Writing ``dx`` and ``dy`` from
 the loop lets a diagonal push flip the direction twice inside one 300 ms step - up on one pass,
 sideways on the next - and the snake ends the step going the way the last pass happened to see.
-So the loop only stores what the stick asks for, and ``step()`` applies it once, refusing a
-reversal because ``1 + -1`` is zero:
+So the loop only stores what the stick asks for. **The axis that leans further decides**: a
+diagonal push is one direction - the one the stick is pushed towards most - and a stick near the
+centre changes nothing, so a request that is waiting survives a pass through the middle.
+``step()`` then takes the request once and drops it, whether or not it was legal, so a refused
+turn cannot be applied several steps later:
 
 .. code-block:: cpp
 
-   if (y < 2048 - DEAD)      { reqDx = 0;  reqDy = -1; }
-   else if (x < 2048 - DEAD) { reqDx = -1; reqDy = 0;  }
+   int ax = analogRead(A4) - 2048;     // how far the stick leans, in counts from the centre
+   int ay = analogRead(A5) - 2048;
+   if (abs(ax) < DEAD && abs(ay) < DEAD) return;
+   if (abs(ay) > abs(ax)) { reqDx = 0;  reqDy = (ay > 0) ? 1 : -1; }
+   else                   { reqDx = (ax > 0) ? 1 : -1; reqDy = 0;  }
 
    // in step():
-   if ((reqDx != 0 || reqDy != 0) && (reqDx + dx != 0 || reqDy + dy != 0)) {
-     dx = reqDx;
-     dy = reqDy;
+   if (reqDx != 0 || reqDy != 0) {
+     if (reqDx + dx != 0 || reqDy + dy != 0) { dx = reqDx; dy = reqDy; }
+     reqDx = 0;
+     reqDy = 0;
    }
 
 **Collision and growth are two short loops.** A wall is a bounds check, the body is a loop over the
@@ -254,10 +261,13 @@ changes move:
         - the head stops standing out from the apple, and the game is harder to play
     *   - ``delay(10)`` at the end of ``loop`` → ``delay(100)``
         - the stick feels sticky: the snake can leave the screen between two reads
+    *   - ``DEAD`` ``400`` → ``1500``
+        - the stick has to lean much further before a turn registers, and a light nudge does nothing
 
 **Try it yourself.** No upload needed. Push the stick towards the tail - nothing happens, and the
-snake keeps going. That is the axis rule working: the turn is not stored, so there is no way to ask
-for it in the next step either.
+snake keeps going: the step dropped a request it would not take, so there is nothing waiting to
+be applied two steps later. Then push diagonally, mostly sideways with a little up: the snake
+turns sideways, because that is the axis the stick leans on further.
 
 **Further exercise.** Make the snake speed up every fifth apple by lowering ``STEP_MS`` when the
 score crosses a multiple of five. It is a change to the state and one line in the step, not to the
