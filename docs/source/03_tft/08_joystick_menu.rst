@@ -135,7 +135,7 @@ is a plain switch, so the whole module is five jumper wires and no components:
    loop      ->  read A4 and A5, read the button on D5
              ->  work out the direction, or "centre" if the stick is inside the dead zone
              ->  if the direction changed to up or down, move the highlight and redraw
-             ->  if the button was just pressed, run the action, then draw the menu again
+             ->  a press opens the action screen, the next press returns to the menu
              ->  wait 60 ms
 
 **The menu is a list plus one number.** ``ITEMS`` holds the labels and ``selected`` holds the index of
@@ -148,11 +148,12 @@ for the first or the last entry:
    selected = (selected + ITEM_COUNT - 1) % ITEM_COUNT;    // up, wrapping to the last
 
 **One step per push, not per loop.** A held stick reports the same direction fifty times a second, so
-the sketch remembers the previous direction and only acts when it changed:
+the sketch remembers the previous direction and only acts when it changed. The `!inAction` in front
+keeps the stick from redrawing the menu while an action screen is open:
 
 .. code-block:: cpp
 
-   if (dir != lastDir && (strcmp(dir, "up") == 0 || strcmp(dir, "down") == 0)) {
+   if (!inAction && dir != lastDir && (strcmp(dir, "up") == 0 || strcmp(dir, "down") == 0)) {
      if (dir[0] == 'u') selected = (selected + ITEM_COUNT - 1) % ITEM_COUNT;
      else               selected = (selected + 1) % ITEM_COUNT;
      drawMenu();
@@ -170,14 +171,16 @@ passes through the middle as you move it. A band around the centre turns those r
    else if (y > CENTRE + DEAD_ZONE) dir = "down";
 
 **The action is a screen of its own.** ``runAction`` clears the panel, prints the chosen label and a
-result, and the footer says how to get back. The button comparison uses its own previous state for the
-same reason the direction does - otherwise one press would run the action again on every pass:
+result, and the footer says how to get back. **It stays up until the next press** - a press opens it,
+the press after that returns to the menu - which is why one flag says which of the two screens the
+reader is looking at. The button comparison uses its own previous state for the same reason the
+direction does; without it, one press would run the action again on every pass:
 
 .. code-block:: cpp
 
    if (pressed && !lastPressed) {
-     runAction();
-     drawMenu();
+     if (inAction) { drawMenu(); inAction = false; }        // the action screen stays up
+     else          { runAction(); inAction = true; }        // until the next press
    }
    lastPressed = pressed;
 
