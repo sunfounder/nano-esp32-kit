@@ -172,6 +172,38 @@ so it reads ``LOW`` while it is pressed.
              ->  lv_timer_handler(): the events, the animations and the chart's 400 ms timer
              ->  wait 5 ms
 
+**Expected result**
+
+.. code-block:: text
+
+   LVGL Widgets
+   widgets ready
+   slider 20
+   switch on
+   slider 40
+
+The panel shows a dark blue background with a label at the top reading ``Light 52 %   slider 0``, a
+slider top right, a switch on the left, a bar below the slider, and a cyan line chart across the
+bottom that gains one light reading every 400 ms. Cover the sensor and
+the label falls, the bar shortens and the line drops; tap **BOOT** and the slider moves by 20 and the
+LED gets brighter once the switch is on. Hold **BOOT** and the switch flips, which is what turns
+the LED on and off at all. The percentages belong to your room, so the numbers above are
+illustrative.
+
+.. figure:: img/lvgl_widgets.png
+    :width: 100%
+    :align: center
+
+    The five widgets, laid out as the sketch's align calls put them. The label, the bar and the chart
+    carry the light reading; the slider carries the LED's duty.
+
+.. literalinclude:: ../_code/03_tft/11_lvgl_widgets/11_lvgl_widgets.ino
+   :language: cpp
+   :linenos:
+
+**How the sketch is built.** The listing above is the whole file. The paragraphs below take it
+apart: the bridge to the panel, the widgets, the events, the memory, the timers and the button.
+
 **One callback is the whole bridge.** LVGL never touches the panel. It paints into the buffer and
 calls this function for every finished rectangle; the sketch hands that rectangle to
 ``ext.display`` — the same object the previous lessons drew on — and tells LVGL it may reuse the
@@ -239,35 +271,6 @@ button does not repeat, because the action runs when the button is released:
      if (millis() - downAt > 600) toggleSwitch();   // a long press flips the switch
      else                         stepSlider();     // a tap steps the slider
    }
-
-.. literalinclude:: ../_code/03_tft/11_lvgl_widgets/11_lvgl_widgets.ino
-   :language: cpp
-   :linenos:
-
-**Expected result**
-
-.. code-block:: text
-
-   LVGL Widgets
-   widgets ready
-   slider 20
-   switch on
-   slider 40
-
-The panel shows a dark blue background with a label at the top reading ``Light 52 %   slider 0``, a
-slider top right, a switch on the left, a bar below the slider, and a cyan line chart across the
-bottom that gains one light reading every 400 ms. Cover the sensor and
-the label falls, the bar shortens and the line drops; tap **BOOT** and the slider moves by 20 and the
-LED gets brighter once the switch is on. Hold **BOOT** and the switch flips, which is what turns
-the LED on and off at all. The percentages belong to your room, so the numbers above are
-illustrative.
-
-.. figure:: img/lvgl_widgets.png
-    :width: 100%
-    :align: center
-
-    The five widgets, laid out as the sketch's align calls put them. The label, the bar and the chart
-    carry the light reading; the slider carries the LED's duty.
 
 3. Experiment
 -------------

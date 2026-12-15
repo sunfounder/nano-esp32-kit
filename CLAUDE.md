@@ -306,13 +306,16 @@ than ten real mistakes in chapters 3 and 4.
   ``**Expected result**`` (a realistic sample of the output, plus one sentence that
   the numbers vary). A ``.. warning::`` for anything that can cost money, leak a
   key or damage hardware.
-- **Code opens with ``**Program flow**``** - a ``code-block:: text`` arrow diagram
-  of what runs at power-on and what runs in the loop - before any detail. Then
-  noun-phrase sub-headings (``**Polling Telegram**``, not "The board asks and
-  Telegram answers"), each with a lead-in sentence, then three to eight real lines,
-  then the explanation.
-- Every ``.. literalinclude::`` once, at the end of Code, immediately before
-  ``3. Experiment``.
+- **Code is ordered: flow, expected result, listing, explanation.** ``**Program flow**``
+  opens it - a ``code-block:: text`` arrow diagram of what runs at power-on and what runs in
+  the loop. Then ``**Expected result**`` (the serial sample and any figure), then the one
+  ``.. literalinclude::`` of the whole sketch, and only then the noun-phrase explanations
+  (``**Polling Telegram**``, not "The board asks and Telegram answers"), each with a
+  lead-in sentence, then three to eight real lines. A fragment quoted before the listing made
+  the reader guess where in the file it sat; the target output first gives every paragraph a
+  reason to be read. A lesson that has two files in its folder (LVGL's ``build_opt.h`` beside
+  the ``.ino``) includes the ``.ino`` only.
+- ``.. literalinclude::`` appears once per page, and the explanation paragraphs follow it.
 - **Experiment starts with ``**Vary one thing at a time.**``** and a
   change-to-effect ``list-table``, then ``**Try it yourself**`` (a no-hardware
   experiment, usually the system prompt or one constant), then ``**Further
