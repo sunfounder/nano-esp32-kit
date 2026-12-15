@@ -22,7 +22,7 @@ const uint8_t PIN_SW = D5;
 const int CENTRE = 2048;
 const int DEAD_ZONE = 400;
 
-const char *ITEMS[] = { "Blink LED", "Show IP", "About" };
+const char *ITEMS[] = { "Blink LED", "Free RAM", "About" };
 const uint8_t ITEM_COUNT = 3;
 int selected = 0;
 
@@ -73,7 +73,7 @@ void runAction() {
       digitalWrite(LED_BUILTIN, HIGH); delay(150);
     }
   } else if (selected == 1) {
-    ext.display.print("no Wi-Fi yet");
+    ext.display.printf("free %u bytes", (unsigned)ESP.getFreeHeap());
   } else {
     ext.display.print("Joystick Menu");
     ext.display.setCursor(20, 152);
