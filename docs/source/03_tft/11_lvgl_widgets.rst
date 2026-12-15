@@ -64,17 +64,16 @@ phototransistor on ``A2`` is the one the chart lesson used.
 
     Without **lvgl** installed, this sketch stops at ``lvgl.h: No such file or directory``
     before a single line of it runs. No wire and no edit to the sketch can fix that: the header
-    is simply not on the machine yet. The four steps below are done once.
+    is simply not on the machine yet.
 
-    #. **Tools > Manage Libraries**, search for ``lvgl``, and install **lvgl** (9.x).
-    #. In the ``libraries`` folder (``Documents\Arduino\libraries`` by default), find
-       ``lvgl\lv_conf_template.h`` and copy it into that same folder as ``lv_conf.h`` -
-       beside the ``lvgl`` folder, not inside it.
-    #. Open ``lv_conf.h`` and change its **first** ``#if 0`` to ``#if 1``;
-       everything below that line is then read.
-    #. Leave the colour format as the template has it: RGB565, 16 bits
-       (``LV_COLOR_FORMAT_DEFAULT``). The panel speaks 16-bit colour, and another format is
-       the fastest way to a screen that is black or full of garbage.
+    **Tools > Manage Libraries**, search for ``lvgl``, and install **lvgl** (9.x).
+
+That install is the whole step. The sketch folder carries a second file, ``build_opt.h``,
+holding one compiler flag: ``-DLV_CONF_SKIP``. It tells LVGL to use its built-in
+defaults - RGB565 colour, 16 bits, its own allocator, every widget - so there is no
+``lv_conf.h`` to create and nothing to copy into the libraries folder. LVGL's own examples
+ask you to make that file; this sketch has the flag instead, and ``build_opt.h`` is a
+standard Arduino file the IDE applies to the whole build.
 
 Install **SunFounder Nano ESP32 Extension** as the previous lessons did - it brings the panel
 up - and nothing else is needed. :doc:`/get_start/first_run` covers the board package and the
@@ -328,7 +327,15 @@ Only ``applyLed()`` changes - the widgets and the chart stay as they are.
 
 * **Cause:** the **lvgl** library is not installed, or the IDE was already open when it was.
 * **Solution:** install it from the Library Manager, close and reopen the IDE so it rescans its
-  libraries, then upload again; and make sure ``lv_conf.h`` sits beside the ``lvgl`` folder.
+  libraries, then upload again.
+
+**``lv_conf.h: No such file or directory`` appears in the build output.**
+
+* **Cause:** the build did not apply ``build_opt.h`` - an Arduino IDE older than 2.2
+  ignores that file, and LVGL then insists on its configuration file.
+* **Solution:** update the IDE. To stay on the old one, copy ``lv_conf_template.h`` out of the
+  ``lvgl`` folder into the ``libraries`` folder as ``lv_conf.h``, change its first
+  ``#if 0`` to ``#if 1``, and upload again.
 
 **The chart stays flat at 0 or at 100.**
 

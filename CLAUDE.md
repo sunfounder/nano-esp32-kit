@@ -520,6 +520,15 @@ Libraries currently relied on: `esp_new_jpeg` (camera), `Adafruit GFX` / `Adafru
 ST7789` (display), `SunFounder_IMU` (reference only), and `ArduinoJson` where a reply or a
 payload has structure worth parsing properly.
 
+**lvgl needs a config file unless the sketch says otherwise.** LVGL 9 includes
+`../../../../lv_conf.h` from `include/lvgl/config/`, i.e. `libraries/lv_conf.h` beside the
+library, and a build without it stops at `lv_conf.h: No such file or directory`. The lesson's
+sketch folder ships `build_opt.h` with `-DLV_CONF_SKIP`, which tells every translation unit to
+use LVGL's built-in defaults, so the reader installs the library and creates nothing. Verified
+with arduino-cli against lvgl 9.6.0 and the `lv_conf.h` removed: it compiles to the same
+sizes (582553 bytes flash, 97740 bytes globals). `build_opt.h` is applied by Arduino IDE 2.2
+and newer only; the page's troubleshooting names the fallback for an older IDE.
+
 ## Configuration belongs in the sketch, never in a shared header
 
 A header that is copied from `common/` by a sync script is **maintained by the developer**, not
