@@ -18,8 +18,9 @@
   Libraries
     SunFounder_NanoESP32_Extension  (Library Manager) - the panel, camera and card slot
     lvgl 9.x                        (Library Manager) - the widget toolkit
-    lv_conf.h: copy lv_conf_template.h from the lvgl library into the lvgl library folder as
-    lv_conf.h, change its first #if 0 to #if 1, and keep LV_COLOR_DEPTH 16.
+    lv_conf.h: copy lv_conf_template.h from the lvgl library to the libraries folder, next
+    to the lvgl folder, as lv_conf.h; change its first #if 0 to #if 1, and leave the
+    colour format at the template's RGB565.
 
   Memory: the draw buffer is 320 x 60 pixels of RGB565, about 38 KB, allocated in PSRAM. It is
   a strip of the screen rather than a whole frame: LVGL renders the widgets that changed and
