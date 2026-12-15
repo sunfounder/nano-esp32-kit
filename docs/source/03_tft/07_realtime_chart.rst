@@ -122,6 +122,35 @@ to ``3V3``, the **long** leg goes to ``A2`` and to the 5.1 kohm resistor, whose 
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**, then cover the light sensor with your hand.
 
+**Expected result**
+
+.. code-block:: text
+
+   Real-Time Chart
+   sampling every 200 ms
+   52 %
+   51 %
+   49 %
+   23 %
+
+.. figure:: img/realtime_chart.png
+    :width: 100%
+    :align: center
+
+    The chart after a minute of sampling, reconstructed from the sketch's own coordinates:
+    one point per column, the grid every 25 percent, and the peak dot with its value.
+
+The panel shows a blue title bar reading ``Light over time``, five horizontal grid lines labelled 100
+down to 0 on the left, a green line that enters from the right edge and creeps leftwards, and a
+yellow dot on the highest sample with ``peak`` and its value beside it. The plot is mostly empty at
+first on purpose: the line enters from the right edge and needs 320 samples - a minute at five a
+second - to reach the left one. The percentages belong to your room, so the
+numbers above are illustrative.
+
+.. literalinclude:: ../_code/03_tft/07_realtime_chart/07_realtime_chart.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -185,34 +214,7 @@ the screen again. That fill was what made the whole panel blink five times a sec
 on the glass right now. The panel cannot be read back, so without the second copy there would be
 nothing to erase - which is also why the last thing each pass does is copy one into the other.
 
-.. literalinclude:: ../_code/03_tft/07_realtime_chart/07_realtime_chart.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Real-Time Chart
-   sampling every 200 ms
-   52 %
-   51 %
-   49 %
-   23 %
-
-.. figure:: img/realtime_chart.png
-    :width: 100%
-    :align: center
-
-    The chart after a minute of sampling, reconstructed from the sketch's own coordinates:
-    one point per column, the grid every 25 percent, and the peak dot with its value.
-
-The panel shows a blue title bar reading ``Light over time``, five horizontal grid lines labelled 100
-down to 0 on the left, a green line that enters from the right edge and creeps leftwards, and a
-yellow dot on the highest sample with ``peak`` and its value beside it. The plot is mostly empty at
-first on purpose: the line enters from the right edge and needs 320 samples - a minute at five a
-second - to reach the left one. The percentages belong to your room, so the
-numbers above are illustrative.
 
 3. Experiment
 -------------

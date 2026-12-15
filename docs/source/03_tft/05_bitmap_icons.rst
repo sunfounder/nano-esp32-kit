@@ -54,6 +54,38 @@ The rest of the one-time setup — the board package, the board selection and pi
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
 
+**Expected result**
+
+.. code-block:: text
+
+   Bitmap Icons
+   The 8 x 8 heart is eight bytes, one per row:
+     row 0: 0x66 .##..##.
+     row 1: 0xFF ########
+     row 2: 0xFF ########
+     row 3: 0xFF ########
+     row 4: 0x7E .######.
+     row 5: 0x3C ..####..
+     row 6: 0x18 ...##...
+     row 7: 0x00 ........
+   A # is a lit pixel on the panel; the 16 x 16 heart needs two bytes per row.
+
+.. figure:: img/bitmap_icons.png
+    :width: 100%
+    :align: center
+
+    The three icons and their labels, reconstructed from the sketch's own arrays and
+    coordinates. The sun is drawn and erased every 700 ms.
+
+The monitor prints the eight bytes of the small heart, so the numbers and the pixels can be held
+side by side: ``0xFF`` is eight lit pixels in a row, ``0x18`` is three in the middle, ``0x00`` is a
+blank row. Only the small heart is printed, because it is the one made of bits; the colour icon has
+no bits to print. On the panel the sun is drawn and then blacked out every 700 ms, so it blinks.
+
+.. literalinclude:: ../_code/03_tft/05_bitmap_icons/05_bitmap_icons.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -125,37 +157,7 @@ carries no ``PROGMEM`` either, because ``drawRGBBitmap`` reads RAM only.
    scale argument, so a small pattern only looks bigger if you draw it source-larger - which is
    why this sketch shows 8 by 8 and 16 by 16 as two separate arrays.
 
-.. literalinclude:: ../_code/03_tft/05_bitmap_icons/05_bitmap_icons.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Bitmap Icons
-   The 8 x 8 heart is eight bytes, one per row:
-     row 0: 0x66 .##..##.
-     row 1: 0xFF ########
-     row 2: 0xFF ########
-     row 3: 0xFF ########
-     row 4: 0x7E .######.
-     row 5: 0x3C ..####..
-     row 6: 0x18 ...##...
-     row 7: 0x00 ........
-   A # is a lit pixel on the panel; the 16 x 16 heart needs two bytes per row.
-
-.. figure:: img/bitmap_icons.png
-    :width: 100%
-    :align: center
-
-    The three icons and their labels, reconstructed from the sketch's own arrays and
-    coordinates. The sun is drawn and erased every 700 ms.
-
-The monitor prints the eight bytes of the small heart, so the numbers and the pixels can be held
-side by side: ``0xFF`` is eight lit pixels in a row, ``0x18`` is three in the middle, ``0x00`` is a
-blank row. Only the small heart is printed, because it is the one made of bits; the colour icon has
-no bits to print. On the panel the sun is drawn and then blacked out every 700 ms, so it blinks.
 
 3. Experiment
 -------------

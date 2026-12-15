@@ -92,6 +92,28 @@ until it sits flush with the socket.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Motion & Orientation Monitor
+   no calibration_data.h - the defaults are good enough for this lesson
+   -----------------------------------------
+   accel    x  +0.02  y  -0.01  z  +0.99  g
+   gyro     x    +0.3  y    -0.2  z    +0.1  deg/s
+   movement 0 deg/s -> still
+   position: flat, top side up
+
+The first two lines come from ``setup()``. Then a block every half second — and, if the bus ever
+drops out, a single ``[bus]`` line instead of a screenful of retries: the three acceleration axes,
+the three rotation rates, a verdict on movement, and one word for the orientation. The numbers are
+illustrative — lay the module on its side and the ``+0.99`` moves from ``z`` to ``x`` or ``y``, and the
+word changes with it.
+
+.. literalinclude:: ../_code/02_sensors/07_motion_orientation_monitor/07_motion_orientation_monitor.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -202,27 +224,7 @@ want the last few percent, run the calibration sketch that ships with the librar
 writes into ``calibration_data.h`` next to this sketch, and the sketch will pick them up on the next
 build — the ``#if __has_include`` block at the top is what makes that optional.
 
-.. literalinclude:: ../_code/02_sensors/07_motion_orientation_monitor/07_motion_orientation_monitor.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Motion & Orientation Monitor
-   no calibration_data.h - the defaults are good enough for this lesson
-   -----------------------------------------
-   accel    x  +0.02  y  -0.01  z  +0.99  g
-   gyro     x    +0.3  y    -0.2  z    +0.1  deg/s
-   movement 0 deg/s -> still
-   position: flat, top side up
-
-The first two lines come from ``setup()``. Then a block every half second — and, if the bus ever
-drops out, a single ``[bus]`` line instead of a screenful of retries: the three acceleration axes,
-the three rotation rates, a verdict on movement, and one word for the orientation. The numbers are
-illustrative — lay the module on its side and the ``+0.99`` moves from ``z`` to ``x`` or ``y``, and the
-word changes with it.
 
 3. Experiment
 -------------

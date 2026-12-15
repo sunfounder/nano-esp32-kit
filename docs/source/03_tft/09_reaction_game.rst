@@ -118,6 +118,32 @@ One button on the breadboard, across the centre channel so its two legs land in 
 #. Open the **Serial Monitor** at **115200 baud**. The panel should flash red once, then ask you to
    press.
 
+**Expected result**
+
+.. code-block:: text
+
+   Reaction Game
+   panel after init: 320 x 240
+   screen should be red now
+   reaction 284 ms
+   reaction 251 ms
+
+.. figure:: img/reaction_game.png
+    :width: 100%
+    :align: center
+
+    The four states the sketch switches between: waiting, the unpredictable wait, the target, and the result with the best time underneath.
+
+The panel flashes red once, then shows a blue title bar reading ``Reaction Game`` and ``press to
+start``. Press: ``wait...`` appears in yellow for a random second or two, then ``NOW!`` in green.
+Press again and the screen shows your time in milliseconds, ``best`` underneath once there is one, and
+``press to play again`` in the footer. Times depend on the person and on the button, so the numbers
+above are illustrative.
+
+.. literalinclude:: ../_code/03_tft/09_reaction_game/09_reaction_game.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -178,31 +204,7 @@ before it places it, which is why every screen is centred rather than nearly cen
    ext.display.getTextBounds(text, 0, 0, &x1, &y1, &w, &h);
    ext.display.setCursor((ext.display.width() - w) / 2, (ext.display.height() - h) / 2 - 20);
 
-.. literalinclude:: ../_code/03_tft/09_reaction_game/09_reaction_game.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Reaction Game
-   panel after init: 320 x 240
-   screen should be red now
-   reaction 284 ms
-   reaction 251 ms
-
-.. figure:: img/reaction_game.png
-    :width: 100%
-    :align: center
-
-    The four states the sketch switches between: waiting, the unpredictable wait, the target, and the result with the best time underneath.
-
-The panel flashes red once, then shows a blue title bar reading ``Reaction Game`` and ``press to
-start``. Press: ``wait...`` appears in yellow for a random second or two, then ``NOW!`` in green.
-Press again and the screen shows your time in milliseconds, ``best`` underneath once there is one, and
-``press to play again`` in the footer. Times depend on the person and on the button, so the numbers
-above are illustrative.
 
 3. Experiment
 -------------

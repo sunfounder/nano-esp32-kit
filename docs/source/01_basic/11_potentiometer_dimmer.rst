@@ -105,6 +105,21 @@ across it. The middle leg, the **wiper**, is the one that moves with the knob, a
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Potentiometer Dimmer - turn the knob to change the brightness
+   ADC: 0      PWM: 0
+   ADC: 512    PWM: 31
+   ADC: 2048   PWM: 127
+   ADC: 4095   PWM: 255
+
+The prompt appears once, about 1.5 seconds after the board starts. After that two numbers about ten
+times per second, both following the knob, and the LED brightens and dims with them. The exact
+numbers are illustrative: at the two ends you will see something very close to 0 and 4095, in the
+middle about half of that.
+
 .. literalinclude:: ../_code/01_basic/11_potentiometer_dimmer/11_potentiometer_dimmer.ino
    :language: cpp
    :linenos:
@@ -145,21 +160,6 @@ across it. The middle leg, the **wiper**, is the one that moves with the knob, a
   few counts on its last digits, and that jitter would reach the LED as a faint flicker; averaging
   cancels it while the real value stays. Eight samples with 2 ms between them cost about 16 ms,
   which is invisible here.
-
-**Expected result**
-
-.. code-block:: text
-
-   Potentiometer Dimmer - turn the knob to change the brightness
-   ADC: 0      PWM: 0
-   ADC: 512    PWM: 31
-   ADC: 2048   PWM: 127
-   ADC: 4095   PWM: 255
-
-The prompt appears once, about 1.5 seconds after the board starts. After that two numbers about ten
-times per second, both following the knob, and the LED brightens and dims with them. The exact
-numbers are illustrative: at the two ends you will see something very close to 0 and 4095, in the
-middle about half of that.
 
 3. Experiment
 -------------

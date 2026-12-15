@@ -95,6 +95,24 @@ Identical to the push button project: the LED chain on ``D2``, and the button be
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Blink Without Waiting
+   Press the button to start or stop the heartbeat.
+   1 s  1 beats  running
+   2 s  2 beats  running
+   heartbeat off
+   3 s  2 beats  stopped
+   heartbeat on
+   4 s  3 beats  running
+
+The two prompt lines come from ``setup()``. After that one line per second with the uptime and the
+number of pulses, plus a ``heartbeat on`` or ``heartbeat off`` line whenever you press the button. The
+LED pulses briefly once per second, and it stops immediately — not "after the current wait" — because
+nothing is waiting.
+
 .. literalinclude:: ../_code/01_basic/14_blink_without_waiting/14_blink_without_waiting.ino
    :language: cpp
    :linenos:
@@ -135,24 +153,6 @@ Identical to the push button project: the LED chain on ``D2``, and the button be
   without it the LED would freeze in whatever state it happened to be in.
 * The report line once per second is the proof: it appears while the LED keeps its rhythm and while
   the button stays responsive. Nothing in this loop waits for anything.
-
-**Expected result**
-
-.. code-block:: text
-
-   Blink Without Waiting
-   Press the button to start or stop the heartbeat.
-   1 s  1 beats  running
-   2 s  2 beats  running
-   heartbeat off
-   3 s  2 beats  stopped
-   heartbeat on
-   4 s  3 beats  running
-
-The two prompt lines come from ``setup()``. After that one line per second with the uptime and the
-number of pulses, plus a ``heartbeat on`` or ``heartbeat off`` line whenever you press the button. The
-LED pulses briefly once per second, and it stops immediately — not "after the current wait" — because
-nothing is waiting.
 
 3. Experiment
 -------------

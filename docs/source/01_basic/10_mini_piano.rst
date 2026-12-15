@@ -109,6 +109,22 @@ project: one leg to a pin, the other to ``GND``, and no resistors.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Mini Piano - hold a button to play a note
+   Button 1 = C5, Button 2 = E5, Button 3 = G5
+   Playing C5 (523 Hz)
+   Silence
+   Playing E5 (659 Hz)
+   Silence
+   Playing G5 (784 Hz)
+
+The first two lines come from ``setup()``. After that there is one line per change: the note starts,
+the monitor names it, and when you let go it says ``Silence``. Holding a key down prints nothing
+more — the note simply keeps playing, which is exactly the point of the sketch.
+
 .. literalinclude:: ../_code/01_basic/10_mini_piano/10_mini_piano.ino
    :language: cpp
    :linenos:
@@ -148,22 +164,6 @@ project: one leg to a pin, the other to ``GND``, and no resistors.
   "nothing".
 * When two buttons are held, the first one in the array wins, because the loop stops at the first
   match it finds.
-
-**Expected result**
-
-.. code-block:: text
-
-   Mini Piano - hold a button to play a note
-   Button 1 = C5, Button 2 = E5, Button 3 = G5
-   Playing C5 (523 Hz)
-   Silence
-   Playing E5 (659 Hz)
-   Silence
-   Playing G5 (784 Hz)
-
-The first two lines come from ``setup()``. After that there is one line per change: the note starts,
-the monitor names it, and when you let go it says ``Silence``. Holding a key down prints nothing
-more — the note simply keeps playing, which is exactly the point of the sketch.
 
 3. Experiment
 -------------

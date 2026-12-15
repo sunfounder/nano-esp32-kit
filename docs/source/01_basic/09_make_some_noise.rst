@@ -117,6 +117,21 @@ the LED had, between the supply and the collector.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Make Some Noise
+   One short beep
+   Two short beeps
+   One long beep
+   S O S  (three short, three long, three short)
+   One short beep
+
+The first line comes from ``setup()``, together with a single chirp that has no line of its own.
+Then one name per pattern, each followed by its beeps, and after the S-O-S block the sketch waits a
+second and a half before it starts again — one full round takes about eleven seconds.
+
 .. literalinclude:: ../_code/01_basic/09_make_some_noise/09_make_some_noise.ino
    :language: cpp
    :linenos:
@@ -147,21 +162,6 @@ the LED had, between the supply and the collector.
   block.
 * The name of a pattern is printed **before** it plays, because the line and the sound belong
   together: while you read "One long beep", you hear the long one.
-
-**Expected result**
-
-.. code-block:: text
-
-   Make Some Noise
-   One short beep
-   Two short beeps
-   One long beep
-   S O S  (three short, three long, three short)
-   One short beep
-
-The first line comes from ``setup()``, together with a single chirp that has no line of its own.
-Then one name per pattern, each followed by its beeps, and after the S-O-S block the sketch waits a
-second and a half before it starts again — one full round takes about eleven seconds.
 
 3. Experiment
 -------------
@@ -196,7 +196,7 @@ beeps themselves.
 
 **Challenge.** Compose a five-note melody with ``beep()`` and let it repeat once every ten seconds.
 Write the melody as a list of durations at the top of the sketch, so the tune can be changed without
-touching the code below it.
+touching the code above it.
 
 4. Troubleshooting
 ------------------

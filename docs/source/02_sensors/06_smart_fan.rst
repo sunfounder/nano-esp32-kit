@@ -135,6 +135,27 @@ output nodes.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Smart Fan
+   24.3 C -> fan off
+   25.6 C -> fan half
+   31.2 C -> fan half
+   35.8 C -> fan full
+   34.1 C -> fan full
+   33.8 C -> fan half
+
+The prompt comes from ``setup()``. After that one line per second: the temperature, then the step the
+fan is in. Hold the thermistor and the steps climb; let go and they come back down — and notice that the
+fan drops from full to half at 34 °C, one degree **below** the 35 it climbed at. That gap is ``HYST``.
+The numbers are illustrative; your room decides which step you see first.
+
+.. literalinclude:: ../_code/02_sensors/06_smart_fan/06_smart_fan.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -227,26 +248,7 @@ you can hear, and a small fan turns that into a whine you notice more than the a
 ``analogWriteFrequency(20000)`` moves the switching above the audible range. It is global for
 ``analogWrite()`` in this core, so it is set once in ``setup()``.
 
-.. literalinclude:: ../_code/02_sensors/06_smart_fan/06_smart_fan.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Smart Fan
-   24.3 C -> fan off
-   25.6 C -> fan half
-   31.2 C -> fan half
-   35.8 C -> fan full
-   34.1 C -> fan full
-   33.8 C -> fan half
-
-The prompt comes from ``setup()``. After that one line per second: the temperature, then the step the
-fan is in. Hold the thermistor and the steps climb; let go and they come back down — and notice that the
-fan drops from full to half at 34 °C, one degree **below** the 35 it climbed at. That gap is ``HYST``.
-The numbers are illustrative; your room decides which step you see first.
 
 3. Experiment
 -------------

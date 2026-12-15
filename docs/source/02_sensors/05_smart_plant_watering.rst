@@ -153,6 +153,26 @@ motor does. The middle two rows are the ones that matter here:
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Smart Plant Watering
+   soil 2150 (0 %) dry
+   watering 3 s ...
+   done - next watering possible in 60 s
+   soil 2400 (16 %) dry
+   soil 3100 (90 %) wet
+
+The prompt comes from ``setup()``. After that one line per second with the raw reading, the percentage
+and the verdict, plus three lines around each watering. Notice what does **not** happen while the soil
+stays dry: the pump does not run again until a minute has passed, and the monitor keeps printing the
+same ``dry`` verdict in between. The numbers are illustrative; the two calibration constants are yours.
+
+.. literalinclude:: ../_code/02_sensors/05_smart_plant_watering/05_smart_plant_watering.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -216,25 +236,7 @@ general.
 numbers you measured there; copy them across. The percentage and the ``DRY_ALARM`` threshold come with
 them, which is why this sketch has no calibration logic of its own.
 
-.. literalinclude:: ../_code/02_sensors/05_smart_plant_watering/05_smart_plant_watering.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Smart Plant Watering
-   soil 2150 (0 %) dry
-   watering 3 s ...
-   done - next watering possible in 60 s
-   soil 2400 (16 %) dry
-   soil 3100 (90 %) wet
-
-The prompt comes from ``setup()``. After that one line per second with the raw reading, the percentage
-and the verdict, plus three lines around each watering. Notice what does **not** happen while the soil
-stays dry: the pump does not run again until a minute has passed, and the monitor keeps printing the
-same ``dry`` verdict in between. The numbers are illustrative; the two calibration constants are yours.
 
 3. Experiment
 -------------

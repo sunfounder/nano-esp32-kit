@@ -122,6 +122,24 @@ two devices tap those rails with their own jumpers.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Motion Alarm - the module needs about a minute, keep still
+   ready - it may still fire a few times while settling
+   motion detected - alarm
+   alarm over - cooling down
+
+Four lines, and that is the whole story: the prompt pair comes from ``setup()``, then one line when an
+alarm starts and one when it ends. The buzzer alternates between 880 Hz and 1320 Hz for two seconds,
+then goes quiet for five. Wave your hand during the cool-down and nothing happens; that is the point,
+not a fault.
+
+.. literalinclude:: ../_code/02_sensors/02_motion_alarm/02_motion_alarm.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -179,23 +197,7 @@ could end it early and the cool-down could never start. The two alternating tone
      tone(BUZZER_PIN, highTone ? TONE_HIGH : TONE_LOW);
    }
 
-.. literalinclude:: ../_code/02_sensors/02_motion_alarm/02_motion_alarm.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Motion Alarm - the module needs about a minute, keep still
-   ready - it may still fire a few times while settling
-   motion detected - alarm
-   alarm over - cooling down
-
-Four lines, and that is the whole story: the prompt pair comes from ``setup()``, then one line when an
-alarm starts and one when it ends. The buzzer alternates between 880 Hz and 1320 Hz for two seconds,
-then goes quiet for five. Wave your hand during the cool-down and nothing happens; that is the point,
-not a fault.
 
 3. Experiment
 -------------

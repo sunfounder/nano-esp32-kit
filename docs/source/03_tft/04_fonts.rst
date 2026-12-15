@@ -55,6 +55,35 @@ The rest of the one-time setup — the board package, the board selection and pi
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
 
+**Expected result**
+
+.. code-block:: text
+
+   Fonts
+   Pack my box    box 132x16, y1=0, top=44
+   Pack my box    box 101x17, y1=-12, top=68
+   Pack my box    box 130x23, y1=-17, top=93
+   Pack my box    box 119x14, y1=-10, top=124
+   Pack my box    box 93x17, y1=-12, top=146
+   five lines drawn, the last one 163 px lower
+
+.. figure:: img/fonts.png
+    :width: 100%
+    :align: center
+
+    The five lines, top to bottom: the built-in font at size 2, then FreeSans 9, FreeSans 12,
+    FreeMono 9 and FreeSerif 9.
+
+Each monitor line is the measurement that line was placed by. ``y1`` is 0 for the built-in font and
+negative for the four typefaces: a GFX font hangs above its baseline, the built-in font below its
+cursor. ``top`` is where the line's box starts, and the last box ends at 163, which is where the
+green note gets its room. The note itself is longer than the panel is wide, so it stops at the right
+edge.
+
+.. literalinclude:: ../_code/03_tft/04_fonts/04_fonts.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -107,34 +136,7 @@ built-in font, negative for a typeface - so one line of arithmetic places both:
    at 1 for these lines. The library ships FreeSans, FreeSerif and FreeMono in several weights and
    sizes, plus a few small pixel fonts; each one is a header in the ``Fonts`` folder.
 
-.. literalinclude:: ../_code/03_tft/04_fonts/04_fonts.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Fonts
-   Pack my box    box 132x16, y1=0, top=44
-   Pack my box    box 101x17, y1=-12, top=68
-   Pack my box    box 130x23, y1=-17, top=93
-   Pack my box    box 119x14, y1=-10, top=124
-   Pack my box    box 93x17, y1=-12, top=146
-   five lines drawn, the last one 163 px lower
-
-.. figure:: img/fonts.png
-    :width: 100%
-    :align: center
-
-    The five lines, top to bottom: the built-in font at size 2, then FreeSans 9, FreeSans 12,
-    FreeMono 9 and FreeSerif 9.
-
-Each monitor line is the measurement that line was placed by. ``y1`` is 0 for the built-in font and
-negative for the four typefaces: a GFX font hangs above its baseline, the built-in font below its
-cursor. ``top`` is where the line's box starts, and the last box ends at 163, which is where the
-green note gets its room. The note itself is longer than the panel is wide, so it stops at the right
-edge.
 
 3. Experiment
 -------------

@@ -112,6 +112,20 @@ leg is the base and the right leg is the collector.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Mini Electronic Alarm is armed
+   Tilt the switch to sound the alarm.
+   ALARM! The switch was tilted.
+   The switch is upright again - alarm stopped.
+   ALARM! The switch was tilted.
+
+The two prompt lines come from ``setup()``. Then one line per event, and while the alarm is on you
+hear 800 Hz and 1200 Hz alternating, four times per second. The Serial Monitor stays quiet during the
+alarm — it has nothing to add, the device is already telling you something louder.
+
 .. literalinclude:: ../_code/01_basic/15_mini_electronic_alarm/15_mini_electronic_alarm.ino
    :language: cpp
    :linenos:
@@ -150,20 +164,6 @@ leg is the base and the right leg is the collector.
   alarm sounds: right the switch and it stops within a third of a second. That is the price of
   writing the siren with ``delay()`` — the blink-without-waiting project showed how ``millis()``
   removes that price, and the sensor chapter uses it everywhere.
-
-**Expected result**
-
-.. code-block:: text
-
-   Mini Electronic Alarm is armed
-   Tilt the switch to sound the alarm.
-   ALARM! The switch was tilted.
-   The switch is upright again - alarm stopped.
-   ALARM! The switch was tilted.
-
-The two prompt lines come from ``setup()``. Then one line per event, and while the alarm is on you
-hear 800 Hz and 1200 Hz alternating, four times per second. The Serial Monitor stays quiet during the
-alarm — it has nothing to add, the device is already telling you something louder.
 
 3. Experiment
 -------------

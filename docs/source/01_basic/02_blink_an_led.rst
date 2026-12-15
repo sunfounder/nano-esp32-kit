@@ -117,6 +117,21 @@ is the one mistake this layout makes possible.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Blink an LED
+   Change BLINK_INTERVAL to make the LED blink faster or slower.
+   LED on
+   LED off
+   LED on
+   LED off
+
+The two first lines appear once, about 1.5 seconds after the board starts. Then one line every half
+second, and the LED on the breadboard switches on and off in step with them: ``LED on`` is the lit
+half second.
+
 .. literalinclude:: ../_code/01_basic/02_blink_an_led/02_blink_an_led.ino
    :language: cpp
    :linenos:
@@ -139,21 +154,6 @@ is the one mistake this layout makes possible.
 * ``digitalWrite(LED_PIN, HIGH)`` puts 3.3 V on the pin, so current flows and the LED lights up. ``digitalWrite(LED_PIN, LOW)`` puts 0 V on the pin and the LED goes dark.
 * ``delay(500)`` makes the board do nothing for 500 milliseconds — half a second. Two of those delays make up one full on/off cycle of one second.
 * The LED blinks because ``loop()`` runs again and again. Nothing repeats the code inside it: the board simply returns to the first line as soon as the last one is done.
-
-**Expected result**
-
-.. code-block:: text
-
-   Blink an LED
-   Change BLINK_INTERVAL to make the LED blink faster or slower.
-   LED on
-   LED off
-   LED on
-   LED off
-
-The two first lines appear once, about 1.5 seconds after the board starts. Then one line every half
-second, and the LED on the breadboard switches on and off in step with them: ``LED on`` is the lit
-half second.
 
 3. Experiment
 -------------

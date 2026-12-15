@@ -104,6 +104,23 @@ changes: pin, resistor, anode, cathode, and back to ``GND``.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Traffic Light
+   Stop  - red
+   Go    - green
+   Wait  - yellow
+   Stop  - red
+
+The first line comes from ``setup()`` and appears once, about 1.5 seconds after the board starts.
+Then one line per phase: red for three seconds, green for three seconds, yellow for one second, and
+the cycle repeats — one full round takes seven seconds.
+
+The extra spaces in the phase names are not a typo. ``Stop``, ``Go`` and ``Wait`` are padded to the
+same width so that the three names line up under each other in the monitor.
+
 .. literalinclude:: ../_code/01_basic/03_traffic_light/03_traffic_light.ino
    :language: cpp
    :linenos:
@@ -138,23 +155,6 @@ changes: pin, resistor, anode, cathode, and back to ``GND``.
   and cannot check anything. Real traffic lights keep watching the road while they wait. That idea —
   *wait, but keep looking at the world* — comes back when the course replaces ``delay()`` with
   ``millis()``.
-
-**Expected result**
-
-.. code-block:: text
-
-   Traffic Light
-   Stop  - red
-   Go    - green
-   Wait  - yellow
-   Stop  - red
-
-The first line comes from ``setup()`` and appears once, about 1.5 seconds after the board starts.
-Then one line per phase: red for three seconds, green for three seconds, yellow for one second, and
-the cycle repeats — one full round takes seven seconds.
-
-The extra spaces in the phase names are not a typo. ``Stop``, ``Go`` and ``Wait`` are padded to the
-same width so that the three names line up under each other in the monitor.
 
 3. Experiment
 -------------

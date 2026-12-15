@@ -109,6 +109,28 @@ The longest leg is the shared one and goes to ``GND``. The other three legs go t
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   RGB Color Mixer
+   Red
+   Green
+   Blue
+   Yellow  (red + green)
+   Cyan    (green + blue)
+   Magenta (red + blue)
+   White   (all three)
+   Orange  (dimmed)
+   Rainbow
+
+The first line comes from ``setup()``. Then one name every 0.9 seconds, each with the matching colour
+on the LED, and finally the rainbow: about 1.3 seconds of colour sliding from red through green
+before the sketch starts over with red.
+
+The spaces inside the names are padding — ``Yellow``, ``Cyan`` and ``Magenta`` are padded so the
+parentheses line up under each other.
+
 .. literalinclude:: ../_code/01_basic/07_rgb_color_mixer/07_rgb_color_mixer.ino
    :language: cpp
    :linenos:
@@ -146,28 +168,6 @@ The longest leg is the shared one and goes to ``GND``. The other three legs go t
   neutral as the three LEDs allow.
 * The rainbow at the end is a single ``for`` loop: red fades down while green fades up, and blue is
   held at ``128``. Changing one channel at a time is enough to walk around the colour wheel.
-
-**Expected result**
-
-.. code-block:: text
-
-   RGB Color Mixer
-   Red
-   Green
-   Blue
-   Yellow  (red + green)
-   Cyan    (green + blue)
-   Magenta (red + blue)
-   White   (all three)
-   Orange  (dimmed)
-   Rainbow
-
-The first line comes from ``setup()``. Then one name every 0.9 seconds, each with the matching colour
-on the LED, and finally the rainbow: about 1.3 seconds of colour sliding from red through green
-before the sketch starts over with red.
-
-The spaces inside the names are padding — ``Yellow``, ``Cyan`` and ``Magenta`` are padded so the
-parentheses line up under each other.
 
 3. Experiment
 -------------

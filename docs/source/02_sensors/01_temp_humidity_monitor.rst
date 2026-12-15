@@ -101,6 +101,26 @@ Pin 3 is the one that stays empty, so the four legs go into four adjacent holes 
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Temperature & Humidity Monitor
+   waiting for the first reading ...
+   23.0 C  73.4 F  45 %RH  feels like 24.1 C  comfortable, pleasant
+   23.1 C  73.6 F  46 %RH  feels like 24.3 C  comfortable, pleasant
+   24.8 C  76.6 F  72 %RH  feels like 26.5 C  humid, pleasant
+   no reading - check DATA on D2, VCC on 3V3, GND, and the pull-up
+
+The two prompt lines come from ``setup()``, and the first reading appears about two seconds later. One
+line every two seconds after that. The numbers are illustrative: a DHT11 reports whole degrees and
+whole percent, so expect small jumps rather than a smooth curve, and expect ±2 °C of accuracy — its
+datasheet says so, and the comparison with the thermistor of chapter 1 shows it.
+
+.. literalinclude:: ../_code/02_sensors/01_temp_humidity_monitor/01_temp_humidity_monitor.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -164,25 +184,7 @@ function turns both into words:
 Fahrenheit as well and converts the result back. Passing Celsius without telling the function would
 give a plausible but wrong number — a classic silent bug.
 
-.. literalinclude:: ../_code/02_sensors/01_temp_humidity_monitor/01_temp_humidity_monitor.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Temperature & Humidity Monitor
-   waiting for the first reading ...
-   23.0 C  73.4 F  45 %RH  feels like 24.1 C  comfortable, pleasant
-   23.1 C  73.6 F  46 %RH  feels like 24.3 C  comfortable, pleasant
-   24.8 C  76.6 F  72 %RH  feels like 26.5 C  humid, pleasant
-   no reading - check DATA on D2, VCC on 3V3, GND, and the pull-up
-
-The two prompt lines come from ``setup()``, and the first reading appears about two seconds later. One
-line every two seconds after that. The numbers are illustrative: a DHT11 reports whole degrees and
-whole percent, so expect small jumps rather than a smooth curve, and expect ±2 °C of accuracy — its
-datasheet says so, and the comparison with the thermistor of chapter 1 shows it.
 
 3. Experiment
 -------------

@@ -123,6 +123,27 @@ The joystick from the menu lesson, unchanged: two analog axes and a button.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**; the game needs it only for the title it prints.
 
+**Expected result**
+
+.. code-block:: text
+
+   Snake Game
+
+.. figure:: img/snake_game.png
+    :width: 100%
+    :align: center
+
+    A round at its start - green head, two white segments, red apple, score top left - and the GAME OVER panel that follows a wall or the snake's own body.
+
+The panel shows a green head, two white segments behind it and a red apple somewhere on a black
+field, with ``0  best 0`` in the top left corner: the score is the number of apples eaten, and the
+snake grows by one cell each time. Steer with the stick; the walls and the snake's own body end the
+round with a red ``GAME OVER`` panel, and a press on the stick starts again with the best score kept.
+
+.. literalinclude:: ../_code/03_tft/10_snake_game/10_snake_game.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -218,26 +239,7 @@ pace:
      step();
    }
 
-.. literalinclude:: ../_code/03_tft/10_snake_game/10_snake_game.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Snake Game
-
-.. figure:: img/snake_game.png
-    :width: 100%
-    :align: center
-
-    A round at its start - green head, two white segments, red apple, score top left - and the GAME OVER panel that follows a wall or the snake's own body.
-
-The panel shows a green head, two white segments behind it and a red apple somewhere on a black
-field, with ``0  best 0`` in the top left corner: the score is the number of apples eaten, and the
-snake grows by one cell each time. Steer with the stick; the walls and the snake's own body end the
-round with a red ``GAME OVER`` panel, and a press on the stick starts again with the best score kept.
 
 3. Experiment
 -------------

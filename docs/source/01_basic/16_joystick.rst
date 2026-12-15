@@ -102,6 +102,27 @@ port, and click **Upload**. Then open the **Serial Monitor** at **115200 baud**.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Joystick
+   move the stick, then press it down
+   x 2044  y 2052  centre
+   x 2044  y 2052  centre
+   x  940  y 2048  left
+   x 2048  y 3310  down
+   x 2048  y 2050  centre  PRESSED
+
+The two prompt lines come from ``setup()``. After that one line five times per second: two raw
+numbers, one direction word, and ``PRESSED`` while the stick is held down. The numbers are
+illustrative — your module will rest within a few dozen counts of 2048 on each axis, and the exact
+resting values are what you type into ``CENTRE_X`` and ``CENTRE_Y`` if the directions feel off.
+
+.. literalinclude:: ../_code/01_basic/16_joystick/16_joystick.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -163,26 +184,7 @@ then absorbs the noise around each of the two numbers, and the four directions n
 travel in every direction — with a single shared centre, pushing towards the offset side starts
 earlier than pushing away from it.
 
-.. literalinclude:: ../_code/01_basic/16_joystick/16_joystick.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Joystick
-   move the stick, then press it down
-   x 2044  y 2052  centre
-   x 2044  y 2052  centre
-   x  940  y 2048  left
-   x 2048  y 3310  down
-   x 2048  y 2050  centre  PRESSED
-
-The two prompt lines come from ``setup()``. After that one line five times per second: two raw
-numbers, one direction word, and ``PRESSED`` while the stick is held down. The numbers are
-illustrative — your module will rest within a few dozen counts of 2048 on each axis, and the exact
-resting values are what you type into ``CENTRE_X`` and ``CENTRE_Y`` if the directions feel off.
 
 3. Experiment
 -------------

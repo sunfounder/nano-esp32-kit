@@ -100,6 +100,21 @@ The fixed 10 kohm resistor goes on top, the thermistor below it, and the point b
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Thermistor
+   Squeeze the thermistor between your fingers to see the value rise.
+   ADC: 2048   Resistance: 10000 ohm   Temperature: 25.0 C / 77.0 F
+   ADC: 1980   Resistance: 9363 ohm   Temperature: 26.3 C / 79.3 F
+   ADC: 1855   Resistance: 8285 ohm   Temperature: 28.2 C / 82.8 F
+
+The two prompt lines come from ``setup()``. After that two readings per second, and both the ADC value
+and the temperature move: warming the thermistor lowers the ADC value and raises the temperature. The
+numbers are illustrative — at 25 °C a perfect 10 kohm thermistor would read about 2048, and your room
+is probably a little warmer or colder than that.
+
 .. literalinclude:: ../_code/01_basic/13_thermistor/13_thermistor.ino
    :language: cpp
    :linenos:
@@ -139,21 +154,6 @@ The fixed 10 kohm resistor goes on top, the thermistor below it, and the point b
   degrees Celsius at the very end.
 * ``fahrenheit = temperature * 9 / 5 + 32`` is printed next to the Celsius value so you can see how
   one measurement can be shown in two scales.
-
-**Expected result**
-
-.. code-block:: text
-
-   Thermistor
-   Squeeze the thermistor between your fingers to see the value rise.
-   ADC: 2048   Resistance: 10000 ohm   Temperature: 25.0 C / 77.0 F
-   ADC: 1980   Resistance: 9363 ohm   Temperature: 26.3 C / 79.3 F
-   ADC: 1855   Resistance: 8285 ohm   Temperature: 28.2 C / 82.8 F
-
-The two prompt lines come from ``setup()``. After that two readings per second, and both the ADC value
-and the temperature move: warming the thermistor lowers the ADC value and raises the temperature. The
-numbers are illustrative — at 25 °C a perfect 10 kohm thermistor would read about 2048, and your room
-is probably a little warmer or colder than that.
 
 3. Experiment
 -------------

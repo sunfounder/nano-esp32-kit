@@ -126,6 +126,25 @@ every library the course uses.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Light Bar - cover the sensor to empty the bar
+   light 3120  lit 6/8
+   light 3095  lit 6/8
+   light  640  lit 1/8
+   light  140  lit 0/8
+
+The prompt comes from ``setup()``. After that one line about seven times per second: the averaged
+reading and how many pixels it produces. In a lit room most of the bar is on and the top pixels are
+orange-red; cover the sensor and it empties from the top down. The numbers are illustrative — measure
+your own two calibration points and put them into ``DARK_LEVEL`` and ``BRIGHT_LEVEL``.
+
+.. literalinclude:: ../_code/02_sensors/08_light_bar/08_light_bar.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -178,24 +197,7 @@ bar is always green and the top always red, whatever the length:
 sets the current the bar draws and it also changes how the colours look: at very low values the dim
 colours round to nothing and the ramp collapses to a few visible steps.
 
-.. literalinclude:: ../_code/02_sensors/08_light_bar/08_light_bar.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Light Bar - cover the sensor to empty the bar
-   light 3120  lit 6/8
-   light 3095  lit 6/8
-   light  640  lit 1/8
-   light  140  lit 0/8
-
-The prompt comes from ``setup()``. After that one line about seven times per second: the averaged
-reading and how many pixels it produces. In a lit room most of the bar is on and the top pixels are
-orange-red; cover the sensor and it empties from the top down. The numbers are illustrative — measure
-your own two calibration points and put them into ``DARK_LEVEL`` and ``BRIGHT_LEVEL``.
 
 3. Experiment
 -------------

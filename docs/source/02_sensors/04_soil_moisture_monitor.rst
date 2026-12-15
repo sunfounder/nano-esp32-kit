@@ -102,6 +102,25 @@ and the warning LED sits on the board with its resistor.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Soil Moisture Monitor
+   raw = ADC reading, moisture = 0% (dry) .. 100% (wet)
+   raw = 2150   moisture = 0 %   soil too dry - water me
+   raw = 2680   moisture = 48 %   soil ok
+   raw = 3140   moisture = 94 %   soil ok
+
+The two prompt lines come from ``setup()``. After that one line per second: the raw reading, the
+percentage it maps to, and the verdict. The numbers are illustrative — the endpoints in the sketch are
+placeholders for the value ranges of this module, and your own blade will report its own. A blade in dry
+air sits near ``DRY_RAW``; in a glass of water, near ``WET_RAW``.
+
+.. literalinclude:: ../_code/02_sensors/04_soil_moisture_monitor/04_soil_moisture_monitor.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -156,24 +175,7 @@ with a memory.
 second, which also gives the module time to settle after the previous reading, and prints the raw value
 as well so the calibration numbers are visible on screen while you work.
 
-.. literalinclude:: ../_code/02_sensors/04_soil_moisture_monitor/04_soil_moisture_monitor.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Soil Moisture Monitor
-   raw = ADC reading, moisture = 0% (dry) .. 100% (wet)
-   raw = 2150   moisture = 0 %   soil too dry - water me
-   raw = 2680   moisture = 48 %   soil ok
-   raw = 3140   moisture = 94 %   soil ok
-
-The two prompt lines come from ``setup()``. After that one line per second: the raw reading, the
-percentage it maps to, and the verdict. The numbers are illustrative — the endpoints in the sketch are
-placeholders for the value ranges of this module, and your own blade will report its own. A blade in dry
-air sits near ``DRY_RAW``; in a glass of water, near ``WET_RAW``.
 
 3. Experiment
 -------------

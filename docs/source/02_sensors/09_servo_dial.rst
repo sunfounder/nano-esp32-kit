@@ -118,6 +118,25 @@ servo has three wires and they carry **two** supplies: the signal from the board
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Servo Dial - the needle follows the temperature
+   scale: 15.0 C at 0 deg, 35.0 C at 180 deg
+   24.8 C  angle 88
+   25.4 C  angle 94
+   28.9 C  angle 125
+
+The prompt lines come from ``setup()``. After that one line only when the needle moves by at least two
+degrees: the temperature, then the angle. Hold the thermistor between your fingers and the needle
+climbs; let it go and it walks back down. The numbers are illustrative — your room is probably not
+24.8 °C, and the two calibration points are a choice, not a fact.
+
+.. literalinclude:: ../_code/02_sensors/09_servo_dial/09_servo_dial.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -206,24 +225,7 @@ an input: act when something changed, not on every pass.
 wires turn that spike into a voltage dip that the ESP32 sees. A 100 nF capacitor across the servo's
 ``5V`` and ``GND``, as close to the servo as possible, absorbs it.
 
-.. literalinclude:: ../_code/02_sensors/09_servo_dial/09_servo_dial.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Servo Dial - the needle follows the temperature
-   scale: 15.0 C at 0 deg, 35.0 C at 180 deg
-   24.8 C  angle 88
-   25.4 C  angle 94
-   28.9 C  angle 125
-
-The prompt lines come from ``setup()``. After that one line only when the needle moves by at least two
-degrees: the temperature, then the angle. Hold the thermistor between your fingers and the needle
-climbs; let it go and it walks back down. The numbers are illustrative — your room is probably not
-24.8 °C, and the two calibration points are a choice, not a fact.
 
 3. Experiment
 -------------

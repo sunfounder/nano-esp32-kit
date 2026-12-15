@@ -87,6 +87,37 @@ The module uses these four pins of the Nano, so they are not free for anything e
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
 
+**Expected result**
+
+.. code-block:: text
+
+   Hello TFT
+   panel: 320 x 240
+   showing RED
+   showing GREEN
+   showing BLUE
+   TL must be top left, RED/GREEN/BLUE must look right
+
+.. figure:: img/hello_tft_screens.png
+    :width: 100%
+    :align: center
+
+    The four screens in the order the sketch paints them: red, green and blue at 1.2 seconds
+    each, then the test card that stays. Reconstructed from the sketch's own coordinates and
+    the panel's 5 by 7 font.
+
+The first line appears about three seconds after RESET, because ``setup()`` waits for the USB
+serial connection to come back. The three colour screens follow, one every 1.2 seconds, and then
+the test card stays. The red square blinks at the bottom centre until you press RESET or upload
+again.
+
+``320 x 240`` is what the panel in your kit reports in landscape. If the monitor prints the two
+numbers the other way round, the panel is in portrait and the layouts of this chapter will not fit.
+
+.. literalinclude:: ../_code/03_tft/01_hello_tft/01_hello_tft.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -166,36 +197,7 @@ and black every half second. ``static`` keeps the two values alive between the c
 Repainting the whole screen every half second would work too, and the square would flicker, because
 everything else would leave and come back twice a second.
 
-.. literalinclude:: ../_code/03_tft/01_hello_tft/01_hello_tft.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Hello TFT
-   panel: 320 x 240
-   showing RED
-   showing GREEN
-   showing BLUE
-   TL must be top left, RED/GREEN/BLUE must look right
-
-.. figure:: img/hello_tft_screens.png
-    :width: 100%
-    :align: center
-
-    The four screens in the order the sketch paints them: red, green and blue at 1.2 seconds
-    each, then the test card that stays. Reconstructed from the sketch's own coordinates and
-    the panel's 5 by 7 font.
-
-The first line appears about three seconds after RESET, because ``setup()`` waits for the USB
-serial connection to come back. The three colour screens follow, one every 1.2 seconds, and then
-the test card stays. The red square blinks at the bottom centre until you press RESET or upload
-again.
-
-``320 x 240`` is what the panel in your kit reports in landscape. If the monitor prints the two
-numbers the other way round, the panel is in portrait and the layouts of this chapter will not fit.
 
 3. Experiment
 -------------

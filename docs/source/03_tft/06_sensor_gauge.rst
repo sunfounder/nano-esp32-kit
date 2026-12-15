@@ -137,6 +137,31 @@ Hold the DHT11 with the grille facing you and the pins pointing down; pin 1 is t
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**, then cover the light sensor with your hand.
 
+**Expected result**
+
+.. code-block:: text
+
+   Sensor Gauge
+   reading every 2 seconds
+   light 2140 raw = 52 %, 23.4 C, 46.0 %RH
+   light 980 raw = 23 %, 23.4 C, 46.0 %RH
+
+.. figure:: img/sensor_gauge.png
+    :width: 100%
+    :align: center
+
+    The gauge at 52 percent, reconstructed from the sketch's own coordinates: yellow because the
+    reading is between 30 and 70, and the ticks at 25, 50 and 75.
+
+The monitor carries the raw value, the percentage, and both sensor readings; the panel keeps only
+what a person can read at a glance. Cover the sensor and the number falls, the bar shortens and
+turns red below 30; uncover it and it climbs back. The light percentage belongs to your room, and
+the DHT11 decides the rest.
+
+.. literalinclude:: ../_code/03_tft/06_sensor_gauge/06_sensor_gauge.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -179,30 +204,7 @@ does not answer, and printing ``NAN`` on a gauge is worse than printing a messag
      ext.display.printf("%.0f C   %.0f %%RH", celsius, humidity);
    }
 
-.. literalinclude:: ../_code/03_tft/06_sensor_gauge/06_sensor_gauge.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Sensor Gauge
-   reading every 2 seconds
-   light 2140 raw = 52 %, 23.4 C, 46.0 %RH
-   light 980 raw = 23 %, 23.4 C, 46.0 %RH
-
-.. figure:: img/sensor_gauge.png
-    :width: 100%
-    :align: center
-
-    The gauge at 52 percent, reconstructed from the sketch's own coordinates: yellow because the
-    reading is between 30 and 70, and the ticks at 25, 50 and 75.
-
-The monitor carries the raw value, the percentage, and both sensor readings; the panel keeps only
-what a person can read at a glance. Cover the sensor and the number falls, the bar shortens and
-turns red below 30; uncover it and it climbs back. The light percentage belongs to your room, and
-the DHT11 decides the rest.
 
 3. Experiment
 -------------

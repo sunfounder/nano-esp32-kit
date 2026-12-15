@@ -55,6 +55,29 @@ The rest of the one-time setup — the board package, the board selection and pi
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
 
+**Expected result**
+
+.. code-block:: text
+
+   Draw Shapes & Colours
+   panel: 320 x 240
+   done - every shape above is one call
+
+.. figure:: img/shapes_layout.png
+    :width: 100%
+    :align: center
+
+    Reconstructed from the sketch's own coordinates and the panel's 5 by 7 font, so your
+    screen matches it shape for shape. The red dot is the one thing that moves.
+
+All three lines come from ``setup()``: the first about three seconds after RESET, the last when
+the picture is complete. ``loop()`` prints nothing, so from then on the only thing moving is the
+dot, which crosses the width in about three seconds.
+
+.. literalinclude:: ../_code/03_tft/02_draw_shapes_colors/02_draw_shapes_colors.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -150,28 +173,7 @@ the next position is 0 again.
    understands them, and a sketch that writes the number instead of the name draws the same
    thing. The name is the version a reader can edit without a lookup.
 
-.. literalinclude:: ../_code/03_tft/02_draw_shapes_colors/02_draw_shapes_colors.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Draw Shapes & Colours
-   panel: 320 x 240
-   done - every shape above is one call
-
-.. figure:: img/shapes_layout.png
-    :width: 100%
-    :align: center
-
-    Reconstructed from the sketch's own coordinates and the panel's 5 by 7 font, so your
-    screen matches it shape for shape. The red dot is the one thing that moves.
-
-All three lines come from ``setup()``: the first about three seconds after RESET, the last when
-the picture is complete. ``loop()`` prints nothing, so from then on the only thing moving is the
-dot, which crosses the width in about three seconds.
 
 3. Experiment
 -------------

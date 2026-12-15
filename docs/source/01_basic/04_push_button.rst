@@ -113,6 +113,22 @@ that does not go into the LED chain at all — it goes from the button's pin to 
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Push Button - press the button to light the LED
+   Button pressed  -> LED on
+   Button released -> LED off
+   Button pressed  -> LED on
+
+The prompt appears once, about 1.5 seconds after the board starts. After that there is one line per
+change, and the LED on the breadboard is on exactly while the button is held down.
+
+A mechanical push button typically bounces for a few milliseconds when it closes, and this sketch does
+not filter that out, so you may occasionally see two lines from a single press. That is not a wiring
+fault; the next projects show how to debounce a button properly.
+
 .. literalinclude:: ../_code/01_basic/04_push_button/04_push_button.ino
    :language: cpp
    :linenos:
@@ -153,22 +169,6 @@ that does not go into the LED chain at all — it goes from the button's pin to 
 * The sketch prints only when the reading is different from the previous pass. Printing on every
   pass would fill the monitor with hundreds of identical lines per second and hide the interesting
   moment.
-
-**Expected result**
-
-.. code-block:: text
-
-   Push Button - press the button to light the LED
-   Button pressed  -> LED on
-   Button released -> LED off
-   Button pressed  -> LED on
-
-The prompt appears once, about 1.5 seconds after the board starts. After that there is one line per
-change, and the LED on the breadboard is on exactly while the button is held down.
-
-A mechanical push button typically bounces for a few milliseconds when it closes, and this sketch does
-not filter that out, so you may occasionally see two lines from a single press. That is not a wiring
-fault; the next projects show how to debounce a button properly.
 
 3. Experiment
 -------------

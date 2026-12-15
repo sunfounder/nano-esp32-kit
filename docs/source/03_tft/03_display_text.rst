@@ -56,6 +56,29 @@ The rest of the one-time setup — the board package, the board selection and pi
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
 
+**Expected result**
+
+.. code-block:: text
+
+   Display Text
+   'Measured' at size 2 is 96 x 16 pixels
+   done
+
+.. figure:: img/display_text.png
+    :width: 100%
+    :align: center
+
+    Reconstructed from the sketch's own coordinates and the panel's 5 by 7 font.
+
+``96`` is the width ``getTextBounds`` reported, and the sketch placed the label at ``320 - 96 - 8``,
+so it ends eight pixels from the right edge. The green label was drawn with a black background,
+which erased the black under it; the caption on the red bar used one colour only, so the red still
+shows between the letters.
+
+.. literalinclude:: ../_code/03_tft/03_display_text/03_display_text.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -97,28 +120,7 @@ colour it lets the shapes show through:
    fixed-width, so the box is predictable here; with a real typeface, where an ``i`` is narrower
    than a ``w``, measuring is the only reliable way to centre or right-align.
 
-.. literalinclude:: ../_code/03_tft/03_display_text/03_display_text.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Display Text
-   'Measured' at size 2 is 96 x 16 pixels
-   done
-
-.. figure:: img/display_text.png
-    :width: 100%
-    :align: center
-
-    Reconstructed from the sketch's own coordinates and the panel's 5 by 7 font.
-
-``96`` is the width ``getTextBounds`` reported, and the sketch placed the label at ``320 - 96 - 8``,
-so it ends eight pixels from the right edge. The green label was drawn with a black background,
-which erased the black under it; the caption on the red bar used one colour only, so the red still
-shows between the letters.
 
 3. Experiment
 -------------

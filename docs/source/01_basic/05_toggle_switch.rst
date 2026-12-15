@@ -113,6 +113,19 @@ has no plus and no minus, so its two legs can go either way round.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Toggle Switch - tilt the switch to toggle the LED
+   Tilt detected -> LED on
+   Tilt detected -> LED off
+   Tilt detected -> LED on
+
+The prompt appears once, about 1.5 seconds after the board starts. After that there is one pair of
+lines per tilt, and the LED keeps whatever state the last tilt gave it — it does not go out when the
+board is put back upright.
+
 .. literalinclude:: ../_code/01_basic/05_toggle_switch/05_toggle_switch.ino
    :language: cpp
    :linenos:
@@ -153,19 +166,6 @@ has no plus and no minus, so its two legs can go either way round.
 * ``lastReading`` is read once in ``setup()`` instead of being set to ``HIGH``. That way a board
   that happens to lie tilted when it is switched on treats that as the resting state, and the LED
   does not switch on by itself after every reset.
-
-**Expected result**
-
-.. code-block:: text
-
-   Toggle Switch - tilt the switch to toggle the LED
-   Tilt detected -> LED on
-   Tilt detected -> LED off
-   Tilt detected -> LED on
-
-The prompt appears once, about 1.5 seconds after the board starts. After that there is one pair of
-lines per tilt, and the LED keeps whatever state the last tilt gave it — it does not go out when the
-board is put back upright.
 
 3. Experiment
 -------------

@@ -126,6 +126,32 @@ is a plain switch, so the whole module is five jumper wires and no components:
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**, then push the stick up and down.
 
+**Expected result**
+
+.. code-block:: text
+
+   Joystick Menu
+   selected 1
+   selected 2
+   selected 0
+
+.. figure:: img/joystick_menu.png
+    :width: 100%
+    :align: center
+
+    The menu with its first entry highlighted, and the screen a press on Blink LED shows; the menu is drawn from the sketch's own coordinates.
+
+The panel shows a blue title bar reading ``Menu``, three entries - ``Blink LED``, ``Free RAM``
+and ``About`` - with the first one in a dark blue band and a ``>`` beside it, and the footer
+``up/down to move, press to choose``. Push down twice and
+the highlight wraps from ``About`` back to ``Blink LED``. Press on ``Blink LED`` and the screen
+changes to the action, the Nano's own LED blinks three times, and the footer asks you to press
+again. The middle entry prints the free heap in bytes, a value the board knows without any network.
+
+.. literalinclude:: ../_code/03_tft/08_joystick_menu/08_joystick_menu.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -184,31 +210,7 @@ direction does; without it, one press would run the action again on every pass:
    }
    lastPressed = pressed;
 
-.. literalinclude:: ../_code/03_tft/08_joystick_menu/08_joystick_menu.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Joystick Menu
-   selected 1
-   selected 2
-   selected 0
-
-.. figure:: img/joystick_menu.png
-    :width: 100%
-    :align: center
-
-    The menu with its first entry highlighted, and the screen a press on Blink LED shows; the menu is drawn from the sketch's own coordinates.
-
-The panel shows a blue title bar reading ``Menu``, three entries - ``Blink LED``, ``Free RAM``
-and ``About`` - with the first one in a dark blue band and a ``>`` beside it, and the footer
-``up/down to move, press to choose``. Push down twice and
-the highlight wraps from ``About`` back to ``Blink LED``. Press on ``Blink LED`` and the screen
-changes to the action, the Nano's own LED blinks three times, and the footer asks you to press
-again. The middle entry prints the free heap in bytes, a value the board knows without any network.
 
 3. Experiment
 -------------

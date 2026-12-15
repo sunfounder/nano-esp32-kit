@@ -118,6 +118,28 @@ header, and the buzzer, the transistor and the LED sit on the board beside it.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Parking Assistant
+   87.3 cm  clear
+   61.8 cm  notice
+   34.9 cm  warning
+   12.4 cm  STOP
+   12.1 cm  STOP
+   no echo - check TRIG on D9, ECHO on D10, VCC on 3V3
+
+The prompt comes from ``setup()``. After that one line about every 60 ms plus the measuring time: the
+distance in centimetres and the word that goes with it. Above 100 cm the buzzer is silent; as you come
+closer it starts with a slow tick, then a fast one, and at 20 cm it is almost a solid tone. The numbers
+are illustrative — a hand reflects worse than a wall, so expect jumps of a few centimetres near a soft
+target.
+
+.. literalinclude:: ../_code/02_sensors/03_parking_assistant/03_parking_assistant.ino
+   :language: cpp
+   :linenos:
+
 **Program flow**
 
 .. code-block:: text
@@ -183,27 +205,7 @@ an interval of ``0`` means silence:
 one idea: this device signals with two senses at once. At the fastest rhythm the LED looks dim and
 solid, exactly as the buzzer sounds almost continuous.
 
-.. literalinclude:: ../_code/02_sensors/03_parking_assistant/03_parking_assistant.ino
-   :language: cpp
-   :linenos:
 
-**Expected result**
-
-.. code-block:: text
-
-   Parking Assistant
-   87.3 cm  clear
-   61.8 cm  notice
-   34.9 cm  warning
-   12.4 cm  STOP
-   12.1 cm  STOP
-   no echo - check TRIG on D9, ECHO on D10, VCC on 3V3
-
-The prompt comes from ``setup()``. After that one line about every 60 ms plus the measuring time: the
-distance in centimetres and the word that goes with it. Above 100 cm the buzzer is silent; as you come
-closer it starts with a slow tick, then a fast one, and at 20 cm it is almost a solid tone. The numbers
-are illustrative — a hand reflects worse than a wall, so expect jumps of a few centimetres near a soft
-target.
 
 3. Experiment
 -------------

@@ -104,6 +104,22 @@ resistor continues to ``GND``.
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Light Sensor
+   Cover the sensor and watch the readings change.
+   ADC: 1520   Voltage: 1.22 V   Light: 37 %
+   ADC: 1604   Voltage: 1.29 V   Light: 39 %
+   ADC: 3880   Voltage: 3.12 V   Light: 94 %
+   ADC: 1210   Voltage: 0.97 V   Light: 29 %
+
+The two prompt lines come from ``setup()``. After that three or four readings per second, and the
+numbers follow the light: they climb when you point the sensor at a lamp and fall when you cover it.
+The values are illustrative — a dim room, a bright room and a hand over the sensor look different in
+every room.
+
 .. literalinclude:: ../_code/01_basic/12_light_sensor/12_light_sensor.ino
    :language: cpp
    :linenos:
@@ -146,22 +162,6 @@ resistor continues to ``GND``.
    analog unit - the one that keeps working even with Wi-Fi on. The table of all eight analog
    pins, and the second unit they lose when the radio is active, is in
    :ref:`the board section <board_overview>` of the components.
-
-**Expected result**
-
-.. code-block:: text
-
-   Light Sensor
-   Cover the sensor and watch the readings change.
-   ADC: 1520   Voltage: 1.22 V   Light: 37 %
-   ADC: 1604   Voltage: 1.29 V   Light: 39 %
-   ADC: 3880   Voltage: 3.12 V   Light: 94 %
-   ADC: 1210   Voltage: 0.97 V   Light: 29 %
-
-The two prompt lines come from ``setup()``. After that three or four readings per second, and the
-numbers follow the light: they climb when you point the sensor at a lamp and fall when you cover it.
-The values are illustrative — a dim room, a bright room and a hand over the sensor look different in
-every room.
 
 3. Experiment
 -------------

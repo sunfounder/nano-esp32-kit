@@ -90,6 +90,18 @@ The LED chain is the one from the blinking project: ``D2``, the resistor, the an
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Breathing LED - the LED fades in and out
+
+That single line, and nothing else: this sketch has **no text output**, because what it produces is
+light. The Serial Monitor is open only to show that the sketch started.
+
+Watch the LED instead: it brightens for about two seconds, dims for about two, and repeats. The
+brightest point is the moment the first loop ends and the second begins.
+
 .. literalinclude:: ../_code/01_basic/06_breathing_led/06_breathing_led.ino
    :language: cpp
    :linenos:
@@ -124,18 +136,6 @@ The LED chain is the one from the blinking project: ``D2``, the resistor, the an
   loop only changes the value every 8 ms.
 * ``analogWrite()`` always uses an 8-bit value here — 0 to 255. Finer steps would need
   ``analogWriteResolution()``, and 256 levels are already more than the eye can separate.
-
-**Expected result**
-
-.. code-block:: text
-
-   Breathing LED - the LED fades in and out
-
-That single line, and nothing else: this sketch has **no text output**, because what it produces is
-light. The Serial Monitor is open only to show that the sketch started.
-
-Watch the LED instead: it brightens for about two seconds, dims for about two, and repeats. The
-brightest point is the moment the first loop ends and the second begins.
 
 3. Experiment
 -------------

@@ -146,6 +146,18 @@ path:
     and **on** again afterwards, then press **RESET**. With it on, the modules draw from the same
     5 V rail as the USB link and the upload stops with ``LIBUSB_ERROR_PIPE``.
 
+**Expected result**
+
+.. code-block:: text
+
+   Transistor Switch - hold the button to switch the load on
+   Transistor ON  -> load powered
+   Transistor OFF -> load unpowered
+   Transistor ON  -> load powered
+
+The prompt appears once, about 1.5 seconds after the board starts. Then one line per press and
+release, and the LED on the breadboard is lit exactly while the button is held.
+
 .. literalinclude:: ../_code/01_basic/08_transistor_switch/08_transistor_switch.ino
    :language: cpp
    :linenos:
@@ -177,18 +189,6 @@ path:
   whether the transistor is a closed or an open switch. The LED is only a stand-in for a bigger load.
 * The button is read as a level, as in the push button project, and the Serial Monitor reports only
   the moments in which the transistor changes state.
-
-**Expected result**
-
-.. code-block:: text
-
-   Transistor Switch - hold the button to switch the load on
-   Transistor ON  -> load powered
-   Transistor OFF -> load unpowered
-   Transistor ON  -> load powered
-
-The prompt appears once, about 1.5 seconds after the board starts. Then one line per press and
-release, and the LED on the breadboard is lit exactly while the button is held.
 
 3. Experiment
 -------------

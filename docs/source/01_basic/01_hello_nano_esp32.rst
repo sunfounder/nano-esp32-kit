@@ -72,6 +72,23 @@ A **sketch** is the program the board runs; every lesson of this course is one s
    then press **RESET**.
 #. Open the **Serial Monitor** (the magnifier icon, top right) and set the speed to **115200 baud**.
 
+**Expected result**
+
+.. code-block:: text
+
+   Hello Nano ESP32!
+   The on-board yellow LED is on pin D13
+   Watch the yellow LED and the RGB LED cycle through colours.
+   Red
+   Green
+   Blue
+   Yellow LED only
+   Red
+   ...
+
+The three lines above the first ``Red`` come from ``setup()`` and appear once. After that one line
+appears every half second, and the light on the board changes with it.
+
 .. literalinclude:: ../_code/01_basic/01_hello_nano_esp32/01_hello_nano_esp32.ino
    :language: cpp
    :linenos:
@@ -129,23 +146,6 @@ Serial Monitor names it. The last step is the yellow LED on its own, and that st
 name: ``LED_BUILTIN``. The board package defines it for the one LED that every Arduino board has, so a
 sketch can blink "the board's LED" without knowing which pin it sits on. On this board that name is the
 yellow LED, which is why the last step is how you confirm which physical light the name refers to.
-
-**Expected result**
-
-.. code-block:: text
-
-   Hello Nano ESP32!
-   The on-board yellow LED is on pin D13
-   Watch the yellow LED and the RGB LED cycle through colours.
-   Red
-   Green
-   Blue
-   Yellow LED only
-   Red
-   ...
-
-The three lines above the first ``Red`` come from ``setup()`` and appear once. After that one line
-appears every half second, and the light on the board changes with it.
 
 3. Experiment
 -------------
