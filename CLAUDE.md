@@ -527,7 +527,12 @@ sketch folder ships `build_opt.h` with `-DLV_CONF_SKIP`, which tells every trans
 use LVGL's built-in defaults, so the reader installs the library and creates nothing. Verified
 with arduino-cli against lvgl 9.6.0 and the `lv_conf.h` removed: it compiles to the same
 sizes (582553 bytes flash, 97740 bytes globals). `build_opt.h` is applied by Arduino IDE 2.2
-and newer only; the page's troubleshooting names the fallback for an older IDE.
+and newer only; the page's troubleshooting names the fallback for an older IDE. The same file
+turns off the widgets the sketch does not use (`-DLV_USE_DROPDOWN=0` and 27 more): flash
+582529 to 523513 bytes, RAM 97740 to 97660. It does **not** make the first build shorter
+(120 s before, 117 s after) - LVGL's core, draw and font sources dominate that - but a
+rebuild against the same build path takes about 15 s, and about 18 s after editing only the
+`.ino`, so a reader waits for the library once per machine.
 
 ## Configuration belongs in the sketch, never in a shared header
 
