@@ -1,7 +1,7 @@
 /*
   11 LVGL Widgets
-  A control panel that drives real parts: the light sensor feeds the chart, the slider sets
-  the LED's brightness, and the switch turns it on and off.
+  A control panel that drives real parts: the light sensor feeds the bar and the chart, the
+  slider sets the LED's brightness, and the switch turns it on and off.
 
   Wiring
     LED             : D2 -> 220 ohm -> anode, cathode -> GND
@@ -64,8 +64,7 @@ void applyLed() {                    // the LED is on only while the switch says
   analogWrite(LED_PIN, on ? (int)(v * 255 / 100) : 0);
 }
 
-void onSlider(lv_event_t *e) {       // the slider moved: the bar mirrors it and the LED follows
-  lv_bar_set_value(bar, lv_slider_get_value(slider), LV_ANIM_ON);
+void onSlider(lv_event_t *e) {       // the slider moved: the LED follows
   applyLed();
 }
 
@@ -84,14 +83,14 @@ void stepSlider() {
   int32_t v = lv_slider_get_value(slider) + 20;
   if (v > 100) v = 0;
   lv_slider_set_value(slider, v, LV_ANIM_ON);
-  lv_bar_set_value(bar, v, LV_ANIM_ON);   // a value set by code sends no event of its own
   applyLed();
   Serial.printf("slider %ld\n", (long)v);
 }
 
 void onChartTick(lv_timer_t *t) {
   const int percent = lightPercent();
-  lv_chart_set_next_value(chart, series, percent);
+  lv_chart_set_next_value(chart, series, percent);   // the history
+  lv_bar_set_value(bar, percent, LV_ANIM_OFF);       // the same reading, right now
   lv_label_set_text_fmt(label, "Light %d %%   slider %d", percent, (int)lv_slider_get_value(slider));
 }
 
