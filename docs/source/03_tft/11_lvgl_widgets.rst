@@ -72,6 +72,12 @@ Install **SunFounder Nano ESP32 Extension** as the previous lessons did - it bri
 up - and nothing else is needed. :doc:`/get_start/first_run` covers the board package and the
 pin numbering.
 
+.. note::
+
+    **The first upload takes a couple of minutes.** That is LVGL being compiled, once; the IDE
+    keeps the result. Every later upload of this sketch takes seconds, and editing the sketch
+    does not throw the cache away.
+
 **Pins the panel occupies**
 
 The panel is part of the expansion board, so nothing is wired to it. It keeps these four pins, which
