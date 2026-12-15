@@ -68,12 +68,6 @@ phototransistor on ``A2`` is the one the chart lesson used.
 
     **Tools > Manage Libraries**, search for ``lvgl``, and install **lvgl** (9.x).
 
-That install is the whole step. The sketch folder carries a second file, ``build_opt.h``,
-holding one compiler flag: ``-DLV_CONF_SKIP``. It tells LVGL to use its built-in
-defaults - RGB565 colour, 16 bits, its own allocator, every widget - so there is no
-``lv_conf.h`` to create and nothing to copy into the libraries folder. LVGL's own examples
-ask you to make that file; this sketch has the flag instead, and ``build_opt.h`` is a
-standard Arduino file the IDE applies to the whole build.
 
 Install **SunFounder Nano ESP32 Extension** as the previous lessons did - it brings the panel
 up - and nothing else is needed. :doc:`/get_start/first_run` covers the board package and the
