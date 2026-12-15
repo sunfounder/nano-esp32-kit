@@ -17,7 +17,9 @@
       one cell is what lets it be.
     - the stick is a request, not a command. loop() stores what the stick asks for and the
       step applies it once, refusing a reversal. Reading the stick every pass instead lets a
-      diagonal push flip the direction twice in one step.
+      diagonal push flip the direction twice in one step. The axis that leans further decides
+      which way the request points, so a diagonal push is one direction rather than whichever
+      axis the code happens to test first.
 
   Only the cells that changed are painted - the cell the tail left, the old head, the new
   head - so the screen does not flash. Filling the whole panel every step would.
@@ -92,14 +94,14 @@ void drawBoard() {
 }
 
 void readDirection() {
-  int x = analogRead(A4);     // A0/A1 are the panel pins
-  int y = analogRead(A5);
+  int ax = analogRead(A4) - 2048;     // how far the stick leans, in counts from the centre
+  int ay = analogRead(A5) - 2048;
   const int DEAD = 400;
-  if (y < 2048 - DEAD)      { reqDx = 0;  reqDy = -1; }
-  else if (y > 2048 + DEAD) { reqDx = 0;  reqDy = 1;  }
-  else if (x < 2048 - DEAD) { reqDx = -1; reqDy = 0;  }
-  else if (x > 2048 + DEAD) { reqDx = 1;  reqDy = 0;  }
-  else                      { reqDx = 0;  reqDy = 0;  }
+  if (abs(ax) < DEAD && abs(ay) < DEAD) return;   // near the centre: keep any pending request
+  // the axis that leans further wins, so a diagonal push names one direction and not the
+  // first axis the code happens to test
+  if (abs(ay) > abs(ax)) { reqDx = 0;  reqDy = (ay > 0) ? 1 : -1; }
+  else                   { reqDx = (ax > 0) ? 1 : -1; reqDy = 0;  }
 }
 
 void gameOver() {
@@ -117,10 +119,12 @@ void gameOver() {
 }
 
 void step() {
-  // take the request the stick made, unless it would reverse the snake
-  if ((reqDx != 0 || reqDy != 0) && (reqDx + dx != 0 || reqDy + dy != 0)) {
-    dx = reqDx;
-    dy = reqDy;
+  // the request is used once: taken if it is legal, dropped either way, so a refused turn
+  // cannot be waiting to be applied several steps later
+  if (reqDx != 0 || reqDy != 0) {
+    if (reqDx + dx != 0 || reqDy + dy != 0) { dx = reqDx; dy = reqDy; }
+    reqDx = 0;
+    reqDy = 0;
   }
 
   Point head = snake[0];
