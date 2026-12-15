@@ -177,17 +177,14 @@ careful repainting, and moving a slider here takes one call:
 .. code-block:: cpp
 
    lv_slider_set_value(slider, v, LV_ANIM_ON);
-   lv_bar_set_value(bar, v, LV_ANIM_ON);
 
 **A widget reaches the hardware through its event.** A widget that changes sends an event, and one
 callback registered with ``lv_obj_add_event_cb`` is what turns that change into a pin. The slider's
-callback does three things — mirror the value onto the bar, write it to the LED as a PWM duty, and
-stop if the switch is off:
+callback writes the value to the LED as a PWM duty, and stops if the switch is off:
 
 .. code-block:: cpp
 
    void onSlider(lv_event_t *e) {
-     lv_bar_set_value(bar, lv_slider_get_value(slider), LV_ANIM_ON);
      applyLed();
    }
    // applyLed(): analogWrite(LED_PIN, on ? v * 255 / 100 : 0);
@@ -243,8 +240,8 @@ button does not repeat, because the action runs when the button is released:
 The panel shows a dark blue background with a label at the top reading ``Light 52 %   slider 0``, a
 slider top right, a switch on the left, a bar below the slider, and a cyan line chart across the
 bottom that gains one light reading every 400 ms. Cover the sensor and
-the label falls and the line drops; tap **BOOT** and the slider moves by 20, the bar follows, and
-the LED gets brighter once the switch is on. Hold **BOOT** and the switch flips, which is what turns
+the label falls, the bar shortens and the line drops; tap **BOOT** and the slider moves by 20 and the
+LED gets brighter once the switch is on. Hold **BOOT** and the switch flips, which is what turns
 the LED on and off at all. The percentages belong to your room, so the numbers above are
 illustrative.
 
@@ -252,8 +249,8 @@ illustrative.
     :width: 100%
     :align: center
 
-    The five widgets, laid out as the sketch's align calls put them. The label and the chart carry the
-    light reading; the slider and the bar the LED's duty.
+    The five widgets, laid out as the sketch's align calls put them. The label, the bar and the chart
+    carry the light reading; the slider carries the LED's duty.
 
 3. Experiment
 -------------
@@ -280,10 +277,10 @@ the LED is controlled by the two callbacks:
     *   - ``lv_timer_create(onChartTick, 400, nullptr)`` → ``100``
         - the chart fills four times faster and the label follows the light more closely
 
-**Try it yourself.** No upload needed. Cover the sensor and watch the label and the chart: both come
-from the same ``lightPercent()`` call, which is why they always agree. Then press **BOOT** while the
-switch is off: the slider and the bar move, and the LED stays dark - the LED is the switch's business,
-not the slider's.
+**Try it yourself.** No upload needed. Cover the sensor and watch the label, the bar and the chart:
+all three come from the same ``lightPercent()`` call, which is why they always agree. Then press
+**BOOT** while the switch is off: the slider moves and the LED stays dark - the LED is the switch's
+business, not the slider's.
 
 **Further exercise.** Move the LED's duty to a different rule: make the switch select *direction*
 and let the light sensor set the brightness, so a dark room dims the LED and a bright one raises it.
