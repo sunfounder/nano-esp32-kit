@@ -68,7 +68,6 @@ phototransistor on ``A2`` is the one the chart lesson used.
 
     **Tools > Manage Libraries**, search for ``lvgl``, and install **lvgl** (9.x).
 
-
 Install **SunFounder Nano ESP32 Extension** as the previous lessons did - it brings the panel
 up - and nothing else is needed. :doc:`/get_start/first_run` covers the board package and the
 pin numbering.
