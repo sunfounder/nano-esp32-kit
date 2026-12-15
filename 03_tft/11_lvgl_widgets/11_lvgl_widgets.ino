@@ -8,10 +8,9 @@
     phototransistor : short leg -> 3V3, long leg -> A2 and to the 5.1 kohm resistor -> GND
                       (A0 and A1 belong to the panel, so the sensor sits on A2)
 
-  The panel has no touchscreen, so the widgets are driven by the board's own BOOT button: a
-  short press steps the slider by 20, a long press flips the switch. The slider and the switch
-  have LVGL event callbacks of their own, and those callbacks are what touch the LED - the
-  same handler would run if the panel ever gained touch.
+  BOOT is the input: a short press steps the slider by 20, a long press flips the switch. The
+  slider and the switch send LVGL events of their own, and those callbacks are what drive
+  the LED.
 
   The panel itself is part of the expansion board: nothing is wired to it, and the board
   support library brings it up.
@@ -46,7 +45,6 @@ static lv_obj_t *sw = nullptr;
 static lv_obj_t *bar = nullptr;
 static lv_obj_t *chart = nullptr;
 static lv_chart_series_t *series = nullptr;
-static lv_obj_t *btn = nullptr;
 
 void flushScreen(lv_display_t *disp, const lv_area_t *area, uint8_t *pixels) {
   const int w = area->x2 - area->x1 + 1;
@@ -71,12 +69,6 @@ void onSlider(lv_event_t *e) {       // the slider moved: the bar mirrors it and
 }
 
 void onSwitch(lv_event_t *e) {
-  applyLed();
-}
-
-void onButton(lv_event_t *e) {       // needs a touchscreen; kept so the handler is in place
-  if (lv_obj_has_state(sw, LV_STATE_CHECKED)) lv_obj_remove_state(sw, LV_STATE_CHECKED);
-  else lv_obj_add_state(sw, LV_STATE_CHECKED);
   applyLed();
 }
 
@@ -109,14 +101,6 @@ void buildScreen() {
   label = lv_label_create(lv_screen_active());
   lv_label_set_text(label, "Light -- %   slider 0");
   lv_obj_align(label, LV_ALIGN_TOP_MID, 0, 4);
-
-  btn = lv_button_create(lv_screen_active());
-  lv_obj_set_size(btn, 100, 34);
-  lv_obj_align(btn, LV_ALIGN_TOP_LEFT, 10, 34);
-  lv_obj_t *btnLabel = lv_label_create(btn);
-  lv_label_set_text(btnLabel, "Button");
-  lv_obj_center(btnLabel);
-  lv_obj_add_event_cb(btn, onButton, LV_EVENT_CLICKED, nullptr);
 
   slider = lv_slider_create(lv_screen_active());
   lv_obj_set_width(slider, 150);
