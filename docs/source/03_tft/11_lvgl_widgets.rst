@@ -15,6 +15,11 @@ UI toolkit turns that around: you declare what should be on the screen, and the 
 which pixels to touch and when. One widget already knows how a slider looks, how it moves when
 its value changes, and how to repaint only the strip of screen it covers.
 
+**It is also a second library.** The toolkit is not part of the panel setup the other lessons
+use: it has to be installed and configured once before this sketch will build. That makes this
+the one page in the chapter whose Setup is not the same as the last one, so it is worth reading
+before the code.
+
 In this lesson, you will build:
 
 * create five LVGL widgets and place them with align calls rather than coordinates
@@ -53,23 +58,27 @@ Two resistors: **220 ohm** in series with the LED, and **5.1 kohm** for the ligh
 circuits are ones the reader has built: the LED is the first blinking project's, and the
 phototransistor on ``A2`` is the one the chart lesson used.
 
-**Software Requirements**
+**Software Requirements - this lesson needs one library the others did not**
 
-Install **SunFounder Nano ESP32 Extension** and **lvgl** (9.x) from **Tools > Manage Libraries**.
-The first brings the panel up and the second is the widget toolkit; nothing else is needed.
+.. warning::
 
-LVGL wants one configuration file before it compiles:
+    Without **lvgl** installed, this sketch stops at ``lvgl.h: No such file or directory``
+    before a single line of it runs. No wire and no edit to the sketch can fix that: the header
+    is simply not on the machine yet. The four steps below are done once.
 
-#. In the lvgl library folder, find ``lv_conf_template.h`` and copy it **next to** that folder - in
-   the ``libraries`` folder, beside ``lvgl`` - under the name ``lv_conf.h``.
-#. Open the copy and change its **first** ``#if 0`` to ``#if 1``; everything below
-   that line is then read.
-#. Leave the colour format as the template has it: RGB565, 16 bits
-   (``LV_COLOR_FORMAT_DEFAULT``). The panel speaks 16-bit colour, and another format is
-   the fastest way to a screen that is black or full of garbage.
+    #. **Tools > Manage Libraries**, search for ``lvgl``, and install **lvgl** (9.x).
+    #. In the ``libraries`` folder (``Documents\Arduino\libraries`` by default), find
+       ``lvgl\lv_conf_template.h`` and copy it into that same folder as ``lv_conf.h`` -
+       beside the ``lvgl`` folder, not inside it.
+    #. Open ``lv_conf.h`` and change its **first** ``#if 0`` to ``#if 1``;
+       everything below that line is then read.
+    #. Leave the colour format as the template has it: RGB565, 16 bits
+       (``LV_COLOR_FORMAT_DEFAULT``). The panel speaks 16-bit colour, and another format is
+       the fastest way to a screen that is black or full of garbage.
 
-:doc:`/get_start/first_run` covers the board package and the pin numbering; the rest of the
-one-time setup is the same as the previous ten lessons.
+Install **SunFounder Nano ESP32 Extension** as the previous lessons did - it brings the panel
+up - and nothing else is needed. :doc:`/get_start/first_run` covers the board package and the
+pin numbering.
 
 **Pins the panel occupies**
 
@@ -314,6 +323,12 @@ Only ``applyLed()`` changes - the widgets and the chart stay as they are.
 * **Cause:** the flush callback is not reaching the panel, or the colour format is not RGB565.
 * **Solution:** check that ``lv_display_set_flush_cb(disp, flushScreen)`` is called and that
   ``lv_conf.h`` leaves the colour format at RGB565; then press **RESET**.
+
+**``lvgl.h: No such file or directory`` appears in the build output.**
+
+* **Cause:** the **lvgl** library is not installed, or the IDE was already open when it was.
+* **Solution:** install it from the Library Manager, close and reopen the IDE so it rescans its
+  libraries, then upload again; and make sure ``lv_conf.h`` sits beside the ``lvgl`` folder.
 
 **The chart stays flat at 0 or at 100.**
 
