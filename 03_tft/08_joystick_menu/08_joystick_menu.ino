@@ -84,7 +84,6 @@ void runAction() {
   ext.display.setTextColor(ST77XX_GREEN, ST77XX_BLACK);
   ext.display.setCursor(10, ext.display.height() - 14);
   ext.display.print("press again to go back");
-  delay(400);
 }
 
 void setup() {
@@ -103,6 +102,7 @@ void loop() {
   // run through the whole list in a second.
   static const char *lastDir = "centre";
   static bool lastPressed = false;
+  static bool inAction = false;          // the action screen stays up until the next press
 
   int x = analogRead(A4);     // A0/A1 are the panel pins
   int y = analogRead(A5);
@@ -114,7 +114,7 @@ void loop() {
   else if (x < CENTRE - DEAD_ZONE) dir = "left";
   else if (x > CENTRE + DEAD_ZONE) dir = "right";
 
-  if (dir != lastDir && (strcmp(dir, "up") == 0 || strcmp(dir, "down") == 0)) {
+  if (!inAction && dir != lastDir && (strcmp(dir, "up") == 0 || strcmp(dir, "down") == 0)) {
     if (dir[0] == 'u') selected = (selected + ITEM_COUNT - 1) % ITEM_COUNT;
     else               selected = (selected + 1) % ITEM_COUNT;
     drawMenu();
@@ -123,8 +123,8 @@ void loop() {
   lastDir = dir;
 
   if (pressed && !lastPressed) {
-    runAction();
-    drawMenu();
+    if (inAction) { drawMenu(); inAction = false; }        // the action screen stays up
+    else          { runAction(); inAction = true; }        // until the next press
   }
   lastPressed = pressed;
 
