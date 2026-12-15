@@ -200,10 +200,12 @@ same reason the direction does - otherwise one press would run the action again 
 
     The menu with its first entry highlighted, and the screen a press on Blink LED shows; the menu is drawn from the sketch's own coordinates.
 
-The panel shows a blue title bar reading ``Menu``, three entries with the first one in a dark blue
-band and a ``>`` beside it, and the footer ``up/down to move, press to choose``. Push down twice and
+The panel shows a blue title bar reading ``Menu``, three entries - ``Blink LED``, ``Free RAM``
+and ``About`` - with the first one in a dark blue band and a ``>`` beside it, and the footer
+``up/down to move, press to choose``. Push down twice and
 the highlight wraps from ``About`` back to ``Blink LED``. Press on ``Blink LED`` and the screen
-changes to the action, the Nano's own LED blinks three times, and the footer asks you to press again.
+changes to the action, the Nano's own LED blinks three times, and the footer asks you to press
+again. The middle entry prints the free heap in bytes, a value the board knows without any network.
 
 3. Experiment
 -------------
