@@ -11,14 +11,25 @@
 feeds the chart, the slider sets an LED's brightness, and the switch turns that LED on and off.*
 
 **What is new here.** Every screen so far was a list of drawing calls the sketch ran in order. A
-UI toolkit turns that around: you declare what should be on the screen, and the library decides
-which pixels to touch and when. One widget already knows how a slider looks, how it moves when
-its value changes, and how to repaint only the strip of screen it covers.
+**UI toolkit** turns that around: you declare what should be on the screen, and the library
+decides which pixels to touch and when.
 
-**It is also a second library.** The toolkit is not part of the panel setup the other lessons
-use: it has to be installed and configured once before this sketch will build. That makes this
-the one page in the chapter whose Setup is not the same as the last one, so it is worth reading
-before the code.
+**LVGL** (the Light and Versatile Graphics Library) is that toolkit. It is an
+open-source library written for small displays on microcontrollers, and it brings the three
+things the previous lessons built by hand: the widgets themselves (a label, a slider, a switch, a
+bar, a chart), the layout that places them, and the event loop that notices a value changed.
+
+**Why use it.** Drawing every frame by hand was the point of the last ten lessons: it is how a
+frame, a clip and a flush stop being magic. A real interface is a settings page or a menu that
+carries a slider, a switch and a chart at once - hundreds of those calls, repeated for every
+state a control can be in. LVGL carries them. The sketch says the slider is at 40 percent, and
+the library repaints only the strip that changed. One widget knows how a slider looks, how it
+moves when its value changes, and how to keep the rest of the screen untouched.
+
+**It is also a second library.** LVGL is not part of the panel setup the other lessons use, so it
+has to be installed from the Library Manager before this sketch will build. That makes this the
+one page in the chapter whose Setup is not the same as the last one, and its warning box is the
+one to read before the code.
 
 In this lesson, you will build:
 
