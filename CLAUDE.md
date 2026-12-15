@@ -369,6 +369,18 @@ than ten real mistakes in chapters 3 and 4.
 4. Encoding: write files with
    ``[IO.File]::WriteAllLines($path, $lines, (New-Object System.Text.UTF8Encoding($false)))``.
    ``Set-Content -Encoding UTF8`` adds a BOM and is not allowed.
+5. Compile check: ``_publish\dev-only\tools\arduino-cli.exe --config-file``
+   ``_publish\dev-only\cli-data.yaml``, with ``--build-path`` under ``dev-only\cli-build\``.
+   Two quirks of the sandbox decide that layout: the CLI may write only inside the workspace,
+   so its data directory cannot be ``Arduino15`` (which also stays readable by the running IDE);
+   and the platform recipes run through ``cmd /c``, which cannot read the CJK in
+   ``0000000-AAAAAAA-项目文件``. Map the publish folder to a drive letter first:
+   ``subst N: F:\0000000-AAAAAAA-项目文件\NanoESP32\_publish``, then
+   ``compile --fqbn arduino:esp32:nano_nora N:\main\03_tft\<lesson>``. A good build ends with
+   ``Sketch uses <n> bytes``. The data directory holds a copy of ``packages\arduino\hardware``
+   (422 MB) with junctions for ``packages\arduino\tools``, ``packages\esp32`` and
+   ``packages\builtin``.
+
 
 **RST traps that cost time in this project**
 

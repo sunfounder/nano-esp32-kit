@@ -60,11 +60,13 @@ The first brings the panel up and the second is the widget toolkit; nothing else
 
 LVGL wants one configuration file before it compiles:
 
-#. In the lvgl library folder, copy ``lv_conf_template.h`` to ``lv_conf.h``.
-#. Open ``lv_conf.h`` and change its **first** ``#if 0`` to ``#if 1``; everything below that line
-   is then read.
-#. Keep ``LV_COLOR_DEPTH 16``. The panel speaks 16-bit colour, and a different depth is the
-   fastest way to a screen that is black or full of garbage.
+#. In the lvgl library folder, find ``lv_conf_template.h`` and copy it **next to** that folder - in
+   the ``libraries`` folder, beside ``lvgl`` - under the name ``lv_conf.h``.
+#. Open the copy and change its **first** ``#if 0`` to ``#if 1``; everything below
+   that line is then read.
+#. Leave the colour format as the template has it: RGB565, 16 bits
+   (``LV_COLOR_FORMAT_DEFAULT``). The panel speaks 16-bit colour, and another format is
+   the fastest way to a screen that is black or full of garbage.
 
 :doc:`/get_start/first_run` covers the board package and the pin numbering; the rest of the
 one-time setup is the same as the previous ten lessons.
@@ -311,7 +313,7 @@ Only ``applyLed()`` changes - the widgets and the chart stay as they are.
 
 * **Cause:** the flush callback is not reaching the panel, or the colour format is not RGB565.
 * **Solution:** check that ``lv_display_set_flush_cb(disp, flushScreen)`` is called and that
-  ``lv_conf.h`` has ``LV_COLOR_DEPTH 16``; then press **RESET**.
+  ``lv_conf.h`` leaves the colour format at RGB565; then press **RESET**.
 
 **The chart stays flat at 0 or at 100.**
 
