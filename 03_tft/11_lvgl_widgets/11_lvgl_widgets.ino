@@ -19,10 +19,8 @@
     SunFounder_NanoESP32_Extension  (Library Manager) - the panel, camera and card slot
     lvgl 9.x                        (Library Manager) - the widget toolkit
 
-  build_opt.h beside this file passes -DLV_CONF_SKIP to every file in the build, so LVGL
-  uses its built-in defaults and no lv_conf.h has to exist: 16-bit RGB565 colour, its own
-  allocator, every widget compiled in. Without the flag LVGL looks for lv_conf.h next to
-  its own folder and stops at "lv_conf.h: No such file or directory".
+  build_opt.h beside this file passes -DLV_CONF_SKIP, so LVGL uses its built-in defaults and
+  no lv_conf.h has to exist.
 
   Memory: the draw buffer is 320 x 60 pixels of RGB565, about 38 KB, allocated in PSRAM. It is
   a strip of the screen rather than a whole frame: LVGL renders the widgets that changed and
