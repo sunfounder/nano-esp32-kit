@@ -12,12 +12,12 @@ feeds the chart, the slider sets an LED's brightness, and the switch turns that 
 
 **What is new here.** Every screen so far was a list of drawing calls the sketch ran in order. A
 UI toolkit turns that around: you declare what should be on the screen, and the library decides
-which pixels to touch and when. One widget already knows how a slider looks, how it moves under a
-finger, and how to repaint only the strip of screen it covers.
+which pixels to touch and when. One widget already knows how a slider looks, how it moves when
+its value changes, and how to repaint only the strip of screen it covers.
 
 In this lesson, you will build:
 
-* create six LVGL widgets and place them with align calls rather than coordinates
+* create five LVGL widgets and place them with align calls rather than coordinates
 * hand LVGL's finished rectangles to the panel through one flush callback
 * bind a widget to a pin with its own event callback
 * let ``lv_timer_handler()`` run the screens, the animations and the events from ``loop()``
@@ -139,9 +139,9 @@ The LED is the slider's load, and the phototransistor is the chart's source:
 
 **The BOOT button**
 
-The panel has no touchscreen, so **BOOT** is the input device: a short press steps the slider, a
-long press flips the switch. The button is beside the USB socket and the sketch reads it as
-``SNE_BUTTON_BOOT`` with the chip's pull-up on, so it reads ``LOW`` while it is pressed.
+**BOOT** is the input: a short press steps the slider, a long press flips the switch. The button is
+beside the USB socket and the sketch reads it as ``SNE_BUTTON_BOOT`` with the chip's pull-up on,
+so it reads ``LOW`` while it is pressed.
 
 2. Code
 -------
@@ -158,7 +158,7 @@ long press flips the switch. The button is beside the USB socket and the sketch 
    power on  ->  setup():  serial at 115200 baud, wait 3 s, panel in landscape,
                            D2 as an output, A2 as an input, LVGL started,
                            a 320 x 60 draw buffer in PSRAM, a display created with its flush callback,
-                           six widgets built, the BOOT button read with a pull-up
+                           five widgets built, the BOOT button read with a pull-up
    loop      ->  read BOOT: a tap steps the slider, a long press flips the switch
              ->  lv_timer_handler(): the events, the animations and the chart's 400 ms timer
              ->  wait 5 ms
@@ -249,8 +249,8 @@ button does not repeat, because the action runs when the button is released:
    slider 40
 
 The panel shows a dark blue background with a label at the top reading ``Light 52 %   slider 0``, a
-``Button`` top left, a slider top right, a switch below the button, a bar below the slider, and a
-cyan line chart across the bottom that gains one light reading every 400 ms. Cover the sensor and
+slider top right, a switch on the left, a bar below the slider, and a cyan line chart across the
+bottom that gains one light reading every 400 ms. Cover the sensor and
 the label falls and the line drops; tap **BOOT** and the slider moves by 20, the bar follows, and
 the LED gets brighter once the switch is on. Hold **BOOT** and the switch flips, which is what turns
 the LED on and off at all. The percentages belong to your room, so the numbers above are
@@ -260,7 +260,7 @@ illustrative.
     :width: 100%
     :align: center
 
-    The six widgets, laid out as the sketch's align calls put them. The label and the chart carry the
+    The five widgets, laid out as the sketch's align calls put them. The label and the chart carry the
     light reading; the slider and the bar the LED's duty.
 
 3. Experiment
