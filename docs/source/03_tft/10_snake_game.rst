@@ -130,9 +130,10 @@ The joystick from the menu lesson, unchanged: two analog axes and a button.
    power on  ->  setup():  serial at 115200 baud, wait 3 s, panel in landscape,
                            D5 as an input with the pull-up, seed the random number, draw the board
    loop      ->  dead?  a press on the stick restarts the game and redraws
-             ->  read the stick and set the direction, if the turn is allowed
-             ->  every 220 ms: move the head one cell, check the walls and the body,
-                 grow if the apple was eaten, move the apple, redraw the board
+             ->  read the stick into the direction it is asking for
+             ->  every 300 ms: take that request unless it reverses, move the head one cell,
+                 check the walls and the body, grow if the apple was eaten, and paint
+                 only the cells that changed
              ->  wait 10 ms
 
 **A cell is 20 pixels, and the game is 16 by 12 of them.** Fixing the cell size once means the whole
@@ -156,26 +157,48 @@ needs:
    for (int i = length - 1; i > 0; i--) snake[i] = snake[i - 1];
    snake[0] = head;
 
-**Turns are allowed only on the other axis.** A snake that could reverse would run into its own neck
-on the next step. Refusing a direction while the snake already travels on that axis makes reverse
-unrepresentable, which is stronger than checking for it:
+**A turn is a request, and the step decides whether to take it.** Writing ``dx`` and ``dy`` from
+the loop lets a diagonal push flip the direction twice inside one 300 ms step - up on one pass,
+sideways on the next - and the snake ends the step going the way the last pass happened to see.
+So the loop only stores what the stick asks for, and ``step()`` applies it once, refusing a
+reversal because ``1 + -1`` is zero:
 
 .. code-block:: cpp
 
-   if (y < 2048 - DEAD && dy == 0)      { dx = 0; dy = -1; }
-   else if (x < 2048 - DEAD && dx == 0) { dx = -1; dy = 0; }
+   if (y < 2048 - DEAD)      { reqDx = 0;  reqDy = -1; }
+   else if (x < 2048 - DEAD) { reqDx = -1; reqDy = 0;  }
+
+   // in step():
+   if ((reqDx != 0 || reqDy != 0) && (reqDx + dx != 0 || reqDy + dy != 0)) {
+     dx = reqDx;
+     dy = reqDy;
+   }
 
 **Collision and growth are two short loops.** A wall is a bounds check, the body is a loop over the
 array, and growth is one extra cell when the head lands on the apple - after which the apple is
-placed again, on a cell the snake does not occupy:
+placed again, on a cell the snake does not occupy. **The last cell of the loop is the tail, and the
+tail is not a wall**: it moves away in the same step the head advances, so a tight turn around your
+own tail is legal and the loop stops at ``length - 1``:
 
 .. code-block:: cpp
 
-   bool ate = (head.x == apple.x && head.y == apple.y);
-   if (ate && length < MAX_LEN) length++;
-   for (int i = length - 1; i > 0; i--) snake[i] = snake[i - 1];
-   snake[0] = head;
-   if (ate) placeApple();
+   for (int i = 0; i < length - 1; i++) {        // the tail moves away in this same step
+     if (snake[i].x == head.x && snake[i].y == head.y) { gameOver(); return; }
+   }
+
+**Only the cells that changed are painted.** Filling the whole panel black every 300 ms is what
+made the screen flash, and almost none of it changed: the tail left one cell, the old head became a
+body cell, and one new cell is green. Painting those three is the whole update:
+
+.. code-block:: cpp
+
+   if (!ate) drawCell(snake[length - 1].x, snake[length - 1].y, ST77XX_BLACK);
+   // ... the shift ...
+   if (length > 1) drawCell(snake[1].x, snake[1].y, ST77XX_WHITE);
+   drawCell(head.x, head.y, ST77XX_GREEN);
+
+``drawBoard()`` is still there, and it still fills the screen: it runs once when a round starts,
+where a full repaint is exactly what is wanted.
 
 **The speed is a clock, not a delay.** ``STEP_MS`` compares against ``millis()`` so the stick is read
 ten times more often than the snake moves. The game feels responsive while the snake keeps its own
@@ -221,8 +244,8 @@ changes move:
 
     *   - Change this
         - What you will see
-    *   - ``STEP_MS`` ``220`` → ``400``
-        - the snake moves half as fast, which makes a long snake manageable and a short one boring
+    *   - ``STEP_MS`` ``300`` → ``500``
+        - the snake moves about half as fast, which makes a long snake manageable and a short one boring
     *   - ``CELL`` ``20`` → ``10``
         - the grid becomes 32 by 24 cells with the same code, and the snake is suddenly tiny
     *   - ``length = 3`` in ``resetGame`` → ``6``
@@ -271,6 +294,8 @@ You can now run a game whose state drives its own picture:
 * a game state can be an array of positions, and the drawing follows the state
 * a grid turns pixels into cells, and cells into arithmetic you can reason about
 * movement is a shift, collision is a loop, and both are short
+* a turn is a request: the step applies it once, and the tail is not a wall
+* a picture that repaints only what changed does not flash
 * refusing an illegal input is simpler than checking for it afterwards
 
 One screen is left to build. The next lesson hands the panel to a widget toolkit and assembles a
