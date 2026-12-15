@@ -160,18 +160,6 @@ so it reads ``LOW`` while it is pressed.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**, then press **BOOT** once and hold it.
 
-**Program flow**
-
-.. code-block:: text
-
-   power on  ->  setup():  serial at 115200 baud, wait 3 s, panel in landscape,
-                           D2 as an output, A2 as an input, LVGL started,
-                           a 320 x 60 draw buffer in PSRAM, a display created with its flush callback,
-                           five widgets built, the BOOT button read with a pull-up
-   loop      ->  read BOOT: a tap steps the slider, a long press flips the switch
-             ->  lv_timer_handler(): the events, the animations and the chart's 400 ms timer
-             ->  wait 5 ms
-
 **Expected result**
 
 .. code-block:: text
@@ -201,8 +189,20 @@ illustrative.
    :language: cpp
    :linenos:
 
-**How the sketch is built.** The listing above is the whole file. The paragraphs below take it
-apart: the bridge to the panel, the widgets, the events, the memory, the timers and the button.
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, panel in landscape,
+                           D2 as an output, A2 as an input, LVGL started,
+                           a 320 x 60 draw buffer in PSRAM, a display created with its flush callback,
+                           five widgets built, the BOOT button read with a pull-up
+   loop      ->  read BOOT: a tap steps the slider, a long press flips the switch
+             ->  lv_timer_handler(): the events, the animations and the chart's 400 ms timer
+             ->  wait 5 ms
+
+The paragraphs below take the listing apart: the bridge to the panel, the widgets, the
+events, the memory, the timers and the button.
 
 **One callback is the whole bridge.** LVGL never touches the panel. It paints into the buffer and
 calls this function for every finished rectangle; the sketch hands that rectangle to
