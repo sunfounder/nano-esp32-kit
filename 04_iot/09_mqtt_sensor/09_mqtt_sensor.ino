@@ -25,7 +25,7 @@
 const char *WIFI_SSID     = "your-network";
 const char *WIFI_PASSWORD = "your-password";
 
-const char *BROKER = "test.mosquitto.org";   // a public test broker
+const char *BROKER = "broker.hivemq.com";   // a public test broker
 const uint16_t PORT = 1883;                 // 1883 plain, 8883 encrypted
 const char *PREFIX = "sunfounder/nanoesp32/change-me";
 
