@@ -49,9 +49,8 @@ In this lesson, you will build:
 
 **Software Requirements**
 
-The same **PubSubClient** library as the previous lesson, and the same public broker. On the laptop,
-the Mosquitto command-line tools from that lesson: ``mosquitto_sub`` to watch the state,
-``mosquitto_pub`` to send a command.
+The same **PubSubClient** library as the previous lesson, and the same public broker,
+``broker.hivemq.com``. On the laptop, the same HiveMQ page in a browser, nothing to install.
 
 **Wiring**
 
@@ -72,18 +71,11 @@ lesson can stay on ``A2`` - publishing and subscribing are independent of the ci
    own.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
-#. In a terminal on the laptop, subscribe to the state topic, so the board's reports are visible:
-
-   .. code-block:: text
-
-      mosquitto_sub -h test.mosquitto.org -t "sunfounder/nanoesp32/change-me/state" -v
-
-#. In a second terminal, send a command - ``-m`` is the message, the same text the sketch
-   compares against:
-
-   .. code-block:: text
-
-      mosquitto_pub -h test.mosquitto.org -t "sunfounder/nanoesp32/change-me/cmd" -m on
+#. In the HiveMQ page, add a subscription to the state topic - the topic ending ``/state``,
+   the previous lesson's Software Requirements shows the clicks - so the board's reports are
+   visible.
+#. Open the page's **Publish** panel and send a command: **Topic** is the topic ending ``/cmd``,
+   **Message** is ``on``, then press **Publish**.
 
 **Expected result**
 
@@ -96,15 +88,15 @@ lesson can stay on ``A2`` - publishing and subscribing are independent of the ci
    command on -> on
    command banana -> unknown command: banana
 
-Publish ``on`` with ``mosquitto_pub`` and the LED comes on, the monitor prints
-``command on -> on``, and the terminal that is subscribed to ``/state`` prints
+Publish ``on`` from the page's **Publish** panel and the LED comes on, the monitor prints
+``command on -> on``, and the message appears in the browser under the subscribed state topic:
 
 .. code-block:: text
 
-   sunfounder/nanoesp32/change-me/state on
+   sunfounder/nanoesp32/change-me/state    on
 
-Publish ``off`` and it goes off; ``toggle`` flips it. The state is published retained, so a
-``mosquitto_sub`` started later reads the current state at once, before any command is sent. The
+Publish ``off`` and it goes off; ``toggle`` flips it. The state is published retained,
+so a subscription added later shows the current state at once, before any command is sent. The
 prefix belongs to whoever edits the sketch, so the topic above is only the one it ships with.
 
 .. literalinclude:: ../_code/04_iot/10_mqtt_smart_device/10_mqtt_smart_device.ino
@@ -224,10 +216,10 @@ laptop client:
     *   - publish to the state topic instead of the command topic
         - the LED does not change - that is the point of two topics
 
-**Try it yourself.** No upload needed. Start a second ``mosquitto_sub`` on the state topic *after* the
-board has published: the retained message arrives at once, without the board doing anything. Then
-reset the board while the terminal is still watching: the broker publishes the last will ``offline``
-on the state topic. End the subscription with Ctrl+C.
+**Try it yourself.** No upload needed. Add a subscription to the state topic *after* the board has
+published: the retained message appears at once, without the board doing anything. Then reset the
+board while the page is still watching: the broker publishes the last will ``offline`` on the
+state topic.
 
 **Further exercise.** Make the board publish its state only when it changes instead of after every
 command. Then remove the retain flag and compare: without it, a client that connects later has to
