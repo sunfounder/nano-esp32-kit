@@ -7,8 +7,8 @@
 01 Wi-Fi Scanner
 ================
 
-*You will run one sketch and see, on the Serial Monitor, every Wi-Fi network the board can hear -
-with no password and no setup at all.*
+*You will run one sketch and see, on the Serial Monitor, every Wi-Fi network the board can hear:
+the sketch needs no password and no network of its own.*
 
 **What is new here.** The board has a Wi-Fi radio inside the module; nothing is wired to it. A scan
 is one question to that radio: list the access points in range. Each answer carries three fields -
