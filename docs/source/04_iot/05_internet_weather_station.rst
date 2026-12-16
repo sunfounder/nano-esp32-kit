@@ -10,10 +10,9 @@
 *You will make the board fetch the real weather for your city and print temperature, humidity,
 pressure and wind on the Serial Monitor.*
 
-**What is new here.** The clock lesson asked one fixed server for one number. This lesson asks a
-public web service for a record full of named fields, and it needs something the board cannot make
-itself: an account and a key. The answer arrives as JSON - text with names in it - and reading it
-by name is the whole trick.
+**What is new here.** The clock lesson asked one server for one number. Weather is a record of
+several values, and the service that supplies it wants an account and a key. The answer arrives
+as JSON - text where every value has a name - and the sketch reads a value by that name.
 
 In this lesson, you will build:
 
