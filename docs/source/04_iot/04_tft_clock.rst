@@ -11,14 +11,16 @@
 seconds underneath and the date below them.*
 
 **What is new here.** Earlier in this chapter you read the time from an internet time server on
-the Serial Monitor. This lesson shows the same time on the panel, and it is about the one problem a
-screen has that the Serial Monitor does not: **redrawing**.
+the Serial Monitor. This lesson shows the same time on the panel. The drawing is the screen
+chapter's - the panel is cleared once at startup, and after that only the field that changed is
+painted - so the new part is the seam between the two: numbers that arrive from the network have
+to become three short lines that fit the screen.
 
 In this lesson, you will build:
 
 * connect to Wi-Fi and set the clock from a time server
 * draw hours, minutes, seconds and the date in three sizes
-* redraw only when the second changes, so the clock does not flicker
+* repaint only the field that changed, so the clock does not flicker
 
 1. Setup
 --------
@@ -125,13 +127,17 @@ second; the numbers above are illustrative.
              ->  the second has not changed? wait 50 ms and return
              ->  repaint: HH:MM, :SS, the date and the board name
 
-**One thing to notice.** The clock is not redrawn on a timer. It is redrawn **on change**:
-comparing the second with the last one drawn turns a flickering screen into one clean update per
-second:
+**Only the field that changed is painted.** The screen chapter's rule, and the one the snake
+lesson put into practice: clear the panel once, then paint what moved. The background colour of a
+field covers its old value, so the seconds - always three characters - need no erase. Three
+last-seen values decide which field is due: the seconds every second, the time once a minute,
+the date once a day:
 
 .. code-block:: cpp
 
    static int lastSecond = -1;
+   static int lastMinute = -1;
+   static int lastDay = -1;
    if (now.tm_sec == lastSecond) {
      delay(50);
      return;
@@ -184,8 +190,8 @@ prominently than the rest:
         - the clock jumps to UTC: your time zone is that one number
     *   - the hours' ``setTextSize(6)`` → ``7``
         - the digits grow until they no longer fit across 320 pixels
-    *   - remove the ``lastSecond`` check
-        - the whole screen flickers: that is a full redraw many times a second
+    *   - put ``ext.display.fillScreen(ST77XX_BLACK);`` back at the top of the frame
+        - the panel flashes once a second: the flash the screen chapter warned about
     *   - ``ST77XX_CYAN`` (the hours) → ``ST77XX_WHITE``
         - one colour changes, nothing else moves
 
@@ -227,7 +233,7 @@ Drawing is solved; this one is about turning 0 to 59 into the right words.
 You can now put real time on a screen without flicker:
 
 * ``configTime`` plus ``getLocalTime`` gives a real clock on a board with no battery
-* redraw when the value changes; that condition is the design
+* repaint only the field that changed, and clear the screen once
 * format the string first, draw it second
 
 The next lesson turns from something the board receives to something it asks for: a web service,
