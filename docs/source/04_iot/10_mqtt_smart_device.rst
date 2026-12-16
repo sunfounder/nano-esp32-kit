@@ -49,7 +49,9 @@ In this lesson, you will build:
 
 **Software Requirements**
 
-The same **PubSubClient** library as the previous lesson, and the same public broker.
+The same **PubSubClient** library as the previous lesson, and the same public broker. On the laptop,
+the Mosquitto command-line tools from that lesson: ``mosquitto_sub`` to watch the state,
+``mosquitto_pub`` to send a command.
 
 **Wiring**
 
@@ -70,6 +72,18 @@ lesson can stay on ``A2`` - publishing and subscribing are independent of the ci
    own.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
+#. In a terminal on the laptop, subscribe to the state topic, so the board's reports are visible:
+
+   .. code-block:: text
+
+      mosquitto_sub -h test.mosquitto.org -t "sunfounder/nanoesp32/change-me/state" -v
+
+#. In a second terminal, send a command - ``-m`` is the message, the same text the sketch
+   compares against:
+
+   .. code-block:: text
+
+      mosquitto_pub -h test.mosquitto.org -t "sunfounder/nanoesp32/change-me/cmd" -m on
 
 **Expected result**
 
@@ -82,11 +96,16 @@ lesson can stay on ``A2`` - publishing and subscribing are independent of the ci
    command on -> on
    command banana -> unknown command: banana
 
-Publish ``on`` to the topic ending ``/cmd`` from a laptop client and the LED comes on; publish
-``off`` and it goes off; ``toggle`` flips it. Each of the three prints a line on the monitor like
-``command on -> on``, and the board publishes ``on`` or ``off`` to the topic ending ``/state``,
-retained, so a client that connects later reads the current state at once. The prefix belongs to
-whoever edits the sketch, so the topic above is only the one it ships with.
+Publish ``on`` with ``mosquitto_pub`` and the LED comes on, the monitor prints
+``command on -> on``, and the terminal that is subscribed to ``/state`` prints
+
+.. code-block:: text
+
+   sunfounder/nanoesp32/change-me/state on
+
+Publish ``off`` and it goes off; ``toggle`` flips it. The state is published retained, so a
+``mosquitto_sub`` started later reads the current state at once, before any command is sent. The
+prefix belongs to whoever edits the sketch, so the topic above is only the one it ships with.
 
 .. literalinclude:: ../_code/04_iot/10_mqtt_smart_device/10_mqtt_smart_device.ino
    :language: cpp
@@ -205,10 +224,10 @@ laptop client:
     *   - publish to the state topic instead of the command topic
         - the LED does not change - that is the point of two topics
 
-**Try it yourself.** No upload needed. Open a second client, subscribe to the state topic only, and
-connect it *after* the board has published: the retained message arrives at once, without the board
-doing anything. Then reset the board while the client watches: the broker publishes the last will
-``offline`` on the state topic.
+**Try it yourself.** No upload needed. Start a second ``mosquitto_sub`` on the state topic *after* the
+board has published: the retained message arrives at once, without the board doing anything. Then
+reset the board while the terminal is still watching: the broker publishes the last will ``offline``
+on the state topic. End the subscription with Ctrl+C.
 
 **Further exercise.** Make the board publish its state only when it changes instead of after every
 command. Then remove the retain flag and compare: without it, a client that connects later has to

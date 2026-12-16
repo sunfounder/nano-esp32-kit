@@ -48,9 +48,17 @@ In this lesson, you will build:
 
 **Software Requirements**
 
-Install **PubSubClient** (Nick O'Leary) from *Tools → Manage Libraries*. It is a small MQTT client;
-the broker is somebody else's computer. No account is needed for the public broker used here. On
-the laptop, install any MQTT client - *MQTT Explorer* or `mosquitto_sub` - to watch the topic.
+Install **PubSubClient** (Nick O'Leary) from *Tools → Manage Libraries*. It is a small MQTT
+client; the broker is somebody else's computer. No account is needed for the public broker used
+here.
+
+On the laptop, install the broker's own command-line client. The public broker this lesson
+uses, ``test.mosquitto.org``, is a Mosquitto broker, so its tools speak to it directly:
+
+* **Windows**: the installer from `mosquitto.org/download <https://mosquitto.org/download/>`_;
+  it adds ``mosquitto_sub`` and ``mosquitto_pub`` to the command prompt
+* **macOS**: ``brew install mosquitto``
+* **Linux**: ``sudo apt install mosquitto-clients``
 
 **Wiring**
 
@@ -71,7 +79,13 @@ voltage at that junction is what the sketch publishes.
 #. Edit ``WIFI_SSID`` and ``WIFI_PASSWORD`` at the top, and change ``PREFIX`` to a name of your
    own - it becomes the topic.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
-#. Open the **Serial Monitor** at **115200 baud**, and subscribe to the topic in the laptop client.
+#. Open the **Serial Monitor** at **115200 baud**.
+#. In a terminal on the laptop, subscribe to the topic the sketch will publish to. The three
+   flags are the broker, the topic, and ``-v`` to print the topic before the payload:
+
+   .. code-block:: text
+
+      mosquitto_sub -h test.mosquitto.org -t "sunfounder/nanoesp32/change-me/light" -v
 
 **Expected result**
 
@@ -84,10 +98,17 @@ voltage at that junction is what the sketch publishes.
    sunfounder/nanoesp32/change-me/light <- light=1234
    sunfounder/nanoesp32/change-me/light <- light=1255
 
-The monitor prints one line every five seconds, and the laptop client shows the same payload on the
-same topic at the same moment. The raw readings belong to your room, so the numbers above are
-illustrative. ``broker ... failed, state -2`` means the broker never answered: check the network
-and port 1883 before changing the code.
+The monitor prints one line every five seconds, and the same payload arrives in the terminal at the
+same moment, with the topic in front of it because of ``-v``:
+
+.. code-block:: text
+
+   sunfounder/nanoesp32/change-me/light light=1234
+   sunfounder/nanoesp32/change-me/light light=1255
+
+The raw readings belong to your room, so the numbers above are illustrative. ``broker ... failed, state -2`` means the broker never answered: check the network
+and port 1883 before changing the code. What the sketch prints, the terminal repeats - the two
+view the same publication.
 
 .. literalinclude:: ../_code/04_iot/09_mqtt_sensor/09_mqtt_sensor.ino
    :language: cpp
@@ -175,10 +196,10 @@ public broker for a real device.
     *   - commit with ``PREFIX`` left as it ships
         - anyone can read your readings: a public topic is a name, not a secret
 
-**Try it yourself.** No upload needed. Open a second client on the laptop and subscribe to the same
-topic: both clients receive every message, and the board never knew there were two. Then cover the
-sensor with your hand: the next line's number drops, and the laptop shows the same drop a moment
-later.
+**Try it yourself.** No upload needed. Start a second terminal with the same ``mosquitto_sub``
+command: both terminals receive every message, and the board never knew there were two. Then cover
+the sensor with your hand: the next line's number drops, and both terminals show the same drop a
+moment later.
 
 **Further exercise.** Publish a retained message once at startup, so a subscriber that connects
 later immediately receives the last known value. It is one extra argument on ``publish``, and it
@@ -198,12 +219,12 @@ changes what "the current reading" means.
 * **Cause:** the two credentials are still the placeholders, or the network is 5 GHz only.
 * **Solution:** edit both constants and use a 2.4 GHz network.
 
-**A client subscribes but nothing arrives.**
+**``mosquitto_sub`` runs but nothing arrives.**
 
-* **Cause:** the topic in the client does not match, character for character, or the client is on a
-  different broker.
-* **Solution:** copy the topic from the Serial Monitor and subscribe to exactly that string,
-  including case.
+* **Cause:** the topic does not match, character for character, or the client is on a different
+  broker, or the sketch never connected.
+* **Solution:** copy the topic from the Serial Monitor, including case; check ``-h`` is the
+  broker the sketch uses; and confirm the monitor shows ``connected``.
 
 5. Summary
 ----------
