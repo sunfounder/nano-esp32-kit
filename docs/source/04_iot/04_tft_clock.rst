@@ -1,15 +1,18 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
+
+.. _tft_clock:
+
 04 TFT Clock
 ============
 
-*You will put the real time on the little screen: a big clock that ticks once a second, with
-the seconds underneath and the date below them.*
+*You will put the real time on the little screen: a big clock that ticks once a second, with the
+seconds underneath and the date below them.*
 
-**What is new here.** Earlier in this chapter you read the time from an internet time server
-on the Serial Monitor. This lesson shows the same time on the panel, and it is about the one
-problem a screen has that the Serial Monitor does not: **redrawing**.
+**What is new here.** Earlier in this chapter you read the time from an internet time server on
+the Serial Monitor. This lesson shows the same time on the panel, and it is about the one problem a
+screen has that the Serial Monitor does not: **redrawing**.
 
 In this lesson, you will build:
 
@@ -22,19 +25,47 @@ In this lesson, you will build:
 
 **What You Need**
 
-* Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.4-inch TFT panel that plugs into it
-* a **2.4 GHz** Wi-Fi network
+.. list-table::
+    :widths: 30 20
+    :header-rows: 1
 
-**Three steps to see it**
+    *   - COMPONENT
+        - PURCHASE LINK
 
-#. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library**.
-#. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top of the sketch.
-#. Board: **Arduino Nano ESP32**, then switch the expansion board **off**, upload, switch it
-   **on**, and press **RESET**.
+    *   - Arduino Nano ESP32 + Nano ESP32 Camera Extension Board
+        - \-
+    *   - the 2.4-inch TFT panel, already mounted on that board
+        - \-
 
-You should see ``time server ok`` on the Serial Monitor, then a large clock ticking once a
-second.
+**Software Requirements**
+
+Install **SunFounder Nano ESP32 Extension** from **Tools > Manage Libraries**; it drives the panel
+and brings the display libraries with it. Nothing else is needed.
+
+**Pins the panel occupies**
+
+The panel is part of the expansion board, so nothing is wired to it. It keeps these four pins,
+which are therefore not available to anything else in this chapter:
+
+.. list-table::
+    :widths: 26 26 48
+    :header-rows: 1
+
+    *   - Silkscreen
+        - Arduino pin
+        - Role
+    *   - ``D13``
+        - 13
+        - chip select
+    *   - ``A0``
+        - 17
+        - data / command
+    *   - ``A1``
+        - 18
+        - SPI clock
+    *   - ``B0``
+        - 14
+        - SPI data out
 
 .. note::
 
@@ -46,48 +77,103 @@ second.
 2. Code
 -------
 
-Open the sketch of this lesson, ``04_iot/04_tft_clock/04_tft_clock.ino``, and
-upload it.
+#. Open the sketch: **File > Open**, then ``04_iot/04_tft_clock/04_tft_clock.ino`` in the code you
+   downloaded.
+#. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top of the sketch.
+#. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
+#. Open the **Serial Monitor** at **115200 baud**.
 
-**One thing to notice.** The clock is not redrawn on a timer. It is redrawn **on change**:
-comparing the second with the last one drawn turns a flickering screen into one clean update
-per second:
+**Expected result**
 
-.. code:: cpp
+.. code-block:: text
 
-   if (now.tm_sec == lastSecond) { delay(50); return; }
-   lastSecond = now.tm_sec;
+   Digital Clock
+   showing the clock
+   2024-05-02
+   2024-05-02
+   2024-05-02
 
-**Two digits, always.** A clock that shows ``9:05:7`` looks broken. ``%02d`` is what makes a
-field two characters wide:
-
-.. code:: cpp
-
-   snprintf(buffer, sizeof(buffer), "%02d:%02d", now.tm_hour, now.tm_min);
-
-.. note::
-
-   **Going deeper — only if you are curious.** ``configTime`` starts a background task that asks
-   a time server once and then keeps the offset; ``getLocalTime`` afterwards needs no network at
-   all. Its first argument is the timezone in **seconds**, which is why eight hours is written
-   ``8 * 3600``. And the date fields are offsets from 1900 and from January, so they are read
-   with ``+1900`` and ``+1`` - a C convention from 1970 that is still there.
+The panel shows a large cyan ``14:03``, the seconds in yellow below it, the date in white under
+that, and ``Nano ESP32`` at the bottom. While the board joins the network the panel reads
+``connecting to Wi-Fi``; if the join fails the panel turns red and the monitor prints
+``Wi-Fi failed - check the two constants at the top``. Before the time server answers, the panel
+says ``no time yet``. The date on the monitor is the same line the panel shows, printed once per
+second; the numbers above are illustrative.
 
 .. literalinclude:: ../_code/04_iot/04_tft_clock/04_tft_clock.ino
    :language: cpp
    :linenos:
 
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, print the title, panel in landscape,
+                           panel prints "connecting to Wi-Fi"; join the network (20 s timeout)
+                           -> failed: red "no Wi-Fi" on the panel, one serial line, stop here
+                           -> joined: configTime(...), panel shows "time server ok" for 0.8 s,
+                                      then clears it and the serial prints "showing the clock"
+   loop      ->  getLocalTime(&now, 1000): no answer yet -> red "no time yet", wait 1 s
+             ->  the second has not changed? wait 50 ms and return
+             ->  repaint: HH:MM, :SS, the date and the board name
+
+**One thing to notice.** The clock is not redrawn on a timer. It is redrawn **on change**:
+comparing the second with the last one drawn turns a flickering screen into one clean update per
+second:
+
+.. code-block:: cpp
+
+   static int lastSecond = -1;
+   if (now.tm_sec == lastSecond) {
+     delay(50);
+     return;
+   }
+   lastSecond = now.tm_sec;
+
+**Two digits, always.** A clock that shows ``9:5`` looks broken. ``%02d`` is what makes a field two
+characters wide, and the whole line is built in a buffer before the panel is touched:
+
+.. code-block:: cpp
+
+   char line[16];
+   snprintf(line, sizeof(line), "%02d:%02d", now.tm_hour, now.tm_min);
+   ext.display.setTextSize(6);
+   ext.display.setCursor(18, 56);
+   ext.display.print(line);
+
+**Three sizes, one screen.** The same buffer is reused for the hours, the seconds and the date:
+each time the text size, the colour and the cursor change, and the panel draws one field more
+prominently than the rest:
+
+.. code-block:: cpp
+
+   snprintf(line, sizeof(line), ":%02d", now.tm_sec);
+   ext.display.setTextSize(3);
+   ext.display.setTextColor(ST77XX_YELLOW, ST77XX_BLACK);
+   ext.display.setCursor(18, 120);
+   ext.display.print(line);
+
+.. note::
+
+   **Going deeper - only if you are curious.** ``configTime`` starts a background task that asks a
+   time server once and keeps the offset; ``getLocalTime`` afterwards needs no network at all. Its
+   first argument is the time zone in **seconds**, which is why eight hours is written
+   ``8 * 3600``. And the date fields are offsets from 1900 and from January, so they are read with
+   ``+1900`` and ``+1`` - a C convention from 1970 that is still there.
+
 3. Experiment
 -------------
 
-**Make it yours.**
+**Vary one thing at a time.** Upload after each change and watch the panel:
 
 .. list-table::
     :widths: 45 55
     :header-rows: 1
 
+    *   - Change this
+        - What you will see
     *   - ``configTime(8 * 3600, ...)`` → ``0``
-        - the clock jumps to UTC: your timezone is that one number
+        - the clock jumps to UTC: your time zone is that one number
     *   - the hours' ``setTextSize(6)`` → ``7``
         - the digits grow until they no longer fit across 320 pixels
     *   - remove the ``lastSecond`` check
@@ -95,28 +181,37 @@ field two characters wide:
     *   - ``ST77XX_CYAN`` (the hours) → ``ST77XX_WHITE``
         - one colour changes, nothing else moves
 
-**Then try a challenge.** Write the time in words as well - "twenty past nine" - from the same
-numbers. Drawing is solved; this one is about turning 0 to 59 into the right words.
+**Try it yourself.** No upload needed. Press **RESET** and watch the three panels in order:
+``connecting to Wi-Fi``, then ``time server ok``, then the clock. That middle screen is not
+decoration - it is the sketch telling you which of the two things failed, if the clock never
+appears.
+
+**Further exercise.** Write the time in words as well - "twenty past nine" - from the same numbers.
+Drawing is solved; this one is about turning 0 to 59 into the right words.
 
 4. Troubleshooting
 ------------------
 
-**no Wi-Fi on the panel.**
- * *Cause:* the placeholder name and password are still in the sketch, or the network is 5 GHz.
- * *Solution:* edit the two constants, and use a 2.4 GHz network.
+**``no Wi-Fi`` on the panel.**
 
-**Wi-Fi connects but the clock says no time yet.**
- * *Cause:* the time server has not answered yet; it can take a few seconds.
- * *Solution:* wait - the sketch retries every second. If it never arrives, the network may
-   block the time protocol.
+* **Cause:** the placeholder name and password are still in the sketch, or the network is 5 GHz.
+* **Solution:** edit the two constants, and use a 2.4 GHz network.
+
+**``no time yet`` stays on the panel.**
+
+* **Cause:** the time server has not answered yet; it can take a few seconds.
+* **Solution:** wait - the sketch asks once per second. If it never arrives, the network may block
+  the time protocol.
 
 **The time is hours off.**
- * *Cause:* the timezone offset is wrong for where you are.
- * *Solution:* the first argument to ``configTime`` is the offset in seconds.
+
+* **Cause:** the time zone offset is wrong for where you are.
+* **Solution:** the first argument to ``configTime`` is the offset in seconds.
 
 **The screen shows two clocks on top of each other.**
- * *Cause:* the values are drawn without clearing the area first.
- * *Solution:* the sketch fills the field's background before the digits; keep that call.
+
+* **Cause:** the values are drawn without clearing the screen first.
+* **Solution:** the sketch clears the panel before the new frame; keep that call.
 
 5. Summary
 ----------
@@ -127,5 +222,5 @@ You can now put real time on a screen without flicker:
 * redraw when the value changes; that condition is the design
 * format the string first, draw it second
 
-Next the chapter turns to the camera, where the thing being shown is not a number but a
-picture - and a picture changes thirty times a second.
+The next lesson turns from something the board receives to something it asks for: a web service,
+answering in JSON.

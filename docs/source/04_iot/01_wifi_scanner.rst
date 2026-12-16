@@ -2,11 +2,17 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
+.. _wifi_scanner:
+
 01 Wi-Fi Scanner
 ================
 
-*You will run one sketch and see, on the Serial Monitor, every Wi-Fi network the
-board can hear — with no password and no setup at all.*
+*You will run one sketch and see, on the Serial Monitor, every Wi-Fi network the board can hear -
+with no password and no setup at all.*
+
+**What is new here.** The board has a Wi-Fi radio inside the module; nothing is wired to it. A scan
+is one question to that radio: list the access points in range. Each answer carries three fields -
+name, signal and encryption - and reading them is what the rest of the chapter builds on.
 
 In this lesson, you will build:
 
@@ -33,60 +39,103 @@ In this lesson, you will build:
 
 **Software Requirements**
 
-Nothing to install: the Wi-Fi stack is part of the board package, and this lesson
-needs no network of its own.
+Nothing to install: the Wi-Fi stack is part of the board package, and this lesson needs no network
+of its own.
 
 **Wiring**
 
-No wiring. This is the first lesson of the chapter that uses only the board.
+No wiring: the radio is inside the module. This is the first lesson of the chapter that uses only
+the board.
 
-2. Run the App
---------------
+2. Code
+-------
 
-Open the sketch of this lesson, ``04_iot/01_wifi_scanner/01_wifi_scanner.ino``,
-and upload it. Open the Serial Monitor at 115200 baud. After a few seconds the board
-prints a list like this:
+#. Open the sketch: **File > Open**, then ``04_iot/01_wifi_scanner/01_wifi_scanner.ino`` in the
+   code you downloaded.
+#. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
+#. Open the **Serial Monitor** at **115200 baud**.
 
-.. code:: text
+**Expected result**
 
+.. code-block:: text
+
+   Wi-Fi Scanner - the networks around you
+   scanning ...
    4 network(s) found
-    # RSSI CH secure SSID
-      0    -47  6    yes HOME-2G
-      1    -71 36    yes NEIGHBOUR-5G
-      2    -83  1     no CoffeeShop
-      3    -88 11    yes DIRECT-3F
+      #   RSSI  CH  secure  SSID
+      1    -47   6  yes     HOME-2G
+      2    -71   1  no      CoffeeShop
+      3    -83  11  yes     DIRECT-3F
+      4    -88  13  yes     NEIGHBOUR-2G
+   scanning ...
 
-**The whole sketch is one call and one loop.** The scan is blocking — it takes a few
-seconds and returns how many networks it heard — and then every entry is read by
-index:
-
-**Three fields, three meanings.** The name is the SSID — what the network calls
-itself, and it is not unique. The number in dBm is the signal: **closer to zero is
-stronger**, so -47 is a good connection and -88 is a marginal one. The channel tells
-you where in the band it lives; 2.4 GHz networks use 1 to 13, and anything above 13
-belongs to the 5 GHz band the board cannot hear. The secure column is the encryption
-the network advertises; "no" means anyone nearby can join.
-
-**Scanning is listening, not joining.** ``WiFi.scanNetworks()`` asks the radio to
-step through the channels and note what it hears. It never associates with a
-network, so it needs no password, and that is why this lesson comes first.
-
-**A scan takes a moment.** The radio has to visit every channel, so the sketch waits
-between scans instead of starting a new one every loop. Ask too often and the results
-come back short. ``WiFi.scanDelete()`` releases the list — forgetting it is the
-usual reason a scanner works twice and then stops.
-
-The sketch of this lesson is listed below in full. Read it top to bottom once, then
-come back to the experiment.
+A new scan starts every ten seconds; the rows belong to the scan that printed them. The names, the
+numbers and the channels belong to your room, so the ones above are illustrative. If the radio
+hears nothing, the monitor says ``no network found`` instead of the count.
 
 .. literalinclude:: ../_code/04_iot/01_wifi_scanner/01_wifi_scanner.ino
    :language: cpp
    :linenos:
 
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, the radio in station mode,
+                           print the title, wait 1 s
+   loop      ->  every 10 s: print "scanning ...", ask the radio for the list (blocking),
+                           print the count and the table, one row per network
+             ->  WiFi.scanDelete(): free the list
+
+**The scan is one call and one loop.** ``WiFi.scanNetworks()`` blocks for a few seconds while the
+radio visits every channel, then returns how many networks it heard. One pass of the loop prints
+one row:
+
+.. code-block:: cpp
+
+   int found = WiFi.scanNetworks();          // blocking, takes a few seconds
+   Serial.println("   #   RSSI  CH  secure  SSID");
+   for (int i = 0; i < found; i++) {
+     Serial.printf("%4d %6d %3d  %-6s  %s\n",
+                   i + 1,
+                   WiFi.RSSI(i),
+                   WiFi.channel(i),
+                   WiFi.encryptionType(i) == WIFI_AUTH_OPEN ? "no" : "yes",
+                   WiFi.SSID(i).c_str());
+   }
+
+**Three fields, three meanings.** The name is the SSID - what the network calls itself, and it is
+not unique. The number in dBm is the signal: **closer to zero is stronger**, so -47 is a good
+connection and -88 a marginal one. The channel tells you where in the band it lives; 2.4 GHz
+networks use 1 to 13, and a channel above 13 is a 5 GHz network the board cannot hear. The secure
+column is the encryption the network advertises; ``no`` means anyone nearby can join.
+
+**Scanning is listening, not joining.** The mode line is what makes a scan possible at all: only a
+radio in station mode has something to scan with. ``WiFi.disconnect()`` clears whatever the board
+was joined to:
+
+.. code-block:: cpp
+
+   WiFi.mode(WIFI_STA);
+   WiFi.disconnect();
+
+**A scan takes a moment.** The radio has to visit every channel, so the sketch waits between scans
+instead of starting a new one on every pass. Asked too often, the list comes back short:
+
+.. code-block:: cpp
+
+   if (millis() - lastScan < SCAN_INTERVAL) {
+     return;
+   }
+   lastScan = millis();
+
+**The list is freed after use.** ``WiFi.scanDelete()`` releases the memory the scan used. Forgetting
+that call is the usual reason a scanner works twice and then stops.
+
 3. Experiment
 -------------
 
-**Make it yours.** One thing at a time, then upload again.
+**Vary one thing at a time.** Upload after each change; the Serial Monitor is the output:
 
 .. list-table::
     :widths: 45 55
@@ -94,61 +143,52 @@ come back to the experiment.
 
     *   - Change this
         - What you will see
-    *   - run it near a router, then in another room
-        - the same networks appear with a much lower signal: strength is distance
-    *   - walk until a network disappears
-        - that is the practical range of 2.4 GHz indoors
-    *   - watch the Serial Monitor for one full scan
-        - each network is printed once per scan: the list is the whole output
+    *   - ``SCAN_INTERVAL`` ``10000`` → ``2000``
+        - a new scan every two seconds: the radio spends more time scanning than idle, and the list
+          can come back short
     *   - open your phone hotspot and scan again
-        - a new name appears - the board sees networks, not people
-
-
-.. list-table::
-    :widths: 40 60
-    :header-rows: 1
-
-    *   - Try this
-        - What to watch for
-    *   - walk around the room with the board
-        - the dBm values change; walls cost roughly 10 dBm each
-    *   - hold the board next to the router
-        - the strongest network climbs to about -30 dBm
+        - the hotspot's name joins the list - the board sees networks, not people
+    *   - run it near the router, then in another room
+        - the same names stay, with lower dBm: walls cost roughly ten of them
     *   - compare the list with your phone's list
-        - your phone sees more networks — it also has 5 GHz; the ESP32 is 2.4 GHz only
-    *   - cover the antenna area with your hand
-        - every value drops a few dBm, which is the cheapest antenna experiment
-          there is
+        - your phone sees more networks - it also has 5 GHz, which the board does not
 
-**Challenge.** Print only the networks stronger than -70 dBm, and add a count. That
-turns the raw list into the form a real connection routine needs: "what is worth
-trying".
+**Try it yourself.** No upload needed. Walk through the room with the board and read the RSSI
+column: every meter changes it, and a wall changes it more than a meter. Then cover the antenna
+area with your hand - every value drops a few dBm, which is the cheapest antenna experiment there
+is.
+
+**Further exercise.** Print only the networks stronger than -70 dBm, and add the count underneath.
+That turns the raw list into the form a connection routine needs: what is worth trying.
 
 4. Troubleshooting
 ------------------
 
-**The list is empty.**
- * *Cause:* there is no 2.4 GHz network nearby, or the radio did not start.
- * *Solution:* if your phone also sees nothing on 2.4 GHz, that is the answer. A
-   router that broadcasts only 5 GHz is invisible to this board.
+**``no network found`` appears, although the phone sees networks.**
+
+* **Cause:** no 2.4 GHz network is in range, or the radio is not in station mode.
+* **Solution:** check the phone on 2.4 GHz; a network that broadcasts only on 5 GHz is invisible to
+  this board.
 
 **Only one or two networks appear, while the phone sees ten.**
- * *Cause:* the scan ran too soon after the previous one, or the board is inside a
-   metal case.
- * *Solution:* keep a second between scans and keep the antenna area clear.
+
+* **Cause:** the scan ran too soon after the previous one, or the board sits inside a metal case.
+* **Solution:** keep a second between scans and keep the antenna area clear.
 
 **A network you know is missing, although the phone sees it.**
- * *Cause:* it is a 5 GHz network, or it hides its SSID.
- * *Solution:* neither is a fault of the sketch. Hidden networks do not answer a
-   scan; you have to connect to them by name.
+
+* **Cause:** it is a 5 GHz network, or it hides its SSID.
+* **Solution:** neither is a fault of the sketch. Hidden networks do not answer a scan; you have to
+  connect to them by name.
 
 5. Summary
 ----------
 
-* A Wi-Fi network broadcasts its name and its encryption; listening is not joining.
-* Signal strength in dBm is a negative number where closer to zero is better.
-* The ESP32 radio lives on 2.4 GHz, so a 5 GHz-only network simply does not exist
-  for it.
+You can now see the radio's whole neighbourhood:
 
-Next you will pick one of those networks and actually join it, which is where the
-password — and the first real failure modes — appear.
+* a Wi-Fi network broadcasts its name and its encryption; listening is not joining
+* signal strength in dBm is a negative number where closer to zero is better
+* the ESP32 radio lives on 2.4 GHz, so a 5 GHz-only network does not exist for it
+
+Next you will pick one of those networks and actually join it, which is where the password - and
+the first real failure modes - appear.
