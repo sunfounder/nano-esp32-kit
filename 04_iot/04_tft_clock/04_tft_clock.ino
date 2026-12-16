@@ -5,6 +5,11 @@
   The panel is part of the expansion board: nothing is wired by hand, and the
   board support library brings it up.
   Needs 2.4 GHz Wi-Fi for the time source.
+
+  Drawing follows the rule the screen chapter set: the whole panel is cleared
+  once, at startup, and after that only the field that changed is painted. The
+  seconds are three characters painted over their old value, so a new second
+  costs one small text call instead of a full-screen fill that would flash.
 */
 #include <WiFi.h>
 #include "time.h"
@@ -51,14 +56,19 @@ void setup() {
   ext.display.setCursor(10, 10);
   ext.display.print("time server ok");
   delay(800);
+
+  // the last full clear: from here on only the fields that change are painted
   ext.display.fillScreen(ST77XX_BLACK);
+  ext.display.setCursor(18, 190);
+  ext.display.print("Nano ESP32");
   Serial.println("showing the clock");
 }
 
 void loop() {
   struct tm now;
   if (!getLocalTime(&now, 1000)) {
-    ext.display.fillScreen(ST77XX_BLACK);
+    // repaint only the line the message lives on, so the layout below it survives
+    ext.display.fillRect(0, 0, ext.display.width(), 30, ST77XX_BLACK);
     ext.display.setTextColor(ST77XX_RED, ST77XX_BLACK);
     ext.display.setTextSize(2);
     ext.display.setCursor(10, 10);
@@ -67,24 +77,28 @@ void loop() {
     return;
   }
 
-  // Only redraw when the second changes: a full screen redraw every 200 ms would
-  // flicker, and there is nothing new to show anyway.
+  // the seconds arrive much faster than the screen needs them
   static int lastSecond = -1;
+  static int lastMinute = -1;
+  static int lastDay = -1;
   if (now.tm_sec == lastSecond) {
     delay(50);
     return;
   }
   lastSecond = now.tm_sec;
 
-  ext.display.fillScreen(ST77XX_BLACK);
   char line[16];
-  snprintf(line, sizeof(line), "%02d:%02d", now.tm_hour, now.tm_min);
-  ext.display.setTextSize(6);
-  ext.display.setTextColor(ST77XX_CYAN, ST77XX_BLACK);
-  ext.display.setCursor(18, 56);
-  ext.display.print(line);
 
-  snprintf(line, sizeof(line), ":%02d", now.tm_sec);
+  if (now.tm_min != lastMinute) {           // the time, once a minute
+    lastMinute = now.tm_min;
+    snprintf(line, sizeof(line), "%02d:%02d", now.tm_hour, now.tm_min);
+    ext.display.setTextSize(6);
+    ext.display.setTextColor(ST77XX_CYAN, ST77XX_BLACK);
+    ext.display.setCursor(18, 56);
+    ext.display.print(line);
+  }
+
+  snprintf(line, sizeof(line), ":%02d", now.tm_sec);    // the seconds, every second
   ext.display.setTextSize(3);
   ext.display.setTextColor(ST77XX_YELLOW, ST77XX_BLACK);
   ext.display.setCursor(18, 120);
@@ -92,15 +106,13 @@ void loop() {
 
   snprintf(line, sizeof(line), "%04d-%02d-%02d", now.tm_year + 1900,
            now.tm_mon + 1, now.tm_mday);
-  ext.display.setTextSize(2);
-  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
-  ext.display.setCursor(18, 160);
-  ext.display.print(line);
-
-  ext.display.setTextSize(2);
-  ext.display.setTextColor(ST77XX_GREEN, ST77XX_BLACK);
-  ext.display.setCursor(18, 190);
-  ext.display.print("Nano ESP32");
+  if (now.tm_mday != lastDay) {             // the date, once a day
+    lastDay = now.tm_mday;
+    ext.display.setTextSize(2);
+    ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+    ext.display.setCursor(18, 160);
+    ext.display.print(line);
+  }
 
   Serial.println(line);
 }
