@@ -2,11 +2,18 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
+.. _mqtt_sensor:
+
 09 MQTT Sensor
 ==============
 
-*You will send a light reading from the board to a public server, and watch it arrive
-in a client on your laptop.*
+*You will send a light reading from the board to a public server, and watch it arrive in a client
+on your laptop.*
+
+**What is new here.** Every connection so far was between two machines that knew each other: a
+server answered the board, or a phone opened the board's page. MQTT puts a third party in the
+middle - a broker - and after that the sender and the reader never meet. The board publishes a
+reading to a topic; whoever subscribes to that topic receives it.
 
 In this lesson, you will build:
 
@@ -41,15 +48,15 @@ In this lesson, you will build:
 
 **Software Requirements**
 
-Install **PubSubClient** (Nick O'Leary) from *Tools → Manage Libraries*. It is a small
-MQTT client; the broker is somebody else's computer. No account is needed for the public
-broker used here.
+Install **PubSubClient** (Nick O'Leary) from *Tools → Manage Libraries*. It is a small MQTT client;
+the broker is somebody else's computer. No account is needed for the public broker used here. On
+the laptop, install any MQTT client - *MQTT Explorer* or `mosquitto_sub` - to watch the topic.
 
 **Wiring**
 
-A phototransistor from ``3V3`` to ``A2``: the **short** leg is the collector and goes to
-``3V3``, the **long** leg goes to ``A2`` and to a **5.1 kohm** resistor whose other end
-reaches ``GND``. The voltage at that junction is what the sketch publishes.
+A phototransistor from ``3V3`` to ``A2``: the **short** leg is the collector and goes to ``3V3``,
+the **long** leg goes to ``A2`` and to a **5.1 kohm** resistor whose other end reaches ``GND``. The
+voltage at that junction is what the sketch publishes.
 
 .. image:: /img/wiring/wiring_realtime_chart.png
     :width: 100%
@@ -59,51 +66,99 @@ reaches ``GND``. The voltage at that junction is what the sketch publishes.
 2. Code
 -------
 
-Open the sketch of this lesson, ``04_iot/09_mqtt_sensor/09_mqtt_sensor.ino``, and
-upload it.
+#. Open the sketch: **File > Open**, then ``04_iot/09_mqtt_sensor/09_mqtt_sensor.ino`` in the code
+   you downloaded.
+#. Edit ``WIFI_SSID`` and ``WIFI_PASSWORD`` at the top, and change ``PREFIX`` to a name of your
+   own - it becomes the topic.
+#. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
+#. Open the **Serial Monitor** at **115200 baud**, and subscribe to the topic in the laptop client.
 
-**Three words, one picture.** A **broker** is a post office. A **topic** is the address
-written on the envelope. **Publish** means dropping the envelope in the slot; the board
-never learns who picks it up, or whether anybody does:
+**Expected result**
 
-.. code:: cpp
+.. code-block:: text
 
-   mqtt.publish(topic, message);
+   MQTT Sensor
+   connecting to Wi-Fi........
+   Wi-Fi ok
+   broker test.mosquitto.org ... connected
+   sunfounder/nanoesp32/change-me/light <- light=1234
+   sunfounder/nanoesp32/change-me/light <- light=1255
 
-**The topic is a path, not a channel.** Topics are slash-separated strings, and they are
-hierarchical by convention only: ``home/kitchen/temperature`` is a name, not a
-filesystem. A subscriber can ask for the exact name, or for a wildcard that matches a
-whole branch — which is why the spelling matters and the structure is worth planning:
-
-.. code:: cpp
-
-   const char *TOPIC = "sunfounder/kit/reading";
-
-**Connecting is the only handshake.** The client connects to the broker over plain TCP on
-port 1883, says hello, and then publishes. There is no request for each message, which is
-exactly why MQTT is cheap enough for a small board:
-
-.. code:: cpp
-
-   mqtt.setServer(BROKER, 1883);
-   mqtt.connect(clientId);
-
-**Fire and forget has a price.** Quality of service 0 means the broker keeps no copy: if
-the message is lost, it is lost, and nobody tells you. That is fine for a reading that is
-replaced every few seconds, and unacceptable for a command that must not be dropped.
-
-**A public broker is a public room.** Anyone who guesses the topic can read what you
-publish, and anyone can publish into it. Keep the topic unguessable, publish nothing
-private, and never use a public broker for a real device.
+The monitor prints one line every five seconds, and the laptop client shows the same payload on the
+same topic at the same moment. The raw readings belong to your room, so the numbers above are
+illustrative. ``broker ... failed, state -2`` means the broker never answered: check the network
+and port 1883 before changing the code.
 
 .. literalinclude:: ../_code/04_iot/09_mqtt_sensor/09_mqtt_sensor.ino
    :language: cpp
    :linenos:
 
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, print the title,
+                           build the topic from PREFIX, join the network,
+                           mqtt.setServer(), connect to the broker
+   loop      ->  Wi-Fi lost? join again;  broker lost? connect again
+             ->  mqtt.loop(): the keep-alive and the incoming bookkeeping
+             ->  every 5 s: read A2, build "light=<number>", publish it, print the line
+
+**Three words, one picture.** A **broker** is a post office. A **topic** is the address written on
+the envelope. **Publish** means dropping the envelope in the slot; the board never learns who picks
+it up, or whether anybody does:
+
+.. code-block:: cpp
+
+   String reading = "light=";
+   reading += analogRead(LIGHT_PIN);
+   mqtt.publish(topic.c_str(), reading.c_str());
+
+**The topic is a path, not a channel.** Topics are slash-separated strings, hierarchical by
+convention only: ``home/kitchen/temperature`` is a name, not a filesystem. The sketch builds its
+topic once from one prefix, which is also the one setting you should change: a public broker is a
+public room:
+
+.. code-block:: cpp
+
+   const char *PREFIX = "sunfounder/nanoesp32/change-me";
+   topic = String(PREFIX) + "/light";
+
+**Connecting is the only handshake.** The client connects to the broker over plain TCP on port
+1883, says hello, and then publishes. There is no request per message, which is exactly why MQTT is
+cheap enough for a small board. The client id is derived from the chip, so two boards do not
+collide:
+
+.. code-block:: cpp
+
+   String id = "nanoesp32-" + String((uint32_t)ESP.getEfuseMac(), HEX);
+   if (mqtt.connect(id.c_str())) {
+     Serial.println("connected");
+   }
+
+**The loop keeps the link alive.** ``mqtt.loop()`` has to run often: it sends the keep-alive that
+stops the broker from dropping an idle client, and it is also where an incoming message would be
+handled - in this lesson there are none yet:
+
+.. code-block:: cpp
+
+   if (!mqtt.connected()) {
+     connectMqtt();
+   }
+   mqtt.loop();
+
+**Fire and forget has a price.** Quality of service 0 means the broker keeps no copy: if the
+message is lost, it is lost, and nobody tells you. That is fine for a reading that is replaced every
+few seconds, and unacceptable for a command that must not be dropped.
+
+**A public broker is a public room.** Anyone who guesses the topic can read what you publish, and
+anyone can publish into it. Keep the topic unguessable, publish nothing private, and never use a
+public broker for a real device.
+
 3. Experiment
 -------------
 
-**Make it yours.** One thing at a time, then upload again.
+**Vary one thing at a time.** Upload after each change and watch both the monitor and the client:
 
 .. list-table::
     :widths: 45 55
@@ -111,62 +166,53 @@ private, and never use a public broker for a real device.
 
     *   - Change this
         - What you will see
-    *   - open a public MQTT client and subscribe to the topic
-        - you see the readings arrive, one message per publish
-    *   - print a second reading without a subscriber
-        - nothing changes: publishing does not need an audience
-    *   - change ``MQTT_PREFIX`` to a unique name
-        - the topic changes, so other clients no longer see it
-    *   - two boards with the same prefix
-        - their readings mix in one topic: a topic is a name, not a channel per device
+    *   - ``PREFIX`` → your own name
+        - the topic changes with it, and only a client subscribed to the new name sees anything
+    *   - ``PUBLISH_PERIOD`` ``5000`` → ``1000``
+        - a line every second in both places: the broker does not need a pause
+    *   - publish from the laptop into the same topic
+        - the board does not react: it only publishes - the next lesson adds the other direction
+    *   - commit with ``PREFIX`` left as it ships
+        - anyone can read your readings: a public topic is a name, not a secret
 
+**Try it yourself.** No upload needed. Open a second client on the laptop and subscribe to the same
+topic: both clients receive every message, and the board never knew there were two. Then cover the
+sensor with your hand: the next line's number drops, and the laptop shows the same drop a moment
+later.
 
-.. list-table::
-    :widths: 40 60
-    :header-rows: 1
-
-    *   - Try this
-        - What to watch for
-    *   - subscribe to the topic with an MQTT client on your laptop
-        - the readings appear in the client, seconds after you shade the sensor
-    *   - open a second client and subscribe to the same topic
-        - both receive every message; the board never knew there were two
-    *   - cover the sensor with your hand
-        - the sketch reconnects; messages sent during the gap are simply gone
-    *   - publish to the same topic from your laptop
-        - the board does not react, because it only publishes — the next lesson changes
-          that
-
-**Challenge.** Publish a retained message once at startup, so a subscriber that connects
-later immediately receives the last known value. It is one extra argument on
-``publish``, and it changes what "the current reading" means.
+**Further exercise.** Publish a retained message once at startup, so a subscriber that connects
+later immediately receives the last known value. It is one extra argument on ``publish``, and it
+changes what "the current reading" means.
 
 4. Troubleshooting
 ------------------
 
-**The sketch never connects to the broker.**
- * *Cause:* the Wi-Fi link is down, or the broker name is wrong, or port 1883 is blocked.
- * *Solution:* confirm the previous lesson connects, then try another public broker; some
-   school networks block outgoing TCP except HTTP and HTTPS.
+**``broker ... failed, state -2`` appears.**
+
+* **Cause:** the broker name is wrong, or outgoing TCP on port 1883 is blocked.
+* **Solution:** check that the Wi-Fi line above it says ``Wi-Fi ok``; then try another public
+  broker. Some school networks block everything except HTTP and HTTPS.
+
+**``no Wi-Fi - check the name, the password, the 2.4 GHz band`` appears.**
+
+* **Cause:** the two credentials are still the placeholders, or the network is 5 GHz only.
+* **Solution:** edit both constants and use a 2.4 GHz network.
 
 **A client subscribes but nothing arrives.**
- * *Cause:* the topic in the client does not match, character for character, or the
-   publish happens only every few seconds and you are looking at the wrong moment.
- * *Solution:* copy the topic from the Serial Monitor, and subscribe with the exact same
-   string, including case.
 
-**Messages arrive, then stop after a while.**
- * *Cause:* the connection dropped and the sketch did not reconnect, or the broker closed
-   it for inactivity.
- * *Solution:* check ``mqtt.connected()`` in the loop and reconnect; public brokers drop
-   idle clients.
+* **Cause:** the topic in the client does not match, character for character, or the client is on a
+  different broker.
+* **Solution:** copy the topic from the Serial Monitor and subscribe to exactly that string,
+  including case.
 
 5. Summary
 ----------
 
-* Broker, topic, publish: the sender never addresses the reader.
-* Topics are names with a structure, and the structure is your design decision.
-* QoS 0 is cheap and lossy — right for readings, wrong for commands.
+The board publishes, and the reader is somebody it will never meet:
 
-Next the board also subscribes, and the same link starts working in both directions: a
-topic becomes a switch.
+* broker, topic, publish: the sender never addresses the reader
+* topics are names with a structure, and the structure is your design decision
+* QoS 0 is cheap and lossy - right for readings, wrong for commands
+
+Next the board also subscribes, and the same link starts working in both directions: a topic
+becomes a switch.

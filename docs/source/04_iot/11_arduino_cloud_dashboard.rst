@@ -2,11 +2,18 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
+.. _arduino_cloud_dashboard:
+
 11 Arduino Cloud Dashboard
 ==========================
 
-*You will connect the board to Arduino Cloud and watch a value you read on the board
-appear in a dashboard in your browser.*
+*You will connect the board to Arduino Cloud and watch a value you read on the board appear in a
+dashboard in your browser.*
+
+**What is new here.** The previous lessons built the pieces of an IoT link by hand: a request, a
+page, a topic. Arduino Cloud is the same idea assembled by a service. You declare a variable once,
+give the device its credentials, and the service keeps a copy of the value that a dashboard in a
+browser can show - from anywhere, not just from your own network.
 
 In this lesson, you will build:
 
@@ -38,32 +45,35 @@ In this lesson, you will build:
         - \-
     *   - :ref:`cpn_resistor`
         - \-
+    *   - :ref:`cpn_led`
+        - \-
+    *   - :ref:`cpn_resistor`
+        - \-
 
 **Software Requirements**
 
-Install **ArduinoIoTCloud** and **Arduino_ConnectionHandler** from the Library Manager.
-You also need a free Arduino Cloud account — this is the second lesson in the book that
-needs one.
+Install **ArduinoIoTCloud** from the Library Manager; the connection handler and the JSON library
+come with it. You also need a free Arduino Cloud account - this is the second lesson in the book
+that needs one.
 
 **Creating the thing**
 
-The web interface is revised from time to time, so follow the current official steps; the
-three objects to create are always the same:
+The web interface is revised from time to time, so follow the current official steps; the three
+objects to create are always the same:
 
 #. create a **Thing** and choose *Arduino Nano ESP32* as the board
-#. add a **variable** — a name such as ``light``, type ``int``, permission
-   *Read Only* for a sensor
-#. open *Configure* and copy the **device ID** and **secret key**; they belong in the
-   sketch, together with your Wi-Fi name and password
-#. add a **dashboard** and put a widget on it, bound to ``light``
+#. add two **variables**: ``led``, type ``bool``, permission *Read & Write*; and ``light``, type
+   ``int``, permission *Read Only*
+#. add a device and copy the **Device ID** and the **Secret Key**; together with the Thing ID they
+   go into the sketch folder's ``arduino_secrets.h``
+#. add a **dashboard** and put two widgets on it: a switch bound to ``led``, and a value or gauge
+   bound to ``light``
 
 **Wiring**
 
-A phototransistor from ``3V3`` to ``A2``: the **short** leg is the collector and goes
-to ``3V3``, the **long** leg goes to ``A2`` and to a **5.1 kohm** resistor whose other
-end reaches ``GND``.
-A red LED on ``D2``, with its 220 ohm resistor, shows a value the dashboard can
-switch — the cloud variable is read and written, like the last lesson's topic.
+A phototransistor from ``3V3`` to ``A2``: the **short** leg is the collector and goes to ``3V3``,
+the **long** leg goes to ``A2`` and to a **5.1 kohm** resistor whose other end reaches ``GND``. A
+red LED on ``D2``, with its 220 ohm resistor, is the thing the dashboard switch drives.
 
 .. image:: /img/wiring/wiring_cloud_dashboard.png
     :width: 100%
@@ -73,48 +83,116 @@ switch — the cloud variable is read and written, like the last lesson's topic.
 2. Code
 -------
 
-Open the sketch of this lesson, ``04_iot/11_arduino_cloud_dashboard/11_arduino_cloud_dashboard.ino``,
-and upload it.
+#. Open the sketch: **File > Open**, then
+   ``04_iot/11_arduino_cloud_dashboard/11_arduino_cloud_dashboard.ino`` in the code you downloaded.
+#. Fill in ``arduino_secrets.h`` in the same folder: your network, the Device ID, the Secret Key
+   and the Thing ID.
+#. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
+#. Open the **Serial Monitor** at **115200 baud**.
 
-**A cloud variable is a declared pair.** The sketch describes the value once — name, type,
-direction — and the cloud service keeps a copy. That declaration is what the dashboard
-widgets bind to, which is why the variable name matters more here than anywhere else:
+**Expected result**
 
-.. code:: cpp
+.. code-block:: text
 
-   ArduinoCloud.addProperty(light, Permission::Read).publishOnChange(20);
+   Arduino Cloud Dashboard
+   light = 512   dashboard led = off
+   light = 515   dashboard led = off
+   the dashboard switched the LED on
+   light = 515   dashboard led = on
 
-**The connection is managed for you.** Unlike the previous lessons, the board does not
-open sockets by hand. The connection handler keeps a TLS link alive, reconnects after a
-drop, and hands the cloud object a channel when it is ready:
-
-.. code:: cpp
-
-   ArduinoCloud.begin(ArduinoIoTPreferredConnection);
-   ArduinoCloud.update();           // in loop()
-
-**Push, not poll.** ``cloud.update()`` sends whatever changed since the last call, so the
-dashboard follows without any request from the browser. That is the difference from the
-web server lesson: there the browser asked, here the board tells:
-
-.. code:: cpp
-
-   light = analogRead(A2);
-   ArduinoCloud.update();
-
-**The cloud is not your server.** You do not get a hostname and you cannot serve files.
-What you get is a synchronised variable and a dashboard. If you need a page of your own,
-the previous lessons are the tool; if you need a glance from anywhere in the world, this
-is.
+The board prints the light reading and the dashboard's LED state once a second, and the dashboard
+follows: the switch on the page turns the LED on the breadboard on, and the light widget moves as
+the sensor sees the room change. The debug lines the cloud library prints between those lines are
+its own, and the numbers belong to your room, so the lines above are illustrative.
 
 .. literalinclude:: ../_code/04_iot/11_arduino_cloud_dashboard/11_arduino_cloud_dashboard.ino
    :language: cpp
    :linenos:
 
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, D2 an output, LED off, print the title,
+                           initProperties() - the two variables, from thingProperties.h,
+                           ArduinoCloud.begin(ArduinoIoTPreferredConnection),
+                           setDebugMessageLevel(2), ArduinoCloud.printDebugInfo()
+   loop      ->  ArduinoCloud.update(), every pass
+             ->  every 1 s: light = analogRead(A2), print the reading and the LED state
+   cloud     ->  the dashboard writes led: onLedChange() sets the pin and prints a line
+
+**Three files, not one.** The cloud library expects a sketch that describes its variables in a
+header of its own. The folder carries both, so the lesson still lives in one place:
+
+.. code-block:: cpp
+
+   #include "thingProperties.h"
+   const uint8_t LED_PIN   = D2;
+   const uint8_t LIGHT_PIN = A2;
+
+**A cloud variable is a declared pair.** ``thingProperties.h`` describes the value once - name,
+type, direction - and the cloud service keeps a copy. That declaration is what the dashboard
+widgets bind to, which is why the variable name matters more here than anywhere else:
+
+.. code-block:: cpp
+
+   void initProperties() {
+     ArduinoCloud.addProperty(led, Permission::Write).onUpdate(onLedChange);
+     ArduinoCloud.addProperty(light, Permission::Read).publishOnChange(20);
+     ArduinoCloud.setBoardId(DEVICE_LOGIN_NAME);
+     ArduinoCloud.setSecretDeviceKey(DEVICE_KEY);
+     ArduinoCloud.setThingId(THING_ID);
+   }
+
+**The credentials live in their own file.** ``arduino_secrets.h`` holds your network and the three
+cloud values. Keep it out of any public repository: the Device Key is a password for your board:
+
+.. code-block:: cpp
+
+   #define SECRET_SSID "your-ssid"
+   #define SECRET_PASS "your-password"
+   #define DEVICE_LOGIN_NAME "your-device-id"
+   #define DEVICE_KEY "your-secret-key"
+   #define THING_ID "your-thing-id"
+
+**The connection is managed for you.** Unlike the previous lessons, the board does not open sockets
+by hand. The connection handler keeps a TLS link alive, reconnects after a drop, and hands the cloud
+object a channel when it is ready:
+
+.. code-block:: cpp
+
+   ArduinoCloud.begin(ArduinoIoTPreferredConnection);
+   ArduinoCloud.update();       // in loop()
+
+**Push, not poll.** ``ArduinoCloud.update()`` sends whatever changed since the last call, so the
+dashboard follows without any request from the browser. That is the difference from the web server
+lesson: there the browser asked, here the board tells:
+
+.. code-block:: cpp
+
+   int reading = analogRead(LIGHT_PIN);
+   light = reading;           // the cloud variable; it is sent on change
+
+**A write from the dashboard is a callback.** When the switch on the page changes ``led``, the
+library calls ``onLedChange()`` - the same shape as the MQTT callback, with the cloud as the
+broker:
+
+.. code-block:: cpp
+
+   void onLedChange() {
+     digitalWrite(LED_PIN, led ? HIGH : LOW);
+     Serial.print("the dashboard switched the LED ");
+     Serial.println(led ? "on" : "off");
+   }
+
+**The cloud is not your server.** You do not get a hostname and you cannot serve files. What you
+get is a synchronised variable and a dashboard. If you need a page of your own, the earlier lessons
+are the tool; if you need a glance from anywhere in the world, this is.
+
 3. Experiment
 -------------
 
-**Make it yours.** One thing at a time, then upload again.
+**Vary one thing at a time.** Upload after each change and watch the dashboard and the monitor:
 
 .. list-table::
     :widths: 45 55
@@ -122,67 +200,58 @@ is.
 
     *   - Change this
         - What you will see
-    *   - open the Cloud dashboard and move the slider
-        - the LED changes: the slider writes a value the board reads
-    *   - watch the dashboard sensor panel
-        - the light value updates on the Cloud interval, not yours
+    *   - flip the switch on the dashboard
+        - the LED follows within a second, and the monitor prints ``the dashboard switched the LED
+          on``
+    *   - cover the sensor
+        - the light widget follows: the board pushes a new value every second
     *   - close the dashboard and change the light
         - the value is still recorded - the board keeps publishing
-    *   - ``LED_PIN`` ``D2`` -> ``D3``
-        - the slider still moves, but the LED you watch does not
+    *   - ``LED_PIN`` ``D2`` → ``D3``
+        - the switch still moves, but the LED you watch does not
 
+**Try it yourself.** No upload needed. Open the dashboard on a phone using mobile data instead of
+the house Wi-Fi: it still shows the same value, because the board is talking to the cloud, not to
+your phone. That is the difference from the web server lesson in one experiment.
 
-.. list-table::
-    :widths: 40 60
-    :header-rows: 1
-
-    *   - Try this
-        - What to watch for
-    *   - open the dashboard while covering the sensor
-        - the widget follows within a few seconds, from any network, not just yours
-    *   - watch the Serial Monitor during a reconnect
-        - the handler retries by itself; the sketch keeps running
-    *   - rename the variable on both sides
-        - the widget stops updating until the dashboard is rebound — the name is the
-          contract
-    *   - unplug the board for a minute
-        - the dashboard shows the last known value, and the timestamp tells you it is
-          stale
-
-**Challenge.** Add a second variable with *Read & Write* permission and a switch widget,
-then make the board's LED follow it. The moment a dashboard can change the device, the
-security questions from the MQTT lesson come back — and this time the cloud is holding
-the keys.
+**Further exercise.** Add a third variable, an ``int`` called ``switch_count`` with *Read* only,
+and count how many times the dashboard has flipped the LED. Widget, variable and declaration are
+the three places to touch - the same three places as any dashboard value.
 
 4. Troubleshooting
 ------------------
 
 **The Serial Monitor stays on a connecting message.**
- * *Cause:* the device ID, the secret, or the Wi-Fi credentials are wrong, or the board's
-   clock cannot be set (TLS needs the correct time).
- * *Solution:* copy both values again from *Configure*, and confirm the earlier Wi-Fi
-   lesson connects; the cloud connection fails without a valid time.
+
+* **Cause:** the Device ID, the Secret Key or the Wi-Fi credentials are wrong, or the board's clock
+  cannot be set - TLS needs the correct time.
+* **Solution:** copy the values again from the device page, and confirm the earlier Wi-Fi lesson
+  connects; the cloud connection fails without a valid time.
 
 **The board is online, but the widget never changes.**
- * *Cause:* the dashboard widget is bound to a different variable name, or the variable is
-   declared with the wrong permission.
- * *Solution:* check the exact name in the sketch and in the dashboard; ``int`` and
-   ``float`` are different widgets.
+
+* **Cause:** the dashboard widget is bound to a different variable name, or the variable is
+  declared with the wrong permission.
+* **Solution:** check the exact name in ``thingProperties.h`` and in the dashboard; ``int`` and
+  ``float`` are different widgets.
 
 **Updates arrive, then stop after a while.**
- * *Cause:* the free plan limits how often the cloud is updated, and a loop that calls
-   ``cloud.update()`` thousands of times per second works against you.
- * *Solution:* call it once per loop, and update the variable only when it changes.
+
+* **Cause:** the free plan limits how often the cloud is updated, and a loop that calls
+  ``ArduinoCloud.update()`` thousands of times per second works against you.
+* **Solution:** call it once per loop, and change the variable only when the reading has moved.
 
 5. Summary
 ----------
 
-* Thing, variable, dashboard: the device declares a value, the cloud mirrors it, the
-   browser displays it.
-* Push beats poll here: the board reports changes, and the dashboard follows.
-* The cloud gives you synchronisation, not a server — and it holds the keys, so the
-   permissions you declare matter.
+The board reports to a cloud, and the browser reads what the cloud keeps:
 
-This closes the networking chapter. The board can scan, connect, fetch, serve, publish,
-subscribe and report to a cloud. The next chapter adds the one thing all of it has been
-missing: eyes.
+* thing, variable, dashboard: the device declares a value, the cloud mirrors it, the browser
+  displays it
+* push beats poll here: the board reports changes, and the dashboard follows
+* a dashboard write arrives as a callback, exactly like an MQTT message
+* the cloud gives you synchronisation, not a server - and it holds the keys, so the permissions you
+  declare matter
+
+This closes the networking lessons. The board can scan, connect, fetch, serve, publish, subscribe
+and report to a cloud. The next chapter adds the one thing all of it has been missing: eyes.

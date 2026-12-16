@@ -5,7 +5,7 @@
 Chapter 4: Wi-Fi, Bluetooth & IoT
 =================================
 
-This chapter connects your Nano ESP32 to the world. You'll join Wi-Fi networks, fetch time and weather from the Internet, host web servers, publish sensor data with MQTT, build Arduino Cloud dashboards, and control hardware from your phone or Telegram.
+This chapter connects your Nano ESP32 to the world. You'll join Wi-Fi networks, fetch time and weather from the Internet, host web servers, publish sensor data with MQTT, build Arduino Cloud dashboards, and control hardware from a browser or a phone over Bluetooth.
 
 By the end of this chapter, you will be able to:
 
@@ -14,7 +14,7 @@ By the end of this chapter, you will be able to:
 * Host a web server and control hardware from a browser
 * Publish and subscribe to sensor data with MQTT
 * Build an Arduino Cloud dashboard
-* Control your device remotely with Telegram
+* Control the board from a phone over Bluetooth
 
 .. toctree::
    :maxdepth: 1
