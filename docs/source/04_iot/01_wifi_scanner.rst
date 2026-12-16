@@ -14,6 +14,10 @@ the sketch needs no password and no network of its own.*
 is one question to that radio: list the access points in range. Each answer carries three fields -
 name, signal and encryption - and reading them is what the rest of the chapter builds on.
 
+**It will not get you online.** The sketch joins nothing: it only listens, prints what it hears
+and stops. That is deliberate, and it is the order of things - you cannot pick a network to join
+until you can see which ones exist. Joining is the next lesson.
+
 In this lesson, you will build:
 
 * list the networks around you, with their name, signal and encryption
