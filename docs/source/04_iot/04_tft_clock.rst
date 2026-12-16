@@ -10,11 +10,8 @@
 *You will put the real time on the little screen: a big clock that ticks once a second, with the
 seconds underneath and the date below them.*
 
-**What is new here.** Earlier in this chapter you read the time from an internet time server on
-the Serial Monitor. This lesson shows the same time on the panel. The drawing is the screen
-chapter's - the panel is cleared once at startup, and after that only the field that changed is
-painted - so the new part is the seam between the two: numbers that arrive from the network have
-to become three short lines that fit the screen.
+**What is new here.** The previous lesson printed the time; this one puts it on the panel - the
+same numbers from the same date structure, formatted into three lines and drawn once a second.
 
 In this lesson, you will build:
 
