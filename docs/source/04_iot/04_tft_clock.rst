@@ -124,11 +124,10 @@ second; the numbers above are illustrative.
              ->  the second has not changed? wait 50 ms and return
              ->  repaint: HH:MM, :SS, the date and the board name
 
-**Only the field that changed is painted.** The screen chapter's rule, and the one the snake
-lesson put into practice: clear the panel once, then paint what moved. The background colour of a
-field covers its old value, so the seconds - always three characters - need no erase. Three
-last-seen values decide which field is due: the seconds every second, the time once a minute,
-the date once a day:
+**Only the field that changed is painted.** The panel is cleared once at startup; after that one
+pass paints one field and nothing else. The background colour of a field covers its old value,
+so the seconds - always three characters - need no erase. Three last-seen values decide which
+field is due: the seconds every second, the time once a minute, the date once a day:
 
 .. code-block:: cpp
 
@@ -188,7 +187,7 @@ prominently than the rest:
     *   - the hours' ``setTextSize(6)`` → ``7``
         - the digits grow until they no longer fit across 320 pixels
     *   - put ``ext.display.fillScreen(ST77XX_BLACK);`` back at the top of the frame
-        - the panel flashes once a second: the flash the screen chapter warned about
+        - the panel flashes once a second: a full clear and repaint, for one changed digit
     *   - ``ST77XX_CYAN`` (the hours) → ``ST77XX_WHITE``
         - one colour changes, nothing else moves
 
