@@ -2,16 +2,22 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
+.. _bluetooth_remote_control:
+
 08 Bluetooth Remote Control
 ===========================
 
-*You will switch an LED from a phone app over Bluetooth, with no router and no Wi-Fi
-network involved.*
+*You will switch an LED from a phone app over Bluetooth, with no router and no Wi-Fi network
+involved.*
+
+**What is new here.** Every lesson so far used the network the router builds. Bluetooth is the
+other way a phone and a board can talk: two radios, a few metres, no access point, no address to
+type. The board announces a name and a set of values, and the phone writes into one of them.
 
 In this lesson, you will build:
 
-* find the board in a phone app and write one byte to it
-* make the board discoverable, then let a phone write a value into it
+* find the board in a phone app and write a command to it
+* make the board discoverable, then let a phone write a word into it
 * tell the difference between a Wi-Fi connection and a BLE link, and when each fits
 
 1. Setup
@@ -41,13 +47,13 @@ In this lesson, you will build:
 
 **Software Requirements**
 
-Install **ArduinoBLE** from *Tools → Manage Libraries*. On the phone you need a generic
-BLE explorer — *LightBlue* on iOS, *nRF Connect* on Android. No account is involved.
+Install **ArduinoBLE** from *Tools → Manage Libraries*. On the phone you need a generic BLE
+explorer - *LightBlue* on iOS, *nRF Connect* on Android. No account is involved.
 
 **Wiring**
 
-One LED on ``D2`` with a 220 ohm resistor to ``GND``. The radio is inside the module, so
-the wiring is the same as any LED lesson.
+One LED on ``D2`` with a 220 ohm resistor to ``GND``. The radio is inside the module, so the
+wiring is the same as any LED lesson.
 
 .. image:: /img/wiring/wiring_led.png
     :width: 100%
@@ -57,55 +63,115 @@ the wiring is the same as any LED lesson.
 2. Code
 -------
 
-Open the sketch of this lesson, ``04_iot/08_bluetooth_remote_control/08_bluetooth_remote_control.ino``,
-and upload it.
+#. Open the sketch: **File > Open**, then
+   ``04_iot/08_bluetooth_remote_control/08_bluetooth_remote_control.ino`` in the code you
+   downloaded.
+#. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
+#. Open the **Serial Monitor** at **115200 baud**.
 
-**A BLE peripheral advertises a service.** The board does not wait for a connection: it
-broadcasts its name and the service it offers, and a phone scans for it. Advertising is
-the equivalent of the Wi-Fi scanner lesson, seen from the other side:
+**Expected result**
 
-.. code:: cpp
+.. code-block:: text
 
-   BLE.begin();
-   BLE.setLocalName("NanoESP32");
-   BLE.setAdvertisedService(ledService);
-   ledService.addCharacteristic(ledCharacteristic);
-   BLE.addService(ledService);
-   BLE.advertise();
+   Bluetooth Remote Control
+   advertising as NanoESP32-LED
+   connect with a BLE app, or type on / off / toggle here
+   a phone connected: e8:9c:25:4a:0b:3d
+   Bluetooth command: on
+   LED is now on
 
-**A service holds characteristics.** The service is a container labelled by a UUID, and
-each characteristic is one value inside it, with a UUID of its own. That pair of
-identifiers is what the phone app shows you — a human-readable name is only a
-convenience:
-
-.. code:: cpp
-
-   BLEService ledService("19B10000-E8F2-537E-4F6C-D104768A1214");
-   BLEByteCharacteristic ledCharacteristic("19B10001-E8F2-537E-4F6C-D104768A1214",
-                                            BLERead | BLEWrite);
-
-**Writing is the remote control.** The phone writes a byte, and the board reacts. There
-is no polling: the sketch checks ``written()`` in the loop and reads the new value only
-when it has actually changed:
-
-.. code:: cpp
-
-   if (ledCharacteristic.written()) {
-     digitalWrite(LED_PIN, ledCharacteristic.value() ? HIGH : LOW);
-   }
-
-**A link is not an account.** Anyone in radio range can connect and write, which is fine
-for a lamp on your desk and unacceptable for a door lock. Adding pairing and bonding is a
-separate topic, and the sketch deliberately keeps this one visible.
+In the phone app, scan for a device called ``NanoESP32-LED``, connect, and open its service
+``6E400001-...``. Write one of the words ``on``, ``off`` or ``toggle`` to the characteristic ending
+``...002``; the LED follows and the monitor prints ``LED is now on``. The words can also be typed
+into the Serial Monitor. When the phone goes away the monitor says ``the phone disconnected -
+advertising again`` and the board starts waiting for the next one.
 
 .. literalinclude:: ../_code/04_iot/08_bluetooth_remote_control/08_bluetooth_remote_control.ino
    :language: cpp
    :linenos:
 
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, D2 an output, LED off, print the title,
+                           BLE.begin() -> failed: one line and stop
+                           the short name, the device name, the advertised service,
+                           two characteristics added, the service added, advertise()
+   loop      ->  a phone connected? while it stays connected: a written command, or a serial line
+                                   on / off / toggle changes the state, the pin and the report
+               not connected: a serial line works the same way
+
+**A BLE peripheral advertises a service.** The board does not wait for a connection: it broadcasts its
+name and the service it offers, and a phone scans for it. Advertising is the Wi-Fi scanner seen
+from the other side:
+
+.. code-block:: cpp
+
+   BLE.begin();
+   BLE.setLocalName(DEVICE_NAME);
+   BLE.setDeviceName(DEVICE_NAME);
+   BLE.setAdvertisedService(ledService);
+   ledService.addCharacteristic(rxCharacteristic);
+   ledService.addCharacteristic(txCharacteristic);
+   BLE.addService(ledService);
+   BLE.advertise();
+
+**A service holds characteristics.** The service is a container labelled by a UUID, and each
+characteristic is one value inside it, with a UUID of its own. The pair of identifiers is what the
+phone app shows you - a human-readable name is only a convenience. The two UUIDs used here are the
+ones the "Nordic UART" service is known by, so any BLE app already understands the layout:
+
+.. code-block:: cpp
+
+   BLEService ledService("6E400001-B5A3-F393-E0A9-E50E24DCCA9E");
+   BLEStringCharacteristic rxCharacteristic("6E400002-B5A3-F393-E0A9-E50E24DCCA9E",
+                                            BLEWrite | BLEWriteWithoutResponse, 20);
+   BLEStringCharacteristic txCharacteristic("6E400003-B5A3-F393-E0A9-E50E24DCCA9E",
+                                            BLERead | BLENotify, 20);
+
+**Writing is the remote control.** The phone writes a word, and the board reacts. There is no
+polling: the sketch checks ``written()`` while a phone is connected and reads the word only when it
+has actually changed:
+
+.. code-block:: cpp
+
+   while (central.connected()) {
+     if (rxCharacteristic.written()) {
+       Serial.print("Bluetooth command: ");
+       Serial.println(rxCharacteristic.value());
+       handleCommand(rxCharacteristic.value());
+     }
+   }
+
+**One handler, two keyboards.** The Serial Monitor calls the same ``handleCommand()``, so the words
+behave identically whether they arrive over Bluetooth or over USB. That is also the fastest way to
+test the sketch without a phone:
+
+.. code-block:: cpp
+
+   if (Serial.available() > 0) {
+     handleCommand(Serial.readStringUntil('\n'));
+   }
+
+**The second characteristic reports back.** A phone that subscribes to the characteristic ending
+``...003`` is notified whenever the state changes - the other direction of the same link. The
+sketch only writes there when somebody is listening:
+
+.. code-block:: cpp
+
+   if (txCharacteristic.subscribed()) {
+     txCharacteristic.writeValue(ledOn ? "led on" : "led off");
+   }
+
+**A link is not an account.** Anyone in radio range can connect and write, which is fine for a lamp
+on your desk and unacceptable for a door lock. Adding pairing and bonding is a separate topic, and
+the sketch deliberately keeps this one visible.
+
 3. Experiment
 -------------
 
-**Make it yours.** One thing at a time, then upload again.
+**Vary one thing at a time.** Upload after each change and watch the LED:
 
 .. list-table::
     :widths: 45 55
@@ -113,61 +179,66 @@ separate topic, and the sketch deliberately keeps this one visible.
 
     *   - Change this
         - What you will see
-    *   - note the device name and connect from your phone
-        - the board appears by name: that name is what makes it findable
-    *   - send ``led on`` then ``led off``
-        - the LED follows each message, one at a time
-    *   - send a word the sketch does not know
-        - nothing happens: the code compares strings, it does not guess
+    *   - ``DEVICE_NAME`` ``NanoESP32-LED`` → ``my-lamp``
+        - the name in the phone's scan list changes: that name is what makes it findable
+    *   - type ``on`` then ``off`` in the Serial Monitor
+        - the same two states, without a phone: one handler serves both keyboards
+    *   - type ``blink``
+        - ``unknown command - use on, off or toggle``: the code compares words, it does not guess
     *   - walk out of range while connected
         - the link drops and the LED keeps its last state - the board is not watching you
 
+**Try it yourself.** No upload needed. Type the three words in the Serial Monitor and watch the LED:
+they go through exactly the same handler as a phone's write. Then connect a phone and subscribe to
+the ``...003`` characteristic: the notification text is the same ``led on`` / ``led off`` the
+monitor prints.
 
-.. list-table::
-    :widths: 40 60
-    :header-rows: 1
-
-    *   - Try this
-        - What to watch for
-    *   - scan with the phone app
-        - a device named in the sketch appears; the name is chosen by ``setLocalName``
-    *   - open it and write ``01`` to the characteristic
-        - the LED comes on; write ``00`` and it goes off
-    *   - walk out of range
-        - the phone reports a disconnect, and the sketch notices within a second
-    *   - switch the Wi-Fi router off
-        - nothing changes: this lesson never used it, which is the point of BLE
-
-**Challenge.** Add a second characteristic that the board *notifies* — the phone
-subscribes and shows the value live, without asking. That is how a BLE sensor reports,
-and it is the counterpart of the write you just used.
+**Further exercise.** Add a fourth word, ``blink``, that makes the LED blink three times and then
+reports the state it ended in. The handler can block for a second here - and the phone's write
+waits for it, which is the first thing to notice about a link that one side drives.
 
 4. Troubleshooting
 ------------------
 
+**``could not start Bluetooth - check that ArduinoBLE is installed`` appears.**
+
+* **Cause:** the **ArduinoBLE** library is not installed, or another BLE library from the board
+  package was picked up instead.
+* **Solution:** install ArduinoBLE from the Library Manager and make sure the sketch does not also
+  include the core's own BLE library - both define ``BLEDevice``.
+
 **The device does not appear in the phone's scan.**
- * *Cause:* the sketch is not advertising, or the phone needs location permission for
-   BLE scanning on Android.
- * *Solution:* check ``BLE.advertise()`` ran, and grant the app the location permission
-   it asks for.
+
+* **Cause:** the sketch is not advertising, or the phone app has no permission for Bluetooth
+  scanning.
+* **Solution:** check that ``BLE.advertise()`` ran and that the monitor printed ``advertising as
+  NanoESP32-LED``; grant the app the permissions it asks for.
 
 **The app connects, but the characteristic cannot be written.**
- * *Cause:* the characteristic was created without the ``BLEWrite`` property.
- * *Solution:* declare it with ``BLERead | BLEWrite`` — the properties are what the phone
-   is allowed to do.
 
-**The LED reacts only after a few seconds.**
- * *Cause:* a long ``delay()`` in the loop delays the ``written()`` check.
- * *Solution:* keep the loop short; BLE events are processed when the loop comes around.
+* **Cause:** the phone is looking at the reporting characteristic, or the write characteristic is
+  missing its ``BLEWrite`` property.
+* **Solution:** write to the one ending ``...002``; the one ending ``...003`` is read and notify
+  only.
+
+**``unknown command - use on, off or toggle`` appears.**
+
+* **Cause:** the word arrived with something else in it - a newline is trimmed, a stray space
+  inside the word is not, and the comparison is exact.
+* **Solution:** send just the word, whole and in lower case; ``handleCommand`` trims and lowers the
+  text it is given.
 
 5. Summary
 ----------
 
-* BLE advertises a service, and a service holds characteristics; the UUIDs are the
-  addresses, the names are for humans.
-* A write is a remote command, and ``written()`` is how the sketch notices one.
-* BLE needs no router and no IP address, which makes it the right tool for a local
-  remote — and the wrong one for anything that must be reachable from elsewhere.
+The phone talks to the board without a router in between:
 
-Next the chapter goes back online, but in the other direction: the board publishes its
-readings to a message broker that anyone can subscribe to.
+* BLE advertises a service, and a service holds characteristics; the UUIDs are the addresses, the
+  names are for humans
+* a write is a remote command, and ``written()`` is how the sketch notices one
+* the same handler serves Bluetooth and the Serial Monitor, which is how you test it
+* BLE needs no router and no IP address, which makes it right for a local remote and wrong for
+  anything that must be reachable from elsewhere
+
+Next the chapter goes back online, but in the other direction: the board publishes its readings to
+a message broker that anyone can subscribe to.
