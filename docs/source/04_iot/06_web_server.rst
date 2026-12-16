@@ -10,9 +10,11 @@
 *You will put a small web page on the board, open it from a phone on the same network, and switch
 an LED by tapping a link on that page.*
 
-**What is new here.** In the previous lessons the board was the client: it asked, someone else
-answered. Now the roles turn. The board listens on a port and answers whatever a browser asks -
-and every address it knows is one line of code pointing at one function.
+**What is new here.** So far the board has always been the one that asks: a time server, a weather
+service, a message broker. Here it is the one that answers. It waits for a browser to connect,
+and it can answer only a few addresses - ``/`` for the page, ``/led/on`` to switch the LED
+on, and so on. Each of those addresses is answered by one function written in the sketch.
+Anything else gets ``not found``.
 
 In this lesson, you will build:
 
