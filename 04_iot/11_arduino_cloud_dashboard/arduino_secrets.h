@@ -12,7 +12,7 @@
     THING_ID                    IoT Cloud -> Things -> your Thing -> "Thing ID"
 */
 
-#define SECRET_SSID "your-ssid"
+#define SECRET_SSID "your-network"
 #define SECRET_PASS "your-password"
 
 #define DEVICE_LOGIN_NAME "your-device-id"

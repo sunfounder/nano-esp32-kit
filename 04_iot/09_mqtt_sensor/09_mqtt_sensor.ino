@@ -22,7 +22,7 @@
 #include <WiFi.h>
 #include <PubSubClient.h>
 
-const char *WIFI_SSID     = "your-ssid";
+const char *WIFI_SSID     = "your-network";
 const char *WIFI_PASSWORD = "your-password";
 
 const char *BROKER = "test.mosquitto.org";   // a public test broker
