@@ -149,7 +149,7 @@ cloud values. Keep it out of any public repository: the Device Key is a password
 
 .. code-block:: cpp
 
-   #define SECRET_SSID "your-ssid"
+   #define SECRET_SSID "your-network"
    #define SECRET_PASS "your-password"
    #define DEVICE_LOGIN_NAME "your-device-id"
    #define DEVICE_KEY "your-secret-key"
