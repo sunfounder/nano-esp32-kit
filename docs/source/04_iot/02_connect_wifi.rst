@@ -67,9 +67,9 @@ reason this lesson fails on the first try.
    open this address in a browser on the same network: http://192.168.1.23
    still connected, IP 192.168.1.23, -47 dBm
 
-The address and the signal belong to your network, so the numbers above are illustrative. Once the link is up
-the monitor prints the same address again every ten seconds; pull the router's plug and it says
-``connection lost - reconnecting`` instead.
+The address and the signal belong to your network, so the numbers above are illustrative. Once
+the link is up the monitor prints the same address again every ten seconds; pull the router's
+plug and it says ``connection lost - reconnecting`` instead.
 
 .. literalinclude:: ../_code/04_iot/02_connect_wifi/02_connect_wifi.ino
    :language: cpp
