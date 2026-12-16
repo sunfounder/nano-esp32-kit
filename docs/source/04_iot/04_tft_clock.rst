@@ -100,6 +100,14 @@ that, and ``Nano ESP32`` at the bottom. While the board joins the network the pa
 says ``no time yet``. The date on the monitor is the same line the panel shows, printed once per
 second; the numbers above are illustrative.
 
+.. figure:: img/tft_clock.png
+    :width: 100%
+    :align: center
+
+    The four panels the sketch shows, drawn from its own coordinates and the panel's 5x7 font:
+    joining the network, the time server's answer, the clock, and the red line that appears
+    while the answer is still outstanding.
+
 .. literalinclude:: ../_code/04_iot/04_tft_clock/04_tft_clock.ino
    :language: cpp
    :linenos:
