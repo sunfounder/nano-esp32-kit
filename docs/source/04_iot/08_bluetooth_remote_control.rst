@@ -48,7 +48,7 @@ In this lesson, you will build:
 **Software Requirements**
 
 Install **ArduinoBLE** from *Tools → Manage Libraries*. On the phone you need a generic BLE
-explorer - *LightBlue* on iOS, *nRF Connect* on Android. No account is involved.
+explorer: *LightBlue* or *nRF Connect* - both exist for iOS and Android. No account is involved.
 
 **Wiring**
 
@@ -85,6 +85,14 @@ In the phone app, scan for a device called ``NanoESP32-LED``, connect, and open 
 ``...002``; the LED follows and the monitor prints ``LED is now on``. The words can also be typed
 into the Serial Monitor. When the phone goes away the monitor says ``the phone disconnected -
 advertising again`` and the board starts waiting for the next one.
+
+.. figure:: img/ble_app.png
+    :width: 78%
+    :align: center
+
+    What the app shows once it is connected: one service, two characteristics. Write a word to
+    the ``...002`` one, subscribe to the ``...003`` one to see the state come back. The app's own
+    layout differs; the UUIDs and the properties are the sketch's.
 
 .. literalinclude:: ../_code/04_iot/08_bluetooth_remote_control/08_bluetooth_remote_control.ino
    :language: cpp
