@@ -27,7 +27,7 @@
 
 #define BROKER "mqtt-dashboard.com"   // the host the web client fills in by default
 const uint16_t PORT = 1883;                 // 1883 plain, 8883 encrypted
-#define PREFIX "sunfounder/nanoesp32/change-me"
+#define PREFIX "SunFounder MQTT Test"
 
 const uint8_t LIGHT_PIN = A2;
 const unsigned long PUBLISH_PERIOD = 5000;

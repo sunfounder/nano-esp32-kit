@@ -29,7 +29,7 @@
 
 #define BROKER "mqtt-dashboard.com"
 const uint16_t PORT = 1883;
-#define PREFIX "sunfounder/nanoesp32/change-me"
+#define PREFIX "SunFounder MQTT Test"
 
 const uint8_t DEVICE_PIN = D2;
 
