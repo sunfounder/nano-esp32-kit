@@ -102,9 +102,11 @@ lesson can stay on ``A2`` - publishing and subscribing are independent of the ci
    * ``SunFounder MQTT Test/state`` - the board publishes to it; you subscribe here to see the
      state.
 
-   Both are built from the sketch's ``PREFIX``: change it and both change with it. Subscribe to
-   ``.../state`` and publish to ``.../cmd`` - the same topic in both fields, or the two swapped,
-   receives nothing.
+   The two names are built from the sketch's ``PREFIX`` - ``PREFIX`` plus ``/cmd`` and ``PREFIX`` plus
+   ``/state`` - so changing the prefix changes both. The **Subscriptions** field takes the state
+   topic, because that is where the board reports; the **Publish** field takes ``/cmd``, because
+   that is where the board listens. Fill them the other way round and the board never hears a
+   command; subscribe on the topic you publish on and the only message you read is your own.
 
 #. Open the sketch: **File > Open**, then ``04_iot/09_mqtt_smart_device/09_mqtt_smart_device.ino``
    in the code you downloaded.
