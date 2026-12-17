@@ -27,7 +27,7 @@
 #define WIFI_SSID "your-network"
 #define WIFI_PASS "your-password"
 
-#define BROKER "broker.mqttdashboard.com"
+#define BROKER "mqtt-dashboard.com"
 const uint16_t PORT = 1883;
 #define PREFIX "sunfounder/nanoesp32/change-me"
 
