@@ -102,9 +102,8 @@ wiring is the same as any LED lesson.
        :align: center
        :alt: LightBlue characteristic page: data format menu, text field and WRITE button
 
-   1 pick the format, 2 choose UTF-8 String, 3 type a word the sketch knows, 4 press WRITE. The
-   word in the picture belongs to another sketch: here the three words are ``on``, ``off`` and
-   ``toggle``.
+   1 pick the format, 2 choose UTF-8 String, 3 type a word the sketch knows - ``on``, ``off`` or
+   ``toggle`` - 4 press WRITE.
 #. The LED comes on. The monitor prints ``Bluetooth command: on`` and ``LED is now on``. Write
    ``off`` and ``toggle`` the same way.
 #. To let the board answer, go back and open the characteristic whose row says **Notify**. Choose
