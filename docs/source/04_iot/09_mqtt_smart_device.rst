@@ -12,39 +12,37 @@ its new state back.*
 
 **What is new here.** The previous lesson was one-way: the board published and never heard
 anything. This one subscribes as well, so the same link becomes a control path: one topic carries
-the command in, another carries the state out. And it adds the two details that separate a demo
-from a device: the state is published *retained*, and the broker publishes a last will for the
-board if it disappears. Devices you control from a phone use the same pair of topics, and a
-broker in the middle makes four arrangements possible:
+the command in, another carries the state out. That pair is the arrangement a remote-controlled
+device has - and with a broker in the middle it is not limited to one board and one phone:
 
 .. list-table::
-    :widths: 26 36 38
+    :widths: 26 38 36
     :header-rows: 1
 
     *   - Arrangement
         - For instance
         - What happens
     *   - one command, several devices
-        - five shelf lights subscribed to ``shop/shelf-lights/cmd``
-        - one **Publish** of ``on`` switches all five at once
+        - five shelf lights all subscribed to ``shop/shelf-lights/cmd``
+        - one **Publish** of ``on`` switches all five
     *   - several senders, one command topic
-        - a phone, a wall panel and a laptop publish ``on`` to ``home/plug/cmd``
-        - the plug does the same whoever sent it; the broker tells it nothing about the sender
-    *   - one report, several readers
-        - a greenhouse sensor publishes to ``greenhouse/2/humidity``
-        - every subscriber sees the same reading
-    *   - several reports, one reader
-        - three doorbells publish to ``frontdoor/bell``
-        - one subscriber sees all three
+        - a phone, a wall panel and a laptop publishing ``on`` to ``home/plug/cmd``
+        - the plug does the same whichever sent it; the broker never says who
+    *   - one sensor, several readers
+        - a greenhouse sensor publishing to ``greenhouse/2/humidity``
+        - a phone and a dashboard both see every reading
+    *   - several sensors, one reader
+        - three doorbells publishing to ``frontdoor/bell``
+        - one subscription shows all three doorbells
 
 This board is one device in that picture: it subscribes to ``SunFounder MQTT Test/cmd`` and
 publishes its state on ``SunFounder MQTT Test/state``.
 
 **The command topic changes something; the state topic reports it.** Keeping them apart is what
 makes a device honest to talk to: a reader can follow the state without touching the command
-topic, and the device's own report cannot be mistaken for an order. The state is published
-retained, so a client that connects later still sees the last value; if the board disappears,
-the broker publishes ``offline`` for it.
+topic, and the device's own report cannot be mistaken for an order. Two details turn the demo into
+a device: the state is published *retained*, so a client that connects later still sees the last
+value, and the broker carries a last will for the board, publishing ``offline`` if it disappears.
 
 In this lesson, you will build:
 
