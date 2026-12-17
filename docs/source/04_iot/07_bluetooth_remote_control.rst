@@ -14,6 +14,37 @@ involved.*
 other way a phone and a board can talk: two radios, a few metres, no access point, no address to
 type. The board announces a name and a set of values, and the phone writes into one of them.
 
+**A shop-bought BLE device speaks the same dialogue.** A watch, a heart-rate strap, a
+thermometer and a smart bulb all present a phone with one or more services, each holding
+characteristics. The app that comes with the device is a BLE client like LightBlue; it knows the
+device's UUIDs and its words in advance, which LightBlue does not.
+
+.. list-table::
+    :widths: 28 32 40
+    :header-rows: 1
+
+    *   - Device
+        - What the phone shows
+        - What happens in the link
+    *   - heart-rate strap
+        - a number that keeps changing
+        - a characteristic marked **Notify**; each measurement is a notification
+    *   - fitness band or watch
+        - the battery percentage
+        - a standard **Battery Level** characteristic, read or notified
+    *   - thermometer
+        - the temperature
+        - a characteristic marked **Notify**; each new reading is a notification
+    *   - smart bulb or earbud case
+        - colour, brightness, a tap
+        - the maker's **Writable** characteristic: one short value, as ``on`` is here
+
+**A command is a value both sides agreed on.** This sketch answers ``on``, ``off`` and ``toggle`` because
+you wrote both ends. A bulb answers its maker's colour code and a watch button answers the
+maker's own value. The mechanism never changes - advertise, connect, write a characteristic,
+be notified - only the words do. That is why a generic app can find the device and read its
+layout, while a reader needs the documentation to know what to send.
+
 In this lesson, you will build:
 
 * find the board in a phone app and write a command to it
@@ -150,14 +181,6 @@ follows and the monitor prints ``LED is now on``. The words can also be typed
 into the Serial Monitor. When the phone goes away the monitor says ``the phone disconnected -
 advertising again`` and the board starts waiting for the next one.
 
-.. figure:: img/ble_app.png
-    :width: 78%
-    :align: center
-
-    What the app shows once it is connected: one service, two characteristics. Write a word to
-    the one marked **Writable**, subscribe to the one marked **Notify** to see the state come back.
-    The app's own layout differs; the UUIDs and the properties are the sketch's.
-
 .. literalinclude:: ../_code/04_iot/07_bluetooth_remote_control/07_bluetooth_remote_control.ino
    :language: cpp
    :linenos:
@@ -239,37 +262,6 @@ sketch only writes there when somebody is listening:
 **A link is not an account.** Anyone in radio range can connect and write, which is fine for a lamp
 on your desk and unacceptable for a door lock. Adding pairing and bonding is a separate topic, and
 the sketch deliberately keeps this one visible.
-
-**This is the same dialogue a shop-bought BLE device has.** A watch, a heart-rate strap, a
-thermometer and a smart bulb all present a phone with one or more services, each holding
-characteristics. The app that comes with the device is a BLE client like LightBlue; it knows the
-device's UUIDs and its words in advance, which LightBlue does not.
-
-.. list-table::
-    :widths: 28 32 40
-    :header-rows: 1
-
-    *   - Device
-        - What the phone shows
-        - What happens in the link
-    *   - heart-rate strap
-        - a number that keeps changing
-        - a characteristic marked **Notify**; each measurement is a notification
-    *   - fitness band or watch
-        - the battery percentage
-        - a standard **Battery Level** characteristic, read or notified
-    *   - thermometer
-        - the temperature
-        - a characteristic marked **Notify**; each new reading is a notification
-    *   - smart bulb or earbud case
-        - colour, brightness, a tap
-        - the maker's **Writable** characteristic: one short value, as ``on`` is here
-
-**A command is a value both sides agreed on.** This sketch answers ``on``, ``off`` and ``toggle`` because
-you wrote both ends. A bulb answers its maker's colour code and a watch button answers the
-maker's own value. The mechanism never changes - advertise, connect, write a characteristic,
-be notified - only the words do. That is why a generic app can find the device and read its
-layout, while a reader needs the documentation to know what to send.
 
 3. Experiment
 -------------
