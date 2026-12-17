@@ -13,7 +13,7 @@
   What this lesson teaches
     - a broker is a post office, a topic is the address on the envelope
     - the board publishes and never learns who reads the reading
-    - a public broker is a public room: change MQTT_PREFIX to your own name
+    - a public broker is a public room: change PREFIX to your own name
 
   Library : PubSubClient (Nick O'Leary), from the Library Manager
   Serial  : 115200 baud
