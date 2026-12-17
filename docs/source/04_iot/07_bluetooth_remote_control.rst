@@ -130,8 +130,8 @@ wiring is the same as any LED lesson.
        :align: center
        :alt: A notification value arriving in LightBlue
 
-   The value in the picture is from the reference sketch; in this lesson the two words are
-   ``led on`` and ``led off``.
+   The value the board has just reported: ``led on``. When the LED goes out, the
+   notification says ``led off``.
 
 **Expected result**
 
