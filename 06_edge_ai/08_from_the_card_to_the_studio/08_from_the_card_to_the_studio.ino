@@ -2,35 +2,34 @@
   From the Card to the Studio
   SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
-  Press BOOT and the board records the light sensor for three seconds, fifty times a second,
-  and writes the result to the card as a CSV file. The file name is the label.
+  Press BOOT and the board takes one picture with the camera and saves it to the card. The file
+  name is the label: cup.0001.jpg is a picture of the "cup" class.
 
   Edge Impulse Studio reads a label from a file name up to the first character that is not a
-  letter, a digit, a space, a dash or an underscore, so this sketch writes the name with a dot:
-  still.0001.csv is the label "still".
+  letter, a digit, a space, a dash or an underscore, so the name is written with a dot.
 
-  Recording a gesture:
-    1. change LABEL below to "still", "wave" or "cover"
-    2. upload, switch the expansion board on, press RESET
-    3. hold the board where you will hold it, then press BOOT
-    4. repeat ten times per label, moving your hand the same way every time
+  Taking pictures of one thing:
+    1. change LABEL below to the thing you are photographing: "cup", "phone" or "none"
+    2. switch the expansion board off, upload, switch it on, press RESET
+    3. point the camera at the thing, press BOOT; take about fifty, varying angle and distance
+    4. repeat for the other two labels
 
-  Wiring: light sensor short leg to 3V3, long leg to A2, and 5.1 kohm from that leg to GND.
-  Card  : mounted by card_setup.h - SDMMC, the same way as the camera chapter.
+  Upload tip: expansion board OFF while uploading and ON again afterwards, otherwise the
+  transfer dies with LIBUSB_ERROR_PIPE.
 
-  Libraries : none beyond the board package
+  Camera : sits on the expansion board, no wiring - camera_setup.h starts it
+  Card   : mounted by camera_setup.h, before the camera starts
+
+  Libraries : esp_new_jpeg
 */
-#include "card_setup.h"
+#include "camera_setup.h"
 
-// ---- what you are recording -------------------------------------------------
-const char *LABEL = "still";      // still / wave / cover - the label goes into the name
-const uint16_t RECORD_MS = 3000;  // how long one take lasts
-const uint16_t SAMPLE_MS = 20;    // 20 ms = 50 samples per second
+// ---- what you are photographing ---------------------------------------------
+const char *LABEL = "cup";        // cup / phone / none - the label goes into the name
 
-const uint8_t LIGHT_PIN = A2;
 const uint8_t BUTTON_PIN = 15;    // BOOT on this board
 
-uint16_t fileNumber = 1;
+uint16_t photoNumber = 1;
 
 void setup() {
   Serial.begin(115200);
@@ -39,11 +38,15 @@ void setup() {
 
   pinMode(BUTTON_PIN, INPUT_PULLUP);
 
+  // The card first: the other order makes the mount fail on this board.
   if (!cardBegin()) {
     while (true) delay(1000);
   }
-  Serial.printf("label = %s, press BOOT to record %u ms at %u Hz\n",
-                LABEL, RECORD_MS, 1000 / SAMPLE_MS);
+  if (!cameraBegin()) {
+    Serial.println("no camera - is it seated?");
+    while (true) delay(1000);
+  }
+  Serial.printf("label = %s, press BOOT to take one picture\n", LABEL);
 }
 
 void loop() {
@@ -52,43 +55,31 @@ void loop() {
     return;
   }
 
-  // find a name that does not exist yet, so nothing is overwritten
-  char name[48];
-  char full[64];
-  while (true) {
-    snprintf(name, sizeof(name), "%s.%04u.csv", LABEL, fileNumber);
-    snprintf(full, sizeof(full), "/sdcard/%s", name);
-    FILE *probe = fopen(full, "r");
-    if (probe == nullptr) break;          // the name is free
-    fclose(probe);
-    fileNumber++;
-  }
-
-  FILE *file = fopen(full, "w");
-  if (file == nullptr) {
-    Serial.printf("cannot create %s\n", full);
+  camera_fb_t *frame = nullptr;
+  if (!cameraGrab(&frame)) {
+    delay(1000);
     return;
   }
 
-  fprintf(file, "sample,ms,raw\n");
-  Serial.printf("recording %s\n", name);
-
-  uint32_t start = millis();
-  uint16_t sample = 0;
-  while (millis() - start < RECORD_MS) {
-    uint32_t now = millis() - start;
-    int raw = analogRead(LIGHT_PIN);
-
-    fprintf(file, "%u,%lu,%d\n", sample, (unsigned long)now, raw);
-    if (sample % 10 == 0) Serial.print('.');
-    sample++;
-
-    while (millis() - start - now < SAMPLE_MS) delay(1);
+  // find a name that does not exist yet, so nothing is overwritten
+  char name[48];
+  char path[64];
+  while (true) {
+    snprintf(name, sizeof(name), "%s.%04u.jpg", LABEL, photoNumber);
+    snprintf(path, sizeof(path), "/sdcard/%s", name);
+    FILE *probe = fopen(path, "r");
+    if (probe == nullptr) break;          // the name is free
+    fclose(probe);
+    photoNumber++;
   }
 
-  fclose(file);
-  Serial.printf("\n%s: %u samples\n", name, sample);
-  fileNumber++;
+  size_t written = cameraSaveJpeg(frame, path);
+  if (written > 0) {
+    photoNumber++;
+  } else {
+    Serial.printf("%s was not saved\n", name);
+  }
 
-  while (digitalRead(BUTTON_PIN) == LOW) delay(20);
+  esp_camera_fb_return(frame);          // always give the buffer back
+  while (digitalRead(BUTTON_PIN) == LOW) delay(20);   // one picture per press
 }
