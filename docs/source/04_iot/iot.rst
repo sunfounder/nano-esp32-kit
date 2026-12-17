@@ -25,8 +25,7 @@ By the end of this chapter, you will be able to:
    04_tft_clock
    05_internet_weather_station
    06_web_server
-   07_web_control_dashboard
-   08_bluetooth_remote_control
-   09_mqtt_sensor
-   10_mqtt_smart_device
-   11_arduino_cloud_dashboard
+   07_bluetooth_remote_control
+   08_mqtt_sensor
+   09_mqtt_smart_device
+   10_arduino_cloud_dashboard

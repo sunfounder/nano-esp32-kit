@@ -4,7 +4,7 @@
 
 .. _bluetooth_remote_control:
 
-08 Bluetooth Remote Control
+07 Bluetooth Remote Control
 ===========================
 
 *You will switch an LED from a phone app over Bluetooth, with no router and no Wi-Fi network
@@ -64,7 +64,7 @@ wiring is the same as any LED lesson.
 -------
 
 #. Open the sketch: **File > Open**, then
-   ``04_iot/08_bluetooth_remote_control/08_bluetooth_remote_control.ino`` in the code you
+   ``04_iot/07_bluetooth_remote_control/07_bluetooth_remote_control.ino`` in the code you
    downloaded.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
@@ -94,7 +94,7 @@ advertising again`` and the board starts waiting for the next one.
     the ``...002`` one, subscribe to the ``...003`` one to see the state come back. The app's own
     layout differs; the UUIDs and the properties are the sketch's.
 
-.. literalinclude:: ../_code/04_iot/08_bluetooth_remote_control/08_bluetooth_remote_control.ino
+.. literalinclude:: ../_code/04_iot/07_bluetooth_remote_control/07_bluetooth_remote_control.ino
    :language: cpp
    :linenos:
 

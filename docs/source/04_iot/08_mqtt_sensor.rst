@@ -4,7 +4,7 @@
 
 .. _mqtt_sensor:
 
-09 MQTT Sensor
+08 MQTT Sensor
 ==============
 
 *You will send a light reading from the board to a public server, and watch it arrive in a client
@@ -94,7 +94,7 @@ voltage at that junction is what the sketch publishes.
 2. Code
 -------
 
-#. Open the sketch: **File > Open**, then ``04_iot/09_mqtt_sensor/09_mqtt_sensor.ino`` in the code
+#. Open the sketch: **File > Open**, then ``04_iot/08_mqtt_sensor/08_mqtt_sensor.ino`` in the code
    you downloaded.
 #. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top, and change ``PREFIX`` to a name of your
    own - it becomes the topic.
@@ -124,7 +124,7 @@ page under the subscribed topic at the same moment:
 The raw readings belong to your room, so the numbers above are illustrative. ``broker ... failed, state -2`` means the broker never answered: check the network
 and that the browser's **Host** is the same broker the sketch uses, before changing any code.
 
-.. literalinclude:: ../_code/04_iot/09_mqtt_sensor/09_mqtt_sensor.ino
+.. literalinclude:: ../_code/04_iot/08_mqtt_sensor/08_mqtt_sensor.ino
    :language: cpp
    :linenos:
 

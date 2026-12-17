@@ -4,7 +4,7 @@
 
 .. _mqtt_smart_device:
 
-10 MQTT Smart Device
+09 MQTT Smart Device
 ====================
 
 *You will turn the LED on and off by sending a message from your laptop, and the board will send
@@ -65,7 +65,7 @@ lesson can stay on ``A2`` - publishing and subscribing are independent of the ci
 2. Code
 -------
 
-#. Open the sketch: **File > Open**, then ``04_iot/10_mqtt_smart_device/10_mqtt_smart_device.ino``
+#. Open the sketch: **File > Open**, then ``04_iot/09_mqtt_smart_device/09_mqtt_smart_device.ino``
    in the code you downloaded.
 #. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top, and change ``PREFIX`` to a name of your
    own.
@@ -99,7 +99,7 @@ Publish ``off`` and it goes off; ``toggle`` flips it. The state is published ret
 so a subscription added later shows the current state at once, before any command is sent. The
 prefix belongs to whoever edits the sketch, so the topic above is only the one it ships with.
 
-.. literalinclude:: ../_code/04_iot/10_mqtt_smart_device/10_mqtt_smart_device.ino
+.. literalinclude:: ../_code/04_iot/09_mqtt_smart_device/09_mqtt_smart_device.ino
    :language: cpp
    :linenos:
 

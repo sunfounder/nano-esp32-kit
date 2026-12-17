@@ -4,7 +4,7 @@
 
 .. _arduino_cloud_dashboard:
 
-11 Arduino Cloud Dashboard
+10 Arduino Cloud Dashboard
 ==========================
 
 *You will connect the board to Arduino Cloud and watch a value you read on the board appear in a
@@ -84,7 +84,7 @@ red LED on ``D2``, with its 220 ohm resistor, is the thing the dashboard switch 
 -------
 
 #. Open the sketch: **File > Open**, then
-   ``04_iot/11_arduino_cloud_dashboard/11_arduino_cloud_dashboard.ino`` in the code you downloaded.
+   ``04_iot/10_arduino_cloud_dashboard/10_arduino_cloud_dashboard.ino`` in the code you downloaded.
 #. Fill in ``arduino_secrets.h`` in the same folder: your network, the Device ID, the Secret Key
    and the Thing ID.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
@@ -105,7 +105,7 @@ follows: the switch on the page turns the LED on the breadboard on, and the ligh
 the sensor sees the room change. The debug lines the cloud library prints between those lines are
 its own, and the numbers belong to your room, so the lines above are illustrative.
 
-.. literalinclude:: ../_code/04_iot/11_arduino_cloud_dashboard/11_arduino_cloud_dashboard.ino
+.. literalinclude:: ../_code/04_iot/10_arduino_cloud_dashboard/10_arduino_cloud_dashboard.ino
    :language: cpp
    :linenos:
 
