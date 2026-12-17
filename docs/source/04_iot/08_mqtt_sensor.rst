@@ -12,8 +12,37 @@ on your laptop.*
 
 **What is new here.** Every connection so far was between two machines that knew each other: a
 server answered the board, or a phone opened the board's page. MQTT puts a third party in the
-middle - a broker - and after that the sender and the reader never meet. The board publishes a
-reading to a topic; whoever subscribes to that topic receives it.
+middle - a **broker** - and after that the sender and the reader never meet. The board publishes
+a reading to a **topic**; whoever subscribes to that topic receives it. It is the way a great
+many of the sensors around us already report to their owners:
+
+.. list-table::
+    :widths: 24 42 34
+    :header-rows: 1
+
+    *   - Device
+        - Its topic, for instance
+        - What the message says
+    *   - weather station
+        - ``weather/garden/temperature``
+        - ``21.4``
+    *   - greenhouse sensor
+        - ``greenhouse/2/humidity``
+        - ``62``
+    *   - smart meter
+        - ``home/meter/power``
+        - ``2400 W``
+    *   - doorbell
+        - ``frontdoor/bell``
+        - ``pressed``
+    *   - this board
+        - ``SunFounder MQTT Test/light``
+        - ``light=1234``
+
+**One reading, many readers.** The board publishes and goes on: it never learns who subscribed,
+or whether anybody did. Every client that asks for the topic receives the same copy, and a
+client that connects tomorrow receives tomorrow's readings. The broker is the only address
+either side needs.
 
 In this lesson, you will build:
 
