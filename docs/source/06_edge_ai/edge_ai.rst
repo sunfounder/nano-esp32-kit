@@ -32,6 +32,8 @@ before you ever load a library.
 * drive a light from a gesture, with enough debouncing to be usable
 * photograph three things with the camera, and hand the pictures to a training platform in a
   browser that trains an image model from them
+* pick the image size and the two blocks of an impulse, and train it in the browser
+* download the trained classifier as an Arduino library and run it on the board's camera
 
 **On hardware.** One sensor, the card, and the board. The panel is not needed; the camera returns
 for the last lessons, which photograph three things, and the light at the end sits on a pin you
@@ -62,3 +64,5 @@ trains for you, so you can see what a tool does with a dataset and what it still
    06_scores_instead_of_distance
    07_gesture_controlled_light
    08_from_the_card_to_the_studio
+   09_design_and_train_an_impulse
+   10_the_classifier_you_download

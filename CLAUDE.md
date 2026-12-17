@@ -7,7 +7,7 @@ This is the documentation and course repository for the **SunFounder IoT & AI ST
 - **Docs engine**: Sphinx (RST format, sphinx_rtd_theme)
 - **Source**: `docs/source/`
 - **Language**: English
-- **Status**: Eight chapters and 77 lessons written; chapter 9 (AI agents) has no
+- **Status**: Eight chapters and 79 lessons written; chapter 9 (AI agents) has no
   pages yet.
 
 ## Repository Layout
@@ -145,7 +145,7 @@ settings rather than installs and the lessons assume both:
 
 The lesson inventory belongs to the course, not to this file. The per-chapter toctrees in ``docs/source/`` are the single source of truth for which lessons exist, their order, and how many there are — read them before writing or renumbering a lesson instead of assuming a count from this file.
 
-Eight chapters, 77 lessons in total — chapter 9 (AI agents) has no pages yet.
+Eight chapters, 79 lessons in total — chapter 9 (AI agents) has no pages yet.
 ``docs/source/outline.rst`` lists all of them with their global numbers.
 
 **Pedagogical principle** (inherited from the UNO Q AI Kit): Each lesson introduces at most one genuinely new concept. Everything else builds on previously learned knowledge, so students feel "I already know this, just one small new thing."
