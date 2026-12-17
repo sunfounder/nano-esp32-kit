@@ -96,14 +96,24 @@ lesson can stay on ``A2`` - publishing and subscribing are independent of the ci
 #. Open the sketch: **File > Open**, then ``04_iot/09_mqtt_smart_device/09_mqtt_smart_device.ino``
    in the code you downloaded.
 #. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top, and change ``PREFIX`` to a name of your
-   own.
+   own if you like. The two topics are that prefix plus ``/cmd`` and ``/state``.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
-#. Open the **Serial Monitor** at **115200 baud**.
-#. In the HiveMQ page, add a subscription to the state topic - ``SunFounder MQTT Test/state`` with
-   the prefix as it ships; the previous lesson's step 3 shows the clicks - so the board's reports
-   are visible.
-#. Open the page's **Publish** panel and send a command: **Topic** is ``SunFounder MQTT Test/cmd``,
-   **Message** is ``on``, then press **Publish**.
+#. Open the **Serial Monitor** at **115200 baud**. It should print ``Wi-Fi ok`` and then
+   ``MQTT connected``: the board is now subscribed to ``.../cmd`` and has published its
+   state to ``.../state``.
+#. In the browser, open `the HiveMQ WebSocket client
+   <https://www.hivemq.com/demos/websocket-client/>`_. The **Host** field is already
+   ``mqtt-dashboard.com``; press **Connect**.
+#. On the **Subscriptions** panel, press **Add New Topic Subscription**, type
+   ``SunFounder MQTT Test/state`` and press **Subscribe**. The current state appears at once -
+   ``off`` or ``on`` - because the board published it retained when it connected.
+#. Open the **Publish** panel when you want to send a command:
+
+   * **Topic**: ``SunFounder MQTT Test/cmd``
+   * **Message**: ``on``, ``off`` or ``toggle``
+   * leave **Retain** unchecked - a retained command would be sent to the board again the next
+     time it connects
+   * press **Publish**.
 
 **Expected result**
 
@@ -116,16 +126,32 @@ lesson can stay on ``A2`` - publishing and subscribing are independent of the ci
    command on -> on
    command banana -> unknown command: banana
 
-Publish ``on`` from the page's **Publish** panel and the LED comes on, the monitor prints
-``command on -> on``, and the message appears in the browser under the subscribed state topic:
+and in the browser, under the subscribed state topic:
 
 .. code-block:: text
 
    SunFounder MQTT Test/state    on
 
-Publish ``off`` and it goes off; ``toggle`` flips it. The state is published retained,
-so a subscription added later shows the current state at once, before any command is sent. The
-prefix belongs to whoever edits the sketch, so the topic above is only the one it ships with.
+With the page open, this is what happens, in order:
+
+#. The moment you press **Subscribe** on ``.../state``: the state the board published as it
+   connected arrives - ``off``.
+#. **Publish** ``on`` on ``.../cmd``: the LED on ``D2`` lights, the monitor prints
+   ``command on -> on``, and the message ``on`` appears under the state topic.
+#. Send ``off``: the LED goes out, the monitor prints ``command off -> off``, the state
+   says ``off``.
+#. Send ``toggle``: the LED flips and the monitor prints ``command toggle -> on``
+   (or ``command toggle -> off``).
+#. Send ``banana``: the monitor prints ``unknown command: banana``, the LED stays as
+   it was and no new state is published.
+#. Send anything on ``.../state``: nothing happens - the board subscribes to ``.../cmd``
+   only.
+#. Pull the power with the browser still open: the broker publishes ``offline`` on ``.../state``.
+   Power the board again: the state it publishes replaces ``offline``.
+
+The state is published retained, so a subscription added later shows the current state at once,
+before any command is sent. The prefix belongs to whoever edits the sketch, so the topic above is
+only the one it ships with.
 
 .. literalinclude:: ../_code/04_iot/09_mqtt_smart_device/09_mqtt_smart_device.ino
    :language: cpp
