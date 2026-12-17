@@ -16,8 +16,9 @@ type. The board announces a name and a set of values, and the phone writes into 
 
 **A shop-bought BLE device speaks the same dialogue.** A watch, a heart-rate strap, a
 thermometer and a smart bulb all present a phone with one or more services, each holding
-characteristics. The app that comes with the device is a BLE client; it knows the device's UUIDs
-and its words in advance, which a generic BLE app does not.
+characteristics - the rows the app lists. The app that comes with the device is a BLE client; it
+knows in advance which rows the device has and what each one is for, which a generic BLE app
+does not.
 
 .. list-table::
     :widths: 28 32 40
@@ -39,11 +40,13 @@ and its words in advance, which a generic BLE app does not.
         - colour, brightness, a tap
         - the maker's **Writable** characteristic: one short value, as ``on`` is here
 
-**A command is a value both sides agreed on.** This sketch answers ``on``, ``off`` and ``toggle`` because
-you wrote both ends. A bulb answers its maker's colour code and a watch button answers the
-maker's own value. The mechanism never changes - advertise, connect, write a characteristic,
-be notified - only the words do. That is why a generic app can find the device and read its
-layout, while a reader needs the documentation to know what to send.
+**A command is a value both sides agreed on.** A *word* here is just the short text one side
+sends: ``on``, ``off`` and ``toggle`` from the phone, ``led on`` and ``led off`` back from the
+board. This sketch answers them because you wrote both ends; a bulb answers its maker's
+colour code and a watch button answers the maker's own value. The mechanism never changes -
+advertise, connect, write a characteristic, be notified - only the words do. That is why a
+generic app can find the device and read its layout, while a reader needs the documentation to
+know what to send.
 
 In this lesson, you will build:
 
@@ -123,8 +126,9 @@ wiring is the same as any LED lesson.
 
    A connected device page shows one service and its characteristics. This picture is LightBlue on
    another board: yours is called ``NanoESP32-LED`` and lists one service with two
-   characteristics - the row marked **Writable** and the row marked **Notify**. The UUIDs are long;
-   the word under each one is what tells them apart.
+   characteristics - the row marked **Writable** and the row marked **Notify**. The long code above
+   each row is a **UUID**, the identifier of that service or characteristic; the word under it -
+   Writable or Notify - says how the row may be used.
 #. Open the characteristic whose row says **Writable**. Change **Data format** to **UTF-8 String**,
    type ``on`` and press **WRITE**.
 
@@ -212,10 +216,12 @@ from the other side:
    BLE.addService(ledService);
    BLE.advertise();
 
-**A service holds characteristics.** The service is a container labelled by a UUID, and each
-characteristic is one value inside it, with a UUID of its own. The pair of identifiers is what the
-phone app shows you - a human-readable name is only a convenience. The two UUIDs used here are the
-ones the "Nordic UART" service is known by, so any BLE app already understands the layout:
+**A service holds characteristics.** The service is a container, and each characteristic is one
+value inside it. Every container and every value has a **UUID** (universally unique identifier): a
+long string chosen so that no other service or characteristic shares it. The pair of identifiers is
+what the phone app shows you - a human-readable name is only a convenience. The two UUIDs used here
+are the ones the "Nordic UART" service is known by, so any BLE app already understands the
+layout:
 
 .. code-block:: cpp
 
