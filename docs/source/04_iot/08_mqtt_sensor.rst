@@ -49,14 +49,14 @@ In this lesson, you will build:
 **Software Requirements**
 
 Install **PubSubClient** (Nick O'Leary) from *Tools → Manage Libraries*. It is a small MQTT
-client; the broker is somebody else's computer. The sketch talks to ``broker.mqttdashboard.com``, a
-free public broker, so no account is needed.
+client; the broker is somebody else's computer. The sketch talks to ``mqtt-dashboard.com``, a free public broker, so
+no account is needed.
 
 On the laptop, nothing to install: the HiveMQ WebSocket client runs in a browser page and
 talks to the same broker. Open `the HiveMQ WebSocket client
 <https://www.hivemq.com/demos/websocket-client/>`_ and do three things.
 
-#. In the **Connection** panel the page has already put ``broker.mqttdashboard.com`` in **Host** -
+#. In the **Connection** panel the page has already put ``mqtt-dashboard.com`` in **Host** -
    the same public broker the sketch uses. Press **Connect**, and leave **Port** and **SSL** as
    the page has them. If your **Host** shows a different name, type the one above into it: the
    phone and the board only meet when both are on the same broker.
@@ -110,7 +110,7 @@ voltage at that junction is what the sketch publishes.
    MQTT Sensor
    connecting to Wi-Fi........
    Wi-Fi ok
-   broker broker.mqttdashboard.com ... connected
+   broker mqtt-dashboard.com ... connected
    sunfounder/nanoesp32/change-me/light <- light=1234
    sunfounder/nanoesp32/change-me/light <- light=1255
 
@@ -238,7 +238,7 @@ changes what "the current reading" means.
 * **Cause:** the topic does not match, character for character, or the page is connected to a
   different broker, or the sketch never connected.
 * **Solution:** copy the topic from the Serial Monitor, including case; check the page's **Host**
-  is ``broker.mqttdashboard.com``; and confirm the monitor shows ``connected``.
+  is ``mqtt-dashboard.com``; and confirm the monitor shows ``connected``.
 
 5. Summary
 ----------

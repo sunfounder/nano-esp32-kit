@@ -50,7 +50,7 @@ In this lesson, you will build:
 **Software Requirements**
 
 The same **PubSubClient** library as the previous lesson, and the same public broker,
-``broker.mqttdashboard.com``. On the laptop, the same HiveMQ page in a browser, nothing to install.
+``mqtt-dashboard.com``. On the laptop, the same HiveMQ page in a browser, nothing to install.
 
 **Wiring**
 
