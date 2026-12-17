@@ -17,8 +17,9 @@ type. The board announces a name and a set of values, and the phone writes into 
 **A shop-bought BLE device speaks the same dialogue.** A watch, a heart-rate strap, a
 thermometer and a smart bulb all present a phone with one or more services, each holding
 characteristics - the rows the app lists. The app that comes with the device is a BLE client; it
-knows in advance which rows the device has and what each one is for, which a generic BLE app
-does not.
+knows in advance which rows the device has and what each one is for. A generic BLE client does
+not: you choose the row and the value yourself. This lesson uses a generic BLE client to show
+the link.
 
 .. list-table::
     :widths: 28 32 40
