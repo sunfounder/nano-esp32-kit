@@ -73,8 +73,10 @@ talks to the same broker. Open `the HiveMQ WebSocket client
        :align: center
        :alt: The Subscriptions panel, with Add New Topic Subscription highlighted
 
-#. Type the topic the sketch publishes to and press **Subscribe**. On a public broker the
-   topic has to be one nobody else picked, and it is case-sensitive.
+#. Type the topic the sketch publishes to and press **Subscribe**. It is the sketch's ``PREFIX``
+   followed by ``/light`` - with the prefix as it ships, ``SunFounder MQTT Test/light``.
+   The field in the picture holds the prefix alone, ``SunFounder MQTT Test``: add ``/light`` to it.
+   On a public broker the topic has to be one nobody else picked, and it is case-sensitive.
 
    .. image:: img/hivemq_topic.png
        :width: 100%
@@ -98,7 +100,7 @@ voltage at that junction is what the sketch publishes.
 #. Open the sketch: **File > Open**, then ``04_iot/08_mqtt_sensor/08_mqtt_sensor.ino`` in the code
    you downloaded.
 #. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top, and change ``PREFIX`` to a name of your
-   own - it becomes the topic.
+   own if you like - the topic is that prefix plus ``/light``.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**, and the browser page subscribed to the topic
    as the Software Requirements section describes.
@@ -111,16 +113,16 @@ voltage at that junction is what the sketch publishes.
    connecting to Wi-Fi........
    Wi-Fi ok
    broker mqtt-dashboard.com ... connected
-   sunfounder/nanoesp32/change-me/light <- light=1234
-   sunfounder/nanoesp32/change-me/light <- light=1255
+   SunFounder MQTT Test/light <- light=1234
+   SunFounder MQTT Test/light <- light=1255
 
 The monitor prints one line every five seconds, and the same reading appears in the browser
 page under the subscribed topic at the same moment:
 
 .. code-block:: text
 
-   sunfounder/nanoesp32/change-me/light    light=1234
-   sunfounder/nanoesp32/change-me/light    light=1255
+   SunFounder MQTT Test/light    light=1234
+   SunFounder MQTT Test/light    light=1255
 
 The raw readings belong to your room, so the numbers above are illustrative. ``broker ... failed, state -2`` means the broker never answered: check the network
 and that the browser's **Host** is the same broker the sketch uses, before changing any code.
@@ -157,7 +159,7 @@ public room:
 
 .. code-block:: cpp
 
-   #define PREFIX "sunfounder/nanoesp32/change-me"
+   #define PREFIX "SunFounder MQTT Test"
    topic = String(PREFIX) + "/light";
 
 **Connecting is the only handshake.** The client connects to the broker over plain TCP on port

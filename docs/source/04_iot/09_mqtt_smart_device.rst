@@ -71,10 +71,10 @@ lesson can stay on ``A2`` - publishing and subscribing are independent of the ci
    own.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
-#. In the HiveMQ page, add a subscription to the state topic - the topic ending ``/state``,
-   the previous lesson's Software Requirements shows the clicks - so the board's reports are
-   visible.
-#. Open the page's **Publish** panel and send a command: **Topic** is the topic ending ``/cmd``,
+#. In the HiveMQ page, add a subscription to the state topic - ``SunFounder MQTT Test/state`` with
+   the prefix as it ships; the previous lesson's step 3 shows the clicks - so the board's reports
+   are visible.
+#. Open the page's **Publish** panel and send a command: **Topic** is ``SunFounder MQTT Test/cmd``,
    **Message** is ``on``, then press **Publish**.
 
 **Expected result**
@@ -93,7 +93,7 @@ Publish ``on`` from the page's **Publish** panel and the LED comes on, the monit
 
 .. code-block:: text
 
-   sunfounder/nanoesp32/change-me/state    on
+   SunFounder MQTT Test/state    on
 
 Publish ``off`` and it goes off; ``toggle`` flips it. The state is published retained,
 so a subscription added later shows the current state at once, before any command is sent. The
@@ -191,7 +191,7 @@ treat a topic name as a password.
 
 .. note::
 
-   The sketch ships with ``PREFIX`` as ``sunfounder/nanoesp32/change-me``. Change it: on a public
+   The sketch ships with ``PREFIX`` as ``SunFounder MQTT Test``. Change it: on a public
    broker the topic is the only thing standing between your lamp and anybody else's client.
 
 3. Experiment
@@ -247,8 +247,8 @@ ask before it knows anything.
 **A fresh client sees nothing until the next command.**
 
 * **Cause:** the state was published without the retain flag, or with a different topic.
-* **Solution:** keep the ``true`` argument of ``publish`` and subscribe to the topic ending
-  ``/state``, not ``/cmd``.
+* **Solution:** keep the ``true`` argument of ``publish``, and subscribe to the state
+  topic (``SunFounder MQTT Test/state``), not the command topic.
 
 5. Summary
 ----------
