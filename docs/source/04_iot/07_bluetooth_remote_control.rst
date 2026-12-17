@@ -16,8 +16,8 @@ type. The board announces a name and a set of values, and the phone writes into 
 
 **A shop-bought BLE device speaks the same dialogue.** A watch, a heart-rate strap, a
 thermometer and a smart bulb all present a phone with one or more services, each holding
-characteristics. The app that comes with the device is a BLE client like LightBlue; it knows the
-device's UUIDs and its words in advance, which LightBlue does not.
+characteristics. The app that comes with the device is a BLE client; it knows the device's UUIDs
+and its words in advance, which a generic BLE app does not.
 
 .. list-table::
     :widths: 28 32 40
