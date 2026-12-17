@@ -49,6 +49,13 @@ In this lesson, you will build:
 
 Install **ArduinoBLE** from *Tools → Manage Libraries*. On the phone you need a generic BLE
 explorer: *LightBlue* or *nRF Connect* - both exist for iOS and Android. No account is involved.
+The steps below use LightBlue; nRF Connect has the same three controls under other names.
+
+.. figure:: img/ble_lightblue.png
+    :width: 80%
+    :align: center
+
+    *LightBlue* in the app store: a generic BLE explorer, free, no account.
 
 **Wiring**
 
@@ -67,7 +74,55 @@ wiring is the same as any LED lesson.
    ``04_iot/07_bluetooth_remote_control/07_bluetooth_remote_control.ino`` in the code you
    downloaded.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
-#. Open the **Serial Monitor** at **115200 baud**.
+#. Open the **Serial Monitor** at **115200 baud**. It prints ``advertising as NanoESP32-LED``:
+   the board is waiting for a phone.
+#. Switch Bluetooth on on the phone and open **LightBlue**.
+
+   .. image:: img/ble_turn_on.png
+       :width: 55%
+       :align: center
+       :alt: Android quick settings with Bluetooth highlighted, and the LightBlue app icon
+
+#. On the **Scan** page find ``NanoESP32-LED`` and press **CONNECT**.
+
+   .. image:: img/ble_scan_connect.png
+       :width: 90%
+       :align: center
+       :alt: LightBlue scan list on the left; a connected device page on the right
+
+   A connected device page shows one service and its characteristics. This picture is LightBlue on
+   another board: yours is called ``NanoESP32-LED``, its service UUID starts with ``6E400001``, and
+   the two characteristics are the ones ending ``...002`` (Writable) and ``...003`` (Notify).
+#. Open the characteristic ending ``...002`` - the row marked **Writable**. Change **Data format**
+   to **UTF-8 String**, type ``on`` and press **WRITE**.
+
+   .. image:: img/ble_write.png
+       :width: 95%
+       :align: center
+       :alt: LightBlue characteristic page: data format menu, text field and WRITE button
+
+   1 pick the format, 2 choose UTF-8 String, 3 type a word the sketch knows, 4 press WRITE. The
+   word in the picture belongs to another sketch: here the three words are ``on``, ``off`` and
+   ``toggle``.
+#. The LED comes on. The monitor prints ``Bluetooth command: on`` and ``LED is now on``. Write
+   ``off`` and ``toggle`` the same way.
+#. To let the board answer, go back and open the characteristic ending ``...003`` - the row marked
+   **Notify**. Choose **UTF-8 String** and press **SUBSCRIBE**.
+
+   .. image:: img/ble_subscribe.png
+       :width: 42%
+       :align: center
+       :alt: LightBlue: choosing UTF-8 String and the SUBSCRIBE button
+
+   Every change now appears under **READ/INDICATED VALUES** as ``led on`` or ``led off``.
+
+   .. image:: img/ble_notify.png
+       :width: 60%
+       :align: center
+       :alt: A notification value arriving in LightBlue
+
+   The value in the picture is from the reference sketch; in this lesson the two words are
+   ``led on`` and ``led off``.
 
 **Expected result**
 
@@ -228,6 +283,20 @@ waits for it, which is the first thing to notice about a link that one side driv
   missing its ``BLEWrite`` property.
 * **Solution:** write to the one ending ``...002``; the one ending ``...003`` is read and notify
   only.
+
+**The LED does not change when you press WRITE.**
+
+* **Cause:** the **Data format** is still *Hex* - the app then sends bytes, not letters - or the
+  write went to the characteristic ending ``...003``, which the sketch does not read.
+* **Solution:** set the Data format to **UTF-8 String**, and write to the row marked **Writable**,
+  the one ending ``...002``.
+
+**Nothing appears under READ/INDICATED VALUES.**
+
+* **Cause:** the characteristic ending ``...003`` was opened but not subscribed, or the
+  format is *Hex*.
+* **Solution:** choose **UTF-8 String** and press **SUBSCRIBE**; the sketch reports the state only
+  while a phone is subscribed.
 
 **``unknown command - use on, off or toggle`` appears.**
 
