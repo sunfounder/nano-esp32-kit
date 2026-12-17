@@ -70,15 +70,6 @@ wiring is the same as any LED lesson.
 2. Code
 -------
 
-.. note::
-
-   The phone app looks a little different in every version, and on Android and on iOS. Whatever
-   the screens say, the actions are always the same: find the characteristic whose row says
-   **Writable**, set its **Data format** to **UTF-8 String**, type ``on``, ``off`` or ``toggle``
-   into the box, and press **WRITE**. Then watch the LED on the board - the Serial Monitor
-   prints the same word it received. nRF Connect calls the same steps *Scan*, *Connect* and
-   *Write*.
-
 #. Open the sketch: **File > Open**, then
    ``04_iot/07_bluetooth_remote_control/07_bluetooth_remote_control.ino`` in the code you
    downloaded.
@@ -113,6 +104,15 @@ wiring is the same as any LED lesson.
 
    1 pick the format, 2 choose UTF-8 String, 3 type a word the sketch knows - ``on``, ``off`` or
    ``toggle`` - 4 press WRITE.
+
+   .. note::
+
+      The phone app looks a little different in every version, and on Android and on iOS.
+      Whatever the screens say, the actions are always the same: find the characteristic whose
+      row says **Writable**, set its **Data format** to **UTF-8 String**, type ``on``, ``off`` or
+      ``toggle`` into the box, and press **WRITE**. Then watch the LED on the board - the Serial
+      Monitor prints the same word it received. nRF Connect calls the same steps *Scan*, *Connect*
+      and *Write*.
 #. The LED comes on. The monitor prints ``Bluetooth command: on`` and ``LED is now on``. Write
    ``off`` and ``toggle`` the same way.
 #. To let the board answer, go back and open the characteristic whose row says **Notify**. Choose
