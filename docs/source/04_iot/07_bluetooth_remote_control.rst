@@ -12,14 +12,9 @@ involved.*
 
 **What is new here.** Every lesson so far used the network the router builds. Bluetooth is the
 other way a phone and a board can talk: two radios, a few metres, no access point, no address to
-type. The board announces a name and a set of values, and the phone writes into one of them.
-
-**A shop-bought BLE device speaks the same dialogue.** A watch, a heart-rate strap, a
-thermometer and a smart bulb all present a phone with one or more services, each holding
-characteristics - the rows the app lists. The app that comes with the device is a BLE client; it
-knows in advance which rows the device has and what each one is for. A generic BLE client does
-not: you choose the row and the value yourself. This lesson uses a generic BLE client to show
-the link.
+type. It is also the dialogue a watch, a heart-rate strap, a thermometer or a smart bulb has with
+its app: each presents the phone with one or more services, each holding characteristics -
+the rows the app lists:
 
 .. list-table::
     :widths: 28 32 40
@@ -40,6 +35,10 @@ the link.
     *   - smart bulb or earbud case
         - colour, brightness, a tap
         - the maker's **Writable** characteristic: one short value, as ``on`` is here
+
+The app that comes with the device is a BLE client; it knows in advance which rows the
+device has and what each one is for. A generic BLE client does not: you choose the row and
+the value yourself, and this lesson uses one to show the link.
 
 **A command is a value both sides agreed on.** A *word* here is just the short text one side
 sends: ``on``, ``off`` and ``toggle`` from the phone, ``led on`` and ``led off`` back from the
