@@ -32,8 +32,8 @@
 // --------------------------------------------------------------- your settings
 #define WIFI_SSID "your-network"
 #define WIFI_PASS "your-password"
-const char *API_KEY = "your-openweathermap-key";
-const char *LOCATION = "Shanghai";
+#define API_KEY "your-openweathermap-key"
+#define LOCATION "Shanghai"
 
 const unsigned long UPDATE_INTERVAL = 60000;   // one request per minute
 unsigned long lastUpdate = 0;

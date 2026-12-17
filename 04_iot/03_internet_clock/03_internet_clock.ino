@@ -29,7 +29,7 @@
 const long GMT_OFFSET = 8 * 3600;
 const int  DST_OFFSET = 0;
 
-const char *NTP_SERVER = "pool.ntp.org";
+#define NTP_SERVER "pool.ntp.org"
 
 unsigned long lastPrint = 0;
 

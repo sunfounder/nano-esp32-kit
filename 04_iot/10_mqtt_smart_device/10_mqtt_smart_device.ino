@@ -27,9 +27,9 @@
 #define WIFI_SSID "your-network"
 #define WIFI_PASS "your-password"
 
-const char *BROKER = "broker.hivemq.com";
+#define BROKER "broker.hivemq.com"
 const uint16_t PORT = 1883;
-const char *PREFIX = "sunfounder/nanoesp32/change-me";
+#define PREFIX "sunfounder/nanoesp32/change-me"
 
 const uint8_t DEVICE_PIN = D2;
 

@@ -22,7 +22,7 @@
 #include "card_setup.h"
 
 // ---- what you are recording -------------------------------------------------
-const char *LABEL = "still";      // still / wave / cover - the label goes into the name
+#define LABEL "still"          // still / wave / cover - the label goes into the name
 const uint16_t RECORD_MS = 3000;  // how long one take lasts
 const uint16_t SAMPLE_MS = 20;    // 20 ms = 50 samples per second
 

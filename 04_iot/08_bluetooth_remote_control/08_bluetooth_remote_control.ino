@@ -42,7 +42,7 @@
 #include <ArduinoBLE.h>
 
 const uint8_t LED_PIN = D2;
-const char *DEVICE_NAME = "NanoESP32-LED";
+#define DEVICE_NAME "NanoESP32-LED"
 
 BLEService ledService("6E400001-B5A3-F393-E0A9-E50E24DCCA9E");
 BLEStringCharacteristic rxCharacteristic("6E400002-B5A3-F393-E0A9-E50E24DCCA9E",

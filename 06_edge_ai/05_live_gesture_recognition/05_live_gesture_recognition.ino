@@ -16,7 +16,7 @@
 */
 #include "card_setup.h"
 
-const char  *MODEL_PATH  = "/sdcard/model.csv";
+#define MODEL_PATH "/sdcard/model.csv"
 const uint8_t MAX_LABELS = 8;
 
 const uint8_t  LIGHT_PIN  = A2;

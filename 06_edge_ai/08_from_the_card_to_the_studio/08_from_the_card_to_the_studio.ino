@@ -25,7 +25,7 @@
 #include "camera_setup.h"
 
 // ---- what you are photographing ---------------------------------------------
-const char *LABEL = "cup";        // cup / phone / none - the label goes into the name
+#define LABEL "cup"          // cup / phone / none - the label goes into the name
 
 const uint8_t BUTTON_PIN = 15;    // BOOT on this board
 

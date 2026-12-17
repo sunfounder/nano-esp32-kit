@@ -25,9 +25,9 @@
 #define WIFI_SSID "your-network"
 #define WIFI_PASS "your-password"
 
-const char *BROKER = "broker.hivemq.com";   // a public test broker
+#define BROKER "broker.hivemq.com"      // a public test broker
 const uint16_t PORT = 1883;                 // 1883 plain, 8883 encrypted
-const char *PREFIX = "sunfounder/nanoesp32/change-me";
+#define PREFIX "sunfounder/nanoesp32/change-me"
 
 const uint8_t LIGHT_PIN = A2;
 const unsigned long PUBLISH_PERIOD = 5000;
