@@ -96,7 +96,7 @@ voltage at that junction is what the sketch publishes.
 
 #. Open the sketch: **File > Open**, then ``04_iot/09_mqtt_sensor/09_mqtt_sensor.ino`` in the code
    you downloaded.
-#. Edit ``WIFI_SSID`` and ``WIFI_PASSWORD`` at the top, and change ``PREFIX`` to a name of your
+#. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top, and change ``PREFIX`` to a name of your
    own - it becomes the topic.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**, and the browser page subscribed to the topic

@@ -52,7 +52,7 @@ reason this lesson fails on the first try.
 
 #. Open the sketch: **File > Open**, then ``04_iot/02_connect_wifi/02_connect_wifi.ino`` in the
    code you downloaded.
-#. Edit ``WIFI_SSID`` and ``WIFI_PASSWORD`` at the top of the sketch.
+#. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top of the sketch.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
 
@@ -91,8 +91,8 @@ share or commit - a real password in a repository is a password you have given a
 
 .. code-block:: cpp
 
-   const char *WIFI_SSID     = "your-network";
-   const char *WIFI_PASSWORD = "your-password";
+   #define WIFI_SSID "your-network"
+   #define WIFI_PASS "your-password"
 
 **Connecting is a request plus a wait.** ``WiFi.begin()`` only starts the process; the association
 takes a second or two. The sketch waits and prints a dot now and then, and the timeout is what
@@ -100,7 +100,7 @@ keeps a wrong password from hanging it forever:
 
 .. code-block:: cpp
 
-   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+   WiFi.begin(WIFI_SSID, WIFI_PASS);
    unsigned long start = millis();
    while (WiFi.status() != WL_CONNECTED && millis() - start < 15000) {
      delay(250);
@@ -141,7 +141,7 @@ server behind it:
 
     *   - Change this
         - What you will see
-    *   - one letter of ``WIFI_PASSWORD``
+    *   - one letter of ``WIFI_PASS``
         - fifteen seconds of dots, then the two lines that say what to check: the sketch does not
           freeze
     *   - turn the router off and press **RESET**
@@ -184,7 +184,7 @@ router's DHCP, not the board.
 
 The board is on the network, with an address of its own:
 
-* credentials live in two constants, and the shared version keeps the placeholders
+* credentials live in two ``#define`` lines, and the shared version keeps the placeholders
 * connecting is a start call plus a bounded wait: the timeout is what saves a wrong password from
   freezing the sketch
 * a connection can drop, so the loop checks it - that one check is the difference between a demo

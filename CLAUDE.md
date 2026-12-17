@@ -354,6 +354,11 @@ than ten real mistakes in chapters 3 and 4.
 - Delivered sketches carry placeholders only: ``"your-network"``,
   ``"your-password"``, ``"your-bot-token"``, ``"your-chat-id"``, ``"sk-your-key"``.
   Real values are typed in for testing and stripped before delivery.
+- Wi-Fi credentials are two macros at the top of every sketch that uses Wi-Fi:
+  ``#define WIFI_SSID "your-network"`` and ``#define WIFI_PASS "your-password"``.
+  The LLM and Telegram chapters always wrote them that way; chapter 4 and the Wi-Fi camera
+  lesson now do too (they used ``const char *`` and the name ``WIFI_PASSWORD``). Lesson 11
+  keeps the macros in ``arduino_secrets.h``, beside the cloud values.
 
 **Verification commands**
 

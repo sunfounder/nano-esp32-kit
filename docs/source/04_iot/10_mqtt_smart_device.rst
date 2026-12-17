@@ -67,7 +67,7 @@ lesson can stay on ``A2`` - publishing and subscribing are independent of the ci
 
 #. Open the sketch: **File > Open**, then ``04_iot/10_mqtt_smart_device/10_mqtt_smart_device.ino``
    in the code you downloaded.
-#. Edit ``WIFI_SSID`` and ``WIFI_PASSWORD`` at the top, and change ``PREFIX`` to a name of your
+#. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top, and change ``PREFIX`` to a name of your
    own.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.

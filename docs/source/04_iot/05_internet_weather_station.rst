@@ -98,7 +98,7 @@ the service recognises.
     *   - ``WIFI_SSID``
         - ``your-network``
         - the name of your **2.4 GHz** network
-    *   - ``WIFI_PASSWORD``
+    *   - ``WIFI_PASS``
         - ``your-password``
         - that network's password
     *   - ``API_KEY``

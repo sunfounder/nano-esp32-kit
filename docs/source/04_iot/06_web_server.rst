@@ -68,7 +68,7 @@ lesson happens over the network.
 
 #. Open the sketch: **File > Open**, then ``04_iot/06_web_server/06_web_server.ino`` in the code
    you downloaded.
-#. Edit ``WIFI_SSID`` and ``WIFI_PASSWORD`` at the top of the sketch.
+#. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top of the sketch.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**; the address it prints is where the page lives.
 

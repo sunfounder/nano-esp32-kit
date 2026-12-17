@@ -52,7 +52,7 @@ previous lesson.
 
 #. Open the sketch: **File > Open**, then ``04_iot/03_internet_clock/03_internet_clock.ino`` in
    the code you downloaded.
-#. Edit ``WIFI_SSID``, ``WIFI_PASSWORD`` and, if needed, ``GMT_OFFSET`` at the top.
+#. Edit ``WIFI_SSID``, ``WIFI_PASS`` and, if needed, ``GMT_OFFSET`` at the top.
 #. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
 
