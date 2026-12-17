@@ -27,7 +27,7 @@ device has - and with a broker in the middle it is not limited to one board and 
         - one **Publish** of ``on`` switches all five
     *   - several senders, one command topic
         - a phone, a wall panel and a laptop publishing ``on`` to ``bedroom/light/cmd``
-        - the bedroom light comes on whichever one sent it - the broker never says which
+        - the bedroom light comes on whichever one sent it
     *   - one sensor, several readers
         - a greenhouse sensor publishing to ``greenhouse/2/humidity``
         - a phone and a dashboard both see every reading
