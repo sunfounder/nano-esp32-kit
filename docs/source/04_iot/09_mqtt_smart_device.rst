@@ -11,9 +11,37 @@
 its new state back.*
 
 **What is new here.** The previous lesson was one-way: the board published and never heard
-anything. This one subscribes as well, so the same link becomes a control path. And it adds the
-two details that separate a demo from a device: the state is published *retained*, and the broker
-publishes a last will for the board if it disappears.
+anything. This one subscribes as well, so the same link becomes a control path: one topic carries
+the command in, another carries the state out. And it adds the two details that separate a demo
+from a device: the state is published *retained*, and the broker publishes a last will for the
+board if it disappears. Devices you control from a phone use the same pair of topics:
+
+.. list-table::
+    :widths: 20 40 40
+    :header-rows: 1
+
+    *   - Device
+        - The command topic, for instance
+        - The state topic
+    *   - smart plug
+        - ``home/plug/cmd`` gets ``on``
+        - ``home/plug/state`` answers ``on``
+    *   - wall thermostat
+        - ``home/heating/cmd`` gets ``21``
+        - ``home/heating/state`` answers ``heating``
+    *   - garage door
+        - ``garage/door/cmd`` gets ``open``
+        - ``garage/door/state`` answers ``opening``
+    *   - this board
+        - ``SunFounder MQTT Test/cmd`` gets ``on``, ``off`` or ``toggle``
+        - ``SunFounder MQTT Test/state`` answers ``on`` or ``off``, and ``offline`` if the board
+          disappears
+
+**The command topic changes something; the state topic reports it.** Keeping them apart is what
+makes a device honest to talk to: a reader can follow the state without touching the command
+topic, and the device's own report cannot be mistaken for an order. The state is published
+retained, so a client that connects later still sees the last value; if the board disappears,
+the broker publishes ``offline`` for it.
 
 In this lesson, you will build:
 
