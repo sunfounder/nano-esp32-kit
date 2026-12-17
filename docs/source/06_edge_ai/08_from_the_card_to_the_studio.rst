@@ -27,8 +27,8 @@ In this lesson, you will build:
 
 **What You Need**
 
-* the micro SD card from the previous lessons, with the `still_*.csv`, `wave_*.csv` and
-  `cover_*.csv` recordings on it
+* the micro SD card from the previous lessons, with the ``still_*.csv``, ``wave_*.csv`` and
+  ``cover_*.csv`` recordings on it
 * a computer with a browser, and a way to read the card
 
 **Software Requirements**
@@ -41,31 +41,41 @@ the board.
 
 #. Take the card out of the board, put it into the computer, and copy the CSV files into a folder.
 #. Rename every file so that the label is the part of the name before the first dot:
-   `still_0001.csv` becomes `still.0001.csv`, `wave_0001.csv` becomes `wave.0001.csv`, and so on.
-   Edge Impulse reads the label from the file name, and it stops at the first character that is not
-   a letter, a digit, a space, a dash or an underscore. The underscore in `still_0001` is one of
-   those characters, so without the dot the label would be `still_0001`.
+   ``still_0001.csv`` becomes ``still.0001.csv``, ``wave_0001.csv`` becomes ``wave.0001.csv``, and
+   so on. Edge Impulse reads the label from the file name, and it stops at the first character that
+   is not a letter, a digit, a space, a dash or an underscore. The underscore in ``still_0001`` is
+   one of those characters, so without the dot the label would be ``still_0001``.
 
 2. Code
 -------
 
 #. Sign in at https://studio.edgeimpulse.com - create the free account first if you have none - and
-   create a project, with a name such as `gestures`.
-#. In the project, open **Data acquisition**, then the **CSV Wizard** tab. This is done once: it
+   create a project, with a name such as ``gestures``.
+#. A **Welcome** dialog opens over the new project and offers two ready-made use cases, *Audio
+   detection* and *Image classification*. Neither fits recordings you already have: choose the
+   small **Or, get started manually** link at the bottom left of the dialog, and close it.
+
+   .. figure:: img/ei_welcome.png
+       :width: 70%
+       :align: center
+       :alt: The Edge Impulse Welcome dialog, with the Or, get started manually link boxed in red
+
+#. In the sidebar, open **Data acquisition**, then the **CSV Wizard** tab. This is done once: it
    tells the platform how to read your CSV, and the answer is kept for every later upload.
-   Upload one recording, `still.0001.csv`, as the reference file, then answer the five screens:
+   Upload one recording, ``still.0001.csv``, as the reference file, then answer the five screens:
    * the file is comma separated and has a header row;
-   * it is time-series data, the timestamp column is `ms`, and the frequency is 50 Hz;
-   * the value column is `raw` (there is no label column - the label is the file name);
+   * it is time-series data, the timestamp column is ``ms``, and the frequency is 50 Hz;
+   * the value column is ``raw`` (there is no label column - the label is the file name);
    * the sample length limit is 3000 ms, which is one file.
-#. Back in **Data acquisition**, press **Upload data**, select the folder that holds every
-   recording, upload it into the **Training** category, and confirm.
+#. Back in **Data acquisition**, press the uploader button, select the folder that holds every
+   recording, upload it into the **Training** category, and confirm. The **Add existing data**
+   button on the Dashboard opens the same uploader.
 
 **Expected result**
 
-The **Dataset** tab now lists three labels - `still`, `wave`, `cover` - with ten recordings each,
-and a duration of 3.0 s beside every one. Clicking a recording opens its waveform: one line of one
-hundred and fifty points. The numbers are the raw light readings of your own room, so your
+The **Dataset** tab now lists three labels - ``still``, ``wave``, ``cover`` - with ten recordings
+each, and a duration of 3.0 s beside every one. Clicking a recording opens its waveform: one line
+of one hundred and fifty points. The numbers are the raw light readings of your own room, so your
 waveform will not match anyone else's.
 
 A recording, as the sketch of the first lesson wrote it, looks like this:
@@ -78,8 +88,8 @@ A recording, as the sketch of the first lesson wrote it, looks like this:
    2,40,409
    3,60,414
 
-The `sample` column is the row number and the platform ignores it; `ms` is the timestamp and `raw`
-is the value. Three seconds at 50 Hz is one hundred and fifty rows after the header.
+The ``sample`` column is the row number and the platform ignores it; ``ms`` is the timestamp and
+``raw`` is the value. Three seconds at 50 Hz is one hundred and fifty rows after the header.
 
 **Program flow**
 
@@ -90,8 +100,8 @@ is the value. Three seconds at 50 Hz is one hundred and fifty rows after the hea
          ->  Upload data  ->  Training  ->  dataset: still / wave / cover
 
 **The label is the file name.** There is no label column in the file, because the first lesson of
-this chapter put the label there instead: `LABEL` went into the name, and the name was kept on the
-card. That is the same "one take, one label" idea a platform asks you to deliver in a column
+this chapter put the label there instead: ``LABEL`` went into the name, and the name was kept on
+the card. That is the same "one take, one label" idea a platform asks you to deliver in a column
 instead:
 
 .. code-block:: cpp
@@ -102,7 +112,7 @@ instead:
 
 **The CSV is read once, by a configuration.** The wizard is not a setting of one file: it writes a
 configuration that every later upload uses. One recording was analysed in the wizard, thirty were
-uploaded with that same answer, and adding the tenth take of `cover` tomorrow costs no wizard at
+uploaded with that same answer, and adding the tenth take of ``cover`` tomorrow costs no wizard at
 all.
 
 **The sample length is the window you will meet next.** Three thousand milliseconds at 50 Hz is
@@ -121,19 +131,19 @@ lesson, where the impulse needs a window and every sample has to be at least one
 
     *   - Change this
         - What you will see
-    *   - upload one file left as `still_0001.csv`
-        - a fourth label appears, `still_0001`: the label is the file name up to the first dot,
+    *   - upload one file left as ``still_0001.csv``
+        - a fourth label appears, ``still_0001``: the label is the file name up to the first dot,
           and the underscore does not stop it
     *   - upload five files into the **Testing** category
         - the dataset split shows them there; the counts of the two categories no longer match
     *   - run the wizard again with a 1500 ms limit, then upload one file
         - it is cut into two samples of 1.5 s: a limit shorter than the file splits it
-    *   - record and upload ten more `cover` takes
+    *   - record and upload ten more ``cover`` takes
         - the label counts move: how balanced they are is what the next lesson will train on
 
 **Try it yourself.** No upload needed. Open one of the CSV files in a text editor: one header line
-and 150 rows, with `ms` climbing in steps of 20 and `raw` moving with your hand. That column is the
-whole dataset of this chapter - nothing else the board measured is in it.
+and 150 rows, with ``ms`` climbing in steps of 20 and ``raw`` moving with your hand. That column is
+the whole dataset of this chapter - nothing else the board measured is in it.
 
 **Further exercise.** Record ten takes of a fourth gesture and upload them. No wizard is needed the
 second time: the configuration is already there, and the platform reads the new files exactly as it
@@ -152,7 +162,7 @@ read the old ones.
 
 * **Cause:** the file name was uploaded as it was on the card. The label runs to the first dot;
   the underscore is part of a label.
-* **Solution:** rename the file to `still.0001.csv` and upload it again; then delete the wrong
+* **Solution:** rename the file to ``still.0001.csv`` and upload it again; then delete the wrong
   sample.
 
 **A sample shows about 1.5 s instead of 3 s.**
