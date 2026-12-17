@@ -14,40 +14,37 @@ its new state back.*
 anything. This one subscribes as well, so the same link becomes a control path: one topic carries
 the command in, another carries the state out. And it adds the two details that separate a demo
 from a device: the state is published *retained*, and the broker publishes a last will for the
-board if it disappears. Devices you control from a phone use the same pair of topics:
+board if it disappears. Devices you control from a phone use the same pair of topics, and a
+broker in the middle makes four arrangements possible:
 
 .. list-table::
-    :widths: 20 40 40
+    :widths: 26 36 38
     :header-rows: 1
 
-    *   - Device
-        - The command topic, for instance
-        - The state topic
-    *   - smart plug
-        - ``home/plug/cmd`` gets ``on``
-        - ``home/plug/state`` answers ``on``
-    *   - wall thermostat
-        - ``home/heating/cmd`` gets ``21``
-        - ``home/heating/state`` answers ``heating``
-    *   - garage door
-        - ``garage/door/cmd`` gets ``open``
-        - ``garage/door/state`` answers ``opening``
-    *   - this board
-        - ``SunFounder MQTT Test/cmd`` gets ``on``, ``off`` or ``toggle``
-        - ``SunFounder MQTT Test/state`` answers ``on`` or ``off``, and ``offline`` if the board
-          disappears
+    *   - Arrangement
+        - For instance
+        - What happens
+    *   - one command, several devices
+        - five shelf lights subscribed to ``shop/shelf-lights/cmd``
+        - one **Publish** of ``on`` switches all five at once
+    *   - several senders, one command topic
+        - a phone, a wall panel and a laptop publish ``on`` to ``home/plug/cmd``
+        - the plug does the same whoever sent it; the broker tells it nothing about the sender
+    *   - one report, several readers
+        - a greenhouse sensor publishes to ``greenhouse/2/humidity``
+        - every subscriber sees the same reading
+    *   - several reports, one reader
+        - three doorbells publish to ``frontdoor/bell``
+        - one subscriber sees all three
+
+This board is one device in that picture: it subscribes to ``SunFounder MQTT Test/cmd`` and
+publishes its state on ``SunFounder MQTT Test/state``.
 
 **The command topic changes something; the state topic reports it.** Keeping them apart is what
 makes a device honest to talk to: a reader can follow the state without touching the command
 topic, and the device's own report cannot be mistaken for an order. The state is published
 retained, so a client that connects later still sees the last value; if the board disappears,
 the broker publishes ``offline`` for it.
-
-**One command, many devices - and many hands on the command.** Nothing here assumes one board and
-one phone. If five boards subscribe to the same command topic, one **Publish** switches them all
-at once - a row of shelf lights, a floor of identical lamps. If three doorbells publish to
-``frontdoor/bell``, one subscriber sees all three. The broker does not care how many
-clients stand on either side, and it does not tell the board who sent the message.
 
 In this lesson, you will build:
 
