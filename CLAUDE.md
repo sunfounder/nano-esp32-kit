@@ -359,6 +359,9 @@ than ten real mistakes in chapters 3 and 4.
   The LLM and Telegram chapters always wrote them that way; chapter 4 and the Wi-Fi camera
   lesson now do too (they used ``const char *`` and the name ``WIFI_PASSWORD``). Lesson 11
   keeps the macros in ``arduino_secrets.h``, beside the cloud values.
+- The other strings a reader may edit are macros too - ``API_KEY``, ``LOCATION``, ``NTP_SERVER``, ``BROKER``, ``PREFIX``,
+  ``DEVICE_NAME``, ``MODEL_PATH``, ``LABEL`` - while long text (``SYSTEM_PROMPT``, ``TOOLS_JSON``, ``GOAL``)
+  stays a ``const char *``, because a raw string literal reads better than a macro.
 
 **Verification commands**
 

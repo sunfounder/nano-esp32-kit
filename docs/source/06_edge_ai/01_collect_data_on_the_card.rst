@@ -54,7 +54,7 @@ record what you were doing, which is why the label is the first thing in the ske
 
 .. code:: cpp
 
-   const char *LABEL = "still";
+   #define LABEL "still"
    snprintf(name, sizeof(name), "%s_%04u.csv", LABEL, fileNumber);
 
 **Nothing is ever overwritten.** Before writing, the sketch looks for a free name and counts

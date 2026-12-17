@@ -156,7 +156,7 @@ public room:
 
 .. code-block:: cpp
 
-   const char *PREFIX = "sunfounder/nanoesp32/change-me";
+   #define PREFIX "sunfounder/nanoesp32/change-me"
    topic = String(PREFIX) + "/light";
 
 **Connecting is the only handshake.** The client connects to the broker over plain TCP on port
