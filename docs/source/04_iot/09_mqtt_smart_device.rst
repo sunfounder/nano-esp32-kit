@@ -93,6 +93,19 @@ lesson can stay on ``A2`` - publishing and subscribing are independent of the ci
 2. Code
 -------
 
+.. note::
+
+   **This example uses two topics, in opposite directions.**
+
+   * ``SunFounder MQTT Test/cmd`` - the board subscribes to it; you publish ``on``, ``off`` or
+     ``toggle`` here.
+   * ``SunFounder MQTT Test/state`` - the board publishes to it; you subscribe here to see the
+     state.
+
+   Both are built from the sketch's ``PREFIX``: change it and both change with it. Subscribe to
+   ``.../state`` and publish to ``.../cmd`` - the same topic in both fields, or the two swapped,
+   receives nothing.
+
 #. Open the sketch: **File > Open**, then ``04_iot/09_mqtt_smart_device/09_mqtt_smart_device.ino``
    in the code you downloaded.
 #. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top, and change ``PREFIX`` to a name of your
