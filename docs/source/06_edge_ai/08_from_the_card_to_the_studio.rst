@@ -7,8 +7,8 @@
 08 From the Card to the Studio
 ==============================
 
-*You will take the recordings off the card to Edge Impulse Studio and see them arrive as a labelled
-dataset: still, wave and cover, three seconds each.*
+*You will take the three-second light-sensor recordings off the card to Edge Impulse Studio and
+see them arrive as a labelled dataset: still, wave and cover.*
 
 **What is new here.** Everything so far in this chapter happened on the board: the recording, the
 features, the classifier, the model. Edge Impulse Studio is a training platform that runs in a
@@ -28,7 +28,8 @@ In this lesson, you will build:
 **What You Need**
 
 * the micro SD card from the previous lessons, with the ``still_*.csv``, ``wave_*.csv`` and
-  ``cover_*.csv`` recordings on it
+  ``cover_*.csv`` recordings on it - each one three seconds of light readings from ``A2``, the
+  sensor of the first lesson in this chapter; no microphone is involved
 * a computer with a browser, and a way to read the card
 
 **Software Requirements**
