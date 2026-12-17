@@ -38,11 +38,14 @@ device has - and with a broker in the middle it is not limited to one board and 
 This board is one device in that picture: it subscribes to ``SunFounder MQTT Test/cmd`` and
 publishes its state on ``SunFounder MQTT Test/state``.
 
-**The command topic changes something; the state topic reports it.** Keeping them apart is what
-makes a device honest to talk to: a reader can follow the state without touching the command
-topic, and the device's own report cannot be mistaken for an order. Two details turn the demo into
-a device: the state is published *retained*, so a client that connects later still sees the last
-value, and the broker carries a last will for the board, publishing ``offline`` if it disappears.
+**The command topic changes something; the state topic reports it.** Keeping the two apart is
+what makes a device honest to talk to:
+
+* a reader can follow the state without touching the command topic
+* the device's own report cannot be mistaken for an order
+* the state is published **retained**: a client that connects later still sees the last value
+* the broker carries a **last will** for the board: if the board disappears, the broker
+  publishes ``offline``
 
 In this lesson, you will build:
 
