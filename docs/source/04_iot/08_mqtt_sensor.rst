@@ -74,9 +74,9 @@ talks to the same broker. Open `the HiveMQ WebSocket client
        :alt: The Subscriptions panel, with Add New Topic Subscription highlighted
 
 #. Type the topic the sketch publishes to and press **Subscribe**. It is the sketch's ``PREFIX``
-   followed by ``/light`` - with the prefix as it ships, ``SunFounder MQTT Test/light``.
-   The field in the picture holds the prefix alone, ``SunFounder MQTT Test``: add ``/light`` to it.
-   On a public broker the topic has to be one nobody else picked, and it is case-sensitive.
+   followed by ``/light`` - with the prefix as it ships, ``SunFounder MQTT Test/light``, which is
+   what the picture shows. On a public broker the topic has to be one nobody else picked, and
+   it is case-sensitive.
 
    .. image:: img/hivemq_topic.png
        :width: 100%
