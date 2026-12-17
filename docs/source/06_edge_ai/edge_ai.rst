@@ -9,25 +9,29 @@ Chapter 6: Data & Edge AI
 decide.*
 
 **The question this chapter answers.** You have seen the board print a number, draw a graph and
-send a picture. None of that is a judgement. A motion sensor tells you "the board moved"; it
-cannot tell you *how* it moved. By the end of this chapter the board will watch its own
-accelerometer for three seconds and say **shake**, **tilt** or **still** - and turn a light on
-because of it. All of it on the board itself: no cloud, no account, nothing to sign up for.
+send a picture. None of that is a judgement. A light sensor tells you "it is bright"; it cannot tell
+you *how* the light changed. By the end of this chapter the board will watch its own light reading
+for three seconds and say **still**, **wave** or **cover** - and turn a light on because of it. The
+first seven lessons keep all of it on the board: nothing to sign up for. The last ones take the same
+recordings to Edge Impulse Studio, where a browser does the training and the model still runs on
+the board.
 
-**The idea, in one sentence.** A movement is a shape in three numbers over time. Record enough
+**The idea, in one sentence.** A movement is a shape in one number over time. Record enough
 shapes, label them, and you can compare a new shape with the ones you already know. That is
 machine learning at this size - the model is a handful of numbers, and you compute it yourself
 before you ever load a library.
 
 **What you will build, in order**
 
-* record three seconds of movement to the card as a plain CSV file
+* record three seconds of the light sensor to the card as a plain CSV file
 * read it back and turn each recording into four numbers - a **feature row**
 * write a classifier in thirty lines, and watch it name a gesture it has never seen
 * save that classifier to the card, reload it, and confirm the file **is** the model
 * let it recognise movement live, with a confidence value you can watch
 * run the same feature row through a small **neural network** and compare the two answers
 * drive a light from a gesture, with enough debouncing to be usable
+* hand the recordings to a training platform in a browser, which does the same steps from a
+  labelled dataset to a downloaded model
 
 **On hardware.** One sensor, the card, and the board. The camera and the panel are not needed;
 the light at the end sits on a pin you already used in chapter 1.
@@ -35,7 +39,8 @@ the light at the end sits on a pin you already used in chapter 1.
 **On honesty.** This chapter does not teach the mathematics of training. It teaches what a
 model *is*, where its numbers come from, and what makes a prediction right or wrong - and then
 it runs a real one, so you can see the difference between "a rule I wrote" and "a network that
-learned".
+learned". The last lessons do the same work in a platform that trains for you, so you can also see
+what a tool does and what it still asks of your data.
 
 **Before you start**
 
@@ -54,3 +59,4 @@ learned".
    05_live_gesture_recognition
    06_scores_instead_of_distance
    07_gesture_controlled_light
+   08_from_the_card_to_the_studio
