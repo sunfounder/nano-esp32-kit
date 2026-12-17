@@ -22,6 +22,14 @@ In this lesson, you will build:
 * a free Edge Impulse project of your own
 * a dataset of the three gestures, each take labelled
 
+.. figure:: img/ei_flow.png
+    :width: 100%
+    :align: center
+    :alt: Flowchart: on the board, set LABEL, upload and press BOOT ten times to write the takes to the card; move the files to the computer; in the browser create a project, run the CSV Wizard once, upload the folder into Training, and the dataset lists three labels.
+
+    The whole lesson in eight steps: the four that run on the board and the four that run in a
+    browser.
+
 1. Setup
 --------
 
