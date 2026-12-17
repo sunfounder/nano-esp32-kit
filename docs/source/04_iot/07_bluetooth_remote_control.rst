@@ -240,6 +240,37 @@ sketch only writes there when somebody is listening:
 on your desk and unacceptable for a door lock. Adding pairing and bonding is a separate topic, and
 the sketch deliberately keeps this one visible.
 
+**This is the same dialogue a shop-bought BLE device has.** A watch, a heart-rate strap, a
+thermometer and a smart bulb all present a phone with one or more services, each holding
+characteristics. The app that comes with the device is a BLE client like LightBlue; it knows the
+device's UUIDs and its words in advance, which LightBlue does not.
+
+.. list-table::
+    :widths: 28 32 40
+    :header-rows: 1
+
+    *   - Device
+        - What the phone shows
+        - What happens in the link
+    *   - heart-rate strap
+        - a number that keeps changing
+        - a characteristic marked **Notify**; each measurement is a notification
+    *   - fitness band or watch
+        - the battery percentage
+        - a standard **Battery Level** characteristic, read or notified
+    *   - thermometer
+        - the temperature
+        - a characteristic marked **Notify**; each new reading is a notification
+    *   - smart bulb or earbud case
+        - colour, brightness, a tap
+        - the maker's **Writable** characteristic: one short value, as ``on`` is here
+
+**A command is a value both sides agreed on.** This sketch answers ``on``, ``off`` and ``toggle`` because
+you wrote both ends. A bulb answers its maker's colour code and a watch button answers the
+maker's own value. The mechanism never changes - advertise, connect, write a characteristic,
+be notified - only the words do. That is why a generic app can find the device and read its
+layout, while a reader needs the documentation to know what to send.
+
 3. Experiment
 -------------
 
@@ -324,6 +355,8 @@ The phone talks to the board without a router in between:
 * the same handler serves Bluetooth and the Serial Monitor, which is how you test it
 * BLE needs no router and no IP address, which makes it right for a local remote and wrong for
   anything that must be reachable from elsewhere
+* the service-and-characteristic layout is what every Bluetooth accessory exposes; the vendor's
+  app is a client like LightBlue, one that knows the vendor's UUIDs in advance
 
 Next the chapter goes back online, but in the other direction: the board publishes its readings to
 a message broker that anyone can subscribe to.
