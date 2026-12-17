@@ -43,6 +43,12 @@ topic, and the device's own report cannot be mistaken for an order. The state is
 retained, so a client that connects later still sees the last value; if the board disappears,
 the broker publishes ``offline`` for it.
 
+**One command, many devices - and many hands on the command.** Nothing here assumes one board and
+one phone. If five boards subscribe to the same command topic, one **Publish** switches them all
+at once - a row of shelf lights, a floor of identical lamps. If three doorbells publish to
+``frontdoor/bell``, one subscriber sees all three. The broker does not care how many
+clients stand on either side, and it does not tell the board who sent the message.
+
 In this lesson, you will build:
 
 * subscribe to a topic and handle messages as they arrive
