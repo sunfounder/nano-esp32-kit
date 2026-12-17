@@ -11,8 +11,8 @@
 the sketch needs no password and no network of its own.*
 
 **What is new here.** The board has a Wi-Fi radio inside the module; nothing is wired to it. A scan
-is one question to that radio: list the access points in range. Each answer carries three fields -
-name, signal and encryption - and reading them is what the rest of the chapter builds on.
+is one question to that radio: list the access points in range. Each answer carries four fields -
+name, signal, channel and encryption - and reading them is what the rest of the chapter builds on.
 
 **It will not get you online.** The sketch joins nothing: it only listens, prints what it hears
 and stops. That is deliberate, and it is the order of things - you cannot pick a network to join
@@ -21,7 +21,7 @@ until you can see which ones exist. Joining is the next lesson.
 In this lesson, you will build:
 
 * list the networks around you, with their name, signal and encryption
-* read the three fields a scan returns: name, signal strength and encryption
+* read the four columns a scan returns: name, signal, channel and encryption
 * spot which networks your phone sees and the board cannot, and why
 
 1. Setup
@@ -108,11 +108,25 @@ one row:
                    WiFi.SSID(i).c_str());
    }
 
-**Three fields, three meanings.** The name is the SSID - what the network calls itself, and it is
-not unique. The number in dBm is the signal: **closer to zero is stronger**, so -47 is a good
-connection and -88 a marginal one. The channel tells you where in the band it lives; 2.4 GHz
-networks use 1 to 13, and a channel above 13 is a 5 GHz network the board cannot hear. The secure
-column is the encryption the network advertises; ``no`` means anyone nearby can join.
+**Each column is a field of the scan.** The header line names them, and the loop fills each one
+from a call on the index ``i``:
+
+.. list-table::
+    :widths: 18 82
+    :header-rows: 1
+
+    *   - Column
+        - What it tells you
+    *   - ``SSID``
+        - the name the network advertises; it is not unique
+    *   - ``RSSI``
+        - the signal in dBm: **closer to zero is stronger**, so -47 is a good connection and -88 a
+          marginal one
+    *   - ``CH``
+        - the channel: 2.4 GHz networks use 1 to 13, and a channel above 13 is a 5 GHz network the
+          board cannot hear
+    *   - ``secure``
+        - the encryption the network advertises; ``no`` means anyone nearby can join
 
 **Scanning is listening, not joining.** The mode line is what makes a scan possible at all: only a
 radio in station mode has something to scan with. ``WiFi.disconnect()`` clears whatever the board
