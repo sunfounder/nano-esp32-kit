@@ -28,4 +28,4 @@ void initProperties() {
 }
 
 // the Nano ESP32 talks to the cloud over Wi-Fi
-WiFiConnectionHandler ArduinoIoTPreferredConnection(SECRET_SSID, SECRET_PASS);
+WiFiConnectionHandler ArduinoIoTPreferredConnection(WIFI_SSID, WIFI_PASS);

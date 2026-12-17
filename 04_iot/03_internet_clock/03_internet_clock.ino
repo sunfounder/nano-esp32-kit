@@ -21,8 +21,8 @@
 #include <WiFi.h>
 #include <time.h>
 
-const char *WIFI_SSID = "your-network";
-const char *WIFI_PASSWORD = "your-password";
+#define WIFI_SSID "your-network"
+#define WIFI_PASS "your-password"
 
 // GMT offset in seconds: 8 * 3600 for UTC+8, -5 * 3600 for UTC-5, and so on.
 // The second number is the daylight saving offset; 0 if your region has none.
@@ -36,7 +36,7 @@ unsigned long lastPrint = 0;
 void connectWiFi() {
   Serial.printf("connecting to %s ", WIFI_SSID);
   WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
 
   unsigned long started = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - started < 15000) {

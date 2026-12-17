@@ -11,7 +11,7 @@
   Wiring (use the 3V3 and GND pins of the expansion board header)
     D2 -> 220 ohm resistor -> LED anode (cathode -> GND)
 
-  Put the name and the password of your network into the two constants below,
+  Put the name and the password of your network into the two lines below,
   upload the sketch and open the address the Serial Monitor prints - on the
   phone, in the same network. The page is built for a small screen: one big
   button that switches the LED on and one that switches it off, plus a button
@@ -34,8 +34,8 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-const char *WIFI_SSID     = "your-network";
-const char *WIFI_PASSWORD = "your-password";
+#define WIFI_SSID "your-network"
+#define WIFI_PASS "your-password"
 
 const uint8_t LED_PIN = D2;
 
@@ -86,7 +86,7 @@ void setup() {
 
   Serial.println("Control an LED from Your Phone");
   WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
   Serial.print("connecting to Wi-Fi");
   unsigned long start = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) {

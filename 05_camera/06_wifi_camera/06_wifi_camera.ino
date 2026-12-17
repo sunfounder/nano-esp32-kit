@@ -13,7 +13,7 @@
       to the socket itself
     - every frame has to be given back before the next one, or memory runs out
 
-  Before you upload : put your own network into the two constants below.
+  Before you upload : put your own network into the two lines below.
 
   Library : esp32-camera
   Serial  : 115200 baud
@@ -23,8 +23,8 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-const char *WIFI_SSID     = "your-network";
-const char *WIFI_PASSWORD = "your-password";
+#define WIFI_SSID "your-network"
+#define WIFI_PASS "your-password"
 
 WebServer server(80);
 
@@ -72,7 +72,7 @@ void setup() {
   }
 
   WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
   Serial.print("connecting to Wi-Fi");
   unsigned long start = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) {

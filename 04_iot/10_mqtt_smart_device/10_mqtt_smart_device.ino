@@ -24,8 +24,8 @@
 #include <WiFi.h>
 #include <PubSubClient.h>
 
-const char *WIFI_SSID     = "your-network";
-const char *WIFI_PASSWORD = "your-password";
+#define WIFI_SSID "your-network"
+#define WIFI_PASS "your-password"
 
 const char *BROKER = "broker.hivemq.com";
 const uint16_t PORT = 1883;
@@ -81,7 +81,7 @@ void onMqttMessage(char *topic, byte *payload, unsigned int length) {
 
 void connectWiFi() {
   WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
   Serial.print("connecting to Wi-Fi");
   unsigned long start = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) {

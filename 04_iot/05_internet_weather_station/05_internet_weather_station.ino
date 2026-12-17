@@ -30,8 +30,8 @@
 #include <ArduinoJson.h>
 
 // --------------------------------------------------------------- your settings
-const char *WIFI_SSID = "your-network";
-const char *WIFI_PASSWORD = "your-password";
+#define WIFI_SSID "your-network"
+#define WIFI_PASS "your-password"
 const char *API_KEY = "your-openweathermap-key";
 const char *LOCATION = "Shanghai";
 
@@ -41,7 +41,7 @@ unsigned long lastUpdate = 0;
 void connectWiFi() {
   Serial.printf("connecting to %s ", WIFI_SSID);
   WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
 
   unsigned long started = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - started < 15000) {

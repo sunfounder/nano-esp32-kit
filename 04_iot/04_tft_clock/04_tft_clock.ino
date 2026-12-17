@@ -20,8 +20,8 @@ SNE_Ext ext;                       // the expansion board: display, camera, card
 
 
 // >>> edit these two lines <<<
-const char *WIFI_SSID = "your-network";
-const char *WIFI_PASS = "your-password";
+#define WIFI_SSID "your-network"
+#define WIFI_PASS "your-password"
 
 void setup() {
   Serial.begin(115200);

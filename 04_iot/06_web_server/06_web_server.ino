@@ -12,7 +12,7 @@
     D2 -> 220 ohm resistor -> LED anode (cathode -> GND)
 
   Before you upload, put the name and the password of your network into the two
-  constants below. After the upload the Serial Monitor prints the address the
+  lines below. After the upload the Serial Monitor prints the address the
   board got from your router; type exactly that address (for example
   http://192.168.1.42) into a browser on a phone or a computer that is on the
   same network.
@@ -30,8 +30,8 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-const char *WIFI_SSID     = "your-network";
-const char *WIFI_PASSWORD = "your-password";
+#define WIFI_SSID "your-network"
+#define WIFI_PASS "your-password"
 
 const uint8_t LED_PIN = D2;
 
@@ -91,7 +91,7 @@ void setup() {
 
   Serial.println("Build a Web Server");
   WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
   Serial.print("connecting to Wi-Fi");
   unsigned long start = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) {

@@ -10,7 +10,7 @@
     none
 
   Before you upload, put the name and the password of your own network into the
-  two constants below. The Nano ESP32 is a 2.4 GHz device: if your router offers
+  two lines below. The Nano ESP32 is a 2.4 GHz device: if your router offers
   a 5 GHz network with the same name, switch that band off or use a 2.4 GHz one.
 
   The sketch connects, prints its IP address and the signal strength, keeps an
@@ -22,8 +22,8 @@
 
 #include <WiFi.h>
 
-const char *WIFI_SSID     = "your-network";
-const char *WIFI_PASSWORD = "your-password";
+#define WIFI_SSID "your-network"
+#define WIFI_PASS "your-password"
 
 const unsigned long CHECK_INTERVAL = 10000;   // how often the link is checked
 unsigned long lastCheck = 0;
@@ -34,7 +34,7 @@ void connectToWifi() {
   Serial.println("\" ...");
 
   WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
 
   // give the router up to 15 seconds to answer
   unsigned long start = millis();
