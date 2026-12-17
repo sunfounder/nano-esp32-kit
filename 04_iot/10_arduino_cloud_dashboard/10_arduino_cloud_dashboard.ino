@@ -27,7 +27,7 @@
   the Arduino Cloud web editor. Here the three files sit in this folder instead,
   so you can keep everything in one place:
 
-    11_arduino_cloud_dashboard.ino   the sketch below
+    10_arduino_cloud_dashboard.ino   the sketch below
     thingProperties.h                describes the two cloud variables
     arduino_secrets.h                your network and your Thing - fill this in
 

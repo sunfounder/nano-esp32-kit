@@ -11,17 +11,20 @@
   Wiring (use the 3V3 and GND pins of the expansion board header)
     D2 -> 220 ohm resistor -> LED anode (cathode -> GND)
 
-  Before you upload, put the name and the password of your network into the two
-  lines below. After the upload the Serial Monitor prints the address the
-  board got from your router; type exactly that address (for example
-  http://192.168.1.42) into a browser on a phone or a computer that is on the
-  same network.
+  Put the name and the password of your network into the two lines below, upload
+  the sketch and open the address the Serial Monitor prints - on the phone, in the
+  same network. The page is built for a small screen: one big button that switches
+  the LED on, one that switches it off, and a link that flips the current state.
 
-  The web server answers four addresses:
-    /            a small page with the state of the LED and two links
-    /led/on      switches the LED on and returns to the page
-    /led/off     switches the LED off and returns to the page
-    /status      plain text, the same information without any HTML
+  The page asks /status once a second, so it also follows a change that came from
+  somewhere else (the other browser tab, for example).
+
+  Addresses the server answers:
+    /         the page for the phone
+    /on       LED on
+    /off      LED off
+    /toggle   flip the LED
+    /status   JSON, used by the page itself
 
   Board  : Arduino Nano ESP32
   Serial : 115200 baud
@@ -38,46 +41,37 @@ const uint8_t LED_PIN = D2;
 WebServer server(80);
 bool ledOn = false;
 
+void applyLed() {
+  digitalWrite(LED_PIN, ledOn ? HIGH : LOW);
+}
+
 void handleRoot() {
   String page;
   page += F("<!DOCTYPE html><html><head><meta charset=\"utf-8\">");
-  page += F("<title>Nano ESP32</title></head><body style=\"font-family:sans-serif\">");
-  page += F("<h1>Nano ESP32 web server</h1>");
-  page += F("<p>The board has been running for ");
-  page += String(millis() / 1000);
-  page += F(" seconds.</p><p>The LED is <b>");
-  page += ledOn ? "on" : "off";
-  page += F("</b>.</p><p><a href=\"/led/on\">switch it on</a> &middot; "
-            "<a href=\"/led/off\">switch it off</a> &middot; "
-            "<a href=\"/status\">plain status</a></p></body></html>");
+  page += F("<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">");
+  page += F("<title>LED</title></head><body style=\"font-family:sans-serif;text-align:center\">");
+  page += F("<h1>Nano ESP32 LED</h1><p style=\"font-size:1.4em\">the LED is <b id=\"state\">...</b></p>");
+  page += F("<p><a href=\"/on\"><button style=\"font-size:1.6em;padding:0.6em 1.2em\">ON</button></a>");
+  page += F("&nbsp;&nbsp;<a href=\"/off\"><button style=\"font-size:1.6em;padding:0.6em 1.2em\">OFF</button></a></p>");
+  page += F("<p><a href=\"/toggle\">flip the current state</a></p>");
+  page += F("<script>function poll(){fetch('/status').then(r=>r.json()).then(d=>{");
+  page += F("document.getElementById('state').textContent=d.led;});}");
+  page += F("poll();setInterval(poll,1000);</script></body></html>");
   server.send(200, "text/html", page);
 }
 
-void handleLedOn() {
-  ledOn = true;
-  digitalWrite(LED_PIN, HIGH);
-  server.sendHeader("Location", "/", true);      // back to the page
-  server.send(303, "text/plain", "");
-}
-
-void handleLedOff() {
-  ledOn = false;
-  digitalWrite(LED_PIN, LOW);
-  server.sendHeader("Location", "/", true);
-  server.send(303, "text/plain", "");
-}
-
 void handleStatus() {
-  String text;
-  text += "uptime_s=";
-  text += String(millis() / 1000);
-  text += " led=";
-  text += ledOn ? "on" : "off";
-  text += " ip=";
-  text += WiFi.localIP().toString();
-  text += "\n";
-  server.send(200, "text/plain", text);
+  String json = "{\"led\":\"";
+  json += ledOn ? "on" : "off";
+  json += "\",\"uptime_s\":";
+  json += String(millis() / 1000);
+  json += "}";
+  server.send(200, "application/json", json);
 }
+
+void handleOn()     { ledOn = true;  applyLed(); server.sendHeader("Location", "/", true); server.send(303, "text/plain", ""); }
+void handleOff()    { ledOn = false; applyLed(); server.sendHeader("Location", "/", true); server.send(303, "text/plain", ""); }
+void handleToggle() { ledOn = !ledOn; applyLed(); server.sendHeader("Location", "/", true); server.send(303, "text/plain", ""); }
 
 void handleNotFound() {
   server.send(404, "text/plain", "not found\n");
@@ -87,7 +81,7 @@ void setup() {
   Serial.begin(115200);
   delay(3000);           // let the USB serial re-enumerate: setup() prints at once
   pinMode(LED_PIN, OUTPUT);
-  digitalWrite(LED_PIN, LOW);
+  applyLed();
 
   Serial.println("Build a Web Server");
   WiFi.mode(WIFI_STA);
@@ -104,14 +98,15 @@ void setup() {
     Serial.println("no Wi-Fi - check the name, the password and the 2.4 GHz band");
     return;
   }
-  Serial.print("connected. Open http://");
+  Serial.print("open http://");
   Serial.print(WiFi.localIP());
-  Serial.println(" in a browser on the same network");
+  Serial.println(" on your phone");
 
   server.on("/", handleRoot);
-  server.on("/led/on", handleLedOn);
-  server.on("/led/off", handleLedOff);
   server.on("/status", handleStatus);
+  server.on("/on", handleOn);
+  server.on("/off", handleOff);
+  server.on("/toggle", handleToggle);
   server.onNotFound(handleNotFound);
   server.begin();
   Serial.println("web server started on port 80");
