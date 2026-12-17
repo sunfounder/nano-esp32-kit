@@ -12,9 +12,9 @@ decide.*
 send a picture. None of that is a judgement. A light sensor tells you "it is bright"; it cannot tell
 you *how* the light changed. By the end of this chapter the board will watch its own light reading
 for three seconds and say **still**, **wave** or **cover** - and turn a light on because of it. The
-first seven lessons keep all of it on the board: nothing to sign up for. The last ones take the same
-recordings to Edge Impulse Studio, where a browser does the training and the model still runs on
-the board.
+first seven lessons keep all of it on the board: nothing to sign up for. The last ones switch to
+the camera - fifty pictures of each of three things - and take them to Edge Impulse Studio, where a
+browser trains the image model and the result still runs on the board.
 
 **The idea, in one sentence.** A movement is a shape in one number over time. Record enough
 shapes, label them, and you can compare a new shape with the ones you already know. That is
@@ -30,24 +30,26 @@ before you ever load a library.
 * let it recognise movement live, with a confidence value you can watch
 * run the same feature row through a small **neural network** and compare the two answers
 * drive a light from a gesture, with enough debouncing to be usable
-* hand the recordings to a training platform in a browser, which does the same steps from a
-  labelled dataset to a downloaded model
+* photograph three things with the camera, and hand the pictures to a training platform in a
+  browser that trains an image model from them
 
-**On hardware.** One sensor, the card, and the board. The camera and the panel are not needed;
-the light at the end sits on a pin you already used in chapter 1.
+**On hardware.** One sensor, the card, and the board. The panel is not needed; the camera returns
+for the last lessons, which photograph three things, and the light at the end sits on a pin you
+already used in chapter 1.
 
 **On honesty.** This chapter does not teach the mathematics of training. It teaches what a
 model *is*, where its numbers come from, and what makes a prediction right or wrong - and then
 it runs a real one, so you can see the difference between "a rule I wrote" and "a network that
-learned". The last lessons do the same work in a platform that trains for you, so you can also see
-what a tool does and what it still asks of your data.
+learned". The last lessons hand pictures from the camera to Edge Impulse Studio, a platform that
+trains for you, so you can see what a tool does with a dataset and what it still asks of it.
 
 **Before you start**
 
 #. The card from the camera chapter, still FAT32.
 #. A steady hand and a flat surface: recordings have to be repeatable to be comparable.
-#. Patience for one thing - you will record the same gesture a few dozen times. That is the
-   job. No model is better than its data.
+#. Patience for one thing - you will record the same gesture a few dozen times, and later
+   photograph the same three things fifty times each. That is the job. No model is better than
+   its data.
 
 .. toctree::
    :maxdepth: 1

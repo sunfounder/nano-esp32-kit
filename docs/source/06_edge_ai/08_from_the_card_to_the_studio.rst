@@ -7,74 +7,61 @@
 08 From the Card to the Studio
 ==============================
 
-*You will record three seconds of the light sensor ten times per gesture on the card, and see the
-takes arrive in Edge Impulse Studio as a labelled dataset: still, wave and cover.*
+*You will take fifty pictures of each of three things with the camera, and see them arrive in
+Edge Impulse Studio as a labelled dataset.*
 
-**What is new here.** Everything before this point of the chapter happened on the board. Edge
-Impulse Studio is a training platform that runs in a browser: the recordings go to it as data, and
-the window, the features and the model are set up there instead of written in C++. This lesson
-records the takes and hands them over, and it is complete on its own - the wiring, the recorder and
-the upload are all here.
+**What is new here.** The first seven lessons of this chapter worked on numbers: one light reading
+per sample, four features, six weights. Edge Impulse Studio is a training platform in a browser
+that works on **pictures**: the photos go to it as an image dataset, and the image size, the
+features and the model are chosen there instead of written in C++. This lesson takes the pictures
+and hands them over. It is complete on its own - the camera sits on the expansion board and the
+sketch starts it.
 
 In this lesson, you will build:
 
-* ten three-second takes of each gesture on the card
+* fifty pictures of each of three things, saved to the card with the label in the name
 * a free Edge Impulse project of your own
-* a dataset of the three gestures, each take labelled
-
-.. figure:: img/ei_flow.png
-    :width: 100%
-    :align: center
-    :alt: Flowchart: on the board, set LABEL, upload and press BOOT ten times to write the takes to the card; move the files to the computer; in the browser create a project, run the CSV Wizard once, upload the folder into Training, and the dataset lists three labels.
-
-    The whole lesson in eight steps: the four that run on the board and the four that run in a
-    browser.
+* a labelled image dataset in the browser
 
 1. Setup
 --------
 
 **What You Need**
 
-* Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* a micro SD card, FAT32
-* light sensor (phototransistor) and a 5.1 kΩ resistor
-* breadboard and jumper wires
+* Arduino Nano ESP32 with the Nano ESP32 Camera Extension board - the camera is on it
+* a micro SD card, FAT32, inserted in the board
+* three things to photograph: two objects, say a cup and a phone, and the empty place they sit on
+  (the third label is "none of the two")
 * a computer with a card slot and a browser
+* a lamp or another even light on the things, not a window behind them
 
 **Software Requirements**
 
-Install **SunFounder Nano ESP32 Extension** as the Get Started pages describe - the board package
-and that library. On the computer you need nothing but a browser: a free Edge Impulse account at
-https://studio.edgeimpulse.com is the one part of the chapter with a sign-up, and the recording stays
-on the board.
+Install **esp_new_jpeg** from *Tools → Manage Libraries*, as the camera chapter describes. On the
+computer you need only a browser: a free Edge Impulse account at https://studio.edgeimpulse.com is
+the one part of the chapter with a sign-up.
 
-**Wiring**
+**Pins the camera occupies**
 
-A phototransistor from ``3V3`` to ``A2``: the **short** leg is the collector and goes to ``3V3``,
-the **long** leg goes to ``A2`` and to a **5.1 kohm** resistor whose other end reaches ``GND``. The
-sketch reads the voltage at that junction.
-
-.. image:: /img/wiring/wiring_realtime_chart.png
-    :width: 100%
-    :align: center
-    :alt: Breadboard with the phototransistor and its 5.1 kohm resistor, wired to 3V3, A2 and GND
+The camera sits on the expansion board and is started by ``camera_setup.h``; no pin is wired by
+hand and none is free to use.
 
 **Configuring the sketch**
 
-``LABEL`` at the top of the sketch names the gesture - ``"still"``, ``"wave"`` or ``"cover"`` - and
-becomes the name the files carry.
+``LABEL`` at the top of the sketch names the thing you are photographing - ``"cup"``, ``"phone"``
+or ``"none"`` - and becomes the name the files carry.
 
 **Running the project**
 
 #. Open the sketch: **File > Open**, then
    ``06_edge_ai/08_from_the_card_to_the_studio/08_from_the_card_to_the_studio.ino``.
-#. Set ``LABEL`` to ``"still"``, switch the expansion board **off**, upload, switch it **on**, then
+#. Set ``LABEL`` to ``"cup"``, switch the expansion board **off**, upload, switch it **on**, then
    press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
-#. Press **BOOT** ten times. Each press records three seconds; keep your hand away from the sensor
-   for ``still``.
-#. Set ``LABEL`` to ``"wave"``, upload again, and press BOOT ten times waving your hand across the
-   sensor. Then ``"cover"``, ten more times with your hand over it.
+#. Point the camera at the cup and press **BOOT**: one picture per press. Take about fifty, and
+   move the cup between presses - closer, farther, turned, from above.
+#. Set ``LABEL`` to ``"phone"``, upload again, fifty more pictures. Then ``"none"``: fifty pictures
+   of the empty place, with the other things around it.
 #. Take the card out of the board and put it into the computer.
 
 **Expected result**
@@ -83,14 +70,16 @@ becomes the name the files carry.
 
    From the Card to the Studio
    card mounted at 400 kHz
-   label = still, press BOOT to record 3000 ms at 50 Hz
-   recording still.0001.csv
-   ...............
-   still.0001.csv: 150 samples
+   sensor id  : 0x...
+   camera mode: ...
+   label = cup, press BOOT to take one picture
+   /sdcard/cup.0001.jpg  23456 bytes
+   /sdcard/cup.0002.jpg  23118 bytes
 
-Fifteen dots, one for every tenth sample, and the count after them: three seconds at 50 Hz is 150
-rows. Ten presses give ten files, ``still.0001.csv`` to ``still.0010.csv``, and the other two labels
-get theirs the same way. The light numbers are your room's, so they will not match another board's.
+The two lines after the card are the camera's own report. Every press adds one line: the file it
+wrote and how many bytes. The sizes are your pictures' and the readings of the camera's report are
+your board's, so your numbers will differ. Fifty presses give ``cup.0001.jpg`` to
+``cup.0050.jpg``; the other two labels get theirs the same way.
 
 2. Code
 -------
@@ -104,53 +93,63 @@ get theirs the same way. The light numbers are your room's, so they will not mat
 .. code-block:: text
 
    power on  ->  setup():  serial at 115200 baud, wait 3 s, print the title,
-                           mount the card, print the label and the sample rate
-   loop      ->  BOOT held?  find a free name, write the header,
-                             read A2 every 20 ms for 3000 ms, write sample,ms,raw,
-                             close the file, print the count
+                           mount the card, start the camera, print the label
+   loop      ->  BOOT held?  one frame from the camera, find a free name,
+                             write the JPEG, give the frame back, second picture per press
              no: wait
 
-**Three seconds at fifty hertz.** The two constants under the label set what a take is. A header
-line, then one row per sample, and the row carries three things: the sample number, the moment in
-milliseconds, and the raw reading:
+**A frame is borrowed, then given back.** The camera has a buffer of a few frames, and the sketch
+has to return each one or the camera stops answering. The three calls are the whole interface:
 
 .. code-block:: cpp
 
-   const uint16_t RECORD_MS = 3000;  // how long one take lasts
-   const uint16_t SAMPLE_MS = 20;    // 20 ms = 50 samples per second
+   camera_fb_t *frame = nullptr;
+   if (!cameraGrab(&frame)) { ... }      // one frame, or nullptr
+   cameraSaveJpeg(frame, path);          // the frame, as a JPEG file
+   esp_camera_fb_return(frame);          // always give the buffer back
 
-   fprintf(file, "%u,%lu,%d\n", sample, (unsigned long)now, raw);
-
-**The name carries the dot.** The file name is written by one line, and the dot in it is not a
-typing habit:
+**One picture per press.** ``BOOT`` is checked before anything else, and the wait at the end keeps
+the press from being counted twice while the button is still down:
 
 .. code-block:: cpp
 
-   snprintf(name, sizeof(name), "%s.%04u.csv", LABEL, fileNumber);
+   if (digitalRead(BUTTON_PIN) != LOW) {
+     delay(20);
+     return;
+   }
+   ...
+   while (digitalRead(BUTTON_PIN) == LOW) delay(20);   // one picture per press
+
+**The name carries the dot.** The file name is built from the label and a counter, and the dot in
+it is not a typing habit:
+
+.. code-block:: cpp
+
+   snprintf(name, sizeof(name), "%s.%04u.jpg", LABEL, photoNumber);
 
 Edge Impulse reads the label from a file name up to the first character that is not a letter, a
-digit, a space, a dash or an underscore. ``still.0001.csv`` stops at the dot, so the label is
-``still``. The form with an underscore, ``still_0001.csv``, keeps the underscore inside the label
-and would arrive as ``still_0001``. If your recordings came from an earlier lesson of this chapter,
-rename the underscore to a dot before uploading.
+digit, a space, a dash or an underscore. ``cup.0001.jpg`` stops at the dot, so the label is
+``cup``. The form with an underscore, ``cup_0001.jpg`` - the way the camera chapter names its
+photos - keeps the underscore inside the label and would arrive as ``cup_0001``. If your pictures
+came from an earlier lesson, rename the underscore to a dot before uploading.
 
 **Nothing is ever overwritten.** Before writing, the sketch looks for a free name and counts up
-until it finds one, so ten presses of BOOT give ten files:
+until it finds one, so fifty presses of BOOT give fifty files:
 
 .. code-block:: cpp
 
-   snprintf(full, sizeof(full), "/sdcard/%s", name);
-   FILE *probe = fopen(full, "r");
-   if (probe == nullptr) break;     // the name is free
+   snprintf(path, sizeof(path), "/sdcard/%s", name);
+   FILE *probe = fopen(path, "r");
+   if (probe == nullptr) break;          // the name is free
    fclose(probe);
-   fileNumber++;
+   photoNumber++;
 
-**Taking the files to the Studio**
+**Taking the pictures to the Studio**
 
 #. Sign in at https://studio.edgeimpulse.com - create the free account first if you have none - and
-   create a new project, with a name such as ``gestures``.
+   create a new project, with a name such as ``three things``.
 #. A **Welcome** dialog opens over the new project and offers two ready-made use cases, *Audio
-   detection* and *Image classification*. Neither fits recordings you already have: choose the
+   detection* and *Image classification*. Neither fits pictures you already have: choose the
    small **Or, get started manually** link at the bottom left of the dialog, and close it.
 
    .. figure:: img/ei_welcome.png
@@ -158,57 +157,42 @@ until it finds one, so ten presses of BOOT give ten files:
        :align: center
        :alt: The Edge Impulse Welcome dialog, with the Or, get started manually link boxed in red
 
-#. In the sidebar, open **Data acquisition**, then the **CSV Wizard** tab. This is done once: it
-   tells the platform how to read your CSV, and the answer is kept for every later upload.
-   Upload one recording, ``still.0001.csv``, as the reference file, then answer the five screens:
-   * the file is comma separated and has a header row;
-   * it is time-series data, the timestamp column is ``ms``, and the frequency is 50 Hz;
-   * the value column is ``raw`` (there is no label column - the label is the file name);
-   * the sample length limit is 3000 ms, which is one file.
-#. Back in **Data acquisition**, press the uploader button, select the folder that holds every
-   recording, upload it into the **Training** category, and confirm. The **Add existing data**
-   button on the Dashboard opens the same uploader.
+#. Back in **Data acquisition**, press the uploader button - the **Add existing data** button on
+   the Dashboard opens the same dialog - select the folder that holds every picture, upload it
+   into the **Training** category, and confirm.
 
 **What the Studio shows**
 
-The **Dataset** tab lists three labels - ``still``, ``wave``, ``cover`` - with ten recordings each,
-and a duration of 3.0 s beside every one. Clicking a recording opens its waveform: one line of one
-hundred and fifty points. The numbers are the raw light readings of your own room, so your waveform
-will not match anyone else's. A recording, as the sketch wrote it, looks like this:
-
-.. code-block:: text
-
-   sample,ms,raw
-   0,0,412
-   1,20,417
-   2,40,409
-   3,60,414
-
-The ``sample`` column is the row number and the platform ignores it; ``ms`` is the timestamp and
-``raw`` is the value.
+The **Dataset** tab lists three labels - ``cup``, ``phone``, ``none`` - with fifty pictures each,
+one thumbnail per picture, 320 x 240. Each picture is one sample; there is no CSV to describe and
+no wizard to answer, because a JPEG file already says how wide and high it is. The labels are
+what the file names became, which is why the dot mattered.
 
 **Where the data goes**
 
 .. code-block:: text
 
-   card  ->  computer folder  ->  still.0001.csv
-         ->  CSV Wizard (once): comma, header, ms as time, raw as value, 50 Hz, 3000 ms
-         ->  Upload data  ->  Training  ->  dataset: still / wave / cover
+   card  ->  computer folder  ->  cup.0001.jpg ... cup.0050.jpg, phone..., none...
+         ->  Upload data  ->  Training  ->  dataset: cup / phone / none
 
-**The CSV is read once, by a configuration.** The wizard is not a setting of one file: it writes a
-configuration that every later upload uses. One recording was analysed in the wizard, thirty were
-uploaded with that same answer, and adding the tenth take of ``cover`` tomorrow costs no wizard at
-all.
+**Fifty is not a magic number.** The tutorial of Edge Impulse suggests fifty pictures per label,
+and the number matters less than the variety inside each fifty: the same cup from above, from the
+side, nearer, farther, in a different light. A model only knows what it was shown - fifty copies
+of one view teach it that one view.
 
-**The sample length is the window you will meet next.** Three thousand milliseconds at 50 Hz is
-150 points, and the file on the card is exactly that long. A longer file would be cut into several
-samples of that length; a shorter one would be refused - which is the shape of the next lesson,
-where the impulse needs a window and every sample has to be at least one window long.
+**The "none" label is a class of its own.** Two labels would force every picture to be a cup or a
+phone, and a picture of neither would get one of the two names. The third label is what makes
+"neither" an answer the model can give.
+
+**320 x 240 is bigger than a model wants.** The camera's picture is 76,800 pixels. The next lesson
+sets the impulse's input to 96 x 96 - 9,216 pixels - and the platform shrinks every picture to
+that size before it trains. Both numbers are in the dataset you just made; the shrink happens in
+the browser.
 
 3. Experiment
 -------------
 
-**Vary one thing at a time.** The first row is on the board, the rest in the browser:
+**Vary one thing at a time.** The first two rows are on the board, the rest in the browser:
 
 .. list-table::
     :widths: 45 55
@@ -216,23 +200,23 @@ where the impulse needs a window and every sample has to be at least one window 
 
     *   - Change this
         - What you will see
-    *   - upload one file left as ``still_0001.csv``
-        - a fourth label appears, ``still_0001``: the label is the file name up to the first dot,
+    *   - upload one file left as ``cup_0001.jpg``
+        - a fourth label appears, ``cup_0001``: the label is the file name up to the first dot,
           and the underscore does not stop it
-    *   - upload five files into the **Testing** category
+    *   - take fifty pictures of the cup without moving it
+        - the dataset looks complete, and the model in the next lessons only knows that one view
+    *   - upload ten pictures into the **Testing** category
         - the dataset split shows them there; the counts of the two categories no longer match
-    *   - run the wizard again with a 1500 ms limit, then upload one file
-        - it is cut into two samples of 1.5 s: a limit shorter than the file splits it
-    *   - record and upload ten more ``cover`` takes
-        - the label counts move: how balanced they are is what the next lesson will train on
+    *   - rename a label in the Dataset tab
+        - the labels breakdown moves; a sample's label is editable after upload
 
-**Try it yourself.** No upload needed. Open one of the CSV files in a text editor: one header line
-and 150 rows, with ``ms`` climbing in steps of 20 and ``raw`` moving with your hand. That column is
-the whole dataset of this chapter - nothing else the board measured is in it.
+**Try it yourself.** No upload needed. Open the folder of pictures in a photo viewer and flip
+through the fifty of one label: that is the whole dataset - every change of angle is a picture the
+model will see.
 
-**Further exercise.** Record ten takes of a fourth gesture and upload them. No wizard is needed the
-second time: the configuration is already there, and the platform reads the new files exactly as it
-read the old ones.
+**Further exercise.** Photograph a fourth thing - a book, a key - fifty times and upload them. It
+joins the dataset as a fourth label, and the next lesson trains on it without any change to the
+impulse.
 
 4. Troubleshooting
 ------------------
@@ -242,49 +226,41 @@ read the old ones.
 * **Cause:** the expansion board is switched off, or the card is not FAT32.
 * **Solution:** switch it on and press RESET; the sketch prints the reason for each attempt.
 
-**The file appears but has one row.**
+**``no camera - is it seated?`` appears.**
 
-* **Cause:** BOOT was released immediately, so the take ended at once.
-* **Solution:** press and hold during the dots, and release after ``samples`` is printed.
+* **Cause:** the camera module has no power or its cable is not fully in.
+* **Solution:** check that the expansion board is switched on, then press RESET; the camera's
+  cable sits in its socket with a visible gap closed.
 
-**``raw`` barely changes between ``still`` and ``wave``.**
+**Every picture is dark, or one label looks like another.**
 
-* **Cause:** your hand was too far from the sensor, or the room is very bright.
-* **Solution:** move the hand within 10 cm of the sensor while waving.
+* **Cause:** the light is behind the objects, or the two objects look alike from the camera's
+  place.
+* **Solution:** put the light on the objects, in front of them; choose two things with different
+  shapes or colours and photograph them against the same background.
 
 **The upload finishes, but the dataset stays empty.**
 
-* **Cause:** the CSV Wizard was never finished, so the platform does not know what the columns are,
-  or the sample length limit is longer than the recording.
-* **Solution:** run the CSV Wizard on one recording first, and set the limit to 3000 ms.
+* **Cause:** the pictures were uploaded into the wrong project, or the file dialog pointed at a
+  folder with no files in it.
+* **Solution:** check the project name at the top of the page, and that the folder holds the
+  ``.jpg`` files.
 
-**Each sample arrived with a label like ``still_0001``.**
+**Each picture arrived with a label like ``cup_0001``.**
 
 * **Cause:** the file name was uploaded with an underscore. The label runs to the first dot; the
   underscore is part of a label.
-* **Solution:** rename the file to ``still.0001.csv`` and upload it again; then delete the wrong
+* **Solution:** rename the file to ``cup.0001.jpg``, upload it again, then delete the wrong
   sample.
-
-**A sample shows about 1.5 s instead of 3 s.**
-
-* **Cause:** the wizard was told 100 Hz in the frequency field instead of 50 Hz, so 150 rows count
-  as one and a half seconds.
-* **Solution:** run the wizard again and set the frequency to 50 Hz.
-
-**The wizard will not finish without choosing a label column.**
-
-* **Cause:** the recordings have no label column; their labels live in the file names.
-* **Solution:** leave the label column unset if the screen allows it; otherwise label the samples
-  afterwards, one label per group, from the Dataset tab.
 
 5. Summary
 ----------
 
-The takes are now a dataset on a training platform:
+The pictures are now a dataset on a training platform:
 
-* a dataset is the recordings plus their labels; Edge Impulse takes the label from the file name
-* the CSV Wizard map is written once and used by every later upload
-* three seconds at 50 Hz is 150 rows, and that length is what a window will be next
+* a dataset is the pictures plus their labels; Edge Impulse takes the label from the file name
+* fifty pictures per label, varied inside each label, and a class for "none"
+* a 320 x 240 picture is bigger than the 96 x 96 input the next lesson sets
 
-Next the project gets an impulse: a window, a processing block and a learning block, chosen and
-trained in the browser.
+Next the project gets an impulse: an image input, a processing block and a learning block, chosen
+and trained in the browser.
