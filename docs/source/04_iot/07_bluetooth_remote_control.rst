@@ -91,10 +91,11 @@ wiring is the same as any LED lesson.
        :alt: LightBlue scan list on the left; a connected device page on the right
 
    A connected device page shows one service and its characteristics. This picture is LightBlue on
-   another board: yours is called ``NanoESP32-LED``, its service UUID starts with ``6E400001``, and
-   the two characteristics are the ones ending ``...002`` (Writable) and ``...003`` (Notify).
-#. Open the characteristic ending ``...002`` - the row marked **Writable**. Change **Data format**
-   to **UTF-8 String**, type ``on`` and press **WRITE**.
+   another board: yours is called ``NanoESP32-LED`` and lists one service with two
+   characteristics - the row marked **Writable** and the row marked **Notify**. The UUIDs are long;
+   the word under each one is what tells them apart.
+#. Open the characteristic whose row says **Writable**. Change **Data format** to **UTF-8 String**,
+   type ``on`` and press **WRITE**.
 
    .. image:: img/ble_write.png
        :width: 95%
@@ -106,8 +107,8 @@ wiring is the same as any LED lesson.
    ``toggle``.
 #. The LED comes on. The monitor prints ``Bluetooth command: on`` and ``LED is now on``. Write
    ``off`` and ``toggle`` the same way.
-#. To let the board answer, go back and open the characteristic ending ``...003`` - the row marked
-   **Notify**. Choose **UTF-8 String** and press **SUBSCRIBE**.
+#. To let the board answer, go back and open the characteristic whose row says **Notify**. Choose
+   **UTF-8 String** and press **SUBSCRIBE**.
 
    .. image:: img/ble_subscribe.png
        :width: 42%
@@ -135,9 +136,9 @@ wiring is the same as any LED lesson.
    Bluetooth command: on
    LED is now on
 
-In the phone app, scan for a device called ``NanoESP32-LED``, connect, and open its service
-``6E400001-...``. Write one of the words ``on``, ``off`` or ``toggle`` to the characteristic ending
-``...002``; the LED follows and the monitor prints ``LED is now on``. The words can also be typed
+In the phone app, scan for a device called ``NanoESP32-LED``, connect, and write one of the words
+``on``, ``off`` or ``toggle`` to the characteristic whose row says **Writable**; the LED
+follows and the monitor prints ``LED is now on``. The words can also be typed
 into the Serial Monitor. When the phone goes away the monitor says ``the phone disconnected -
 advertising again`` and the board starts waiting for the next one.
 
@@ -146,8 +147,8 @@ advertising again`` and the board starts waiting for the next one.
     :align: center
 
     What the app shows once it is connected: one service, two characteristics. Write a word to
-    the ``...002`` one, subscribe to the ``...003`` one to see the state come back. The app's own
-    layout differs; the UUIDs and the properties are the sketch's.
+    the one marked **Writable**, subscribe to the one marked **Notify** to see the state come back.
+    The app's own layout differs; the UUIDs and the properties are the sketch's.
 
 .. literalinclude:: ../_code/04_iot/07_bluetooth_remote_control/07_bluetooth_remote_control.ino
    :language: cpp
@@ -217,8 +218,8 @@ test the sketch without a phone:
      handleCommand(Serial.readStringUntil('\n'));
    }
 
-**The second characteristic reports back.** A phone that subscribes to the characteristic ending
-``...003`` is notified whenever the state changes - the other direction of the same link. The
+**The second characteristic reports back.** A phone that subscribes to the characteristic marked
+**Notify** is notified whenever the state changes - the other direction of the same link. The
 sketch only writes there when somebody is listening:
 
 .. code-block:: cpp
@@ -253,7 +254,7 @@ the sketch deliberately keeps this one visible.
 
 **Try it yourself.** No upload needed. Type the three words in the Serial Monitor and watch the LED:
 they go through exactly the same handler as a phone's write. Then connect a phone and subscribe to
-the ``...003`` characteristic: the notification text is the same ``led on`` / ``led off`` the
+the characteristic marked **Notify**: the notification text is the same ``led on`` / ``led off`` the
 monitor prints.
 
 **Further exercise.** Add a fourth word, ``blink``, that makes the LED blink three times and then
@@ -281,20 +282,19 @@ waits for it, which is the first thing to notice about a link that one side driv
 
 * **Cause:** the phone is looking at the reporting characteristic, or the write characteristic is
   missing its ``BLEWrite`` property.
-* **Solution:** write to the one ending ``...002``; the one ending ``...003`` is read and notify
+* **Solution:** write to the row marked **Writable**; the row marked **Notify** is read and notify
   only.
 
 **The LED does not change when you press WRITE.**
 
 * **Cause:** the **Data format** is still *Hex* - the app then sends bytes, not letters - or the
-  write went to the characteristic ending ``...003``, which the sketch does not read.
-* **Solution:** set the Data format to **UTF-8 String**, and write to the row marked **Writable**,
-  the one ending ``...002``.
+  write went to the characteristic marked **Notify**, which the sketch does not read.
+* **Solution:** set the Data format to **UTF-8 String**, and write to the row marked **Writable**.
 
 **Nothing appears under READ/INDICATED VALUES.**
 
-* **Cause:** the characteristic ending ``...003`` was opened but not subscribed, or the
-  format is *Hex*.
+* **Cause:** the characteristic marked **Notify** was opened but not subscribed, or the format is
+  *Hex*.
 * **Solution:** choose **UTF-8 String** and press **SUBSCRIBE**; the sketch reports the state only
   while a phone is subscribed.
 
