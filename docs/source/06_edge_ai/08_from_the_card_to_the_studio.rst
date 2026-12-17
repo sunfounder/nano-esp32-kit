@@ -7,51 +7,140 @@
 08 From the Card to the Studio
 ==============================
 
-*You will take the three-second light-sensor recordings off the card to Edge Impulse Studio and
-see them arrive as a labelled dataset: still, wave and cover.*
+*You will record three seconds of the light sensor ten times per gesture on the card, and see the
+takes arrive in Edge Impulse Studio as a labelled dataset: still, wave and cover.*
 
-**What is new here.** Everything so far in this chapter happened on the board: the recording, the
-features, the classifier, the model. Edge Impulse Studio is a training platform that runs in a
-browser. The recordings go to it as data, and the window, the features and the model are set up
-there instead of written in C++. This lesson is the first half of that: getting the data in, and
-getting it labelled.
+**What is new here.** Everything before this point of the chapter happened on the board. Edge
+Impulse Studio is a training platform that runs in a browser: the recordings go to it as data, and
+the window, the features and the model are set up there instead of written in C++. This lesson
+records the takes and hands them over, and it is complete on its own - the wiring, the recorder and
+the upload are all here.
 
 In this lesson, you will build:
 
-* copy the CSV recordings off the card onto a computer
+* ten three-second takes of each gesture on the card
 * a free Edge Impulse project of your own
-* a dataset of the three gestures, each recording labelled
+* a dataset of the three gestures, each take labelled
 
 1. Setup
 --------
 
 **What You Need**
 
-* the micro SD card from the previous lessons, with the ``still_*.csv``, ``wave_*.csv`` and
-  ``cover_*.csv`` recordings on it - each one three seconds of light readings from ``A2``, the
-  sensor of the first lesson in this chapter; no microphone is involved
-* a computer with a browser, and a way to read the card
+* Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
+* a micro SD card, FAT32
+* light sensor (phototransistor) and a 5.1 kΩ resistor
+* breadboard and jumper wires
+* a computer with a card slot and a browser
 
 **Software Requirements**
 
-A free Edge Impulse account, used at https://studio.edgeimpulse.com . This is the one part of the
-chapter that needs an account and an internet connection; the recording and the inference stay on
-the board.
+Install **SunFounder Nano ESP32 Extension** as the Get Started pages describe - the board package
+and that library. On the computer you need nothing but a browser: a free Edge Impulse account at
+https://studio.edgeimpulse.com is the one part of the chapter with a sign-up, and the recording stays
+on the board.
 
-**Copying the files**
+**Wiring**
 
-#. Take the card out of the board, put it into the computer, and copy the CSV files into a folder.
-#. Rename every file so that the label is the part of the name before the first dot:
-   ``still_0001.csv`` becomes ``still.0001.csv``, ``wave_0001.csv`` becomes ``wave.0001.csv``, and
-   so on. Edge Impulse reads the label from the file name, and it stops at the first character that
-   is not a letter, a digit, a space, a dash or an underscore. The underscore in ``still_0001`` is
-   one of those characters, so without the dot the label would be ``still_0001``.
+A phototransistor from ``3V3`` to ``A2``: the **short** leg is the collector and goes to ``3V3``,
+the **long** leg goes to ``A2`` and to a **5.1 kohm** resistor whose other end reaches ``GND``. The
+sketch reads the voltage at that junction.
+
+.. image:: /img/wiring/wiring_realtime_chart.png
+    :width: 100%
+    :align: center
+    :alt: Breadboard with the phototransistor and its 5.1 kohm resistor, wired to 3V3, A2 and GND
+
+**Configuring the sketch**
+
+``LABEL`` at the top of the sketch names the gesture - ``"still"``, ``"wave"`` or ``"cover"`` - and
+becomes the name the files carry.
+
+**Running the project**
+
+#. Open the sketch: **File > Open**, then
+   ``06_edge_ai/08_from_the_card_to_the_studio/08_from_the_card_to_the_studio.ino``.
+#. Set ``LABEL`` to ``"still"``, switch the expansion board **off**, upload, switch it **on**, then
+   press **RESET**.
+#. Open the **Serial Monitor** at **115200 baud**.
+#. Press **BOOT** ten times. Each press records three seconds; keep your hand away from the sensor
+   for ``still``.
+#. Set ``LABEL`` to ``"wave"``, upload again, and press BOOT ten times waving your hand across the
+   sensor. Then ``"cover"``, ten more times with your hand over it.
+#. Take the card out of the board and put it into the computer.
+
+**Expected result**
+
+.. code-block:: text
+
+   From the Card to the Studio
+   card mounted at 400 kHz
+   label = still, press BOOT to record 3000 ms at 50 Hz
+   recording still.0001.csv
+   ...............
+   still.0001.csv: 150 samples
+
+Fifteen dots, one for every tenth sample, and the count after them: three seconds at 50 Hz is 150
+rows. Ten presses give ten files, ``still.0001.csv`` to ``still.0010.csv``, and the other two labels
+get theirs the same way. The light numbers are your room's, so they will not match another board's.
 
 2. Code
 -------
 
+.. literalinclude:: ../_code/06_edge_ai/08_from_the_card_to_the_studio/08_from_the_card_to_the_studio.ino
+   :language: cpp
+   :linenos:
+
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, print the title,
+                           mount the card, print the label and the sample rate
+   loop      ->  BOOT held?  find a free name, write the header,
+                             read A2 every 20 ms for 3000 ms, write sample,ms,raw,
+                             close the file, print the count
+             no: wait
+
+**Three seconds at fifty hertz.** The two constants under the label set what a take is. A header
+line, then one row per sample, and the row carries three things: the sample number, the moment in
+milliseconds, and the raw reading:
+
+.. code-block:: cpp
+
+   const uint16_t RECORD_MS = 3000;  // how long one take lasts
+   const uint16_t SAMPLE_MS = 20;    // 20 ms = 50 samples per second
+
+   fprintf(file, "%u,%lu,%d\n", sample, (unsigned long)now, raw);
+
+**The name carries the dot.** The file name is written by one line, and the dot in it is not a
+typing habit:
+
+.. code-block:: cpp
+
+   snprintf(name, sizeof(name), "%s.%04u.csv", LABEL, fileNumber);
+
+Edge Impulse reads the label from a file name up to the first character that is not a letter, a
+digit, a space, a dash or an underscore. ``still.0001.csv`` stops at the dot, so the label is
+``still``. The form with an underscore, ``still_0001.csv``, keeps the underscore inside the label
+and would arrive as ``still_0001``. If your recordings came from an earlier lesson of this chapter,
+rename the underscore to a dot before uploading.
+
+**Nothing is ever overwritten.** Before writing, the sketch looks for a free name and counts up
+until it finds one, so ten presses of BOOT give ten files:
+
+.. code-block:: cpp
+
+   snprintf(full, sizeof(full), "/sdcard/%s", name);
+   FILE *probe = fopen(full, "r");
+   if (probe == nullptr) break;     // the name is free
+   fclose(probe);
+   fileNumber++;
+
+**Taking the files to the Studio**
+
 #. Sign in at https://studio.edgeimpulse.com - create the free account first if you have none - and
-   create a project, with a name such as ``gestures``.
+   create a new project, with a name such as ``gestures``.
 #. A **Welcome** dialog opens over the new project and offers two ready-made use cases, *Audio
    detection* and *Image classification*. Neither fits recordings you already have: choose the
    small **Or, get started manually** link at the bottom left of the dialog, and close it.
@@ -72,14 +161,12 @@ the board.
    recording, upload it into the **Training** category, and confirm. The **Add existing data**
    button on the Dashboard opens the same uploader.
 
-**Expected result**
+**What the Studio shows**
 
-The **Dataset** tab now lists three labels - ``still``, ``wave``, ``cover`` - with ten recordings
-each, and a duration of 3.0 s beside every one. Clicking a recording opens its waveform: one line
-of one hundred and fifty points. The numbers are the raw light readings of your own room, so your
-waveform will not match anyone else's.
-
-A recording, as the sketch of the first lesson wrote it, looks like this:
+The **Dataset** tab lists three labels - ``still``, ``wave``, ``cover`` - with ten recordings each,
+and a duration of 3.0 s beside every one. Clicking a recording opens its waveform: one line of one
+hundred and fifty points. The numbers are the raw light readings of your own room, so your waveform
+will not match anyone else's. A recording, as the sketch wrote it, looks like this:
 
 .. code-block:: text
 
@@ -90,26 +177,15 @@ A recording, as the sketch of the first lesson wrote it, looks like this:
    3,60,414
 
 The ``sample`` column is the row number and the platform ignores it; ``ms`` is the timestamp and
-``raw`` is the value. Three seconds at 50 Hz is one hundred and fifty rows after the header.
+``raw`` is the value.
 
-**Program flow**
+**Where the data goes**
 
 .. code-block:: text
 
-   card  ->  computer folder  ->  renamed still.0001.csv
+   card  ->  computer folder  ->  still.0001.csv
          ->  CSV Wizard (once): comma, header, ms as time, raw as value, 50 Hz, 3000 ms
          ->  Upload data  ->  Training  ->  dataset: still / wave / cover
-
-**The label is the file name.** There is no label column in the file, because the first lesson of
-this chapter put the label there instead: ``LABEL`` went into the name, and the name was kept on
-the card. That is the same "one take, one label" idea a platform asks you to deliver in a column
-instead:
-
-.. code-block:: cpp
-
-   const char *LABEL = "still";      // still / wave / cover - the label goes into the name
-   const uint16_t RECORD_MS = 3000;  // how long one take lasts
-   const uint16_t SAMPLE_MS = 20;    // 20 ms = 50 samples per second
 
 **The CSV is read once, by a configuration.** The wizard is not a setting of one file: it writes a
 configuration that every later upload uses. One recording was analysed in the wizard, thirty were
@@ -117,14 +193,14 @@ uploaded with that same answer, and adding the tenth take of ``cover`` tomorrow 
 all.
 
 **The sample length is the window you will meet next.** Three thousand milliseconds at 50 Hz is
-150 points, and the single file on the card is exactly that long. A longer file would be cut into
-several samples of that length; a shorter one would be refused - which is the shape of the next
-lesson, where the impulse needs a window and every sample has to be at least one window long.
+150 points, and the file on the card is exactly that long. A longer file would be cut into several
+samples of that length; a shorter one would be refused - which is the shape of the next lesson,
+where the impulse needs a window and every sample has to be at least one window long.
 
 3. Experiment
 -------------
 
-**Vary one thing at a time.** Each change is made in the browser, not on the board:
+**Vary one thing at a time.** The first row is on the board, the rest in the browser:
 
 .. list-table::
     :widths: 45 55
@@ -153,6 +229,21 @@ read the old ones.
 4. Troubleshooting
 ------------------
 
+**``card not mounted - FAT32? seated? expansion board switched on?`` appears.**
+
+* **Cause:** the expansion board is switched off, or the card is not FAT32.
+* **Solution:** switch it on and press RESET; the sketch prints the reason for each attempt.
+
+**The file appears but has one row.**
+
+* **Cause:** BOOT was released immediately, so the take ended at once.
+* **Solution:** press and hold during the dots, and release after ``samples`` is printed.
+
+**``raw`` barely changes between ``still`` and ``wave``.**
+
+* **Cause:** your hand was too far from the sensor, or the room is very bright.
+* **Solution:** move the hand within 10 cm of the sensor while waving.
+
 **The upload finishes, but the dataset stays empty.**
 
 * **Cause:** the CSV Wizard was never finished, so the platform does not know what the columns are,
@@ -161,8 +252,8 @@ read the old ones.
 
 **Each sample arrived with a label like ``still_0001``.**
 
-* **Cause:** the file name was uploaded as it was on the card. The label runs to the first dot;
-  the underscore is part of a label.
+* **Cause:** the file name was uploaded with an underscore. The label runs to the first dot; the
+  underscore is part of a label.
 * **Solution:** rename the file to ``still.0001.csv`` and upload it again; then delete the wrong
   sample.
 
@@ -181,7 +272,7 @@ read the old ones.
 5. Summary
 ----------
 
-The recordings are now a dataset on a training platform:
+The takes are now a dataset on a training platform:
 
 * a dataset is the recordings plus their labels; Edge Impulse takes the label from the file name
 * the CSV Wizard map is written once and used by every later upload
