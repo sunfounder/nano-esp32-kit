@@ -25,7 +25,7 @@
 #define WIFI_SSID "your-network"
 #define WIFI_PASS "your-password"
 
-#define BROKER "broker.hivemq.com"      // a public test broker
+#define BROKER "broker.mqttdashboard.com"   // the public broker the web client opens on
 const uint16_t PORT = 1883;                 // 1883 plain, 8883 encrypted
 #define PREFIX "sunfounder/nanoesp32/change-me"
 
