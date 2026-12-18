@@ -55,6 +55,14 @@ there is nothing else to fetch. The board package and the pin-numbering setting 
 
 No wiring: the camera module sits on the expansion board, connected by its own flat cable.
 
+.. figure:: img/camera_mounted.jpg
+    :width: 100%
+    :align: center
+
+    The camera on the expansion board. The lens sits on its small module (1); the ribbon (2)
+    runs from it down into the CAMERA socket (3). Nothing else is wired for the camera
+    lessons.
+
 2. Code
 -------
 
