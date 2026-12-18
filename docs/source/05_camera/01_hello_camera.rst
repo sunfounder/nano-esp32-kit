@@ -14,6 +14,12 @@ format - the smallest programme that proves the camera works.*
 and its own pixel formats, and it answers questions. This lesson asks those questions and
 prints the answers, so everything later has a known starting point.
 
+**You do not see the picture in this lesson.** A frame taken here lives in the camera's buffer
+in memory. The sketch reads its fields and gives the buffer back at once, so nothing is drawn
+on the panel and nothing is written to the card. This lesson only asks whether the camera
+answers, and what it reports about itself - the picture itself appears on the screen in the
+next lesson.
+
 In this lesson, you will build:
 
 * start the camera and print what it says about itself
@@ -69,6 +75,10 @@ The first line appears about three seconds after RESET, because ``setup()`` wait
 serial connection to come back. ``format 1`` is YUV422 and ``frame size 8`` is VGA (640 x 480):
 the mode the library asks for and the camera accepts. ``614400`` is 640 x 480 x 2 bytes, a raw
 pixel frame with no compression. One ``a frame:`` line follows every two seconds.
+
+Nothing is drawn on the panel and no file appears on the card: the frame never leaves the
+buffer. Its size and format, printed here, are the only trace of the picture until the next
+lesson puts a frame on the screen.
 
 .. literalinclude:: ../_code/05_camera/01_hello_camera/01_hello_camera.ino
    :language: cpp
@@ -178,5 +188,6 @@ You can now prove the camera works before writing a single line about pictures:
 * a frame is borrowed with ``ext.camera.capture()`` and given back with ``ext.camera.release()``
 * the camera reports its own format and frame size, and the library says whether it fell back
 * a raw frame is a width, a height, a byte count and a format - and the four numbers agree
+* nothing is shown or saved yet: the frame only lives in the camera's buffer
 
 Next the camera's frames go to the panel: you see yourself on the small screen, moving.
