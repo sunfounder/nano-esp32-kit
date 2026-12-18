@@ -11,18 +11,19 @@
 format - the smallest programme that proves the camera works.*
 
 **What is new here.** A camera is not a sensor with a pin. It has its own bus, its own memory
-and its own pixel formats, and it answers questions. This lesson asks those questions and
-prints the answers, so everything later has a known starting point.
+and its own pixel formats. Before a sketch can use a picture it has to know two things: that
+the camera starts, and which format and frame size it runs in. This lesson asks the camera
+for exactly that, and for the numbers one frame carries.
 
 **You do not see the picture in this lesson.** A frame taken here lives in the camera's buffer
 in memory. The sketch reads its fields and gives the buffer back at once, so nothing is drawn
-on the panel and nothing is written to the card. This lesson only asks whether the camera
-answers, and what it reports about itself - the picture itself appears on the screen in the
-next lesson.
+on the panel and nothing is written to the card. This lesson only checks that the camera
+starts and what format and frame size it runs in - the picture itself appears on the screen
+in the next lesson.
 
 In this lesson, you will build:
 
-* start the camera and print what it says about itself
+* start the camera and print its format and frame size
 * take one frame and read its size, format and byte count
 * read the results in the Serial Monitor before you see anything on a screen
 
@@ -94,9 +95,9 @@ lesson puts a frame on the screen.
    loop      ->  every 2 s: ext.camera.capture(), print width x height, bytes and format,
                            ext.camera.release() - one frame, then give it back
 
-**The camera is a device, not a pin.** ``ext.camera.begin()`` starts the sensor and answers
-whether it came up. A false means nothing later in the sketch can work, which is why the error
-goes to the screen and the sketch stops:
+**The camera is a device, not a pin.** ``ext.camera.begin()`` starts the sensor: it returns true
+when the sensor came up and false when it did not. A false means nothing later in the sketch
+can work, which is why the error goes to the screen and the sketch stops:
 
 .. code:: cpp
 
@@ -156,7 +157,7 @@ after a few frames. The guard below does nothing until ``setup()`` has started t
     *   - unplug the camera ribbon and press RESET
         - ``camera init failed: 261`` appears and the sketch stops
     *   - call ``ext.camera.begin(PIXFORMAT_JPEG, FRAMESIZE_QVGA)`` instead of ``ext.camera.begin()``
-        - a camera with a JPEG engine answers in JPEG and the report changes; a camera without one
+        - a camera with a JPEG engine accepts JPEG and the report changes; a camera without one
           is refused and the library falls back to YUV422 at VGA
 
 **Try it yourself.** No upload needed. Do the arithmetic on the printed line: ``640 x 480`` pixels
