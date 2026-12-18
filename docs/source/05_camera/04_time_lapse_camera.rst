@@ -1,7 +1,7 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
-05 Time-Lapse Camera
+04 Time-Lapse Camera
 ====================
 
 *You will leave the board alone for a minute and come back to a stack of photos, one every few
@@ -39,7 +39,7 @@ You should see one line per photo in the Serial Monitor: the file name with its 
 -------
 
 Open the sketch of this lesson,
-``05_camera/05_time_lapse_camera/05_time_lapse_camera.ino``, and upload it.
+``05_camera/04_time_lapse_camera/04_time_lapse_camera.ino``, and upload it.
 
 **One thing to notice.** The interval is a comparison, not a wait. ``delay`` would hold the
 whole loop for ten seconds, so nothing else could run; ``millis`` lets the loop come back every
@@ -66,7 +66,7 @@ files sort in order on the card:
    ``if (millis() > lastShot + INTERVAL)`` does not. A time-lapse is the first sketch in this
    chapter where that matters.
 
-.. literalinclude:: ../_code/05_camera/05_time_lapse_camera/05_time_lapse_camera.ino
+.. literalinclude:: ../_code/05_camera/04_time_lapse_camera/04_time_lapse_camera.ino
    :language: cpp
    :linenos:
 
@@ -115,4 +115,4 @@ You can now leave the camera running on its own:
 * the wrap-safe form is ``millis() - lastShot``, not ``millis() > lastShot + interval``
 * a reset starts the numbering again, so the prefix is what keeps runs apart
 
-Next the board stops keeping the photos and starts sending them over Wi-Fi.
+Next the card's photos become something you can browse: an album, one page at a time.

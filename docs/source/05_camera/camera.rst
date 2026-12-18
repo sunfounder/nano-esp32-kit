@@ -5,7 +5,7 @@
 Chapter 5: Camera & Smart Vision
 ================================
 
-This chapter puts the camera on the expansion board to work. You'll preview the live view on the TFT, take photos, save them to the TF card, browse them in an album, capture time-lapses, stream video over Wi-Fi, and build a motion-triggered security camera.
+This chapter puts the camera on the expansion board to work. You'll preview the live view on the TFT, take photos, save them to the TF card, capture time-lapses, browse them in an album, stream video over Wi-Fi, and build a motion-triggered security camera.
 
 By the end of this chapter, you will be able to:
 
@@ -21,7 +21,7 @@ By the end of this chapter, you will be able to:
    01_hello_camera
    02_camera_preview_tft
    03_pocket_digital_camera
-   04_photo_album
-   05_time_lapse_camera
+   04_time_lapse_camera
+   05_photo_album
    06_wifi_camera
    07_motion_triggered_camera

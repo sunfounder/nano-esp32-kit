@@ -1,7 +1,7 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
-04 Photo Album
+05 Photo Album
 ==============
 
 *You will turn the board into a photo frame: it finds the pictures on the card, shows the
@@ -38,7 +38,7 @@ You should see a blue header like ``1 of 4`` and one of your photos below it.
 2. Code
 -------
 
-Open the sketch of this lesson, ``05_camera/04_photo_album/04_photo_album.ino``,
+Open the sketch of this lesson, ``05_camera/05_photo_album/05_photo_album.ino``,
 and upload it.
 
 **One thing to notice.** The card is read **once**, at start-up, into a small table of names.
@@ -62,7 +62,7 @@ navigation model - the same tick the menu lesson used, applied to files instead 
    picture below the header. The extension check accepts ``.jpg`` and ``.JPG`` because the card
    may have been written by a computer as well as by this sketch.
 
-.. literalinclude:: ../_code/05_camera/04_photo_album/04_photo_album.ino
+.. literalinclude:: ../_code/05_camera/05_photo_album/05_photo_album.ino
    :language: cpp
    :linenos:
 
@@ -113,4 +113,4 @@ You can now turn the card into something you can browse:
 * a photo on the card and a live frame are both decoded by the extension library
 * paging is a counter with a wrap-around
 
-Next the camera takes its own photos: one every few seconds, on its own.
+Next the board stops keeping the photos and starts sending them over Wi-Fi.

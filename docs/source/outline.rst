@@ -80,46 +80,45 @@ Chapter 5: Camera & Smart Vision (7 lessons)
 --------------------------------------------
 
 47. Hello Camera — Camera / Vision
-48. Take Your First Photo — Camera / Vision
-49. Camera Preview on TFT — TFT / UI
-50. Pocket Digital Camera — Camera / Vision
+48. Camera Preview on TFT — TFT / UI
+49. Pocket Digital Camera — Camera / Vision
+50. Time-Lapse Camera — Camera / Vision
 51. Photo Album — Camera / Vision
-52. Time-Lapse Camera — Camera / Vision
-53. Wi-Fi Camera — Camera / Vision
-54. Motion-Triggered Camera — Camera / Vision
+52. Wi-Fi Camera — Camera / Vision
+53. Motion-Triggered Camera — Camera / Vision
 
 Chapter 6: Data & Edge AI (10 lessons)
 --------------------------------------
 
-55. Collect Data on the Card — Data / Edge AI
-56. Read It Back — Data / Edge AI
-57. Recognise by Distance — Data / Edge AI
-58. The Model Is Just Numbers — Data / Edge AI
-59. Live Gesture Recognition — Data / Edge AI
-60. Scores Instead of Distance — Data / Edge AI
-61. Gesture-Controlled Light — Data / Edge AI
-62. From the Card to the Studio — Data / Edge AI
-63. Design and Train an Impulse — Data / Edge AI
-64. The Classifier You Download — Data / Edge AI
+54. Collect Data on the Card — Data / Edge AI
+55. Read It Back — Data / Edge AI
+56. Recognise by Distance — Data / Edge AI
+57. The Model Is Just Numbers — Data / Edge AI
+58. Live Gesture Recognition — Data / Edge AI
+59. Scores Instead of Distance — Data / Edge AI
+60. Gesture-Controlled Light — Data / Edge AI
+61. From the Card to the Studio — Data / Edge AI
+62. Design and Train an Impulse — Data / Edge AI
+63. The Classifier You Download — Data / Edge AI
 
 Chapter 7: LLM & AI Agents (7 lessons)
 --------------------------------------
 
-65. Connect to a Language Model — LLM / AI Agents
-66. Understanding Sensor Data with AI — LLM / AI Agents
-67. Control Hardware with AI — LLM / AI Agents
-68. Remember What Happened — LLM / AI Agents
-69. Display AI Responses on the TFT — LLM / AI Agents
-70. Give It Eyes — LLM / AI Agents
-71. Your Own Agent — LLM / AI Agents
+64. Connect to a Language Model — LLM / AI Agents
+65. Understanding Sensor Data with AI — LLM / AI Agents
+66. Control Hardware with AI — LLM / AI Agents
+67. Remember What Happened — LLM / AI Agents
+68. Display AI Responses on the TFT — LLM / AI Agents
+69. Give It Eyes — LLM / AI Agents
+70. Your Own Agent — LLM / AI Agents
 
 Chapter 8: Telegram & AI Control (7 lessons)
 --------------------------------------------
 
-72. Telegram Remote Control — Telegram / AI & Voice
-73. Who Is Allowed to Talk — Telegram / AI & Voice
-74. Sensor Report on Telegram — Telegram / AI & Voice
-75. A Command Router — Telegram / AI & Voice
-76. Camera Photos on Telegram — Telegram / AI & Voice
-77. Ask the AI From Telegram — Telegram / AI & Voice
-78. An Agent in Your Pocket — Telegram / AI & Voice
+71. Telegram Remote Control — Telegram / AI & Voice
+72. Who Is Allowed to Talk — Telegram / AI & Voice
+73. Sensor Report on Telegram — Telegram / AI & Voice
+74. A Command Router — Telegram / AI & Voice
+75. Camera Photos on Telegram — Telegram / AI & Voice
+76. Ask the AI From Telegram — Telegram / AI & Voice
+77. An Agent in Your Pocket — Telegram / AI & Voice
