@@ -53,21 +53,86 @@ In this lesson, you will build:
 **Software Requirements**
 
 Install **ArduinoIoTCloud** from the Library Manager; the connection handler and the JSON library
-come with it. You also need a free Arduino Cloud account - this is the second lesson in the book
-that needs one.
+come with it. You also need a free Arduino Cloud account - sign in at https://app.arduino.cc.
+Every step below uses the Arduino IDE, so the browser's upload agent is not needed; the Arduino
+Cloud editor, if you use it instead, uploads through the **Arduino Create Agent**
+(https://create.arduino.cc/getting-started/plugin/welcome).
 
-**Creating the thing**
+**Setting up Arduino Cloud**
 
-The web interface is revised from time to time, so follow the current official steps; the three
-objects to create are always the same:
+You will create three objects in the browser: a **Thing** (the board and its variables), the
+**variables** themselves, and a **dashboard** that shows them. Arduino revises the pages now and
+then; the objects and the names you give them stay the same.
 
-#. create a **Thing** and choose *Arduino Nano ESP32* as the board
-#. add two **variables**: ``led``, type ``bool``, permission *Read & Write*; and ``light``, type
-   ``int``, permission *Read Only*
-#. add a device and copy the **Device ID** and the **Secret Key**; together with the Thing ID they
-   go into the sketch folder's ``arduino_secrets.h``
-#. add a **dashboard** and put two widgets on it: a switch bound to ``led``, and a value or gauge
-   bound to ``light``
+#. Sign in at https://app.arduino.cc, open **IoT Cloud** and press **Create** -> **Thing**.
+
+   .. image:: img/cloud_new_thing.png
+       :width: 90%
+       :align: center
+       :alt: The Arduino Cloud home page with the New Thing tile highlighted
+
+#. On the Thing's **Setup** tab, link the board: press **Select device** -> **Set up a new
+   device**, choose **Arduino Nano ESP32**, plug the board in and wait for it to be detected, then
+   press **Configure**. Give the device a name. The next page shows its **Device ID** and
+   **Secret Key** - copy both now, because the secret key cannot be recovered. Then press
+   **Configure Wi-Fi** and enter your network name and password.
+
+   .. image:: img/cloud_device_key.png
+       :width: 55%
+       :align: center
+       :alt: The Make your device IoT-ready page, with the Device ID and the Secret Key
+
+   The pictures in this section come from another Arduino board: yours lists **Arduino Nano
+   ESP32**. The Device ID and the Secret Key are yours alone.
+
+#. Add the variables. On the **Setup** tab, under **Cloud Variables**, press **Add** and fill the
+   dialog as in the table; leave **Variable Update Policy** at its default.
+
+   .. image:: img/cloud_variables.png
+       :width: 90%
+       :align: center
+       :alt: The Thing Setup page, with the Add button of Cloud Variables highlighted
+
+   .. list-table::
+       :widths: 25 30 45
+       :header-rows: 1
+
+       *   - Name
+           - Type
+           - Permission
+       *   - ``led``
+           - Boolean
+           - Read & Write
+       *   - ``light``
+           - Integer Number
+           - Read Only
+
+   .. image:: img/cloud_add_variable.png
+       :width: 40%
+       :align: center
+       :alt: The Add variable dialog: name, type, variable permission and update policy
+
+   The dialog in the picture is filled for a different variable, a temperature; the fields and
+   their order are the same, and the values to give them come from the table.
+
+#. Build the dashboard. Open **Dashboards** -> **Create dashboard**, name it, then press **Add**
+   and pick a **Switch** widget; in **Widget Settings** press **Link Variable** and bind it to
+   ``led``. Press **Add** again, pick **Value**, and bind that to ``light``.
+
+   .. image:: img/cloud_add_widget.png
+       :width: 80%
+       :align: center
+       :alt: The dashboard Add panel: WIDGETS tab, widgets list, Value highlighted
+
+   .. image:: img/cloud_widget_link.png
+       :width: 80%
+       :align: center
+       :alt: Widget Settings with the Link Variable button highlighted
+
+#. Find the **Thing ID** on the Thing page and keep it beside the Device ID and the Secret Key:
+   all three go into ``arduino_secrets.h`` in the Code section. The **Sketch** tab shows the
+   sketch the editor generated for the Thing; you can leave it alone and open the downloaded one
+   instead.
 
 **Wiring**
 
@@ -105,6 +170,14 @@ follows: the switch on the page turns the LED on the breadboard on, and the ligh
 the sensor sees the room change. The debug lines the cloud library prints between those lines are
 its own, and the numbers belong to your room, so the lines above are illustrative.
 
+.. image:: img/cloud_dashboard.png
+    :width: 85%
+    :align: center
+    :alt: An Arduino Cloud dashboard with a single value widget showing a number
+
+The dashboard in the picture has one value widget, filled by a temperature sensor of another kit;
+yours has the switch for ``led`` and the value for ``light``.
+
 .. literalinclude:: ../_code/04_iot/10_arduino_cloud_dashboard/10_arduino_cloud_dashboard.ino
    :language: cpp
    :linenos:
@@ -121,8 +194,13 @@ its own, and the numbers belong to your room, so the lines above are illustrativ
              ->  every 1 s: light = analogRead(A2), print the reading and the LED state
    cloud     ->  the dashboard writes led: onLedChange() sets the pin and prints a line
 
-**Three files, not one.** The cloud library expects a sketch that describes its variables in a
-header of its own. The folder carries both, so the lesson still lives in one place:
+**Three files, not one.** The folder holds the three files the cloud service would generate, so
+the lesson still lives in one place:
+
+* ``10_arduino_cloud_dashboard.ino`` - the sketch: ``setup()``, ``loop()`` and ``onLedChange()``
+* ``thingProperties.h`` - the two cloud variables and the callback the cloud may call; the Thing
+  editor rewrites this file whenever the Thing is changed, so your own code does not go here
+* ``arduino_secrets.h`` - the network and the three values that identify your Thing
 
 .. code-block:: cpp
 
