@@ -1,6 +1,9 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
+
+.. _hello_camera:
+
 01 Hello Camera
 ===============
 
@@ -22,57 +25,120 @@ In this lesson, you will build:
 
 **What You Need**
 
-* Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the USB cable
+.. list-table::
+    :widths: 30 20
+    :header-rows: 1
 
-**Three steps to see it**
+    *   - COMPONENT
+        - PURCHASE LINK
 
-#. Install **SunFounder Nano ESP32 Extension** from the Library Manager - it brings in
-   **Adafruit GFX Library**, **Adafruit ST7735 and ST7789 Library** and **esp_new_jpeg**.
-#. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
-#. Switch the expansion board **off**, upload, switch it **on**, then press **RESET**.
+    *   - Arduino Nano ESP32 + Nano ESP32 Camera Extension Board
+        - \-
+    *   - the camera module, already fitted to that board
+        - \-
 
-Then open the Serial Monitor at **115200**. You should see the camera's format and one
-``a frame:`` line: its width, height, byte count and format number.
+**Software Requirements**
+
+Install **SunFounder Nano ESP32 Extension** from **Tools > Manage Libraries**. It brings
+**Adafruit GFX Library**, **Adafruit ST7735 and ST7789 Library** and **esp_new_jpeg** with it, so
+there is nothing else to fetch. The board package and the pin-numbering setting are on
+:doc:`/get_start/first_run`; :doc:`/get_start/libraries` lists every library the course uses.
+
+**Wiring**
+
+No wiring: the camera module sits on the expansion board, connected by its own flat cable.
 
 2. Code
 -------
 
-Open the sketch of this lesson, ``05_camera/01_hello_camera/01_hello_camera.ino``,
-and upload it.
+#. Open the sketch: **File > Open**, then ``05_camera/01_hello_camera/01_hello_camera.ino`` in the
+   code you downloaded.
+#. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
+#. Open the **Serial Monitor** at **115200 baud**.
 
-**One thing to notice.** The hardware support lives in one library, **SunFounder Nano ESP32
-Extension**. The sketch only calls three things, and this is the entire interface a lesson uses:
+**Expected result**
 
-.. code:: cpp
+.. code-block:: text
 
-   if (!ext.camera.begin()) {
-     Serial.printf("camera init failed: %d\n", ext.camera.lastError());
-   }
-   camera_fb_t *frame = ext.camera.capture();
-   ext.camera.release(frame);
+   Hello Camera
+   camera format 1, frame size 8
+   a frame: 640 x 480, 614400 bytes, format 1
+   a frame: 640 x 480, 614400 bytes, format 1
 
-.. note::
-
-   **Going deeper — only if you are curious.** ``ext.camera.begin()`` accepts the format you ask
-   for and falls back to YUV422 at VGA when the sensor refuses it - ``ext.camera.format()``,
-   ``ext.camera.frameSize()`` and ``ext.camera.fellBack()`` say what it settled on. A frame you
-   take with ``capture()`` must be given back with ``release()``, or the next one fails - every
-   lesson after this does that for you.
+The first line appears about three seconds after RESET, because ``setup()`` waits for the USB
+serial connection to come back. ``format 1`` is YUV422 and ``frame size 8`` is VGA (640 x 480):
+the mode the library asks for and the camera accepts. ``614400`` is 640 x 480 x 2 bytes, a raw
+pixel frame with no compression. One ``a frame:`` line follows every two seconds.
 
 .. literalinclude:: ../_code/05_camera/01_hello_camera/01_hello_camera.ino
    :language: cpp
    :linenos:
 
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, print the title,
+                           ext.camera.begin(), print format and frame size
+                           (on failure: print "camera init failed: N" and the reason line, stop)
+   loop      ->  every 2 s: ext.camera.capture(), print width x height, bytes and format,
+                           ext.camera.release() - one frame, then give it back
+
+**The camera is a device, not a pin.** ``ext.camera.begin()`` starts the sensor and answers
+whether it came up. A false means nothing later in the sketch can work, which is why the error
+goes to the screen and the sketch stops:
+
+.. code:: cpp
+
+   if (!ext.camera.begin()) {
+     Serial.printf("camera init failed: %d\n", ext.camera.lastError());
+     Serial.println("stopping here - nothing to do without a camera");
+     return;
+   }
+
+**A frame reports itself.** A frame is a borrowed buffer, not a file. It carries a width, a height,
+a length in bytes and a format number, and the sketch reads those fields before giving it back:
+
+.. code:: cpp
+
+   camera_fb_t *frame = ext.camera.capture();
+   if (frame) {
+     Serial.printf("a frame: %u x %u, %u bytes, format %d\n",
+                   frame->width, frame->height, (unsigned)frame->len, frame->format);
+     ext.camera.release(frame);
+   }
+
+**The library reports what it settled on.** ``ext.camera.begin()`` accepts the format you ask for
+and falls back to YUV422 at VGA when the sensor refuses it. ``ext.camera.format()``,
+``ext.camera.frameSize()`` and ``ext.camera.fellBack()`` say what is really running:
+
+.. code:: cpp
+
+   Serial.printf("camera format %d, frame size %d\n",
+                 (int)ext.camera.format(), (int)ext.camera.frameSize());
+
+**A buffer goes back when it is done.** Every ``capture()`` borrows one buffer from the driver.
+Until ``release()`` is called the driver has one fewer buffer, so a loop that forgets it stops
+after a few frames. The guard below does nothing until ``setup()`` has started the camera:
+
+.. code:: cpp
+
+   if (!ext.camera.ready()) {
+     delay(1000);
+     return;
+   }
+
 3. Experiment
 -------------
 
-**Make it yours.**
+**Vary one thing at a time.** Upload after each change; the Serial Monitor is the output:
 
 .. list-table::
     :widths: 45 55
     :header-rows: 1
 
+    *   - Change this
+        - What you will see
     *   - hold the board in front of a bright window and press RESET
         - the reported frame size is the same; a camera reports pixels, not brightness
     *   - cover the lens and press RESET
@@ -83,28 +149,34 @@ Extension**. The sketch only calls three things, and this is the entire interfac
         - a camera with a JPEG engine answers in JPEG and the report changes; a camera without one
           is refused and the library falls back to YUV422 at VGA
 
-**Then try a challenge.** Print ``ext.camera.fellBack()`` after ``begin()`` and try both settings:
+**Try it yourself.** No upload needed. Do the arithmetic on the printed line: ``640 x 480`` pixels
+at two bytes each is ``614400`` bytes. Nothing was compressed - a JPEG of the same view would be
+a few tens of kilobytes.
+
+**Further exercise.** Print ``ext.camera.fellBack()`` after ``begin()`` and try both settings:
 ``true`` means the format you asked for was refused and the library picked one for you.
 
 4. Troubleshooting
 ------------------
 
-**camera init failed.**
- * *Cause:* the expansion board is switched off, or the camera ribbon is not seated.
- * *Solution:* switch the board on and press RESET; the camera needs its power rail.
+**``camera init failed: 261`` appears.**
+
+* **Cause:** no camera answered - the expansion board is switched off, or the ribbon is not seated.
+* **Solution:** switch the board on and press RESET; the camera needs its power rail. ``261`` is
+  ``ESP_ERR_NOT_FOUND``, the camera's own "no SCCB ACK".
 
 **Nothing at all on the Serial Monitor.**
- * *Cause:* the monitor is at the wrong speed, or another port of the board is selected.
- * *Solution:* set 115200, and pick the board's port again in **Tools → Port**.
+
+* **Cause:** the monitor is at the wrong speed, or another port of the board is selected.
+* **Solution:** set 115200, and pick the board's port again in **Tools → Port**.
 
 5. Summary
 ----------
 
 You can now prove the camera works before writing a single line about pictures:
 
-* ``ext.camera.begin``, ``ext.camera.capture``, ``ext.camera.release`` - that is the whole camera
-  interface
-* the camera reports its own format, so one sketch fits whatever is plugged in
-* a frame must be given back, and every later lesson does it for you
+* a frame is borrowed with ``ext.camera.capture()`` and given back with ``ext.camera.release()``
+* the camera reports its own format and frame size, and the library says whether it fell back
+* a raw frame is a width, a height, a byte count and a format - and the four numbers agree
 
 Next the camera's frames go to the panel: you see yourself on the small screen, moving.
