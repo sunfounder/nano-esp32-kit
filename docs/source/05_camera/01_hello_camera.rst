@@ -28,12 +28,13 @@ In this lesson, you will build:
 
 **Three steps to see it**
 
-#. Install **esp_new_jpeg** from the Library Manager (it ships with the camera code).
+#. Install **SunFounder Nano ESP32 Extension** from the Library Manager - it brings in
+   **Adafruit GFX Library**, **Adafruit ST7735 and ST7789 Library** and **esp_new_jpeg**.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Switch the expansion board **off**, upload, switch it **on**, then press **RESET**.
 
-Then open the Serial Monitor at **115200**. You should see the camera's report, ``card
-mounted``, and ``saved`` with a file size.
+Then open the Serial Monitor at **115200**. You should see the camera's format, one ``a frame:``
+line, and the file name with its size.
 
 2. Code
 -------
@@ -41,31 +42,36 @@ mounted``, and ``saved`` with a file size.
 Open the sketch of this lesson, ``05_camera/01_hello_camera/01_hello_camera.ino``,
 and upload it.
 
-**One thing to notice.** All the hardware detail lives in ``camera_setup.h``. The sketch itself
-only calls four functions, and this is the entire interface a lesson uses:
+**One thing to notice.** The hardware support lives in one library, **SunFounder Nano ESP32
+Extension**. The sketch only calls four things, and this is the entire interface a lesson uses:
 
 .. code:: cpp
 
-   cardBegin();                       // mount the card, true when it worked
-   cameraBegin();                     // start the camera, true when it worked
-   camera_fb_t *frame = nullptr;
-   if (cameraGrab(&frame)) { ... }    // one frame, or nullptr
-   cameraSaveJpeg(frame, path);       // the frame, as a file (returns the byte count)
+   if (!ext.sd.begin()) {
+     Serial.println("no card - the photo will not be saved");
+   }
+   if (!ext.camera.begin()) {
+     Serial.printf("camera init failed: %d\n", ext.camera.lastError());
+   }
+   camera_fb_t *frame = ext.camera.capture();
+   ext.camera.release(frame);
 
-The name is built before the save, so the number can grow without the name getting longer:
+The still is encoded and written by a small helper of its own. The name is built before the save,
+so the number can grow without the name getting longer:
 
 .. code:: cpp
 
    char path[40];
    snprintf(path, sizeof(path), "/sdcard/IMG_%04u.JPG", photoNumber);
-   cameraSaveJpeg(frame, path);      // returns the bytes written, 0 on failure
+   if (saveJpeg(path)) photoNumber++;
 
 .. note::
 
-   **Going deeper — only if you are curious.** ``cameraBegin`` reports the pixel format it
-   settled on, because the same sketch has to work whatever camera is plugged in. A frame you
-   take must be returned with ``esp_camera_fb_return`` or the next one fails - every lesson
-   after this does that for you.
+   **Going deeper — only if you are curious.** ``ext.camera.begin()`` accepts the format you ask
+   for and falls back to YUV422 at VGA when the sensor refuses it - ``ext.camera.format()``,
+   ``ext.camera.frameSize()`` and ``ext.camera.fellBack()`` say what it settled on. A frame you
+   take with ``capture()`` must be given back with ``release()``, or the next one fails - every
+   lesson after this does that for you.
 
 .. literalinclude:: ../_code/05_camera/01_hello_camera/01_hello_camera.ino
    :language: cpp
@@ -83,7 +89,8 @@ The name is built before the save, so the number can grow without the name getti
     *   - hold the board in front of a bright window and press RESET
         - the reported frame size is the same; a camera reports pixels, not brightness
     *   - take the card out and press RESET
-        - ``no card`` appears, and the camera still starts: the two are independent
+        - ``no card - the photo will not be saved`` appears, and the camera still starts: the two
+          are independent
     *   - cover the lens and press RESET
         - the file is smaller, because a dark picture compresses better
     *   - change ``/IMG_0001.JPG`` to ``/hello.jpg``
@@ -95,11 +102,11 @@ long the save took with ``millis``. Two numbers that tell you whether the card i
 4. Troubleshooting
 ------------------
 
-**camera begin failed.**
+**camera init failed.**
  * *Cause:* the expansion board is switched off, or the camera ribbon is not seated.
  * *Solution:* switch the board on and press RESET; the camera needs its power rail.
 
-**no card.**
+**no card - the photo will not be saved.**
  * *Cause:* the card is missing, not FAT32, or the board is switched off.
  * *Solution:* format as FAT32 and reinsert; the mount retries before giving up.
 
@@ -112,9 +119,10 @@ long the save took with ``millis``. Two numbers that tell you whether the card i
 
 You can now prove the camera works before writing a single line about pictures:
 
-* ``cardBegin``, ``cameraBegin``, ``cameraGrab``, ``cameraSaveJpeg`` - that is the whole API
+* ``ext.sd.begin``, ``ext.camera.begin``, ``ext.camera.capture``, ``ext.camera.release`` - that is
+  the whole camera interface
 * the camera reports its own format, so one sketch fits whatever is plugged in
-* a frame must be returned, and every later lesson does it for you
+* a frame must be given back, and every later lesson does it for you
 
 Next you take a photo on purpose, with a filename you choose, and look at the file that
 appears on the card.

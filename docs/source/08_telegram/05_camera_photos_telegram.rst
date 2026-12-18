@@ -83,7 +83,7 @@ needs, so the next stage has room to work:
 
 .. code-block:: text
 
-   check free heap  ->  cameraGrab()  ->  cameraSaveJpeg()  ->  free the frame buffer
+   check free heap  ->  captureJpeg()  ->  write the JPEG to the card  ->  free the buffer
         ->  read the JPEG file  ->  build the multipart body  ->  POST  ->  free the body  ->  check the reply
 
 **Checking available memory**
@@ -106,22 +106,29 @@ cannot finish, not a proof that it will succeed.
 
 **Capturing and saving the image**
 
-The frame is captured with ``cameraGrab()`` and written to the card with ``cameraSaveJpeg()``, which
-produces a standard JPEG whichever module is fitted - the OV3660 already outputs JPEG, while the
-GC2145 outputs raw colour that has to be encoded first. Afterwards the frame buffer is released:
+The picture is taken with ``ext.camera.captureJpeg()``, which encodes it as a standard JPEG whichever
+module is fitted - the OV3660 already outputs JPEG, while the GC2145 outputs raw colour that has to be
+encoded first. The buffer it returns is written to the card and then freed:
 
 .. code:: cpp
 
-   camera_fb_t *frame = nullptr;
-   if (!cameraGrab(&frame)) { ... }
+   size_t jpgLen = 0;
+   uint8_t *jpg = ext.camera.captureJpeg(&jpgLen, 85);   // whatever sensor is fitted, JPEG
+   if (!jpg) {
+     bot.sendMessage(chat, "The camera did not answer. Is the expansion board switched on?", "");
+     return;
+   }
 
-   char path[32];
-   snprintf(path, sizeof(path), "/sdcard/TG_%04u.JPG", photoNumber);
-   bool saved = cameraSaveJpeg(frame, path);       // true or false, not a byte count
-   esp_camera_fb_return(frame);
+   bool saved = false;
+   FILE *file = ext.sd.open(path, "wb");
+   if (file) {
+     saved = (fwrite(jpg, 1, jpgLen, file) == jpgLen);
+     ext.sd.close(file);
+   }
+   free(jpg);
 
-Releasing the buffer before the upload matters: a full frame is several hundred kilobytes, and the
-JPEG that replaces it on the card is typically a few tens of kilobytes.
+Freeing the buffer before the upload matters: it is the JPEG file that is read back for the request,
+typically a few tens of kilobytes, while a full camera frame is several hundred.
 
 **Building the multipart request**
 
@@ -284,7 +291,7 @@ It is the same pattern: one more ``Content-Disposition`` block, one more part.
  * *Solution:* press RESET. The number printed before the message shows how far short it is.
 
 **"Could not save the picture - is the card in?"**
- * *Cause:* no card, or one that is not FAT32, so ``cardBegin()`` never mounted it.
+ * *Cause:* no card, or one that is not FAT32, so ``ext.sd.begin()`` never mounted it.
  * *Solution:* format the card as FAT32 and reseat it.
 
 **Nothing answers any message.**

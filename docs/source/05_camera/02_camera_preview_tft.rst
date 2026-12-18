@@ -1,15 +1,15 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
-03 Camera Preview on TFT
+02 Camera Preview on TFT
 ========================
 
 *You will see yourself on the little screen, moving, a fraction of a second behind - a
 viewfinder built out of the camera and the panel you already have.*
 
 **What is new here.** Two devices that speak different languages have to meet: the camera
-gives you a **picture file**, the panel wants **pixels**. ``camera_setup.h`` does the
-translation, so this lesson is about showing a live frame and living with its latency.
+gives you raw **pixels** (or a JPEG), the panel wants **pixels**. ``ext.display.drawFrame``
+does the translation, so this lesson is about showing a live frame and living with its latency.
 
 In this lesson, you will build:
 
@@ -23,11 +23,12 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into it
+* the 2.4 inch TFT panel that plugs into it
 
 **Three steps to see it**
 
-#. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library**.
+#. Install **SunFounder Nano ESP32 Extension** from the Library Manager - it brings in
+   **Adafruit GFX Library**, **Adafruit ST7735 and ST7789 Library** and **esp_new_jpeg**.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Switch the expansion board **off**, upload, switch it **on**, then press **RESET**.
 
@@ -47,20 +48,22 @@ Open the sketch of this lesson,
 ``05_camera/02_camera_preview_tft/02_camera_preview_tft.ino``, and upload it.
 
 **One thing to notice.** The whole loop is three calls: take a frame, show it, give it back.
-The frame must be returned, or the camera runs out of buffers and the picture freezes:
+The frame must be released, or the camera runs out of buffers and the picture freezes:
 
 .. code:: cpp
 
-   camera_fb_t *frame = nullptr;
-   if (!cameraGrab(&frame)) return;
-   cameraShow(frame, draw);          // decodes and paints, at your coordinates
-   esp_camera_fb_return(frame);      // never forget this one
+   camera_fb_t *frame = ext.camera.capture();
+   if (!frame) return;
+   ext.display.drawFrame(frame, 0, 0);   // convert or decode, scaled to the panel
+   ext.camera.release(frame);           // never forget this one
 
 .. note::
 
-   **Going deeper — only if you are curious.** ``cameraShow`` takes a small function that
-   decides *where* the picture goes, so the camera code never has to know about the panel.
-   A frame is about 38 kB in memory, which is why nothing is kept between frames.
+   **Going deeper — only if you are curious.** ``ext.display.drawFrame`` knows both the
+   YUV422 pixels of the camera and JPEG frames, scales the picture to the panel and centres
+   it; its last two arguments rotate and mirror the picture. A VGA YUV422 frame is
+   640 x 480 x 2 bytes, which is why the driver owns the buffers and nothing is kept between
+   frames.
 
 .. literalinclude:: ../_code/05_camera/02_camera_preview_tft/02_camera_preview_tft.ino
    :language: cpp
@@ -77,15 +80,16 @@ The frame must be returned, or the camera runs out of buffers and the picture fr
 
     *   - wave your hand in front of the lens
         - the picture follows with a visible delay, then stops when you stop
-    *   - the two numbers in ``drawRGBBitmap`` that place the picture
+    *   - the two numbers in ``drawFrame(frame, 0, 0)`` that place the picture
         - it moves on the panel; the camera does not care
-    *   - remove ``esp_camera_fb_return(frame);``
+    *   - remove ``ext.camera.release(frame);``
         - the picture freezes after a few frames: the buffers are all in use
     *   - cover the lens
-        - the picture goes dark, and the frame size printed drops
+        - the picture goes dark; the byte count printed stays the same, because a raw frame
+          is not compressed
 
-**Then try a challenge.** Draw the frame at half size in a corner, and put the frame count
-on the rest of the screen. It is the same ``drawRGBBitmap`` with different numbers.
+**Then try a challenge.** Draw the same frame twice, and mirror one copy: ``drawFrame`` takes a
+rotation and a flip bit (``SNE_FLIP_H`` / ``SNE_FLIP_V``) after the two position numbers.
 
 4. Troubleshooting
 ------------------
@@ -93,7 +97,7 @@ on the rest of the screen. It is the same ``drawRGBBitmap`` with different numbe
 **The panel stays black.**
  * *Cause:* the expansion board is switched off, or the camera failed before the panel was
    initialised.
- * *Solution:* switch the board on and watch the Serial Monitor: ``camera mode`` must appear
+ * *Solution:* switch the board on and watch the Serial Monitor: ``camera format`` must appear
    before the screen clears.
 
 **The picture is diagonal stripes or noise.**
@@ -101,20 +105,20 @@ on the rest of the screen. It is the same ``drawRGBBitmap`` with different numbe
    is still writing it.
  * *Solution:* if the noise is steady stripes, report it with a photo — that is a panel setting and
    not something the sketch should change. If the noise moves, a frame is being released too early;
-   draw it before ``esp_camera_fb_return``.
+   draw it before ``ext.camera.release``.
 
 **The preview runs at one or two frames per second.**
  * *Cause:* a frame is not being returned, so the driver waits for a free buffer.
- * *Solution:* make sure ``esp_camera_fb_return`` is reached on every path.
+ * *Solution:* make sure ``ext.camera.release`` is reached on every path.
 
 5. Summary
 ----------
 
 You can now show a live picture on the panel:
 
-* ``cameraGrab``, ``cameraShow``, ``esp_camera_fb_return`` - three calls per frame
+* ``ext.camera.capture``, ``ext.display.drawFrame``, ``ext.camera.release`` - three calls per frame
 * the drawing position is yours; the camera knows nothing about the panel
-* a frame that is not returned costs you the whole preview
+* a frame that is not released costs you the whole preview
 
 Next the preview becomes a camera: a button takes the picture, and the picture becomes a file
 on the card.

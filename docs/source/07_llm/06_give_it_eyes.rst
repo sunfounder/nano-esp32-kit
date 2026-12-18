@@ -101,11 +101,21 @@ The frame is written to the card before the request is made, and it is the **fil
 
 .. code:: cpp
 
-   bool saved = cameraSaveJpeg(frame, path);        // true or false, not a byte count
-   esp_camera_fb_return(frame);
+   size_t jpgLen = 0;
+   uint8_t *jpg = ext.camera.captureJpeg(&jpgLen, 85);
+   if (!jpg) { Serial.println("no frame"); return; }
 
-A raw frame is several hundred kilobytes; the JPEG that replaces it is a few. Releasing the buffer before
-the request matters, and saving first means a failed request costs you nothing but a retry.
+   bool saved = false;
+   FILE *file = ext.sd.open(path, "wb");
+   if (file) {
+     saved = (fwrite(jpg, 1, jpgLen, file) == jpgLen);
+     ext.sd.close(file);
+   }
+   free(jpg);
+
+``captureJpeg`` takes one frame, encodes it as JPEG and hands the sketch a buffer to write and free; the
+file on the card is what gets uploaded. Freeing the buffer before the request matters, and saving first
+means a failed request costs you nothing but a retry.
 
 **Send it as text, because the API takes text**
 
@@ -196,7 +206,7 @@ it - so the card holds both what the camera saw and what the model made of it.
  * *Solution:* switch the board off and on, reseat the ribbon, then RESET.
 
 **could not save the picture**
- * *Cause:* the card is missing, or not FAT32, so ``cardBegin()`` never mounted it.
+ * *Cause:* the card is missing, or not FAT32, so ``ext.sd.begin()`` never mounted it.
  * *Solution:* format the card as FAT32 and reseat it - the camera works without it, the save does not.
 
 **no frame**

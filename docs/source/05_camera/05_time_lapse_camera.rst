@@ -1,7 +1,7 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
-07 Time-Lapse Camera
+05 Time-Lapse Camera
 ====================
 
 *You will leave the board alone for a minute and come back to a stack of photos, one every few
@@ -13,8 +13,8 @@ timer decides when to shoot, and the sketch keeps running whether or not anyone 
 In this lesson, you will build:
 
 * a photo every few seconds, driven by ``millis`` rather than by ``delay``
-* a header that counts down to the next shot
-* a run that can be interrupted without losing what it already saved
+* one line in the Serial Monitor per photo: its name and size
+* a stop after a hundred photos, so the card cannot silently fill up
 
 1. Setup
 --------
@@ -22,17 +22,18 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into it
 * a micro SD card, FAT32, with room for a few hundred photos
 
 **Three steps to see it**
 
-#. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library**.
+#. Install **SunFounder Nano ESP32 Extension** from the Library Manager - it brings in
+   **Adafruit GFX Library**, **Adafruit ST7735 and ST7789 Library** and **esp_new_jpeg**.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Insert the card, switch the expansion board **off**, upload, switch it **on**, then press
    **RESET**.
 
-You should see a countdown in the header and a new file number every few seconds.
+You should see one line per photo in the Serial Monitor: the file name with its size, then
+``(1 of 100)`` and so on.
 
 2. Code
 -------
@@ -40,20 +41,23 @@ You should see a countdown in the header and a new file number every few seconds
 Open the sketch of this lesson,
 ``05_camera/05_time_lapse_camera/05_time_lapse_camera.ino``, and upload it.
 
-**One thing to notice.** The interval is a comparison, not a wait. ``delay`` would stop the
-preview; ``millis`` lets the screen keep running while the clock decides:
+**One thing to notice.** The interval is a comparison, not a wait. ``delay`` would hold the
+whole loop for ten seconds, so nothing else could run; ``millis`` lets the loop come back every
+time and the clock decide:
 
 .. code:: cpp
 
-   if (millis() - lastShot < INTERVAL_MS) { /* keep previewing */ return; }
+   if (shots > 0 && millis() - lastShot < INTERVAL) {
+     return;
+   }
    lastShot = millis();
 
-**The number in the name must not repeat.** It comes from the count already on the card, so a
-reset continues the sequence instead of overwriting:
+**The number in the name follows the count.** Each file is named after the shot it is, so the
+files sort in order on the card:
 
 .. code:: cpp
 
-   snprintf(name, sizeof(name), "/TL_%04d.JPG", shot + 1);
+   snprintf(path, sizeof(path), "/sdcard/lapse_%04u.jpg", (unsigned)shots + 1);
 
 .. note::
 
@@ -75,14 +79,14 @@ reset continues the sequence instead of overwriting:
     :widths: 45 55
     :header-rows: 1
 
-    *   - change ``INTERVAL_MS`` from ``5000`` to ``1000``
-        - one photo a second, and the countdown counts faster
+    *   - change ``INTERVAL`` from ``10000`` to ``1000``
+        - one photo a second
     *   - press RESET in the middle of a run
-        - numbering continues from the card, so no file is overwritten
+        - the count starts again at 1, so ``lapse_0001.jpg`` is overwritten
     *   - leave it running for two minutes at one second
         - about 120 files: the card, not the code, is the limit
     *   - cover the lens halfway through
-        - the later files get smaller, and the size in the header drops
+        - the later files get smaller, and the size printed for each one drops
 
 **Then try a challenge.** Make the interval shrink every ten photos, from five seconds down to
 one. The state is one extra variable and the same subtraction.
@@ -90,18 +94,17 @@ one. The state is one extra variable and the same subtraction.
 4. Troubleshooting
 ------------------
 
-**The first photo never arrives.**
- * *Cause:* ``lastShot`` starts at zero, so the sketch waits a full interval before the first
-   shot.
- * *Solution:* that is deliberate; set ``lastShot = millis() - INTERVAL_MS`` to shoot at once.
+**no card - nothing will be recorded.**
+ * *Cause:* the card is missing, not FAT32, or the board is switched off.
+ * *Solution:* format as FAT32 and reinsert; the mount retries at two clocks before giving up.
 
-**The preview freezes during a save.**
- * *Cause:* the save blocks while the card writes.
- * *Solution:* unavoidable on one core; use a longer interval if it matters.
+**The Serial Monitor stops after a hundred photos.**
+ * *Cause:* ``MAX_SHOTS`` ends the run on purpose.
+ * *Solution:* raise the constant, or change the prefix and start a new run.
 
-**The files stop at TL_9999.**
- * *Cause:* the name format has four digits.
- * *Solution:* widen it in ``snprintf``, or start a new prefix.
+**The same file is overwritten after a reset.**
+ * *Cause:* the count starts at 1 again each boot.
+ * *Solution:* change the prefix in the file name, or delete the old files first.
 
 5. Summary
 ----------
@@ -110,6 +113,6 @@ You can now leave the camera running on its own:
 
 * an interval is a comparison with ``millis``, never a ``delay``
 * the wrap-safe form is ``millis() - lastShot``, not ``millis() > lastShot + interval``
-* continuing the numbering from the card means a reset never destroys a photo
+* a reset starts the numbering again, so the prefix is what keeps runs apart
 
 Next the board stops keeping the photos and starts sending them over Wi-Fi.

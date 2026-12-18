@@ -1,7 +1,7 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
-08 Wi-Fi Camera
+06 Wi-Fi Camera
 ===============
 
 *You will open a page in your browser and see what the camera sees, live, without any cable
@@ -14,8 +14,8 @@ panel.
 In this lesson, you will build:
 
 * connect to Wi-Fi and print the address the board got
-* serve one page that always shows the newest frame
-* keep the camera running whether or not anyone is watching
+* serve one page whose picture is a live stream of JPEG frames
+* keep the stream running while the browser keeps the connection open
 
 1. Setup
 --------
@@ -25,8 +25,10 @@ In this lesson, you will build:
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
 * a **2.4 GHz** Wi-Fi network, and your laptop on the same network
 
-**Three steps to see it**
+**Four steps to see it**
 
+#. Install **SunFounder Nano ESP32 Extension** from the Library Manager - it brings in
+   **Adafruit GFX Library**, **Adafruit ST7735 and ST7789 Library** and **esp_new_jpeg**.
 #. Edit ``WIFI_SSID`` and ``WIFI_PASS`` at the top of the sketch.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Switch the expansion board **off**, upload, switch it **on**, then press **RESET**.
@@ -40,23 +42,28 @@ Read the address from the Serial Monitor - something like ``192.168.1.42`` - and
 Open the sketch of this lesson, ``05_camera/06_wifi_camera/06_wifi_camera.ino``,
 and upload it.
 
-**One thing to notice.** A page is served, then the picture is requested separately. The page is
-small; the image is the frame, copied into the reply:
+**One thing to notice.** A live stream is not one request for one picture. The browser keeps the
+request open and the board writes one JPEG after another, each behind a boundary line:
 
 .. code:: cpp
 
-   if (request.indexOf("/photo.jpg") >= 0) {
-     cameraGrab(&frame);                   // take a frame when it is asked for
-     server.send_P(200, "image/jpeg", (const char *)frame->buf, frame->len);
-     esp_camera_fb_return(frame);
+   while (client.connected()) {
+     size_t len = 0;
+     uint8_t *jpg = ext.camera.captureJpeg(&len, 60);
+     if (!jpg) { delay(20); continue; }
+     client.printf("--frame\r\nContent-Type: image/jpeg\r\nContent-Length: %u\r\n\r\n",
+                   (unsigned)len);
+     client.write(jpg, len);
+     free(jpg);
    }
 
 .. note::
 
-   **Going deeper — only if you are curious.** The page refreshes its image once a second, so
-   the browser does the polling and the board only answers. The frame is sent with
-   ``send_P`` because a frame is megabytes of raw data and copying it would need a buffer you
-   do not have.
+   **Going deeper — only if you are curious.** ``ext.camera.captureJpeg`` takes a frame and
+   encodes it as JPEG for either camera module - the raw YUV422 frame of the GC2145 is not a
+   JPEG on its own. Every buffer it returns is malloc'd and must be freed, or memory runs out;
+   the stream keeps the connection open, so ``server.send`` (which ends the reply) is not
+   enough.
 
 .. literalinclude:: ../_code/05_camera/06_wifi_camera/06_wifi_camera.ino
    :language: cpp
@@ -72,13 +79,14 @@ small; the image is the frame, copied into the reply:
     :header-rows: 1
 
     *   - open the page on your phone as well
-        - both devices see the same picture; the board serves whoever asks
+        - both devices see their own live stream; each open connection takes frames of its own
     *   - watch the Serial Monitor while the page is open
-        - a request line for each refresh: that is your polling rate
+        - nothing is printed per frame; ``viewer left`` appears only when a tab closes
     *   - put a wrong password in the sketch
-        - the Serial Monitor says so and the page never loads
+        - ``no Wi-Fi - check the name, the password, the 2.4 GHz band`` appears and the page never
+          loads
     *   - move a hand in front of the lens
-        - the browser shows it a second later: the refresh interval is the latency
+        - the browser shows it at once; the delay is one frame, not a second
 
 **Then try a challenge.** Add a second page that saves a photo to the card when you load it.
 One extra route, and the browser becomes your shutter.
@@ -86,17 +94,20 @@ One extra route, and the browser becomes your shutter.
 4. Troubleshooting
 ------------------
 
-**The Serial Monitor shows no address.**
+**no Wi-Fi - check the name, the password, the 2.4 GHz band.**
  * *Cause:* wrong credentials, or a 5 GHz network.
  * *Solution:* the Nano ESP32 only sees 2.4 GHz; check the password character by character.
 
 **The page loads but the picture never appears.**
- * *Cause:* the image route is not being reached, so the frame is never taken.
- * *Solution:* watch the Serial Monitor - each refresh must print a request line.
+ * *Cause:* the camera did not start - the Serial Monitor says ``camera init failed`` - or the
+   stream route is not reached.
+ * *Solution:* open ``http://<address>/stream`` directly and check the Serial Monitor for
+   ``camera init failed``.
 
-**The page is very slow.**
- * *Cause:* a new frame per refresh is a lot of data over a small radio.
- * *Solution:* lower the frame size, or refresh more slowly.
+**The stream is slow or stutters.**
+ * *Cause:* every frame is re-encoded and sent as fast as the camera delivers it.
+ * *Solution:* lower the JPEG quality number in ``captureJpeg``, or ask the camera for a smaller
+   frame size in ``ext.camera.begin``.
 
 5. Summary
 ----------
@@ -104,8 +115,9 @@ One extra route, and the browser becomes your shutter.
 You can now put the camera on your own network:
 
 * connect, print the address, and open it in any browser
-* serve the page and the picture separately, and let the browser poll
-* the board answers requests; it does not need to know who is watching
+* a live stream is one JPEG after another behind a boundary line, on a connection kept open
+* every ``captureJpeg`` buffer is freed after it is written; the board does not need to know
+  who is watching
 
 Next the camera stops waiting to be asked: a sensor decides when something happened, and the
 board photographs it.

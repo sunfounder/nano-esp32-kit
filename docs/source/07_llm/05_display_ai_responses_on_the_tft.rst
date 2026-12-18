@@ -118,7 +118,7 @@ answer continues. The Serial Monitor shows the same exchange as text:
 
 .. code-block:: text
 
-   power on  ->  panelBegin(1)  ->  bar "connecting"  ->  join Wi-Fi
+   power on  ->  ext.display.begin(1)  ->  bar "connecting"  ->  join Wi-Fi
              ->  bar "ready"
    loop      ->  read a line from the Serial Monitor
              ->  bar "thinking..."
@@ -151,13 +151,13 @@ to stop:
      char c = text[used];
      if (c == '\r') continue;
      if (c == '\n' || column >= LINE_CHARS) { line++; column = 0; ... }
-     tft.print(c);
+     ext.display.print(c);
      column++;
    }
 
    if (used < text.length()) {                 // more text than the screen could hold
-     tft.setCursor(4, 34 + (LINES - 1) * LINE_HEIGHT);
-     tft.print("...");
+     ext.display.setCursor(4, 34 + (LINES - 1) * LINE_HEIGHT);
+     ext.display.print("...");
    }
 
 ``used`` is what makes the marker possible: when the loop leaves early, it points at the character that
@@ -188,9 +188,9 @@ that does not change is indistinguishable from a board that has crashed:
 
    **One call sets the panel up, in the order the hardware needs.** Orientation and colour order
    belong together, and a driver that is asked for one after the other can end up with the second
-   call overwriting the first. ``panelBegin()`` does the whole sequence, which is why the sketch
-   calls one function instead of four — and why it must not call ``setRotation()`` itself
-   afterwards.
+   call overwriting the first. ``ext.display.begin(1)`` runs the whole calibrated sequence in the
+   library, which is why the sketch calls one function — and why it must not call
+   ``setRotation()`` itself afterwards.
 
 .. literalinclude:: ../_code/07_llm/05_display_ai_responses_on_the_tft/05_display_ai_responses_on_the_tft.ino
    :language: cpp
@@ -234,7 +234,7 @@ that shows AI text needs both - a request that asks for the right shape, and cod
 does not get it.
 
 **Further exercise.** Make the status bar show the token count next to the state, for example ``answer 148``.
-It is one more ``tft.print()`` in ``showStatus()``, and it makes the cost of a long answer visible on the
+It is one more ``ext.display.print()`` in ``showStatus()``, and it makes the cost of a long answer visible on the
 device itself.
 
 4. Troubleshooting
@@ -245,8 +245,9 @@ device itself.
  * *Solution:* paste the key from lesson 01 and upload again.
 
 **The display stays dark, and no panel 320 x 240 line appears**
- * *Cause:* the display is not connected, or ``panelBegin()`` was never reached.
- * *Solution:* reseat the ribbon cable, then check that the sketch still calls ``panelBegin(1)``.
+ * *Cause:* the display is not connected, or ``ext.display.begin()`` was never reached.
+ * *Solution:* reseat the ribbon cable, then check that the sketch still calls
+   ``ext.display.begin(1)``.
 
 **The text runs off the right edge**
  * *Cause:* ``LINE_CHARS`` is larger than the font allows for this width.
@@ -258,11 +259,11 @@ device itself.
    marker to sit in clean space.
 
 **Colours come out inverted, or red and blue swap**
- * *Cause:* the sketch called ``setRotation()`` after ``panelBegin()``, so the panel's colour order and
-   orientation were overwritten; or the panel is from a batch with a different colour order.
- * *Solution:* remove the extra ``setRotation()`` call and leave the panel setup to ``panelBegin()``. If
-   the colours are still wrong with only ``panelBegin()``, it is a panel-support setting — report it with
-   a photo instead of editing the sketch.
+ * *Cause:* the sketch called ``setRotation()`` after ``ext.display.begin()``, so the panel's colour order
+   and orientation were overwritten; or the panel is from a batch with a different colour order.
+ * *Solution:* remove the extra ``setRotation()`` call and leave the panel setup to
+   ``ext.display.begin(1)``. If the colours are still wrong with only that call, report it with a photo
+   instead of editing the sketch.
 
 5. Summary
 ----------

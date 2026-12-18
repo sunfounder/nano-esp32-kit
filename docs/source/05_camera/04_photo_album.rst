@@ -8,7 +8,7 @@
 first one, and the BOOT button turns the page.*
 
 **What is new here.** So far the card was written to. Now it is read: a directory is listed,
-one file is chosen, and a picture that was saved two lessons ago is drawn on the panel.
+one file is chosen, and a picture saved earlier in this chapter is drawn on the panel.
 
 In this lesson, you will build:
 
@@ -22,12 +22,13 @@ In this lesson, you will build:
 **What You Need**
 
 * Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the 2.5 inch TFT panel that plugs into it
+* the 2.4 inch TFT panel that plugs into it
 * the micro SD card that already holds photos from the previous lessons
 
 **Three steps to see it**
 
-#. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library**.
+#. Install **SunFounder Nano ESP32 Extension** from the Library Manager - it brings in
+   **Adafruit GFX Library**, **Adafruit ST7735 and ST7789 Library** and **esp_new_jpeg**.
 #. Board: **Arduino Nano ESP32**, and **Tools → Pin Numbering → By Arduino pin**.
 #. Insert the card with photos, then switch the expansion board **off**, upload, switch it
    **on**, and press **RESET**.
@@ -56,10 +57,10 @@ navigation model - the same tick the menu lesson used, applied to files instead 
 
 .. note::
 
-   **Going deeper — only if you are curious.** A file from the card goes through the same
-   decoding path as a live frame: ``cameraShow`` does not care where the bytes came from. The
-   extension check accepts ``.jpg`` and ``.JPG`` because the card may have been written by a
-   computer as well as by this sketch.
+   **Going deeper — only if you are curious.** A file from the card is drawn by the library
+   decoder, which does not care where the bytes came from: ``ext.display.drawJpegFit`` fits the
+   picture below the header. The extension check accepts ``.jpg`` and ``.JPG`` because the card
+   may have been written by a computer as well as by this sketch.
 
 .. literalinclude:: ../_code/05_camera/04_photo_album/04_photo_album.ino
    :language: cpp
@@ -109,8 +110,7 @@ changes.
 You can now turn the card into something you can browse:
 
 * ``opendir`` and ``readdir`` turn the card into a list of names
-* a photo on the card and a live frame go through the same decoder
+* a photo on the card and a live frame are both decoded by the extension library
 * paging is a counter with a wrap-around
 
-That is the camera chapter: capture, store, show and browse, all on one small board. The next
-chapter uses the same camera to look for things rather than to record them.
+Next the camera takes its own photos: one every few seconds, on its own.

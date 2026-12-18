@@ -39,7 +39,7 @@ In this lesson, you will build:
 **Software Requirements**
 
 The library downloaded from the Edge Impulse project, installed as the deploy screen describes,
-plus **esp_new_jpeg** as in the previous lesson.
+plus **SunFounder Nano ESP32 Extension** as in the previous lesson.
 
 **Configuring the sketch**
 

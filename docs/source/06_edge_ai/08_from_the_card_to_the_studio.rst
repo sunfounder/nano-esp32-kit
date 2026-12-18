@@ -37,13 +37,13 @@ In this lesson, you will build:
 
 **Software Requirements**
 
-Install **esp_new_jpeg** from *Tools → Manage Libraries*, as the camera chapter describes. On the
-computer you need only a browser: a free Edge Impulse account at https://studio.edgeimpulse.com is
-the one part of the chapter with a sign-up.
+Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries* - it brings
+**esp_new_jpeg** with it. On the computer you need only a browser: a free Edge Impulse account at
+https://studio.edgeimpulse.com is the one part of the chapter with a sign-up.
 
 **Pins the camera occupies**
 
-The camera sits on the expansion board and is started by ``camera_setup.h``; no pin is wired by
+The camera sits on the expansion board and is started by the extension library; no pin is wired by
 hand and none is free to use.
 
 **Configuring the sketch**
@@ -69,17 +69,13 @@ or ``"none"`` - and becomes the name the files carry.
 .. code-block:: text
 
    From the Card to the Studio
-   card mounted at 400 kHz
-   sensor id  : 0x...
-   camera mode: ...
    label = cup, press BOOT to take one picture
    /sdcard/cup.0001.jpg  23456 bytes
    /sdcard/cup.0002.jpg  23118 bytes
 
-The two lines after the card are the camera's own report. Every press adds one line: the file it
-wrote and how many bytes. The sizes are your pictures' and the readings of the camera's report are
-your board's, so your numbers will differ. Fifty presses give ``cup.0001.jpg`` to
-``cup.0050.jpg``; the other two labels get theirs the same way.
+Every press adds one line: the file it wrote and how many bytes. The sizes are your pictures', so
+your numbers will differ. Fifty presses give ``cup.0001.jpg`` to ``cup.0050.jpg``; the other two
+labels get theirs the same way.
 
 2. Code
 -------
@@ -94,19 +90,26 @@ your board's, so your numbers will differ. Fifty presses give ``cup.0001.jpg`` t
 
    power on  ->  setup():  serial at 115200 baud, wait 3 s, print the title,
                            mount the card, start the camera, print the label
-   loop      ->  BOOT held?  one frame from the camera, find a free name,
-                             write the JPEG, give the frame back, second picture per press
+   loop      ->  BOOT held?  find a free name, one JPEG from the camera,
+                              write it to the card, free the buffer, wait for release
              no: wait
 
-**A frame is borrowed, then given back.** The camera has a buffer of a few frames, and the sketch
-has to return each one or the camera stops answering. The three calls are the whole interface:
+**A frame becomes bytes, then the bytes are freed.** ``ext.camera.captureJpeg`` takes one frame,
+encodes it as JPEG and hands back a buffer the sketch must free after writing it:
 
 .. code-block:: cpp
 
-   camera_fb_t *frame = nullptr;
-   if (!cameraGrab(&frame)) { ... }      // one frame, or nullptr
-   cameraSaveJpeg(frame, path);          // the frame, as a JPEG file
-   esp_camera_fb_return(frame);          // always give the buffer back
+   size_t len = 0;
+   uint8_t *jpg = ext.camera.captureJpeg(&len, 85);
+   bool ok = false;
+   if (jpg) {
+     FILE *file = ext.sd.open(path, "wb");
+     if (file) {
+       ok = (fwrite(jpg, 1, len, file) == len);
+       ext.sd.close(file);
+     }
+     free(jpg);
+   }
 
 **One picture per press.** ``BOOT`` is checked before anything else, and the wait at the end keeps
 the press from being counted twice while the button is still down:

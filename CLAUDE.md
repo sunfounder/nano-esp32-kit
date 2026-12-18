@@ -90,12 +90,12 @@ map, SPI clock, rotation table, colour order and inversion for the board that sh
 note, screenshot, concept render or older pin table - including the first table in
 ``hardware/README.md``, which describes an older prototype board with an ILI9341.
 
-``camera_setup.h`` and ``card_setup.h`` inside the lesson folders are **transitional mirrors** of
-that library. They exist so that a lesson folder still compiles on its own, and they are deleted as
-each chapter moves over. **Chapter 3 is done**: all eleven lessons declare ``SNE_Ext ext`` and draw
-through ``ext.display``, and every ``panel.h`` is gone, including ``03_tft/common``. The camera
-chapter is next. When a mirror and the library disagree, the library is right and the mirror is
-what gets fixed.
+``card_setup.h`` inside the lesson folders is a **transitional mirror** of the library's SD
+support. It exists so that a lesson folder still compiles on its own, and it is deleted as each
+chapter moves over. **Chapters 3 and 5 are done**, and so is every camera and display lesson of
+chapters 6 to 8: they declare ``SNE_Ext ext`` and call the library, and every ``panel.h`` and
+``camera_setup.h`` is gone. Only the card-only lessons of chapter 6 still carry ``card_setup.h``.
+When a mirror and the library disagree, the library is right and the mirror is what gets fixed.
 
 **A chapter 3 sketch asks for landscape explicitly**: ``ext.display.begin(1)``. The library's
 default is rotation 0, which is 240 x 320, and those layouts were drawn on 320 x 240 - a circle at
