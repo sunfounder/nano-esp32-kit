@@ -15,12 +15,12 @@
 void onLedChange();
 
 // the two variables that appear in the dashboard
-bool led;      // Read & Write: the dashboard switch
-int  light;    // Read Only:    the light sensor of the board
+bool  led;          // Read & Write: the dashboard switch
+float temperature;  // Read Only:    the DHT11 on D4
 
 void initProperties() {
   ArduinoCloud.addProperty(led, Permission::Write).onUpdate(onLedChange);
-  ArduinoCloud.addProperty(light, Permission::Read).publishOnChange(20);
+  ArduinoCloud.addProperty(temperature, Permission::Read).publishOnChange(0.5f);
 
   ArduinoCloud.setBoardId(DEVICE_LOGIN_NAME);
   ArduinoCloud.setSecretDeviceKey(DEVICE_KEY);
