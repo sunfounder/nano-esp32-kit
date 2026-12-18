@@ -14,10 +14,12 @@
   The screen names, the generated header name and the real numbers are written
   into the page once the Edge Impulse deploy screen has been walked through.
 
-  Camera : sits on the expansion board, no wiring - camera_setup.h starts it
-  Libraries : esp_new_jpeg, and the Edge Impulse Arduino library once it exists
+  Camera : sits on the expansion board, no wiring - the extension library starts it
+  Libraries : SunFounder Nano ESP32 Extension, and the Edge Impulse Arduino library once it exists
 */
-#include "camera_setup.h"
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;
 
 void setup() {
   Serial.begin(115200);

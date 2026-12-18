@@ -15,9 +15,8 @@
 
   Wiring: light sensor short leg to 3V3, long leg to A2, and 5.1 kohm from that leg to GND.
 
-  Libraries : ArduinoJson, esp_new_jpeg
+  Libraries : ArduinoJson, SunFounder Nano ESP32 Extension
 */
-#include "camera_setup.h"
 
 // ---------------------------------------------------------------- YOUR SETTINGS
 #define WIFI_SSID    "your-network"
@@ -28,7 +27,9 @@
 #define AI_PATH      "https://api.openai.com/v1/chat/completions"
 
 #include "ai_client.h"
-#include "camera_setup.h"
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;
 
 const char *TOOLS_JSON = R"json([
   {"type":"function","function":{
@@ -74,13 +75,20 @@ String runTool(const String &name, const String &arguments) {
   }
 
   if (name == "take_photo") {
-    camera_fb_t *frame = nullptr;
-    if (!cameraGrab(&frame)) return "{\"error\":\"camera did not answer\"}";
-
     char path[40];
     snprintf(path, sizeof(path), "/sdcard/PLANT_%04u.JPG", photoNumber);
-    bool saved = cameraSaveJpeg(frame, path);        // true or false, not a byte count
-    esp_camera_fb_return(frame);
+
+    size_t jpgLen = 0;
+    uint8_t *jpg = ext.camera.captureJpeg(&jpgLen, 85);
+    if (!jpg) return "{\"error\":\"camera did not answer\"}";
+
+    bool saved = false;
+    FILE *file = ext.sd.open(path, "wb");
+    if (file) {
+      saved = (fwrite(jpg, 1, jpgLen, file) == jpgLen);
+      ext.sd.close(file);
+    }
+    free(jpg);
 
     if (!saved) return "{\"error\":\"could not save the photo\"}";
     Serial.printf("   -> saved %s\n", path);
@@ -210,8 +218,8 @@ void setup() {
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   pinMode(LIGHT_PIN, INPUT);
 
-  if (!cardBegin()) { while (true) delay(1000); }
-  if (!cameraBegin()) {
+  if (!ext.sd.begin()) { while (true) delay(1000); }
+  if (!ext.camera.begin()) {
     Serial.println("camera did not start");
     while (true) delay(1000);
   }

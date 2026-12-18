@@ -5,15 +5,20 @@
   A PIR sensor decides when a photo is worth taking: three photos per event, then a
   cool-down so one visitor is not fifty photos.
 
-  Wiring: PIR VCC to 5V, GND to GND, OUT to D5.
+  Wiring: PIR VCC to 3V3, GND to GND, OUT to D0.
   Upload tip: switch the expansion board OFF before uploading and ON again afterwards.
-
-  Board package : arduino:esp32 (2.0.18) + esp_new_jpeg library
-  Libraries     : esp_new_jpeg (the camera and card support is in camera_setup.h)
+  Library : SunFounder Nano ESP32 Extension (Library Manager - it brings
+            Adafruit GFX Library, Adafruit ST7735/ST7789 and esp_new_jpeg
+            with it)
+  Board   : Arduino Nano ESP32 (package arduino:esp32 2.0.18)
+  Serial  : 115200 baud
 */
-#include "camera_setup.h"
 
-const uint8_t PIR_PIN = D5;               // Arduino pin name, as printed on the board
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;
+
+const uint8_t PIR_PIN = D0;               // Arduino pin name, as printed on the board
 const uint8_t SHOTS_PER_EVENT = 3;
 const unsigned long GAP_MS = 1500;
 const unsigned long COOLDOWN_MS = 30000;
@@ -23,17 +28,33 @@ unsigned long lastEvent = 0;
 uint8_t shotsLeft = 0;
 uint16_t photoNumber = 1;
 
+// Ask the camera for one still, encode it as JPEG and write it to the card.
+bool saveJpeg(const char *path) {
+  size_t len = 0;
+  uint8_t *jpg = ext.camera.captureJpeg(&len, 85);
+  if (!jpg) return false;
+
+  bool ok = false;
+  FILE *file = ext.sd.open(path, "wb");
+  if (file) {
+    ok = (fwrite(jpg, 1, len, file) == len);
+    ext.sd.close(file);
+  }
+  free(jpg);
+  if (ok) Serial.printf("%s  %u bytes\n", path, (unsigned)len);
+  return ok;
+}
+
 void takeOne() {
-  camera_fb_t *frame = nullptr;
-  if (!cameraGrab(&frame)) {
+  if (!ext.sd.mounted()) {
+    Serial.println("no card - photos cannot be saved");
     return;
   }
   char path[48];
   snprintf(path, sizeof(path), "/sdcard/motion_%04u.jpg", photoNumber);
-  if (cameraSaveJpeg(frame, path)) {
+  if (saveJpeg(path)) {
     photoNumber++;
   }
-  esp_camera_fb_return(frame);
 }
 
 void setup() {
@@ -43,10 +64,11 @@ void setup() {
 
   pinMode(PIR_PIN, INPUT);
 
-  if (!cardBegin()) {
+  if (!ext.sd.begin()) {
     Serial.println("no card - photos cannot be saved");
   }
-  if (!cameraBegin()) {
+  if (!ext.camera.begin()) {
+    Serial.printf("camera init failed: %d\n", ext.camera.lastError());
     Serial.println("no camera - nothing to capture");
   }
   Serial.println("waiting for movement (the PIR needs about a minute to settle)");

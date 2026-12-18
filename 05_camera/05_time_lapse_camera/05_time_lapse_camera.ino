@@ -6,11 +6,16 @@
   a hundred photos so the card cannot silently fill up.
 
   Upload tip: switch the expansion board OFF before uploading and ON again afterwards.
-
-  Board package : arduino:esp32 (2.0.18) + esp_new_jpeg library
-  Libraries     : esp_new_jpeg (the camera and card support is in camera_setup.h)
+  Library : SunFounder Nano ESP32 Extension (Library Manager - it brings
+            Adafruit GFX Library, Adafruit ST7735/ST7789 and esp_new_jpeg
+            with it)
+  Board   : Arduino Nano ESP32 (package arduino:esp32 2.0.18)
+  Serial  : 115200 baud
 */
-#include "camera_setup.h"
+
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;
 
 const unsigned long INTERVAL = 10000;    // one photo every 10 seconds
 const uint16_t MAX_SHOTS = 100;
@@ -18,23 +23,41 @@ const uint16_t MAX_SHOTS = 100;
 unsigned long lastShot = 0;
 uint16_t shots = 0;
 
+// Ask the camera for one still, encode it as JPEG and write it to the card.
+bool saveJpeg(const char *path) {
+  size_t len = 0;
+  uint8_t *jpg = ext.camera.captureJpeg(&len, 85);
+  if (!jpg) return false;
+
+  bool ok = false;
+  FILE *file = ext.sd.open(path, "wb");
+  if (file) {
+    ok = (fwrite(jpg, 1, len, file) == len);
+    ext.sd.close(file);
+  }
+  free(jpg);
+  if (ok) Serial.printf("%s  %u bytes\n", path, (unsigned)len);
+  return ok;
+}
+
 void setup() {
   Serial.begin(115200);
   delay(3000);
   Serial.println("Time-Lapse Camera");
 
-  if (!cardBegin()) {
+  if (!ext.sd.begin()) {
     Serial.println("no card - nothing will be recorded");
   }
-  if (!cameraBegin()) {
+  if (!ext.camera.begin()) {
+    Serial.printf("camera init failed: %d\n", ext.camera.lastError());
     Serial.println("no camera - nothing to record");
   }
   Serial.printf("one photo every %lu s, up to %u photos\n", INTERVAL / 1000, MAX_SHOTS);
 }
 
 void loop() {
-  if (!cardReady || shots >= MAX_SHOTS) {
-    delay(60000);
+  if (!ext.sd.mounted() || shots >= MAX_SHOTS) {
+    delay(1000);
     return;
   }
   if (shots > 0 && millis() - lastShot < INTERVAL) {
@@ -42,17 +65,11 @@ void loop() {
   }
   lastShot = millis();
 
-  camera_fb_t *frame = nullptr;
-  if (!cameraGrab(&frame)) {
-    delay(1000);
-    return;
-  }
-
   char path[48];
   snprintf(path, sizeof(path), "/sdcard/lapse_%04u.jpg", (unsigned)shots + 1);
-  if (cameraSaveJpeg(frame, path)) {
+  if (saveJpeg(path)) {
     shots++;
     Serial.printf("(%u of %u)\n", shots, MAX_SHOTS);
   }
-  esp_camera_fb_return(frame);
+  delay(20);
 }

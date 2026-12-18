@@ -11,17 +11,21 @@
       a boundary string, sent while the browser keeps the connection open
     - the response never ends, so server.send() is not enough - the sketch writes
       to the socket itself
-    - every frame has to be given back before the next one, or memory runs out
+    - every JPEG buffer has to be freed before the next one, or memory runs out
 
   Before you upload : put your own network into the two lines below.
-
-  Library : esp32-camera
+  Library : SunFounder Nano ESP32 Extension (Library Manager - it brings
+            Adafruit GFX Library, Adafruit ST7735/ST7789 and esp_new_jpeg
+            with it)
+  Board   : Arduino Nano ESP32 (package arduino:esp32 2.0.18)
   Serial  : 115200 baud
 */
 
-#include "camera_setup.h"
+#include <SunFounder_NanoESP32_Extension.h>
 #include <WiFi.h>
 #include <WebServer.h>
+
+SNE_Ext ext;
 
 #define WIFI_SSID "your-network"
 #define WIFI_PASS "your-password"
@@ -49,15 +53,17 @@ void handleStream() {
   client.print("Cache-Control: no-cache\r\n\r\n");
 
   while (client.connected()) {
-    camera_fb_t *frame = nullptr;
-    if (!cameraGrab(&frame)) {
-      break;
+    size_t len = 0;
+    uint8_t *jpg = ext.camera.captureJpeg(&len, 60);
+    if (!jpg) {
+      delay(20);
+      continue;
     }
     client.printf("--frame\r\nContent-Type: image/jpeg\r\nContent-Length: %u\r\n\r\n",
-                  frame->len);
-    client.write(frame->buf, frame->len);
+                  (unsigned)len);
+    client.write(jpg, len);
     client.print("\r\n");
-    esp_camera_fb_return(frame);      // give it back before the next one
+    free(jpg);                        // the buffer is malloc'd: free it before the next frame
   }
   Serial.println("viewer left");
 }
@@ -67,7 +73,8 @@ void setup() {
   delay(3000);           // let the USB serial re-enumerate: setup() prints at once
   Serial.println("Wi-Fi Camera");
 
-  if (!cameraBegin()) {
+  if (!ext.camera.begin(PIXFORMAT_YUV422, FRAMESIZE_QVGA, 2)) {
+    Serial.printf("camera init failed: %d\n", ext.camera.lastError());
     Serial.println("no camera - nothing to stream");
   }
 

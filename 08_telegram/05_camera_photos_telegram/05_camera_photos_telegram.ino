@@ -8,7 +8,7 @@
   Three things make this work:
 
     - the picture is written to the card as a real JPEG, because one of the two camera modules on
-      this board does not produce JPEG at all (cameraSetup handles that for you)
+      this board does not produce JPEG at all (the extension library handles that for you)
     - the JPEG that comes out is only a few kB, so the upload request is built in memory and posted
       with HTTPClient, which can read Telegram's reply
     - the free heap is checked before the picture is taken, because failing during an upload is
@@ -19,7 +19,7 @@
     /status  uptime, photos sent, free memory
     /start   what the bot can do
 
-  Libraries : UniversalTelegramBot (Brian Lough)
+  Libraries : UniversalTelegramBot (Brian Lough), SunFounder Nano ESP32 Extension
 */
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
@@ -37,7 +37,9 @@
 #define BOT_TOKEN    "your-bot-token"
 #define CHAT_ID      "your-chat-id"        // required - see lesson 02
 
-#include "camera_setup.h"
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;
 
 const uint32_t POLL_MS      = 1000;
 const uint32_t MIN_FREE_HEAP = 90000;     // an upload needs room for TLS as well as the bytes
@@ -61,17 +63,24 @@ void sendPhoto(const String &chat, const String &name) {
     return;
   }
 
-  camera_fb_t *frame = nullptr;
-  if (!cameraGrab(&frame)) {
+  char path[32];
+  snprintf(path, sizeof(path), "/sdcard/TG_%04u.JPG", photoNumber);
+
+  size_t jpgLen = 0;
+  uint8_t *jpg = ext.camera.captureJpeg(&jpgLen, 85);   // whatever sensor is fitted, JPEG
+  if (!jpg) {
     bot.sendMessage(chat, "The camera did not answer. Is the expansion board switched on?", "");
     return;
   }
-  Serial.printf("frame: %u x %u, %u bytes\n", frame->width, frame->height, (unsigned)frame->len);
+  Serial.printf("jpeg: %u bytes\n", (unsigned)jpgLen);
 
-  char path[32];
-  snprintf(path, sizeof(path), "/sdcard/TG_%04u.JPG", photoNumber);
-  bool saved = cameraSaveJpeg(frame, path);      // whatever sensor is fitted, this is a JPEG
-  esp_camera_fb_return(frame);
+  bool saved = false;
+  FILE *file = ext.sd.open(path, "wb");
+  if (file) {
+    saved = (fwrite(jpg, 1, jpgLen, file) == jpgLen);
+    ext.sd.close(file);
+  }
+  free(jpg);
 
   if (!saved) {
     Serial.println("could not write the picture");
@@ -218,8 +227,8 @@ void setup() {
     while (true) delay(1000);
   }
 
-  if (!cardBegin()) { while (true) delay(1000); }
-  if (!cameraBegin()) {
+  if (!ext.sd.begin()) { while (true) delay(1000); }
+  if (!ext.camera.begin()) {
     Serial.println("camera did not start - is the expansion board switched on?");
     while (true) delay(1000);
   }

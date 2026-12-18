@@ -15,7 +15,7 @@
 
   Before uploading, fill in AI_KEY, WIFI_SSID and WIFI_PASS in the YOUR SETTINGS block at the top of this sketch.
 
-  Libraries : ArduinoJson, Adafruit GFX, Adafruit ST7735 and ST7789
+  Libraries : ArduinoJson, SunFounder Nano ESP32 Extension
 */
 // ---------------------------------------------------------------- YOUR SETTINGS
 // Everything you have to fill in lives here, in the sketch. ai_client.h is copied from
@@ -43,7 +43,9 @@
 
 #include "ai_client.h"
 
-#include "panel.h"
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;
 
 const uint8_t LIGHT_PIN = A2;       // A0/A1 belong to the panel
 const uint8_t LINES       = 17;     // (240 - 34) / 12, the lines that fit under the header
@@ -92,10 +94,10 @@ String toAscii(const String &in) {
 // ---------------------------------------------------------------- the screen
 void wrapPrint(const String &wrapped) {
   const String text = toAscii(wrapped);   // the font has no curly quotes and no degree sign
-  tft.fillRect(0, 30, tft.width(), tft.height() - 30, ST77XX_BLACK);
-  tft.setTextSize(1);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
-  tft.setCursor(4, 34);
+  ext.display.fillRect(0, 30, ext.display.width(), ext.display.height() - 30, ST77XX_BLACK);
+  ext.display.setTextSize(1);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+  ext.display.setCursor(4, 34);
 
   uint8_t line = 0;
   uint8_t column = 0;
@@ -108,26 +110,26 @@ void wrapPrint(const String &wrapped) {
       line++;
       column = 0;
       if (line >= LINES) break;
-      tft.setCursor(4, 34 + line * LINE_HEIGHT);
+      ext.display.setCursor(4, 34 + line * LINE_HEIGHT);
       if (c == '\n') continue;
     }
-    tft.print(c);
+    ext.display.print(c);
     column++;
   }
 
   // the screen ran out before the text did: say so, instead of ending mid-sentence
   if (used < text.length()) {
-    tft.setCursor(4, 34 + (LINES - 1) * LINE_HEIGHT);
-    tft.print("...");
+    ext.display.setCursor(4, 34 + (LINES - 1) * LINE_HEIGHT);
+    ext.display.print("...");
   }
 }
 
 void showStatus(const char *text, uint16_t colour) {
-  tft.fillRect(0, 0, tft.width(), 30, colour);
-  tft.setTextSize(2);
-  tft.setTextColor(ST77XX_WHITE, colour);
-  tft.setCursor(6, 7);
-  tft.print(text);
+  ext.display.fillRect(0, 0, ext.display.width(), 30, colour);
+  ext.display.setTextSize(2);
+  ext.display.setTextColor(ST77XX_WHITE, colour);
+  ext.display.setCursor(6, 7);
+  ext.display.print(text);
 }
 
 void setup() {
@@ -135,14 +137,13 @@ void setup() {
   delay(3000);
   Serial.println("Display AI Responses on the TFT");
 
-  // panelBegin() does three things in the only order that works: setRotation() first, then
-  // MADCTL 0x60. Do not call setRotation() afterwards - it overwrites MADCTL again, and the
-  // picture comes out mirrored. This sketch used to do exactly that, which is why the bar
-  // appeared at the top right.
-  panelBegin(1);
+  // The panel comes up through the extension library: orientation, colour order and SPI
+  // speed are calibrated there. begin(1) is landscape; do not call setRotation() afterwards -
+  // the library already set the matching MADCTL and a later call would undo it.
+  ext.display.begin(1);
 
   Serial.printf("panel %u x %u, rotation %u\n",
-                tft.width(), tft.height(), tft.getRotation());
+                ext.display.width(), ext.display.height(), ext.display.getRotation());
   showStatus("connecting", ST77XX_BLUE);
 
   if (!aiWifi()) {

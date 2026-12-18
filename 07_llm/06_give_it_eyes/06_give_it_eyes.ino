@@ -46,7 +46,9 @@
 
 #include "ai_client.h"
 
-#include "camera_setup.h"
+#include <SunFounder_NanoESP32_Extension.h>
+
+SNE_Ext ext;
 
 const uint8_t  BUTTON_PIN = SHUTTER_PIN;   // BOOT
 const uint8_t  LED_PIN    = LED_BUILTIN;
@@ -72,8 +74,8 @@ void setup() {
   pinMode(LED_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
 
-  if (!cardBegin()) { while (true) delay(1000); }
-  if (!cameraBegin()) {
+  if (!ext.sd.begin()) { while (true) delay(1000); }
+  if (!ext.camera.begin()) {
     Serial.println("camera did not start");
     while (true) delay(1000);
   }
@@ -84,14 +86,21 @@ void setup() {
 }
 
 void takePictureAndAct() {
-  camera_fb_t *frame = nullptr;
-  if (!cameraGrab(&frame)) { Serial.println("no frame"); return; }
-
   // ---- 1. keep the picture first
   char path[40];
   snprintf(path, sizeof(path), "/sdcard/AI_%04u.JPG", photoNumber);
-  bool saved = cameraSaveJpeg(frame, path);        // true or false, not a byte count
-  esp_camera_fb_return(frame);
+
+  size_t jpgLen = 0;
+  uint8_t *jpg = ext.camera.captureJpeg(&jpgLen, 85);
+  if (!jpg) { Serial.println("no frame"); return; }
+
+  bool saved = false;
+  FILE *file = ext.sd.open(path, "wb");
+  if (file) {
+    saved = (fwrite(jpg, 1, jpgLen, file) == jpgLen);
+    ext.sd.close(file);
+  }
+  free(jpg);
   if (!saved) { Serial.println("could not save the picture"); return; }
   photoNumber++;
 

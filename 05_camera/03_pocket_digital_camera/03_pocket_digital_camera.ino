@@ -2,32 +2,42 @@
   Pocket Digital Camera
   SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
-  A viewfinder, a shutter and a card in one loop. Point, press BOOT, and the frame you
-  were looking at is the file on the card.
+  A viewfinder, a shutter and a card in one loop. Point, press BOOT, and the camera
+  takes a still: it is encoded as JPEG and written to the card.
 
   The shutter is the BOOT button, Arduino pin 15.
 
-Upload tip: switch the expansion board OFF before uploading and ON again afterwards,
-otherwise the transfer dies with LIBUSB_ERROR_PIPE.
-
-  Board package : arduino:esp32 (2.0.18) + esp_new_jpeg library
-  Libraries     : Adafruit GFX, Adafruit ST7735 and ST7789, esp_new_jpeg
+  Upload tip: switch the expansion board OFF before uploading and ON again afterwards,
+  otherwise the transfer dies with LIBUSB_ERROR_PIPE.
+  Library : SunFounder Nano ESP32 Extension (Library Manager - it brings
+            Adafruit GFX Library, Adafruit ST7735/ST7789 and esp_new_jpeg
+            with it)
+  Board   : Arduino Nano ESP32 (package arduino:esp32 2.0.18)
+  Serial  : 115200 baud
 */
-#include "camera_setup.h"
-#include "panel.h"
 
+#include <SunFounder_NanoESP32_Extension.h>
 
-#define SHUTTER  15      // BOOT button, Arduino pin 15
+SNE_Ext ext;
 
-
+const uint8_t SHUTTER = SNE_BUTTON_BOOT;   // BOOT button, Arduino pin 15
 uint16_t photoNumber = 1;
 
-void toast(const char *text, uint16_t colour) {
-  tft.fillRect(0, 0, 320, 40, ST77XX_BLACK);
-  tft.setTextSize(2);
-  tft.setTextColor(colour, ST77XX_BLACK);
-  tft.setCursor(10, 10);
-  tft.print(text);
+// Ask the camera for one still, encode it as JPEG and write it to the card.
+bool saveJpeg(const char *path) {
+  size_t len = 0;
+  uint8_t *jpg = ext.camera.captureJpeg(&len, 85);
+  if (!jpg) return false;
+
+  bool ok = false;
+  FILE *file = ext.sd.open(path, "wb");
+  if (file) {
+    ok = (fwrite(jpg, 1, len, file) == len);
+    ext.sd.close(file);
+  }
+  free(jpg);
+  if (ok) Serial.printf("%s  %u bytes\n", path, (unsigned)len);
+  return ok;
 }
 
 void setup() {
@@ -36,49 +46,38 @@ void setup() {
   Serial.println("Pocket Digital Camera");
 
   // The card first: the other order makes the mount fail on this board.
-  bool haveCard = cardBegin();
-  if (!cameraBegin()) {
+  bool haveCard = ext.sd.begin();
+  if (!ext.camera.begin()) {
+    Serial.printf("camera init failed: %d\n", ext.camera.lastError());
     Serial.println("no camera");
     while (true) delay(1000);
   }
-  panelBegin();
+  ext.display.begin(1);                 // landscape 320 x 240
   pinMode(SHUTTER, INPUT_PULLUP);
 
-  toast(haveCard ? "press BOOT to shoot" : "no card - preview only",
-        haveCard ? ST77XX_WHITE : ST77XX_YELLOW);
-  Serial.println("preview running");
+  Serial.println(haveCard ? "card mounted, press BOOT to shoot" : "no card - preview only");
 }
 
 void loop() {
-  static bool lastPressed = false;
-
-  camera_fb_t *frame = nullptr;
-  if (!cameraGrab(&frame)) {
-    delay(100);
-    return;
+  camera_fb_t *frame = ext.camera.capture();
+  if (frame) {
+    ext.display.drawFrame(frame);      // full-screen preview
+    ext.camera.release(frame);
   }
 
-  // One frame serves both jobs: the screen now, and the card if the shutter is pressed.
-  cameraShow(frame, [](uint16_t *pixels, int w, int h) {
-    tft.drawRGBBitmap((tft.width() - w) / 2, 60 + (180 - h) / 2, pixels, w, h);
-    return true;
-  });
-
+  static bool lastPressed = false;
   bool pressed = digitalRead(SHUTTER) == LOW;
-  if (pressed && !lastPressed && cardReady) {
+  if (pressed && !lastPressed && ext.sd.mounted()) {
     char path[48];
     snprintf(path, sizeof(path), "/sdcard/photo_%04u.jpg", photoNumber);
-    size_t written = cameraSaveJpeg(frame, path);
-  if (written > 0) {
-      char message[40];
-      snprintf(message, sizeof(message), "saved #%u, %u bytes", photoNumber, (unsigned)written);
+    if (saveJpeg(path)) {
       photoNumber++;
-      toast(message, ST77XX_GREEN);
+      Serial.printf("saved #%u\n", photoNumber - 1);
+      ext.display.toastf("saved #%u", photoNumber - 1);
     } else {
-      toast("write failed", ST77XX_RED);
+      Serial.println("write failed");
+      ext.display.toast("write failed", ST77XX_RED);
     }
   }
   lastPressed = pressed;
-
-  esp_camera_fb_return(frame);
 }

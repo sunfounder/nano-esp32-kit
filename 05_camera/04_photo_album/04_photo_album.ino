@@ -3,23 +3,26 @@
   SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
   The card already holds photos; the panel becomes a way to look at them. BOOT turns
-  the page. A JPEG on the card is decoded by the same code that decodes a live frame.
+  the page.
 
-Upload tip: switch the expansion board OFF before uploading and ON again afterwards,
-otherwise the transfer dies with LIBUSB_ERROR_PIPE.
-
-  Board package : arduino:esp32 (2.0.18) + esp_new_jpeg library
-  Libraries     : Adafruit GFX, Adafruit ST7735 and ST7789, esp_new_jpeg
+  Upload tip: switch the expansion board OFF before uploading and ON again afterwards,
+  otherwise the transfer dies with LIBUSB_ERROR_PIPE.
+  Library : SunFounder Nano ESP32 Extension (Library Manager - it brings
+            Adafruit GFX Library, Adafruit ST7735/ST7789 and esp_new_jpeg
+            with it)
+  Board   : Arduino Nano ESP32 (package arduino:esp32 2.0.18)
+  Serial  : 115200 baud
 */
-#include "camera_setup.h"
-#include "panel.h"
+
+#include <SunFounder_NanoESP32_Extension.h>
 
 #include <dirent.h>
 
-#define BUTTON   15      // BOOT, Arduino pin 15
+SNE_Ext ext;
+
+const uint8_t BUTTON = SNE_BUTTON_BOOT;   // BOOT, Arduino pin 15
 
 #define MAX_FILES 40
-
 
 char files[MAX_FILES][40];
 int fileCount = 0;
@@ -51,51 +54,45 @@ void collectFiles() {
 }
 
 void showHeader() {
-  tft.fillRect(0, 0, 320, 36, ST77XX_BLUE);
-  tft.setTextSize(2);
-  tft.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
-  tft.setCursor(8, 8);
+  ext.display.fillRect(0, 0, 320, 36, ST77XX_BLUE);
+  ext.display.setTextSize(2);
+  ext.display.setTextColor(ST77XX_WHITE, ST77XX_BLUE);
+  ext.display.setCursor(8, 8);
   if (fileCount == 0) {
-    tft.print("no photos");
+    ext.display.print("no photos");
   } else {
-    tft.printf("%d of %d", shown + 1, fileCount);
+    ext.display.printf("%d of %d", shown + 1, fileCount);
   }
 }
 
-// A file from the card goes through the same decoder as a live JPEG frame.
+// A file from the card is decoded and fitted below the header.
 bool showFile(const char *name) {
   char path[64];
   snprintf(path, sizeof(path), "/sdcard/%s", name);
-  FILE *file = fopen(path, "rb");
+  FILE *file = ext.sd.open(path, "rb");
   if (file == nullptr) return false;
 
   fseek(file, 0, SEEK_END);
   long size = ftell(file);
   fseek(file, 0, SEEK_SET);
   if (size <= 0 || size > 300000) {
-    fclose(file);
+    ext.sd.close(file);
     return false;
   }
 
-  camera_fb_t fake = {};
-  fake.buf = (uint8_t *)malloc(size);
-  if (fake.buf == nullptr) {
-    fclose(file);
+  uint8_t *jpeg = (uint8_t *)ps_malloc(size);
+  if (jpeg == nullptr) {
+    ext.sd.close(file);
     return false;
   }
-  size_t got = fread(fake.buf, 1, size, file);
-  fclose(file);
-  fake.len = got;
-  fake.format = PIXFORMAT_JPEG;
+  size_t got = fread(jpeg, 1, size, file);
+  ext.sd.close(file);
 
   bool ok = false;
   if (got == (size_t)size) {
-    ok = cameraShow(&fake, [](uint16_t *pixels, int w, int h) {
-      tft.drawRGBBitmap((tft.width() - w) / 2, 40 + (200 - h) / 2, pixels, w, h);
-      return true;
-    });
+    ok = ext.display.drawJpegFit(jpeg, (size_t)size, 0, 40, 320, 200);
   }
-  free(fake.buf);
+  free(jpeg);
   return ok;
 }
 
@@ -104,14 +101,14 @@ void setup() {
   delay(3000);
   Serial.println("Photo Album");
 
-  panelBegin();
+  ext.display.begin(1);                 // landscape 320 x 240
   pinMode(BUTTON, INPUT_PULLUP);
 
-  if (!cardBegin()) {
-    tft.setTextSize(2);
-    tft.setTextColor(ST77XX_RED, ST77XX_BLACK);
-    tft.setCursor(10, 60);
-    tft.print("no card");
+  if (!ext.sd.begin()) {
+    ext.display.setTextSize(2);
+    ext.display.setTextColor(ST77XX_RED, ST77XX_BLACK);
+    ext.display.setCursor(10, 60);
+    ext.display.print("no card");
     return;
   }
 
@@ -131,13 +128,13 @@ void loop() {
   bool pressed = digitalRead(BUTTON) == LOW;
   if (pressed && !lastPressed) {
     shown = (shown + 1) % fileCount;      // wrap around at the last photo
-    tft.fillRect(0, 36, 320, 204, ST77XX_BLACK);
+    ext.display.fillRect(0, 36, 320, 204, ST77XX_BLACK);
     showHeader();
     if (!showFile(files[shown])) {
-      tft.setTextSize(2);
-      tft.setTextColor(ST77XX_RED, ST77XX_BLACK);
-      tft.setCursor(10, 90);
-      tft.print("cannot read this file");
+      ext.display.setTextSize(2);
+      ext.display.setTextColor(ST77XX_RED, ST77XX_BLACK);
+      ext.display.setCursor(10, 90);
+      ext.display.print("cannot read this file");
     }
   }
   lastPressed = pressed;

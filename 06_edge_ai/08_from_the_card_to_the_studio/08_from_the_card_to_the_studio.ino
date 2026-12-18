@@ -17,18 +17,20 @@
   Upload tip: expansion board OFF while uploading and ON again afterwards, otherwise the
   transfer dies with LIBUSB_ERROR_PIPE.
 
-  Camera : sits on the expansion board, no wiring - camera_setup.h starts it
-  Card   : mounted by camera_setup.h, before the camera starts
+  Camera : sits on the expansion board, no wiring - the extension library starts it
+  Card   : mounted through the library, before the camera starts
 
-  Libraries : esp_new_jpeg
+  Library : SunFounder Nano ESP32 Extension (Library Manager; it brings esp_new_jpeg,
+            Adafruit GFX Library and the ST7789 library with it)
 */
-#include "camera_setup.h"
+#include <SunFounder_NanoESP32_Extension.h>
 
 // ---- what you are photographing ---------------------------------------------
 #define LABEL "cup"          // cup / phone / none - the label goes into the name
 
 const uint8_t BUTTON_PIN = 15;    // BOOT on this board
 
+SNE_Ext ext;
 uint16_t photoNumber = 1;
 
 void setup() {
@@ -39,10 +41,11 @@ void setup() {
   pinMode(BUTTON_PIN, INPUT_PULLUP);
 
   // The card first: the other order makes the mount fail on this board.
-  if (!cardBegin()) {
+  if (!ext.sd.begin()) {
+    Serial.println("card not mounted - FAT32? seated? expansion board switched on?");
     while (true) delay(1000);
   }
-  if (!cameraBegin()) {
+  if (!ext.camera.begin()) {
     Serial.println("no camera - is it seated?");
     while (true) delay(1000);
   }
@@ -55,31 +58,36 @@ void loop() {
     return;
   }
 
-  camera_fb_t *frame = nullptr;
-  if (!cameraGrab(&frame)) {
-    delay(1000);
-    return;
-  }
-
   // find a name that does not exist yet, so nothing is overwritten
   char name[48];
   char path[64];
   while (true) {
     snprintf(name, sizeof(name), "%s.%04u.jpg", LABEL, photoNumber);
     snprintf(path, sizeof(path), "/sdcard/%s", name);
-    FILE *probe = fopen(path, "r");
+    FILE *probe = ext.sd.open(path, "r");
     if (probe == nullptr) break;          // the name is free
-    fclose(probe);
+    ext.sd.close(probe);
     photoNumber++;
   }
 
-  size_t written = cameraSaveJpeg(frame, path);
-  if (written > 0) {
+  size_t len = 0;
+  uint8_t *jpg = ext.camera.captureJpeg(&len, 85);
+  bool ok = false;
+  if (jpg) {
+    FILE *file = ext.sd.open(path, "wb");
+    if (file) {
+      ok = (fwrite(jpg, 1, len, file) == len);
+      ext.sd.close(file);
+    }
+    free(jpg);
+  }
+
+  if (ok) {
+    Serial.printf("%s  %u bytes\n", path, (unsigned)len);
     photoNumber++;
   } else {
     Serial.printf("%s was not saved\n", name);
   }
 
-  esp_camera_fb_return(frame);          // always give the buffer back
   while (digitalRead(BUTTON_PIN) == LOW) delay(20);   // one picture per press
 }
