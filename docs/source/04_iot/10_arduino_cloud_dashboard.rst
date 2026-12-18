@@ -41,7 +41,7 @@ In this lesson, you will build:
         - \-
     *   - :ref:`cpn_wires`
         - \-
-    *   - :ref:`cpn_phototransistor`
+    *   - :ref:`cpn_humiture_sensor`
         - \-
     *   - :ref:`cpn_resistor`
         - \-
@@ -52,8 +52,9 @@ In this lesson, you will build:
 
 **Software Requirements**
 
-Install **ArduinoIoTCloud** from the Library Manager; the connection handler and the JSON library
-come with it. You also need a free Arduino Cloud account - sign in at https://app.arduino.cc.
+Install **ArduinoIoTCloud** and **DHT sensor library** (Adafruit, which brings *Adafruit Unified
+Sensor* with it) from the Library Manager; the connection handler and the JSON library come with
+ArduinoIoTCloud. You also need a free Arduino Cloud account - sign in at https://app.arduino.cc.
 Every step below uses the Arduino IDE, so the browser's upload agent is not needed; the Arduino
 Cloud editor, if you use it instead, uploads through the **Arduino Create Agent**
 (https://create.arduino.cc/getting-started/plugin/welcome).
@@ -86,7 +87,8 @@ then; the objects and the names you give them stay the same.
    ESP32**. The Device ID and the Secret Key are yours alone.
 
 #. Add the variables. On the **Setup** tab, under **Cloud Variables**, press **Add** and fill the
-   dialog as in the table; leave **Variable Update Policy** at its default.
+   dialog as in the table. **Variable Update Policy** can stay as the page sets it: the sketch's
+   `thingProperties.h` decides when a value is sent.
 
    .. image:: img/cloud_variables.png
        :width: 90%
@@ -103,8 +105,8 @@ then; the objects and the names you give them stay the same.
        *   - ``led``
            - Boolean
            - Read & Write
-       *   - ``light``
-           - Integer Number
+       *   - ``temperature``
+           - Floating Point Number
            - Read Only
 
    .. image:: img/cloud_add_variable.png
@@ -112,12 +114,12 @@ then; the objects and the names you give them stay the same.
        :align: center
        :alt: The Add variable dialog: name, type, variable permission and update policy
 
-   The dialog in the picture is filled for a different variable, a temperature; the fields and
-   their order are the same, and the values to give them come from the table.
+   The dialog in the picture is the one for this lesson: the name ``temperature``, the type
+   *Floating Point Number*; its declaration line reads ``float temperature;``.
 
 #. Build the dashboard. Open **Dashboards** -> **Create dashboard**, name it, then press **Add**
    and pick a **Switch** widget; in **Widget Settings** press **Link Variable** and bind it to
-   ``led``. Press **Add** again, pick **Value**, and bind that to ``light``.
+   ``led``. Press **Add** again, pick **Value**, and bind that to ``temperature``.
 
    .. image:: img/cloud_add_widget.png
        :width: 80%
@@ -136,14 +138,15 @@ then; the objects and the names you give them stay the same.
 
 **Wiring**
 
-A phototransistor from ``3V3`` to ``A2``: the **short** leg is the collector and goes to ``3V3``,
-the **long** leg goes to ``A2`` and to a **5.1 kohm** resistor whose other end reaches ``GND``. A
+A DHT11 with a **10 kohm** pull-up: hold it with the grille facing you and the pins pointing down,
+so pin 1 is on the left. Pin 1 (VDD) goes to ``3V3``; pin 2 (DATA) goes to ``D4`` and to the 10 kohm
+resistor whose other end reaches ``3V3``; pin 3 is left unconnected; pin 4 goes to ``GND``. A
 red LED on ``D2``, with its 220 ohm resistor, is the thing the dashboard switch drives.
 
 .. image:: /img/wiring/wiring_cloud_dashboard.png
     :width: 100%
     :align: center
-    :alt: Breadboard with a phototransistor on A2 through its 5.1 kohm resistor to GND, and a red LED on D2 with its 220 ohm resistor
+    :alt: Breadboard with a DHT11 on D4 and its 10 kohm pull-up to 3V3, and a red LED on D2 with its 220 ohm resistor
 
 2. Code
 -------
@@ -160,23 +163,23 @@ red LED on ``D2``, with its 220 ohm resistor, is the thing the dashboard switch 
 .. code-block:: text
 
    Arduino Cloud Dashboard
-   light = 512   dashboard led = off
-   light = 515   dashboard led = off
+   temperature = 24.0   dashboard led = off
+   temperature = 24.0   dashboard led = off
    the dashboard switched the LED on
-   light = 515   dashboard led = on
+   temperature = 24.1   dashboard led = on
 
-The board prints the light reading and the dashboard's LED state once a second, and the dashboard
-follows: the switch on the page turns the LED on the breadboard on, and the light widget moves as
-the sensor sees the room change. The debug lines the cloud library prints between those lines are
-its own, and the numbers belong to your room, so the lines above are illustrative.
+The board prints the temperature and the dashboard's LED state every two seconds, and the
+dashboard follows: the switch on the page turns the LED on the breadboard on, and the value
+widget moves as the room warms or cools. The debug lines the cloud library prints between those
+lines are its own, and the numbers belong to your room, so the lines above are illustrative.
 
 .. image:: img/cloud_dashboard.png
     :width: 85%
     :align: center
     :alt: An Arduino Cloud dashboard with a single value widget showing a number
 
-The dashboard in the picture has one value widget, filled by a temperature sensor of another kit;
-yours has the switch for ``led`` and the value for ``light``.
+The dashboard in the picture has one value widget, for a temperature; yours has the switch for
+``led`` and the value for ``temperature``.
 
 .. literalinclude:: ../_code/04_iot/10_arduino_cloud_dashboard/10_arduino_cloud_dashboard.ino
    :language: cpp
@@ -187,11 +190,11 @@ yours has the switch for ``led`` and the value for ``light``.
 .. code-block:: text
 
    power on  ->  setup():  serial at 115200 baud, wait 3 s, D2 an output, LED off, print the title,
-                           initProperties() - the two variables, from thingProperties.h,
+                           dht.begin(), initProperties() - the two variables, from thingProperties.h,
                            ArduinoCloud.begin(ArduinoIoTPreferredConnection),
                            setDebugMessageLevel(2), ArduinoCloud.printDebugInfo()
    loop      ->  ArduinoCloud.update(), every pass
-             ->  every 1 s: light = analogRead(A2), print the reading and the LED state
+             ->  every 2 s: temperature = dht.readTemperature(), print it and the LED state
    cloud     ->  the dashboard writes led: onLedChange() sets the pin and prints a line
 
 **Three files, not one.** The folder holds the three files the cloud service would generate, so
@@ -204,9 +207,10 @@ the lesson still lives in one place:
 
 .. code-block:: cpp
 
+   #include <DHT.h>
    #include "thingProperties.h"
-   const uint8_t LED_PIN   = D2;
-   const uint8_t LIGHT_PIN = A2;
+   const uint8_t LED_PIN = D2;
+   const uint8_t DHT_PIN = D4;
 
 **A cloud variable is a declared pair.** ``thingProperties.h`` describes the value once - name,
 type, direction - and the cloud service keeps a copy. That declaration is what the dashboard
@@ -216,7 +220,7 @@ widgets bind to, which is why the variable name matters more here than anywhere 
 
    void initProperties() {
      ArduinoCloud.addProperty(led, Permission::Write).onUpdate(onLedChange);
-     ArduinoCloud.addProperty(light, Permission::Read).publishOnChange(20);
+     ArduinoCloud.addProperty(temperature, Permission::Read).publishOnChange(0.5f);
      ArduinoCloud.setBoardId(DEVICE_LOGIN_NAME);
      ArduinoCloud.setSecretDeviceKey(DEVICE_KEY);
      ArduinoCloud.setThingId(THING_ID);
@@ -243,13 +247,14 @@ object a channel when it is ready:
    ArduinoCloud.update();       // in loop()
 
 **Push, not poll.** ``ArduinoCloud.update()`` sends whatever changed since the last call, so the
-dashboard follows without any request from the browser. That is the difference from the web server
-lesson: there the browser asked, here the board tells:
+dashboard follows without any request from the browser. The ``publishOnChange(0.5f)`` in the
+declaration holds a value back until the reading has moved by half a degree. That is the difference
+from the web server lesson: there the browser asked, here the board tells:
 
 .. code-block:: cpp
 
-   int reading = analogRead(LIGHT_PIN);
-   light = reading;           // the cloud variable; it is sent on change
+   float reading = dht.readTemperature();
+   temperature = reading;     // the cloud variable; it is sent when it changes
 
 **A write from the dashboard is a callback.** When the switch on the page changes ``led``, the
 library calls ``onLedChange()`` - the same shape as the MQTT callback, with the cloud as the
@@ -281,9 +286,9 @@ are the tool; if you need a glance from anywhere in the world, this is.
     *   - flip the switch on the dashboard
         - the LED follows within a second, and the monitor prints ``the dashboard switched the LED
           on``
-    *   - cover the sensor
-        - the light widget follows: the board pushes a new value every second
-    *   - close the dashboard and change the light
+    *   - warm the DHT11 with your hand
+        - the temperature widget rises: the board sends a value once it has moved by half a degree
+    *   - close the dashboard and warm the sensor
         - the value is still recorded - the board keeps publishing
     *   - ``LED_PIN`` ``D2`` → ``D3``
         - the switch still moves, but the LED you watch does not
@@ -310,8 +315,16 @@ the three places to touch - the same three places as any dashboard value.
 
 * **Cause:** the dashboard widget is bound to a different variable name, or the variable is
   declared with the wrong permission.
-* **Solution:** check the exact name in ``thingProperties.h`` and in the dashboard; ``int`` and
-  ``float`` are different widgets.
+* **Solution:** check the exact name in ``thingProperties.h`` and in the dashboard - the cloud
+  variable is ``temperature``, a *Floating Point Number*. A *Value* widget bound to a variable
+  of another type stays empty.
+
+**The Serial Monitor prints ``temperature = nan``.**
+
+* **Cause:** the DHT11 did not answer - the data wire, the power pins, the 10 kohm pull-up, or a
+  reading asked for sooner than the sensor allows.
+* **Solution:** check pin 2 goes to ``D4`` and to the 10 kohm pull-up, pin 1 to ``3V3`` and pin 4
+  to ``GND``; the sketch already waits two seconds between readings.
 
 **Updates arrive, then stop after a while.**
 
