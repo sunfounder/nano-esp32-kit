@@ -52,8 +52,8 @@ there is nothing else to fetch. The board package and the pin-numbering setting 
 
 **Wiring**
 
-No wiring: the camera module and the panel are part of the expansion board, each on its own flat
-cable.
+No wiring: the camera module sits on the expansion board, connected by its own flat cable; the
+panel plugs directly into the expansion board.
 
 2. Code
 -------
