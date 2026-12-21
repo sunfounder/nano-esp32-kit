@@ -103,9 +103,10 @@ lesson puts a frame on the screen.
    loop      ->  every 2 s: ext.camera.capture(), print width x height, bytes and format,
                            ext.camera.release() - one frame, then give it back
 
-**The camera is a device, not a pin.** ``ext.camera.begin()`` starts the sensor: it returns true
-when the sensor came up and false when it did not. A false means nothing later in the sketch
-can work, which is why the error goes to the screen and the sketch stops:
+**The camera must be initialized as a device, not controlled by a single pin.**
+``ext.camera.begin()`` starts the sensor: it returns true when the sensor came up and false when it
+did not. A false means nothing later in the sketch can work, which is why the error goes to the
+screen and the sketch stops:
 
 .. code:: cpp
 
