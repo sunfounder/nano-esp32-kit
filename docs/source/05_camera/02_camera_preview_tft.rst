@@ -10,9 +10,10 @@
 *You will see yourself on the little screen, moving, a fraction of a second behind - a
 viewfinder built out of the camera and the panel you already have.*
 
-**What is new here.** The camera hands over a frame in its own format - raw pixels in YUV422, or a
-JPEG - while the panel draws 16-bit colour. ``ext.display.drawFrame`` does the translation and the
-scaling, so this lesson is about showing a live frame and living with its latency.
+**What is new here.** A camera frame and a panel picture are not the same data: the camera gives
+YUV422 pixels or a JPEG, and the panel wants 16-bit colour. ``ext.display.drawFrame`` converts the
+format and scales the picture, so this lesson is about keeping that live picture running and seeing
+how far behind it falls.
 
 Nothing is saved: the frame goes to the panel and back to the camera again. The card gets its first
 file when the next lesson adds a shutter.
