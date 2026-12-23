@@ -56,7 +56,7 @@ https://studio.edgeimpulse.com is the one part of the chapter with a sign-up.
 **Wiring**
 
 No wiring: the camera module and the card slot are part of the expansion board, and the extension
-library starts the camera. The light sensor and the panel are not used in this lesson.
+library starts the camera.
 
 2. Code
 -------

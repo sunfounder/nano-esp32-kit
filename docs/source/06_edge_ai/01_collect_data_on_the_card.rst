@@ -46,9 +46,6 @@ In this lesson, you will build:
     *   - a microSD card, FAT32, in the card slot
         - \-
 
-The resistor is **5.1 kΩ**. The panel and the camera are on the expansion board but are not
-used in this lesson: the card and the Serial Monitor are the output.
-
 **Software Requirements**
 
 Nothing to install: the sketch uses no library beyond the board package. The card is mounted
@@ -58,8 +55,8 @@ setting are on :doc:`/get_start/first_run`.
 **Wiring**
 
 The light sensor is the same circuit the earlier light projects used: the resistor turns the
-phototransistor's current into a voltage on ``A2``. The card slot and camera are part of the
-expansion board; insert the card **label up**.
+phototransistor's current into a voltage on ``A2``. The card slot is part of the expansion board;
+insert the card **label up**.
 
 .. list-table::
     :widths: 26 26 48

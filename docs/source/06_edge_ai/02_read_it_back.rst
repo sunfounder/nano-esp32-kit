@@ -37,9 +37,6 @@ In this lesson, you will build:
     *   - the microSD card holding your recordings from the previous lesson
         - \-
 
-No sensor is read in this lesson: the readings are already on the card. The panel and the camera
-are on the expansion board but are not used.
-
 **Software Requirements**
 
 Nothing to install: the sketch uses no library beyond the board package, and the card is mounted

@@ -42,9 +42,6 @@ In this lesson, you will build:
     *   - a computer, to open ``model.csv`` afterwards
         - \-
 
-No sensor is read in this lesson; the recordings are already on the card. The panel and the camera
-are on the expansion board but are not used.
-
 **Software Requirements**
 
 Nothing to install: the sketch uses no library beyond the board package, and the card is mounted
@@ -53,8 +50,7 @@ setting are on :doc:`/get_start/first_run`.
 
 **Wiring**
 
-No wiring: the sketch reads the card. Insert it **label up**; the panel and the camera stay unused
-in this lesson.
+No wiring: the sketch reads the card. Insert it **label up**.
 
 2. Code
 -------

@@ -38,9 +38,6 @@ In this lesson, you will build:
     *   - the microSD card with ``model.csv`` from the previous lesson
         - \-
 
-No sensor is read in this lesson: the four test windows are written into the sketch. The panel
-and the camera are on the expansion board but are not used.
-
 **Software Requirements**
 
 Nothing to install: the sketch uses no library beyond the board package, and the card is mounted
@@ -50,7 +47,7 @@ setting are on :doc:`/get_start/first_run`.
 **Wiring**
 
 No wiring: the sketch reads the model file and the test windows are constants. Insert the card
-**label up**; nothing else is connected.
+**label up**.
 
 2. Code
 -------

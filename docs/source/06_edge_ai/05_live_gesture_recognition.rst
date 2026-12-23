@@ -49,8 +49,7 @@ In this lesson, you will build:
     *   - the microSD card with ``model.csv`` from the lesson that trained the classifier
         - \-
 
-The resistor is **5.1 kΩ**. The light is the **on-board LED**; no extra LED is added. The panel and
-the camera are on the expansion board but are not used in this lesson.
+The light is the **on-board LED**.
 
 **Software Requirements**
 

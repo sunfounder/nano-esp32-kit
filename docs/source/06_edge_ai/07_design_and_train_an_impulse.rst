@@ -46,8 +46,6 @@ In this lesson, you will build:
     *   - a computer with the project open
         - \-
 
-The board and the camera are not needed in this lesson; everything happens in the browser.
-
 **Software Requirements**
 
 Nothing to install. Everything in this lesson happens in the browser, using the project you
@@ -55,7 +53,7 @@ already have from the previous lesson.
 
 **Wiring**
 
-No hardware: the board can stay unplugged. The pictures are already in the project.
+The pictures are already in the project; there is nothing to wire.
 
 2. Code
 -------

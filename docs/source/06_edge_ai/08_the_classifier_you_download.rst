@@ -59,7 +59,7 @@ pin-numbering setting are on :doc:`/get_start/first_run`.
 **Wiring**
 
 No wiring: the camera module and the card slot are part of the expansion board. Insert the card
-**label up**; the panel is not used in this lesson.
+**label up**.
 
 2. Code
 -------
