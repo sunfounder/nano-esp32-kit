@@ -2,15 +2,16 @@
   Live Gesture Recognition
   SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
-  Everything so far looked at recordings that were already on the card. This sketch does the
-  same thing on data that is being measured right now.
+  Every lesson so far worked on files. This one works on the present: the last three
+  seconds of light live in a ring buffer, the two features are recomputed four times a
+  second, and the probability from the previous lesson names the gesture and says how
+  sure it is.
 
-  It keeps the last three seconds of the light sensor in a ring buffer, recomputes the two
-  features four times a second, and asks the model which gesture that window looks like.
-  The number next to the answer is a confidence: how much closer the winner was than the
-  runner up.
+  A single answer is not enough for a device: the same label must win four times in a row
+  before it is believed, and the light stays on for two seconds after the last decided
+  vote. Wave at the sensor and the light comes on; cover it and it goes off.
 
-  The model comes from model.csv, written by the previous lesson. No training happens here.
+  The model is model.csv, written by the earlier lessons. No training happens here.
 
   Libraries : none beyond the board package
 */
@@ -19,27 +20,31 @@
 #define MODEL_PATH "/sdcard/model.csv"
 const uint8_t MAX_LABELS = 8;
 
-const uint8_t  LIGHT_PIN  = A2;
-const uint16_t SAMPLE_MS  = 20;      // 50 samples a second, same as the recordings
-const uint16_t WINDOW     = 150;     // 150 * 20 ms = 3 s, same as the recordings
-const uint16_t STEP_MS    = 250;     // how often the window is classified
+const uint8_t  LIGHT_PIN = A2;
+const uint8_t  LED_PIN   = LED_BUILTIN;
+const uint16_t SAMPLE_MS = 20;
+const uint16_t WINDOW    = 150;      // 3 s
+const uint16_t STEP_MS   = 250;      // classify four times a second
+
+const uint8_t  VOTE_TARGET = 4;      // four in a row = 1 s of agreement
+const uint32_t HOLD_MS     = 2000;   // keep the light on this long after the last vote
 
 uint16_t window[WINDOW];
-uint16_t windowIndex = 0;
-uint16_t windowFilled = 0;
+uint16_t windowIndex = 0, windowFilled = 0;
 
-struct Group { char label[12]; uint16_t count; float mean; float swing; };
+struct Group { char label[12]; uint16_t count; float mean, swing, w1, w2, b; };
 Group groups[MAX_LABELS];
 uint8_t groupCount = 0;
 float spreadMean = 1, spreadSwing = 1;
 
-// ------------------------------------------------------------------ the model
+int      voteLabel = -1;
+uint8_t  voteCount = 0;
+int      heldLabel = -1;
+uint32_t heldAt = 0;
+
 bool loadModel() {
   FILE *file = fopen(MODEL_PATH, "r");
-  if (file == nullptr) {
-    Serial.println("no model.csv - run the previous lesson first");
-    return false;
-  }
+  if (file == nullptr) { Serial.println("no model.csv"); return false; }
   char line[96];
   if (fgets(line, sizeof(line), file) == nullptr) { fclose(file); return false; }
 
@@ -53,59 +58,60 @@ bool loadModel() {
     if (groupCount >= MAX_LABELS) break;
     strncpy(groups[groupCount].label, label, sizeof(groups[groupCount].label) - 1);
     groups[groupCount].label[sizeof(groups[groupCount].label) - 1] = 0;
-    groups[groupCount].count  = (uint16_t)count;
-    groups[groupCount].mean   = mean;
-    groups[groupCount].swing  = swing;
+    groups[groupCount].count = (uint16_t)count;
+    groups[groupCount].mean  = mean;
+    groups[groupCount].swing = swing;
     groupCount++;
     spreadMean = sm;
     spreadSwing = ss;
   }
   fclose(file);
+  if (groupCount == 0) return false;
 
-  Serial.printf("model loaded: %u labels, spreads %.1f / %.1f\n",
-                groupCount, spreadMean, spreadSwing);
-  return groupCount > 0;
+  float s2m = spreadMean * spreadMean;
+  float s2s = spreadSwing * spreadSwing;
+  for (uint8_t g = 0; g < groupCount; g++) {
+    groups[g].w1 = groups[g].mean  / s2m;
+    groups[g].w2 = groups[g].swing / s2s;
+    groups[g].b  = -0.5f * (groups[g].mean * groups[g].mean / s2m +
+                            groups[g].swing * groups[g].swing / s2s);
+  }
+  return true;
 }
 
-// ------------------------------------------------------------- the features
 void features(float *mean, float *swing) {
   uint16_t n = windowFilled;
   if (n == 0) { *mean = 0; *swing = 0; return; }
-
-  long sum = 0;
-  int lo = 4095, hi = 0;
+  long sum = 0; int lo = 4095, hi = 0;
   for (uint16_t i = 0; i < n; i++) {
     int raw = window[i];
     sum += raw;
     if (raw < lo) lo = raw;
     if (raw > hi) hi = raw;
   }
-  *mean  = (float)sum / n;
+  *mean = (float)sum / n;
   *swing = (float)(hi - lo);
 }
 
-// ---------------------------------------------------------------- recognise
-int classify(float mean, float swing, float *confidence) {
-  int best = -1, second = -1;
-  float bestD = 1e9f, secondD = 1e9f;
+int forward(float mean, float swing, float *confidence) {
+  float score[MAX_LABELS], probability[MAX_LABELS];
+  float highest = -1e9f;
 
   for (uint8_t g = 0; g < groupCount; g++) {
-    float dm = (mean  - groups[g].mean)  / spreadMean;
-    float ds = (swing - groups[g].swing) / spreadSwing;
-    float d = sqrt(dm * dm + ds * ds);
-
-    if (d < bestD) {
-      secondD = bestD; second = best;
-      bestD = d;       best = g;
-    } else if (d < secondD) {
-      secondD = d;     second = g;
-    }
+    score[g] = groups[g].w1 * mean + groups[g].w2 * swing + groups[g].b;
+    if (score[g] > highest) highest = score[g];
   }
-
-  // confidence: how much closer the winner is than the runner up
-  if (best < 0) { *confidence = 0; return -1; }
-  if (second < 0 || secondD >= 1e8f) { *confidence = 1; return best; }
-  *confidence = (secondD - bestD) / secondD;
+  float total = 0;
+  for (uint8_t g = 0; g < groupCount; g++) {
+    probability[g] = expf(score[g] - highest);
+    total += probability[g];
+  }
+  int best = 0;
+  for (uint8_t g = 0; g < groupCount; g++) {
+    probability[g] /= total;
+    if (probability[g] > probability[best]) best = g;
+  }
+  *confidence = probability[best];
   return best;
 }
 
@@ -114,19 +120,20 @@ void setup() {
   delay(3000);
   Serial.println("Live Gesture Recognition");
 
-  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, LOW);
+
   if (!cardBegin()) { while (true) delay(1000); }
   if (!loadModel()) { while (true) delay(1000); }
 
-  Serial.printf("watching %u ms of light, classifying every %u ms\n", WINDOW * SAMPLE_MS, STEP_MS);
-  Serial.println("wave a hand, cover the sensor, hold still - and watch the answer change");
+  Serial.printf("labels:");
+  for (uint8_t g = 0; g < groupCount; g++) Serial.printf(" %s", groups[g].label);
+  Serial.printf("\nwatching %u ms, voting %u times in a row\n", WINDOW * SAMPLE_MS, VOTE_TARGET);
 }
 
 void loop() {
-  static uint32_t lastSample = 0;
-  static uint32_t lastClassify = 0;
+  static uint32_t lastSample = 0, lastClassify = 0;
 
-  // --- sample as fast as the recordings did
   if (millis() - lastSample >= SAMPLE_MS) {
     lastSample = millis();
     window[windowIndex] = (uint16_t)analogRead(LIGHT_PIN);
@@ -134,25 +141,36 @@ void loop() {
     if (windowFilled < WINDOW) windowFilled++;
   }
 
-  // --- classify the last window, four times a second
   if (millis() - lastClassify >= STEP_MS) {
     lastClassify = millis();
 
     float mean, swing;
     features(&mean, &swing);
 
-    float confidence;
-    int guess = classify(mean, swing, &confidence);
+    float confidence = 0;
+    int guess = forward(mean, swing, &confidence);
 
-    if (guess < 0) {
-      Serial.println("...");
-      return;
+    // ---- the vote: one right answer means little, four in a row means something
+    if (guess == voteLabel) {
+      if (voteCount < VOTE_TARGET) voteCount++;
+    } else {
+      voteLabel = guess;
+      voteCount = 1;
     }
 
-    Serial.printf("%-8s  confidence %3.0f%%   mean %4.0f  swing %4.0f\n",
-                  groups[guess].label, confidence * 100.0f, mean, swing);
+    bool decided = (voteCount >= VOTE_TARGET);
+    if (decided) {
+      heldAt = millis();                 // every decided vote refreshes the hold
+      if (guess != heldLabel) {
+        heldLabel = guess;
+        Serial.printf("decided: %-8s (%.0f%%)  mean %4.0f  swing %4.0f\n",
+                      groups[guess].label, confidence * 100.0f, mean, swing);
+      }
+    }
 
-    // a steady light while the answer is confident, so the board shows it without a screen
-    digitalWrite(LED_BUILTIN, (confidence > 0.35f) ? HIGH : LOW);
+    // ---- the light: a decided, held label, and only "wave" turns it on
+    bool holdActive = (heldLabel >= 0) && (millis() - heldAt < HOLD_MS);
+    bool lightOn = holdActive && (strcmp(groups[heldLabel].label, "wave") == 0);
+    digitalWrite(LED_PIN, lightOn ? HIGH : LOW);
   }
 }

@@ -2,7 +2,7 @@
   The Classifier You Download
   SunFounder IoT & AI STARTER KIT with Arduino Nano ESP32
 
-  SKELETON - this sketch is a placeholder for lesson 10 of chapter 6.
+  SKELETON - this sketch is a placeholder for lesson 08 of chapter 6.
   It compiles, prints a title and does nothing else yet.
 
   What the finished sketch will do:
