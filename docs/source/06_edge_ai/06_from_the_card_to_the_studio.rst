@@ -28,35 +28,44 @@ In this lesson, you will build:
 
 **What You Need**
 
-* Arduino Nano ESP32 with the Nano ESP32 Camera Extension board - the camera is on it
-* a micro SD card, FAT32, inserted in the board
-* three things to photograph: two objects, say a cup and a phone, and the empty place they sit on
-  (the third label is "none of the two")
-* a computer with a card slot and a browser
-* a lamp or another even light on the things, not a window behind them
+.. list-table::
+    :widths: 30 20
+    :header-rows: 1
+
+    *   - COMPONENT
+        - PURCHASE LINK
+
+    *   - Arduino Nano ESP32 + Nano ESP32 Camera Extension Board
+        - \-
+    *   - the camera module, already fitted to that board
+        - \-
+    *   - a microSD card, FAT32, in the card slot
+        - \-
+
+You also need three things to photograph: two objects, say a cup and a phone, and the empty place
+they sit on (the third label is "none of the two"); a computer with a card slot and a browser; and a
+lamp or another even light on the things, not a window behind them.
 
 **Software Requirements**
 
-Install **SunFounder Nano ESP32 Extension** from *Tools → Manage Libraries* - it brings
-**esp_new_jpeg** with it. On the computer you need only a browser: a free Edge Impulse account at
+Install **SunFounder Nano ESP32 Extension** from **Tools > Manage Libraries** - it brings
+**esp_new_jpeg** with it. The board package and pin-numbering setting are on
+:doc:`/get_start/first_run`. On the computer you need only a browser: a free Edge Impulse account at
 https://studio.edgeimpulse.com is the one part of the chapter with a sign-up.
 
-**Pins the camera occupies**
+**Wiring**
 
-The camera sits on the expansion board and is started by the extension library; no pin is wired by
-hand and none is free to use.
+No wiring: the camera module and the card slot are part of the expansion board, and the extension
+library starts the camera. The light sensor and the panel are not used in this lesson.
 
-**Configuring the sketch**
-
-``LABEL`` at the top of the sketch names the thing you are photographing - ``"cup"``, ``"phone"``
-or ``"none"`` - and becomes the name the files carry.
-
-**Running the project**
+2. Code
+-------
 
 #. Open the sketch: **File > Open**, then
-   ``06_edge_ai/06_from_the_card_to_the_studio/06_from_the_card_to_the_studio.ino``.
-#. Set ``LABEL`` to ``"cup"``, switch the expansion board **off**, upload, switch it **on**, then
-   press **RESET**.
+   ``06_edge_ai/06_from_the_card_to_the_studio/06_from_the_card_to_the_studio.ino`` in the code
+   you downloaded.
+#. Set ``LABEL`` at the top of the sketch to ``"cup"``. Switch the expansion board **off**, upload,
+   switch it **on** again, then press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
 #. Point the camera at the cup and press **BOOT**: one picture per press. Take about fifty, and
    move the cup between presses - closer, farther, turned, from above.
@@ -77,9 +86,6 @@ Every press adds one line: the file it wrote and how many bytes. The sizes are y
 your numbers will differ. Fifty presses give ``cup.0001.jpg`` to ``cup.0050.jpg``; the other two
 labels get theirs the same way.
 
-2. Code
--------
-
 .. literalinclude:: ../_code/06_edge_ai/06_from_the_card_to_the_studio/06_from_the_card_to_the_studio.ino
    :language: cpp
    :linenos:
@@ -90,9 +96,9 @@ labels get theirs the same way.
 
    power on  ->  setup():  serial at 115200 baud, wait 3 s, print the title,
                            mount the card, start the camera, print the label
-   loop      ->  BOOT held?  find a free name, one JPEG from the camera,
+   loop      ->  BOOT LOW?  find a free name, one JPEG from the camera,
                               write it to the card, free the buffer, wait for release
-             no: wait
+              ->  otherwise wait
 
 **A frame becomes bytes, then the bytes are freed.** ``ext.camera.captureJpeg`` takes one frame,
 encodes it as JPEG and hands back a buffer the sketch must free after writing it:
@@ -112,7 +118,8 @@ encodes it as JPEG and hands back a buffer the sketch must free after writing it
    }
 
 **One picture per press.** ``BOOT`` is checked before anything else, and the wait at the end keeps
-the press from being counted twice while the button is still down:
+the press from being counted twice while the button is still down. The loop returns at once unless
+the button is pressed:
 
 .. code-block:: cpp
 
@@ -120,7 +127,11 @@ the press from being counted twice while the button is still down:
      delay(20);
      return;
    }
-   ...
+
+At the end, it waits for the button to be released:
+
+.. code-block:: cpp
+
    while (digitalRead(BUTTON_PIN) == LOW) delay(20);   // one picture per press
 
 **The name carries the dot.** The file name is built from the label and a counter, and the dot in
@@ -141,10 +152,11 @@ until it finds one, so fifty presses of BOOT give fifty files:
 
 .. code-block:: cpp
 
+   snprintf(name, sizeof(name), "%s.%04u.jpg", LABEL, photoNumber);
    snprintf(path, sizeof(path), "/sdcard/%s", name);
-   FILE *probe = fopen(path, "r");
+   FILE *probe = ext.sd.open(path, "r");
    if (probe == nullptr) break;          // the name is free
-   fclose(probe);
+   ext.sd.close(probe);
    photoNumber++;
 
 **Taking the pictures to the Studio**
@@ -164,19 +176,19 @@ until it finds one, so fifty presses of BOOT give fifty files:
    the Dashboard opens the same dialog - select the folder that holds every picture, upload it
    into the **Training** category, and confirm.
 
+**Where the data goes**
+
+.. figure:: img/ei_flow.png
+   :width: 100%
+   :align: center
+   :alt: The seven-step flow from labelled pictures on the card to a labelled dataset in Edge Impulse Studio
+
 **What the Studio shows**
 
 The **Dataset** tab lists three labels - ``cup``, ``phone``, ``none`` - with fifty pictures each,
 one thumbnail per picture, 320 x 240. Each picture is one sample; there is no CSV to describe and
 no wizard to answer, because a JPEG file already says how wide and high it is. The labels are
 what the file names became, which is why the dot mattered.
-
-**Where the data goes**
-
-.. code-block:: text
-
-   card  ->  computer folder  ->  cup.0001.jpg ... cup.0050.jpg, phone..., none...
-         ->  Upload data  ->  Training  ->  dataset: cup / phone / none
 
 **Fifty is not a magic number.** The tutorial of Edge Impulse suggests fifty pictures per label,
 and the number matters less than the variety inside each fifty: the same cup from above, from the
@@ -224,12 +236,13 @@ impulse.
 4. Troubleshooting
 ------------------
 
-**``card not mounted - FAT32? seated? expansion board switched on?`` appears.**
+**card not mounted - FAT32? seated? expansion board switched on?**
 
-* **Cause:** the expansion board is switched off, or the card is not FAT32.
-* **Solution:** switch it on and press RESET; the sketch prints the reason for each attempt.
+* **Cause:** the expansion board is switched off, the card is not FAT32, or it is not seated.
+* **Solution:** switch it on, seat a FAT32 card label up, and press RESET. The sketch prints the
+  line once and stops.
 
-**``no camera - is it seated?`` appears.**
+**no camera - is it seated?**
 
 * **Cause:** the camera module has no power or its cable is not fully in.
 * **Solution:** check that the expansion board is switched on, then press RESET; the camera's
@@ -249,7 +262,7 @@ impulse.
 * **Solution:** check the project name at the top of the page, and that the folder holds the
   ``.jpg`` files.
 
-**Each picture arrived with a label like ``cup_0001``.**
+**Each picture arrived with a label like cup_0001**
 
 * **Cause:** the file name was uploaded with an underscore. The label runs to the first dot; the
   underscore is part of a label.

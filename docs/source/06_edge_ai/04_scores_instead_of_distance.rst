@@ -1,6 +1,9 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
+
+.. _scores_instead_of_distance:
+
 04 Scores Instead of Distance
 =============================
 
@@ -23,98 +26,226 @@ In this lesson, you will build:
 
 **What You Need**
 
-* Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* the card with ``model.csv``
-* **no sensor needed** - this sketch feeds made-up windows to the model
+.. list-table::
+    :widths: 30 20
+    :header-rows: 1
 
-**Three steps to see it**
+    *   - COMPONENT
+        - PURCHASE LINK
 
-#. Switch the expansion board **off**, upload, switch it **on**, then press **RESET**.
-#. Read the weight table it prints - six numbers.
-#. Read the four test windows: three obvious gestures and one deliberately ambiguous.
+    *   - Arduino Nano ESP32 + Nano ESP32 Camera Extension Board
+        - \-
+    *   - the microSD card with ``model.csv`` from the previous lesson
+        - \-
 
-You should see the obvious cases land near 100 percent, and the ambiguous one split between
-two labels.
+No sensor is read in this lesson: the four test windows are written into the sketch. The panel
+and the camera are on the expansion board but are not used.
+
+**Software Requirements**
+
+Nothing to install: the sketch uses no library beyond the board package, and the card is mounted
+by the ``card_setup.h`` that ships in the sketch folder. The board package and pin-numbering
+setting are on :doc:`/get_start/first_run`.
+
+**Wiring**
+
+No wiring: the sketch reads the model file and the test windows are constants. Insert the card
+**label up**; nothing else is connected.
 
 2. Code
 -------
 
-Open the sketch of this lesson,
-``06_edge_ai/04_scores_instead_of_distance/04_scores_instead_of_distance.ino``,
-and upload it.
+#. Open the sketch: **File > Open**, then
+   ``06_edge_ai/04_scores_instead_of_distance/04_scores_instead_of_distance.ino`` in the code you
+   downloaded.
+#. Insert the card with ``model.csv``, **label up**.
+#. Switch the expansion board **off**, upload, switch it **on** again, then press **RESET**.
+#. Open the **Serial Monitor** at **115200 baud**.
+#. Read the weight table, then the four windows. Press **RESET** to see the same output again:
+   nothing here changes between runs.
 
-**One thing to notice.** A layer is a weighted sum plus a bias. Nothing more happens inside a
-neuron:
+**Expected result**
 
-.. code:: cpp
+.. code-block:: text
 
-   score[g] = groups[g].w1 * mean + groups[g].w2 * swing + groups[g].b;
+   Scores Instead of Distance
+   card mounted at 400 kHz
 
-**Softmax turns arbitrary numbers into percentages** that add up to one. Subtracting the
-maximum first is the standard guard against overflow:
+   the network, as weights:
+   label          w1(mean)   w2(swing)        bias
+   still          0.0048      0.0001      -5.716
+   wave           0.0047      0.0034      -7.683
+   cover          0.0019      0.0001      -0.955
 
-.. code:: cpp
+   Now give it a few made up windows and watch the scores.
+   There is no training and no data reading here - only six numbers.
 
-   probability[g] = expf(score[g] - highest);
-   ...
-   probability[g] /= total;
+   mean 2400 swing   45  (still)
+      still       78.6%
+      wave        10.8%
+      cover       10.6%
+      -> still
 
-.. note::
+   mean 2365 swing 1246  (wave)
+      still       11.9%
+      wave        86.4%
+      cover        1.7%
+      -> wave
 
-   **Going deeper — only if you are curious.** Where the weights come from is the whole trick
-   of this lesson: they are **computed** from the centres, not learned. With
-   ``w = centre / spread²`` and ``b = -|centre|² / (2 spread²)``, the score works out to minus
-   half the squared distance - so the largest score is the nearest centre, and this network and
-   the previous lesson are the same classifier. A real network **learns** those six numbers
-   from thousands of examples; everything after them - the sums, the softmax, the answer - is
-   identical. That is why the exercise of computing them by hand is worth an hour.
+   mean  980 swing   40  (cover)
+      still       11.7%
+      wave         1.7%
+      cover       86.5%
+      -> cover
+
+   mean 1700 swing  600  (between wave and cover - it should hesitate)
+      still       34.9%
+      wave        31.5%
+      cover       33.7%
+      -> still
+
+   Compare with the previous lesson: same labels, same centres,
+   but now every answer comes with a number that says how sure it is.
+
+The weight table comes from the ``model.csv`` of the previous lesson; the four windows and all the
+percentages are illustrative and change when your recordings change. The important part is the
+last window: the distances are close, so the answer is split between labels instead of being a
+clean, single word.
 
 .. literalinclude:: ../_code/06_edge_ai/04_scores_instead_of_distance/04_scores_instead_of_distance.ino
    :language: cpp
    :linenos:
 
+**Program flow**
+
+.. code-block:: text
+
+   power on  ->  setup():  serial at 115200 baud, wait 3 s, print the title,
+                           card mount -> failed: "card not mounted..." and stop,
+                           loadModel() -> missing: "no model.csv - ...", stop,
+                           compute w1, w2 and bias for each centre from the two spreads,
+                           print the weight table,
+                           for each of the four test windows:
+                             forward(mean, swing) -> score, highest, softmax,
+                             print each label's percentage and the winner,
+                           print the comparison line
+   loop      ->  nothing
+
+**A layer is a weighted sum plus a bias.** Nothing else happens inside a neuron:
+
+.. code-block:: cpp
+
+   for (uint8_t g = 0; g < groupCount; g++) {
+     score[g] = groups[g].w1 * mean + groups[g].w2 * swing + groups[g].b;
+     if (score[g] > highest) highest = score[g];
+   }
+
+**The weights are computed, not learned.** Each centre becomes a weight on ``mean``, a weight on
+``swing`` and a bias. The two spreads are squared in the formula, because the score has to be
+proportional to the negative squared distance:
+
+.. code-block:: cpp
+
+   float s2m = spreadMean  * spreadMean;
+   float s2s = spreadSwing * spreadSwing;
+   for (uint8_t g = 0; g < groupCount; g++) {
+     groups[g].w1 = groups[g].mean  / s2m;
+     groups[g].w2 = groups[g].swing / s2s;
+     groups[g].b  = -0.5f * (groups[g].mean * groups[g].mean / s2m +
+                             groups[g].swing * groups[g].swing / s2s);
+   }
+
+**Softmax turns the scores into percentages.** The largest score is subtracted before ``expf``:
+it cancels in the division and keeps the exponential from overflowing:
+
+.. code-block:: cpp
+
+   float total = 0;
+   for (uint8_t g = 0; g < groupCount; g++) {
+     probability[g] = expf(score[g] - highest);
+     total += probability[g];
+   }
+   for (uint8_t g = 0; g < groupCount; g++) probability[g] /= total;
+
+.. figure:: img/softmax.png
+   :width: 100%
+   :align: center
+   :alt: Three softmax scores becoming percentages that add up to 100 percent
+
+   Illustrative: the wave window and the three percentages it produces.
+
+.. note::
+
+   **Going deeper — only if you are curious.** With ``w = centre / spread²`` and
+   ``b = -|centre|² / (2 spread²)``, the score differs from minus half the squared distance only
+   by a term that is the same for every label - so the largest score is the nearest centre. That is
+   why this network and the previous lesson are the same classifier. A real network **learns**
+   those six numbers from thousands of examples;
+   everything after them - the sums, the softmax, the answer - is identical. That is why the
+   exercise of computing them by hand is worth an hour.
+
 3. Experiment
 -------------
 
-**Make it yours.**
+**Vary one thing at a time.** Press RESET after each change and compare the output with the
+weight table:
 
 .. list-table::
     :widths: 45 55
     :header-rows: 1
 
+    *   - Change this
+        - What you will see
     *   - compare the last test window with the previous lesson
-        - "between wave and cover" is the case a distance answer hides, and a softmax shows
-    *   - edit one weight in the code by hand
-        - that label wins everything: a network is only its weights
-    *   - remove the ``- highest`` before ``expf``
-        - the percentages become ``nan`` - overflow, and the reason that line exists
+        - the distance rule picks one word; the softmax shows the same window split
+          between the labels
     *   - add a fourth test window of your own
-        - the three percentages always sum to 100, whatever you feed it
+        - the three percentages always add to 100, whatever you feed it
+    *   - change one label's centre in ``model.csv`` by 1000, then press RESET
+        - the weight table and the percentages for that label change; the model is the file
+    *   - add ``groups[0].w1 *= 10;`` after the weight loop
+        - that label wins almost everything: a network is only its weights
+    *   - remove ``- highest`` before ``expf``
+        - with a model whose scores are large enough, the percentages become ``nan``;
+          the subtraction is the overflow guard
 
-**Then try a challenge.** Print the sum of the three probabilities as well. It should be
-1.000000 every time; if it is not, the softmax has a bug - which is exactly how real
-implementations are debugged.
+**Try it yourself.** No upload needed. Take the printed weights and compute the score of the
+"between" window by hand: multiply each label's weights by ``mean`` and ``swing``, add the bias,
+then apply the softmax with a calculator. Compare the three percentages with the monitor.
+
+**Further exercise.** Add a fourth label to the recordings from the start of the chapter, retrain
+in the previous lesson, and run this sketch again. The weight table grows from six numbers to
+eight; the sums and the softmax do not change.
 
 4. Troubleshooting
 ------------------
 
-**Percentages are all equal.**
- * *Cause:* the two spreads in ``model.csv`` are close to zero (only one recording per label),
-   so every score is enormous and the softmax flattens.
- * *Solution:* record several takes per label so the spreads are meaningful.
+**no model.csv - run the lesson that writes it first**
 
-**One label is always above 90 percent.**
- * *Cause:* that label's centre is near the middle of the data and the others are far away.
- * *Solution:* look at the weight table; if the biases differ wildly, the data does.
+* **Cause:** the card has no ``model.csv``, or it is not in the root of the card.
+* **Solution:** run the classifier lesson once to write it, then press RESET. The file must be
+  named exactly ``model.csv``.
 
-**The test windows print their answer immediately.**
- * *Cause:* that is the sketch - ``setup`` does everything and ``loop`` is empty.
- * *Solution:* that is the lesson: the model is a function, and a function does not need a
-   loop.
+**nan appears in the percentages**
 
-**model.csv cannot be read.**
- * *Cause:* written by a different sketch with a different header.
- * *Solution:* run the model lesson again to rewrite it.
+* **Cause:** the scores are large enough for ``expf`` to overflow - usually a spread in
+  ``model.csv`` is zero, or the ``- highest`` guard was removed.
+* **Solution:** delete ``model.csv``, retrain in the previous lesson, and restore the ``- highest``
+  subtraction. The spread floor in ``train()`` normally keeps the scores small.
+
+**The sketch stops after card mounted at 400 kHz and prints no weights**
+
+* **Cause:** ``model.csv`` exists but its rows cannot be parsed, so ``loadModel()`` returns false
+  and the sketch waits silently.
+* **Solution:** open the file in a text editor and compare it with the six-column example in the
+  previous lesson; delete it and retrain if it is damaged.
+
+**The "between" window still prints a label.**
+
+* **Cause:** that is the sketch: it always prints the winner, even when the winner has only about a
+  third of the probability.
+* **Solution:** read the percentages, not only the arrow. A winner at 35 percent is a much weaker
+  answer than a winner at 90 percent.
 
 5. Summary
 ----------
@@ -123,7 +254,7 @@ You have run a neural network, and it fit on one screen:
 
 * a layer is a weighted sum; a softmax turns sums into percentages
 * these particular weights were computed from the centres, so the answers match the distance
-  rule exactly
+  rule
 * real training learns the weights - the arithmetic afterwards is the same
 
 Next the votes and the light: four agreeing answers before the board acts on one.

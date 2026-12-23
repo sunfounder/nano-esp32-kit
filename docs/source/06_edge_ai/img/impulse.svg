@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5a6a"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="70" y="70" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="bold" fill="#222222" text-anchor="start">An impulse is three blocks</text>
+<rect x="95" y="190" width="270" height="230" rx="18" fill="#f3f7fb" stroke="#4a5a6a" stroke-width="3"/>
+<text x="230.0" y="255" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#4a5a6a" text-anchor="middle">Your dataset</text>
+<text x="230.0" y="315" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#334155" text-anchor="middle">3 labels, 50 pictures each</text>
+<text x="230.0" y="353" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="middle">training / testing split</text>
+<line x1="367" y1="305.0" x2="383" y2="305.0" stroke="#4a5a6a" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="387" y="190" width="270" height="230" rx="18" fill="#eef5fb" stroke="#4f8fd6" stroke-width="3"/>
+<text x="522.0" y="255" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#4f8fd6" text-anchor="middle">Image input</text>
+<text x="522.0" y="315" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#334155" text-anchor="middle">96 x 96</text>
+<text x="522.0" y="353" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="middle">the size the model sees</text>
+<line x1="659" y1="305.0" x2="675" y2="305.0" stroke="#4a5a6a" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="679" y="190" width="270" height="230" rx="18" fill="#fff4e5" stroke="#e39a2d" stroke-width="3"/>
+<text x="814.0" y="255" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#e39a2d" text-anchor="middle">Images</text>
+<text x="814.0" y="315" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#334155" text-anchor="middle">processing</text>
+<text x="814.0" y="353" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="middle">pictures to features</text>
+<line x1="951" y1="305.0" x2="967" y2="305.0" stroke="#4a5a6a" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="971" y="190" width="270" height="230" rx="18" fill="#ecf8f0" stroke="#3a9d6e" stroke-width="3"/>
+<text x="1106.0" y="255" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#3a9d6e" text-anchor="middle">Transfer Learning</text>
+<text x="1106.0" y="315" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#334155" text-anchor="middle">(Images) learning</text>
+<text x="1106.0" y="353" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="middle">features to classes</text>
+<line x1="1243" y1="305.0" x2="1259" y2="305.0" stroke="#4a5a6a" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1263" y="190" width="270" height="230" rx="18" fill="#f3effa" stroke="#8e6fc1" stroke-width="3"/>
+<text x="1398.0" y="255" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#8e6fc1" text-anchor="middle">Output</text>
+<text x="1398.0" y="315" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#334155" text-anchor="middle">cup / phone / none</text>
+<text x="1398.0" y="353" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="middle">one score for each label</text>
+<text x="70" y="520" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="normal" fill="#334155" text-anchor="start">The first two choices decide what the model sees; the last block learns the classes.</text>
+<text x="70" y="590" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#5c6b7a" text-anchor="start">Illustrative diagram: the Studio draws the same three blocks.</text>
+</svg>

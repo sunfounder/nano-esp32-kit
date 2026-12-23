@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="850" viewBox="0 0 1600 850">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5a6a"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="70" y="70" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="bold" fill="#222222" text-anchor="start">Recognise by distance</text>
+<rect x="80" y="120" width="950" height="640" rx="10" fill="#f8fafc" stroke="#d7e0ea" stroke-width="1"/>
+<line x1="100.0" y1="140" x2="100.0" y2="700" stroke="#e4ebf2" stroke-width="1"/>
+<text x="100.0" y="730" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="middle">0</text>
+<line x1="327.5" y1="140" x2="327.5" y2="700" stroke="#e4ebf2" stroke-width="1"/>
+<text x="327.5" y="730" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="middle">1000</text>
+<line x1="555.0" y1="140" x2="555.0" y2="700" stroke="#e4ebf2" stroke-width="1"/>
+<text x="555.0" y="730" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="middle">2000</text>
+<line x1="782.5" y1="140" x2="782.5" y2="700" stroke="#e4ebf2" stroke-width="1"/>
+<text x="782.5" y="730" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="middle">3000</text>
+<line x1="1010.0" y1="140" x2="1010.0" y2="700" stroke="#e4ebf2" stroke-width="1"/>
+<text x="1010.0" y="730" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="middle">4000</text>
+<line x1="100" y1="700.0" x2="1010" y2="700.0" stroke="#e4ebf2" stroke-width="1"/>
+<text x="86" y="707.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="end">0</text>
+<line x1="100" y1="560.0" x2="1010" y2="560.0" stroke="#e4ebf2" stroke-width="1"/>
+<text x="86" y="567.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="end">400</text>
+<line x1="100" y1="420.0" x2="1010" y2="420.0" stroke="#e4ebf2" stroke-width="1"/>
+<text x="86" y="427.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="end">800</text>
+<line x1="100" y1="280.0" x2="1010" y2="280.0" stroke="#e4ebf2" stroke-width="1"/>
+<text x="86" y="287.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="end">1200</text>
+<line x1="100" y1="140.0" x2="1010" y2="140.0" stroke="#e4ebf2" stroke-width="1"/>
+<text x="86" y="147.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#5c6b7a" text-anchor="end">1600</text>
+<line x1="100" y1="700" x2="1010" y2="700" stroke="#7b8794" stroke-width="2"/>
+<line x1="100" y1="140" x2="100" y2="700" stroke="#7b8794" stroke-width="2"/>
+<text x="555.0" y="762" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#4a5a6a" text-anchor="middle">mean</text>
+<text x="30" y="420.0" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#4a5a6a" text-anchor="middle" transform="rotate(-90 30 420.0)">swing</text>
+<circle cx="596.7" cy="681.4" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="636.5" cy="690.1" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="679.0" cy="683.4" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="636.6" cy="662.2" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="629.1" cy="697.2" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="599.1" cy="690.7" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="668.5" cy="673.8" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="684.9" cy="661.6" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="704.8" cy="676.1" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="692.4" cy="675.8" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="627.9" cy="673.6" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="649.6" cy="686.2" r="7" fill="#4f8fd6" fill-opacity="0.75"/>
+<circle cx="717.7" cy="220.4" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="621.2" cy="265.2" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="731.4" cy="274.2" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="668.9" cy="228.1" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="660.2" cy="229.8" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="621.3" cy="285.6" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="633.9" cy="280.0" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="671.8" cy="178.9" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="605.4" cy="231.9" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="601.8" cy="297.8" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="630.8" cy="255.2" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="623.0" cy="399.8" r="7" fill="#e39a2d" fill-opacity="0.75"/>
+<circle cx="362.8" cy="688.7" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<circle cx="306.9" cy="676.9" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<circle cx="307.9" cy="697.2" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<circle cx="338.0" cy="680.1" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<circle cx="301.6" cy="674.9" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<circle cx="334.8" cy="697.2" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<circle cx="372.9" cy="682.0" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<circle cx="293.1" cy="679.7" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<circle cx="328.0" cy="673.3" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<circle cx="287.1" cy="672.4" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<circle cx="350.5" cy="676.7" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<circle cx="341.4" cy="669.0" r="7" fill="#3a9d6e" fill-opacity="0.75"/>
+<rect x="633.0" y="671.2" width="26" height="26" rx="5" fill="#ffffff" stroke="#4f8fd6" stroke-width="6"/>
+<rect x="625.0" y="250.9" width="26" height="26" rx="5" fill="#ffffff" stroke="#e39a2d" stroke-width="6"/>
+<rect x="309.9" y="673.0" width="26" height="26" rx="5" fill="#ffffff" stroke="#3a9d6e" stroke-width="6"/>
+<rect x="128" y="168" width="220" height="166" rx="10" fill="#ffffff" stroke="#d7e0ea" stroke-width="1"/>
+<circle cx="158" cy="199" r="8" fill="#4f8fd6" fill-opacity="0.8"/>
+<text x="180" y="206" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#334155" text-anchor="start">still</text>
+<circle cx="158" cy="233" r="8" fill="#e39a2d" fill-opacity="0.8"/>
+<text x="180" y="240" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#334155" text-anchor="start">wave</text>
+<circle cx="158" cy="267" r="8" fill="#3a9d6e" fill-opacity="0.8"/>
+<text x="180" y="274" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#334155" text-anchor="start">cover</text>
+<rect x="150" y="290" width="16" height="16" rx="3" fill="#ffffff" stroke="#4a5a6a" stroke-width="4"/>
+<text x="180" y="308" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#334155" text-anchor="start">centre</text>
+<text x="1090" y="700" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#5c6b7a" text-anchor="start">The nearest centre gives the label.</text>
+<circle cx="671.8" cy="178.9" r="15" fill="none" stroke="#111111" stroke-width="4"/>
+<line x1="671.8271557188499" y1="178.93697939775052" x2="646.0" y2="684.25" stroke="#b9c3ce" stroke-width="2" stroke-dasharray="8 6"/>
+<line x1="671.8271557188499" y1="178.93697939775052" x2="638.0375" y2="263.9" stroke="#111111" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="671.8271557188499" y1="178.93697939775052" x2="322.95" y2="686.0" stroke="#b9c3ce" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="695.8271557188499" y="154.93697939775052" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#111111" text-anchor="start">left out of the training</text>
+<rect x="1090" y="160" width="430" height="440" rx="18" fill="#f3f7fb" stroke="#c7d6e6" stroke-width="2"/>
+<text x="1305.0" y="208" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#222222" text-anchor="middle">What the sketch does</text>
+<text x="1120" y="255" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1f4e79" text-anchor="start">training</text>
+<text x="1120" y="285" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#334155" text-anchor="start">one centre per label, the average of its</text>
+<text x="1120" y="312" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#334155" text-anchor="start">takes</text>
+<text x="1120" y="357" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1f4e79" text-anchor="start">classify</text>
+<text x="1120" y="387" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#334155" text-anchor="start">scale mean and swing by their spreads,</text>
+<text x="1120" y="414" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#334155" text-anchor="start">then pick the nearest centre</text>
+<text x="1120" y="459" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1f4e79" text-anchor="start">leave one out</text>
+<text x="1120" y="489" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#334155" text-anchor="start">the centre is rebuilt without the test</text>
+<text x="1120" y="516" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#334155" text-anchor="start">take</text>
+<line x1="1050" y1="380" x2="1080" y2="380" stroke="#4a5a6a" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="700" y="800" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#5c6b7a" text-anchor="middle">Illustrative: the classifier uses mean and swing; the sketch also prints min and max.</text>
+</svg>

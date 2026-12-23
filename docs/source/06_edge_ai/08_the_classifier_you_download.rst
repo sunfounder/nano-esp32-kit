@@ -12,9 +12,10 @@ and watch it name the three things on the Serial Monitor.*
 
 .. note::
 
-   **Draft skeleton.** The sections and what each one will say are set out here. The prose, the
-   screenshots and the real numbers are filled in once the Edge Impulse Studio deploy screen has
-   been walked through.
+   **Still open: the generated library.** This page follows the same form as the rest of the
+   chapter. The sketch is still a placeholder until the Edge Impulse project is deployed and its
+   Arduino library is installed; the generated header name, the label order and the real scores are
+   filled in then.
 
 **What is new here.** The previous lesson trained the model in the browser. This one brings it
 back to the board: the deploy screen wraps the trained model in an Arduino library, and the sketch
@@ -31,33 +32,50 @@ In this lesson, you will build:
 
 **What You Need**
 
-* Arduino Nano ESP32 with the Nano ESP32 Camera Extension board
-* a micro SD card, FAT32, in the board (the sketch of the recorder is reused)
-* the three things the model was trained on
-* the computer that has the Edge Impulse project open
+.. list-table::
+    :widths: 30 20
+    :header-rows: 1
+
+    *   - COMPONENT
+        - PURCHASE LINK
+
+    *   - Arduino Nano ESP32 + Nano ESP32 Camera Extension Board
+        - \-
+    *   - the camera module, already fitted to that board
+        - \-
+    *   - a microSD card, FAT32, in the card slot
+        - \-
+    *   - the three things the model was trained on
+        - \-
+    *   - the computer that has the Edge Impulse project open
+        - \-
 
 **Software Requirements**
 
-The library downloaded from the Edge Impulse project, installed as the deploy screen describes,
-plus **SunFounder Nano ESP32 Extension** as in the previous lesson.
+The library downloaded from the Edge Impulse project, installed as the Deploy screen describes,
+plus **SunFounder Nano ESP32 Extension** as in the previous camera lesson. The board package and
+pin-numbering setting are on :doc:`/get_start/first_run`.
 
-**Configuring the sketch**
+**Wiring**
 
-*To be written - the generated header name, the label order, and the score threshold as a constant
-at the top.*
+No wiring: the camera module and the card slot are part of the expansion board. Insert the card
+**label up**; the panel is not used in this lesson.
 
-**Running the project**
+2. Code
+-------
 
-#. *To be written - install the downloaded library, open the sketch, switch the board off,
-   upload, switch it on, RESET, open the Serial Monitor at 115200.*
+#. *To be written - install the downloaded library, open the sketch, switch the board off, upload,
+   switch it on, RESET, open the Serial Monitor at 115200.*
 
 **Expected result**
 
 *To be written - one line per press with the three label scores, and the library's own inference
 time and RAM report.*
 
-2. Code
--------
+The deployed library gives the sketch a header name and the model's label order; both are
+project-specific. The finished sketch sets them at the top, takes one JPEG frame per press, turns
+it into the model's input and prints the scores. The sketch in the code folder is still the
+placeholder; its literal listing is kept here so the page and the delivered file stay together:
 
 .. literalinclude:: ../_code/06_edge_ai/08_the_classifier_you_download/08_the_classifier_you_download.ino
    :language: cpp
@@ -67,7 +85,14 @@ time and RAM report.*
 
 *To be written - power on, and the loop's path from camera frame to scores.*
 
-*The explanation paragraphs are to be written once the sketch is finished. Planned headings:*
+.. figure:: img/deploy.png
+   :width: 100%
+   :align: center
+   :alt: The path from the trained impulse to the Arduino library, the sketch, the camera frame and the three scores
+
+   Illustrative: the deployment path the finished sketch follows.
+
+The explanation paragraphs are to be written once the sketch is finished. Planned headings:
 
 * **A model is a folder of C++.** The generated library, what is in it and what the sketch includes.
 * **A camera frame becomes the input.** From the JPEG frame to the 96 x 96 input the model expects.
