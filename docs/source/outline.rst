@@ -87,38 +87,36 @@ Chapter 5: Camera & Smart Vision (7 lessons)
 52. Wi-Fi Camera — Camera / Vision
 53. Motion-Triggered Camera — Camera / Vision
 
-Chapter 6: Data & Edge AI (10 lessons)
---------------------------------------
+Chapter 6: Data & Edge AI (8 lessons)
+-------------------------------------
 
 54. Collect Data on the Card — Data / Edge AI
 55. Read It Back — Data / Edge AI
-56. Recognise by Distance — Data / Edge AI
-57. The Model Is Just Numbers — Data / Edge AI
+56. Recognise and Keep the Model — Data / Edge AI
+57. Scores Instead of Distance — Data / Edge AI
 58. Live Gesture Recognition — Data / Edge AI
-59. Scores Instead of Distance — Data / Edge AI
-60. Gesture-Controlled Light — Data / Edge AI
-61. From the Card to the Studio — Data / Edge AI
-62. Design and Train an Impulse — Data / Edge AI
-63. The Classifier You Download — Data / Edge AI
+59. From the Card to the Studio — Data / Edge AI
+60. Design and Train an Impulse — Data / Edge AI
+61. The Classifier You Download — Data / Edge AI
 
 Chapter 7: LLM & AI Agents (7 lessons)
 --------------------------------------
 
-64. Connect to a Language Model — LLM / AI Agents
-65. Understanding Sensor Data with AI — LLM / AI Agents
-66. Control Hardware with AI — LLM / AI Agents
-67. Remember What Happened — LLM / AI Agents
-68. Display AI Responses on the TFT — LLM / AI Agents
-69. Give It Eyes — LLM / AI Agents
-70. Your Own Agent — LLM / AI Agents
+62. Connect to a Language Model — LLM / AI Agents
+63. Understanding Sensor Data with AI — LLM / AI Agents
+64. Control Hardware with AI — LLM / AI Agents
+65. Remember What Happened — LLM / AI Agents
+66. Display AI Responses on the TFT — LLM / AI Agents
+67. Give It Eyes — LLM / AI Agents
+68. Your Own Agent — LLM / AI Agents
 
 Chapter 8: Telegram & AI Control (7 lessons)
 --------------------------------------------
 
-71. Telegram Remote Control — Telegram / AI & Voice
-72. Who Is Allowed to Talk — Telegram / AI & Voice
-73. Sensor Report on Telegram — Telegram / AI & Voice
-74. A Command Router — Telegram / AI & Voice
-75. Camera Photos on Telegram — Telegram / AI & Voice
-76. Ask the AI From Telegram — Telegram / AI & Voice
-77. An Agent in Your Pocket — Telegram / AI & Voice
+69. Telegram Remote Control — Telegram / AI & Voice
+70. Who Is Allowed to Talk — Telegram / AI & Voice
+71. Sensor Report on Telegram — Telegram / AI & Voice
+72. A Command Router — Telegram / AI & Voice
+73. Camera Photos on Telegram — Telegram / AI & Voice
+74. Ask the AI From Telegram — Telegram / AI & Voice
+75. An Agent in Your Pocket — Telegram / AI & Voice

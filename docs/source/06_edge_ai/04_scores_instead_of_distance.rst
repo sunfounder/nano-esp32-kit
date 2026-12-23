@@ -1,7 +1,7 @@
 .. include:: /index.rst
    :start-after: start_hello_message
    :end-before: end_hello_message
-06 Scores Instead of Distance
+04 Scores Instead of Distance
 =============================
 
 *You will replace "closest centre" with six weights and a softmax, see the probability of every
@@ -40,7 +40,7 @@ two labels.
 -------
 
 Open the sketch of this lesson,
-``06_edge_ai/06_scores_instead_of_distance/06_scores_instead_of_distance.ino``,
+``06_edge_ai/04_scores_instead_of_distance/04_scores_instead_of_distance.ino``,
 and upload it.
 
 **One thing to notice.** A layer is a weighted sum plus a bias. Nothing more happens inside a
@@ -69,7 +69,7 @@ maximum first is the standard guard against overflow:
    from thousands of examples; everything after them - the sums, the softmax, the answer - is
    identical. That is why the exercise of computing them by hand is worth an hour.
 
-.. literalinclude:: ../_code/06_edge_ai/06_scores_instead_of_distance/06_scores_instead_of_distance.ino
+.. literalinclude:: ../_code/06_edge_ai/04_scores_instead_of_distance/04_scores_instead_of_distance.ino
    :language: cpp
    :linenos:
 

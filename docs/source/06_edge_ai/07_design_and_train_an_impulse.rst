@@ -4,7 +4,7 @@
 
 .. _design_and_train_an_impulse:
 
-09 Design and Train an Impulse
+07 Design and Train an Impulse
 ==============================
 
 *You will choose the image input, a processing block and a learning block in the browser, train

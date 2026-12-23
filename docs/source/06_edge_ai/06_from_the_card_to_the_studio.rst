@@ -4,13 +4,13 @@
 
 .. _from_the_card_to_the_studio:
 
-08 From the Card to the Studio
+06 From the Card to the Studio
 ==============================
 
 *You will take fifty pictures of each of three things with the camera, and see them arrive in
 Edge Impulse Studio as a labelled dataset.*
 
-**What is new here.** The first seven lessons of this chapter worked on numbers: one light reading
+**What is new here.** The first five lessons of this chapter worked on numbers: one light reading
 per sample, four features, six weights. Edge Impulse Studio is a training platform in a browser
 that works on **pictures**: the photos go to it as an image dataset, and the image size, the
 features and the model are chosen there instead of written in C++. This lesson takes the pictures
@@ -54,7 +54,7 @@ or ``"none"`` - and becomes the name the files carry.
 **Running the project**
 
 #. Open the sketch: **File > Open**, then
-   ``06_edge_ai/08_from_the_card_to_the_studio/08_from_the_card_to_the_studio.ino``.
+   ``06_edge_ai/06_from_the_card_to_the_studio/06_from_the_card_to_the_studio.ino``.
 #. Set ``LABEL`` to ``"cup"``, switch the expansion board **off**, upload, switch it **on**, then
    press **RESET**.
 #. Open the **Serial Monitor** at **115200 baud**.
@@ -80,7 +80,7 @@ labels get theirs the same way.
 2. Code
 -------
 
-.. literalinclude:: ../_code/06_edge_ai/08_from_the_card_to_the_studio/08_from_the_card_to_the_studio.ino
+.. literalinclude:: ../_code/06_edge_ai/06_from_the_card_to_the_studio/06_from_the_card_to_the_studio.ino
    :language: cpp
    :linenos:
 

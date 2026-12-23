@@ -4,7 +4,7 @@
 
 .. _the_classifier_you_download:
 
-10 The Classifier You Download
+08 The Classifier You Download
 ==============================
 
 *You will download the trained classifier as an Arduino library, feed it frames from the camera
@@ -59,7 +59,7 @@ time and RAM report.*
 2. Code
 -------
 
-.. literalinclude:: ../_code/06_edge_ai/10_the_classifier_you_download/10_the_classifier_you_download.ino
+.. literalinclude:: ../_code/06_edge_ai/08_the_classifier_you_download/08_the_classifier_you_download.ino
    :language: cpp
    :linenos:
 
